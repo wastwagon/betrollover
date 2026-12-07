@@ -15,6 +15,9 @@ import {
  *  12:00  Advice        → bankroll, ROI, or withdraw (rotates)
  *  17:00  Community     → react meanings + share channel (exact ask)
  *
+ * Daily (Africa/Accra):
+ *  15:00  1xBet partner → short register + 300% bonus post (TELEGRAM_PARTNER_1XBET_*)
+ *
  * Off by default: 10:00 tipster recruit, 19:00 second growth post.
  * Tip and win alerts stay event-driven (Acca Sure on the free channel).
  * AccaSure1X2 VIP slips stay event-/desk-driven in BETROLLOVER VIP (not throttled here).
@@ -320,6 +323,26 @@ export function formatTipsterRecruitPost(siteOrigin: string): string {
 
 export function formatAdvicePost(siteOrigin: string, salt: number | string): string {
   return applyTelegramCopyVars(pickRotatingLine(TELEGRAM_ADVICE_POSTS, salt), siteOrigin);
+}
+
+/**
+ * Public-channel 1xBet partner card — same copy as web PartnerRegisterCard.
+ * Keep URL in sync with web/lib/partners.ts (site 6441148).
+ */
+export const PARTNER_1XBET_REGISTER_URL =
+  'https://refpa-65760.com/L?tag=d_6441148m_1599c_&site=6441148&ad=1599';
+
+export function formatPartner1xBetPost(): string {
+  return [
+    'Get a 300% first deposit bonus on 1xBet',
+    '',
+    '1. Register via our link below',
+    '2. First deposit + 300%',
+    '3. Bet responsibly',
+    '',
+    PARTNER_1XBET_REGISTER_URL,
+    '18+ only. Bonus terms apply on 1xBet. Gamble responsibly.',
+  ].join('\n');
 }
 
 export function telegramAlwaysAllowUsernames(): string[] {

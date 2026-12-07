@@ -1378,6 +1378,16 @@ export class AdminController {
     return { ok: true, ...this.telegramChannel.status() };
   }
 
+  @Post('telegram/partner-1xbet-now')
+  async telegramPartner1xBetNow(@CurrentUser() user: User) {
+    if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
+    const result = await this.telegramChannel.postPartner1xBetMessage();
+    if (!result.ok) {
+      throw new BadRequestException(result.error || 'Telegram 1xBet partner post failed');
+    }
+    return { ok: true, ...this.telegramChannel.status() };
+  }
+
   @Post('telegram/sync-seo')
   async telegramSyncSeo(@CurrentUser() user: User, @Body() body?: { description?: string }) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');

@@ -5,6 +5,7 @@ import {
   formatAdvicePost,
   formatCommunityAppealPost,
   formatGrowthPost,
+  formatPartner1xBetPost,
   formatTipsterRecruitPost,
   formatVipPublicSlipTeaser,
   formatVipPublicWinPost,
@@ -56,6 +57,7 @@ export class TelegramChannelService {
     advicePostsEnabled: boolean;
     communityAppealEnabled: boolean;
     tipsterRecruitEnabled: boolean;
+    partner1xBetPostsEnabled: boolean;
   } {
     const channelId = this.channelId();
     return {
@@ -66,6 +68,7 @@ export class TelegramChannelService {
       advicePostsEnabled: this.adviceEnabled(),
       communityAppealEnabled: this.communityAppealEnabled(),
       tipsterRecruitEnabled: this.tipsterRecruitEnabled(),
+      partner1xBetPostsEnabled: this.partner1xBetEnabled(),
     };
   }
 
@@ -191,6 +194,17 @@ export class TelegramChannelService {
       return { ok: false, error: 'tipster_recruit_disabled' };
     }
     return this.sendMessage(formatTipsterRecruitPost(this.siteOrigin()));
+  }
+
+  /**
+   * Public tips channel: 1xBet partner register card (exact web copy + referral link).
+   * Complete post — no extra engagement footer.
+   */
+  async postPartner1xBetMessage(): Promise<{ ok: boolean; error?: string }> {
+    if (!this.partner1xBetEnabled()) {
+      return { ok: false, error: 'partner_1xbet_disabled' };
+    }
+    return this.sendMessage(formatPartner1xBetPost());
   }
 
   async sendTestMessage(customText?: string): Promise<{ ok: boolean; error?: string }> {
@@ -388,6 +402,12 @@ export class TelegramChannelService {
   private tipsterRecruitEnabled(): boolean {
     const v = (process.env.TELEGRAM_TIPSTER_RECRUIT_ENABLED || 'false').trim().toLowerCase();
     return v === '1' || v === 'true' || v === 'on' || v === 'yes';
+  }
+
+  /** Daily 1xBet partner post on the free channel. Off with TELEGRAM_PARTNER_1XBET_ENABLED=false. */
+  private partner1xBetEnabled(): boolean {
+    const v = (process.env.TELEGRAM_PARTNER_1XBET_ENABLED || 'true').trim().toLowerCase();
+    return v !== '0' && v !== 'false' && v !== 'off' && v !== 'no';
   }
 
   private token(): string | null {

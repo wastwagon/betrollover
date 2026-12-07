@@ -18,8 +18,9 @@ export function telegramMonthlyCron(envValue: string | undefined, fallback: stri
 }
 
 /**
- * Scheduled channel promo posts (Africa/Accra) — once per new month by default:
- *  day 1 · 08:00 growth · 12:00 advice · 17:00 community
+ * Scheduled channel promo posts (Africa/Accra):
+ *  Monthly day 1 · 08:00 growth · 12:00 advice · 17:00 community
+ *  Daily · 15:00 1xBet partner (TELEGRAM_PARTNER_1XBET_ENABLED, default on)
  * Evening growth and tipster recruit stay off unless their env flags are turned on.
  * Tip/win alerts and AccaSure1X2 VIP slips are event-driven (not here).
  */
@@ -28,6 +29,17 @@ export class TelegramGrowthScheduler {
   private readonly logger = new Logger(TelegramGrowthScheduler.name);
 
   constructor(private readonly telegram: TelegramChannelService) {}
+
+  /**
+   * Daily 1xBet partner post on the free tips channel — default 15:00 Accra.
+   * Do not wrap with telegramMonthlyCron (that helper forces day-1-only).
+   */
+  @Cron(process.env.TELEGRAM_PARTNER_1XBET_CRON || '0 15 * * *', {
+    timeZone: process.env.PREDICTION_TIMEZONE || 'Africa/Accra',
+  })
+  async dailyPartner1xBet(): Promise<void> {
+    await this.runPartner1xBet();
+  }
 
   /** Monthly growth — discover free tips + VIP invite — default 08:00 on day 1 */
   @Cron(telegramMonthlyCron(process.env.TELEGRAM_GROWTH_CRON_MORNING, '0 8 1 * *'), {
@@ -119,6 +131,21 @@ export class TelegramGrowthScheduler {
       result.error !== 'disabled'
     ) {
       this.logger.warn(`Telegram tipster recruit failed: ${result.error}`);
+    }
+  }
+
+  private async runPartner1xBet(): Promise<void> {
+    if (!isSchedulingEnabled()) return;
+    if (!this.telegram.isConfigured()) return;
+    const result = await this.telegram.postPartner1xBetMessage();
+    if (result.ok) {
+      this.logger.log('Telegram 1xBet partner post sent');
+    } else if (
+      result.error &&
+      result.error !== 'partner_1xbet_disabled' &&
+      result.error !== 'disabled'
+    ) {
+      this.logger.warn(`Telegram 1xBet partner post failed: ${result.error}`);
     }
   }
 }

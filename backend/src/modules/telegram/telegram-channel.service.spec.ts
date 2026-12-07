@@ -5,6 +5,7 @@ import {
   formatAdvicePost,
   formatCommunityAppealPost,
   formatGrowthPost,
+  formatPartner1xBetPost,
   formatTipsterRecruitPost,
   formatVipPublicSlipTeaser,
   formatVipPublicWinPost,
@@ -97,6 +98,19 @@ describe('telegram-copy', () => {
     process.env.TELEGRAM_CHANNEL_ID = '-1001950138526';
     expect(telegramAdsHandle()).toBe('betrollovertips');
     expect(telegramContactHandle()).toBe('wastwagon');
+  });
+
+  it('formats 1xBet partner post with exact card copy and referral link', () => {
+    const text = formatPartner1xBetPost();
+    expect(text).toContain('Get a 300% first deposit bonus on 1xBet');
+    expect(text).toContain('1. Register via our link below');
+    expect(text).toContain('2. First deposit + 300%');
+    expect(text).toContain('3. Bet responsibly');
+    expect(text).toContain('site=6441148');
+    expect(text).toContain('18+ only. Bonus terms apply on 1xBet. Gamble responsibly.');
+    expect(text).not.toContain('Never bet more than you can afford to lose');
+    expect(text).not.toContain('Partner link.');
+    expect(text).not.toContain('{channel}');
   });
 
   it('formats tipster recruit with register link; earn via paid picks not share', () => {
@@ -382,6 +396,22 @@ describe('TelegramChannelService engagement', () => {
     expect(body.text).toContain('tipster friends');
     expect(body.text).toContain('paid picks');
     expect(body.text).not.toMatch(/70%/);
+  });
+
+  it('posts 1xBet partner card to the free channel', async () => {
+    const svc = new TelegramChannelService();
+    const calls: unknown[] = [];
+    global.fetch = jest.fn(async (_url, init) => {
+      calls.push(JSON.parse(String(init?.body)));
+      return { ok: true, json: async () => ({ ok: true }) } as Response;
+    }) as typeof fetch;
+
+    const r = await svc.postPartner1xBetMessage();
+    expect(r.ok).toBe(true);
+    const body = calls[0] as { text: string };
+    expect(body.text).toContain('300% first deposit bonus on 1xBet');
+    expect(body.text).toContain('site=6441148');
+    expect(body.text).not.toContain('I’m on it');
   });
 });
 
