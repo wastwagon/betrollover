@@ -839,6 +839,20 @@ const en = {
   'ads.telegram_join': 'Join us on Telegram',
   'ads.telegram_sub': 'Free tips and pick alerts',
 
+  'partner.sponsored': 'BetRollover partner',
+  'partner.1xbet_aria': '1xBet partner registration',
+  'partner.1xbet_bonus_badge': '300% first deposit',
+  'partner.1xbet_title': 'Get a 300% first deposit bonus on 1xBet',
+  'partner.1xbet_body':
+    'BetRollover is an official 1xBet partner. Register through our link below to unlock the 300% first deposit bonus, then deposit and place your football bets responsibly.',
+  'partner.1xbet_cta': 'Register via this link',
+  'partner.1xbet_disclaimer':
+    '18+ only. Partner link. Bonus terms apply on 1xBet. Gamble responsibly. Never bet more than you can afford to lose.',
+  'partner.1xbet_steps_aria': 'How it works',
+  'partner.1xbet_step_register': 'Register via link',
+  'partner.1xbet_step_deposit': 'First deposit + 300%',
+  'partner.1xbet_step_bet': 'Bet responsibly',
+
   // ── Growth / distribution ────────────────────────────────────────────────
   'growth.strip_title': 'Join us on Telegram',
   'growth.strip_sub': 'Free tips, pick alerts, and support — follow the channel so you never miss a drop.',

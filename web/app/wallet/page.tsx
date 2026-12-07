@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { DashboardShell } from '@/components/DashboardShell';
 import { PageHeader } from '@/components/PageHeader';
 import { AdSlot } from '@/components/AdSlot';
+import { PartnerRegisterCard } from '@/components/PartnerRegisterCard';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { EmptyState } from '@/components/EmptyState';
 import { getApiUrl, TELEGRAM_ADS_URL } from '@/lib/site-config';
@@ -357,6 +358,10 @@ function WalletContent() {
             body={t('wallet.trust_callout_body')}
             linkLabel={t('home.how_it_works')}
           />
+
+          <div className="mb-4">
+            <PartnerRegisterCard placement="wallet" />
+          </div>
 
           <div className="mb-4">
             <AdSlot zoneSlug="wallet-full" fullWidth className="w-full" />

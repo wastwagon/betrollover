@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { DashboardShell } from '@/components/DashboardShell';
 import { PageHeader } from '@/components/PageHeader';
 import { AdSlot } from '@/components/AdSlot';
+import { PartnerRegisterCard } from '@/components/PartnerRegisterCard';
 import { GrowthDistributionStrip } from '@/components/GrowthDistributionStrip';
 import { PickCard } from '@/components/PickCard';
 import { PickQuotaBanner } from '@/components/PickQuotaBanner';
@@ -106,6 +107,10 @@ export function UserDashboardHome({
                 value={surface}
                 onChange={(next) => router.push(next === 'sell' ? '/dashboard/sell' : '/dashboard')}
               />
+            </div>
+
+            <div className="mb-6 max-w-3xl">
+              <PartnerRegisterCard placement={surface === 'sell' ? 'dashboard-sell' : 'dashboard'} />
             </div>
 
             <div className="mb-6">

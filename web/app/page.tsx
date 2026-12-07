@@ -20,6 +20,7 @@ import { FeaturedPicks } from '@/components/FeaturedPicks';
 import { HomeFreeTipOfTheDay } from '@/components/HomeFreeTipOfTheDay';
 import { HomeQuickMarketplaceSections } from '@/components/HomeQuickMarketplaceSections';
 import { GrowthDistributionStrip } from '@/components/GrowthDistributionStrip';
+import { PartnerRegisterCard } from '@/components/PartnerRegisterCard';
 import { FaqJsonLd } from '@/components/FaqJsonLd';
 import { localizedUrl, seoAlternates } from '@/lib/site-config';
 import { fetchSellingThresholds } from '@/lib/selling-thresholds';
@@ -111,7 +112,8 @@ async function HomeBelowFold() {
         </section>
         <HomeQuickMarketplaceSections initialMarketItems={homeData.marketplaceItems} initialLeaderboard={homeData.topTipsters} />
 
-        <div className="section-ux-cap-4xl w-full min-w-0 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="section-ux-cap-4xl w-full min-w-0 space-y-4 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <PartnerRegisterCard placement="home" />
           <GrowthDistributionStrip />
         </div>
 

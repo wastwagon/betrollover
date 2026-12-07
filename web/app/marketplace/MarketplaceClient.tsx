@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { AccaFamilyNav } from '@/components/AccaFamilyNav';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { AdSlot } from '@/components/AdSlot';
+import { PartnerRegisterCard } from '@/components/PartnerRegisterCard';
 import { PickCard } from '@/components/PickCard';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { EmptyState } from '@/components/EmptyState';
@@ -953,6 +954,9 @@ export default function MarketplacePage({
               className="absolute inset-0 bg-gradient-to-r from-[var(--bg)]/85 via-[var(--bg)]/20 to-transparent pointer-events-none"
               aria-hidden
             />
+          </div>
+          <div className="mb-4">
+            <PartnerRegisterCard placement="marketplace" />
           </div>
           <div className="mb-4">
             <AdSlot zoneSlug="marketplace-full" fullWidth className="w-full" />

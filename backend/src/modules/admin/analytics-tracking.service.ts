@@ -23,6 +23,7 @@ export const ANALYTICS_EVENT_TYPES = [
   'currency_change',
   'account_menu_open',
   'telegram_cta_clicked',
+  'partner_register_clicked',
   'install_cta_clicked',
   'rate_app_shown',
   'rate_app_clicked',

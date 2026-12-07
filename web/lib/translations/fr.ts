@@ -831,6 +831,20 @@ const fr: Record<string, string> = {
   'ads.telegram_join': 'Rejoignez-nous sur Telegram',
   'ads.telegram_sub': 'Pronostics gratuits et alertes picks',
 
+  'partner.sponsored': 'Partenaire BetRollover',
+  'partner.1xbet_aria': 'Inscription partenaire 1xBet',
+  'partner.1xbet_bonus_badge': '300% premier dépôt',
+  'partner.1xbet_title': 'Obtenez un bonus de 300% sur votre premier dépôt 1xBet',
+  'partner.1xbet_body':
+    'BetRollover est partenaire officiel 1xBet. Inscrivez-vous via notre lien ci-dessous pour débloquer le bonus de 300% sur le premier dépôt, puis déposez et placez vos paris football de manière responsable.',
+  'partner.1xbet_cta': 'S\'inscrire via ce lien',
+  'partner.1xbet_disclaimer':
+    '18+ uniquement. Lien partenaire. Conditions du bonus sur 1xBet. Jouez de manière responsable. Ne pariez jamais plus que ce que vous pouvez perdre.',
+  'partner.1xbet_steps_aria': 'Comment ça marche',
+  'partner.1xbet_step_register': 'S\'inscrire via le lien',
+  'partner.1xbet_step_deposit': 'Premier dépôt + 300%',
+  'partner.1xbet_step_bet': 'Parier responsable',
+
   // ── Croissance / distribution ─────────────────────────────────────────────
   'growth.strip_title': 'Rejoignez-nous sur Telegram',
   'growth.strip_sub':

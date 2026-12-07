@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { AppFooter } from '@/components/AppFooter';
 import { AdSlot } from '@/components/AdSlot';
+import { PartnerRegisterCard } from '@/components/PartnerRegisterCard';
 import { TeamBadge } from '@/components/TeamBadge';
 import { getApiUrl, getAvatarUrl, shouldUnoptimizeGoogleAvatar } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
@@ -1046,6 +1047,8 @@ export default function CouponDetailPage({
                   </div>
                 </div>
               </div>
+
+              <PartnerRegisterCard placement="pick" />
 
               <AdSlot zoneSlug="coupon-detail-sidebar" />
 
