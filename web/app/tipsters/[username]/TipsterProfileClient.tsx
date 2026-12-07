@@ -210,18 +210,43 @@ export default function TipsterProfileClient({
     window.history.replaceState(null, '', `${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`);
   }, []);
 
+  const syncFollowingFromMe = useCallback((token: string, tipsterUsername: string) => {
+    fetch(`${getApiUrl()}/tipsters/me/following`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((list) => {
+        if (!Array.isArray(list)) return;
+        const following = list.some(
+          (row: { username?: string }) =>
+            typeof row?.username === 'string' &&
+            row.username.toLowerCase() === tipsterUsername.toLowerCase(),
+        );
+        // Only upgrade false→true (fixes stale/anonymous profile cache). Never downgrade
+        // over an optimistic follow click or a correct profile payload.
+        if (!following) return;
+        setProfile((prev) => (prev && !prev.is_following ? { ...prev, is_following: true } : prev));
+      })
+      .catch(() => {});
+  }, []);
+
   const refetchProfile = useCallback(() => {
     const token = localStorage.getItem('token');
     const headers: Record<string, string> = {};
     if (token) headers['Authorization'] = `Bearer ${token}`;
     const q = tipsterProfileQuery(performancePeriod, postedRange);
-    fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(username)}${q}`, { headers })
+    fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(username)}${q}`, {
+      headers,
+      cache: 'no-store',
+    })
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => {
         if (p) setProfile(p);
+        if (token) syncFollowingFromMe(token, username);
       })
       .catch(() => {});
-  }, [username, performancePeriod, postedRange]);
+  }, [username, performancePeriod, postedRange, syncFollowingFromMe]);
 
   useEffect(() => {
     let cancelled = false;
@@ -231,11 +256,15 @@ export default function TipsterProfileClient({
     if (token) headers['Authorization'] = `Bearer ${token}`;
     const q = tipsterProfileQuery(performancePeriod, postedRange);
 
-    fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(username)}${q}`, { headers })
+    fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(username)}${q}`, {
+      headers,
+      cache: 'no-store',
+    })
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => {
         if (cancelled) return;
         setProfile(p);
+        if (token) syncFollowingFromMe(token, username);
         if (p?.tipster?.id) {
           fetch(`${getApiUrl()}/reviews/tipster/${p.tipster.id}?limit=100`)
             .then((r) => (r.ok ? r.json() : null))
@@ -268,7 +297,7 @@ export default function TipsterProfileClient({
     return () => {
       cancelled = true;
     };
-  }, [username, performancePeriod, postedRange]);
+  }, [username, performancePeriod, postedRange, syncFollowingFromMe]);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -360,24 +389,36 @@ export default function TipsterProfileClient({
   };
 
   const handleFollow = async () => {
+    if (followLoading || !profile) return;
     const token = localStorage.getItem('token');
     if (!token) {
       router.push(`/login?redirect=/tipsters/${username}`);
       return;
     }
     setFollowLoading(true);
+    const isFollowing = !!profile.is_following;
+    const nextFollowing = !isFollowing;
+    // Optimistic — SSR/cached profile often has is_following: false even when followed.
+    setProfile((prev) => (prev ? { ...prev, is_following: nextFollowing } : prev));
     try {
-      const isFollowing = profile?.is_following;
       const res = await fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(username)}/follow`, {
         method: isFollowing ? 'DELETE' : 'POST',
         headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
       });
-      if (res.ok && profile) {
+      if (res.ok || (res.status === 409 && nextFollowing)) {
         try { (await import('@/lib/analytics')).trackEvent(isFollowing ? 'unfollowed_tipster' : 'followed_tipster', { username }, token); } catch { /* noop */ }
-        setProfile({ ...profile, is_following: !isFollowing });
+        setProfile((prev) => (prev ? { ...prev, is_following: nextFollowing } : prev));
         showSuccess(isFollowing ? t('tipster.toast_unfollowed') : t('tipster.toast_following'));
-        if (!isFollowing) setFollowPushTrigger((n) => n + 1);
+        if (nextFollowing) setFollowPushTrigger((n) => n + 1);
+      } else {
+        setProfile((prev) => (prev ? { ...prev, is_following: isFollowing } : prev));
+        const err = await res.json().catch(() => ({}));
+        showError(new Error(getApiErrorMessage(err, 'Failed to update follow')));
       }
+    } catch (e) {
+      setProfile((prev) => (prev ? { ...prev, is_following: isFollowing } : prev));
+      showError(e instanceof Error ? e : new Error('Failed to update follow'));
     } finally {
       setFollowLoading(false);
     }

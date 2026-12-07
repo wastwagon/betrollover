@@ -1,6 +1,6 @@
-import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { In, QueryFailedError, Repository } from 'typeorm';
 import { TipsterFollow } from './entities/tipster-follow.entity';
 import { Tipster } from './entities/tipster.entity';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -9,6 +9,18 @@ import {
   isClassicAiHiddenFromBrowse,
   isClassicAiHiddenFromPublic,
 } from '../../common/classic-ai-public-visibility.util';
+import {
+  canonicalizeTipsterUsername,
+  tipsterSlugRedirectFromNew,
+  tipsterSlugRedirectFromOld,
+} from '../../config/tipster-slug-redirects';
+
+function isUniqueViolation(err: unknown): boolean {
+  if (!(err instanceof QueryFailedError)) return false;
+  const code = (err as QueryFailedError & { driverError?: { code?: string } }).driverError?.code
+    ?? (err as { code?: string }).code;
+  return code === '23505';
+}
 
 @Injectable()
 export class TipsterFollowService {
@@ -20,8 +32,33 @@ export class TipsterFollowService {
     private notificationsService: NotificationsService,
   ) {}
 
-  async follow(userId: number, username: string): Promise<{ success: boolean }> {
-    const tipster = await this.tipsterRepo.findOne({ where: { username } });
+  /** Same resolution as tipster profile (canonical / legacy slug). */
+  private async findTipsterByUsernameOrAlias(username: string): Promise<Tipster | null> {
+    const raw = (username || '').trim();
+    if (!raw) return null;
+    const fromOld = tipsterSlugRedirectFromOld(raw);
+    const fromNew = tipsterSlugRedirectFromNew(raw);
+    const candidates = [
+      ...new Set(
+        [
+          canonicalizeTipsterUsername(raw),
+          raw,
+          fromOld?.newUsername,
+          fromOld?.oldUsername,
+          fromNew?.newUsername,
+          fromNew?.oldUsername,
+        ].filter(Boolean) as string[],
+      ),
+    ];
+    for (const name of candidates) {
+      const tipster = await this.tipsterRepo.findOne({ where: { username: name } });
+      if (tipster) return tipster;
+    }
+    return null;
+  }
+
+  async follow(userId: number, username: string): Promise<{ success: boolean; is_following: true }> {
+    const tipster = await this.findTipsterByUsernameOrAlias(username);
     if (!tipster) throw new NotFoundException('Tipster not found');
     if (isClassicAiHiddenFromPublic() && isClassicAiHiddenFromBrowse(tipster)) {
       throw new NotFoundException('Tipster not found');
@@ -33,9 +70,15 @@ export class TipsterFollowService {
     const existing = await this.followRepo.findOne({
       where: { userId, tipsterId: tipster.id },
     });
-    if (existing) throw new ConflictException('Already following this tipster');
+    // Idempotent: already following (or double-tap) is success, not 409.
+    if (existing) return { success: true, is_following: true };
 
-    await this.followRepo.save({ userId, tipsterId: tipster.id });
+    try {
+      await this.followRepo.save({ userId, tipsterId: tipster.id });
+    } catch (err) {
+      if (isUniqueViolation(err)) return { success: true, is_following: true };
+      throw err;
+    }
 
     if (tipster.userId && tipster.userId !== userId) {
       await this.notificationsService.create({
@@ -49,22 +92,27 @@ export class TipsterFollowService {
       }).catch(() => {});
     }
 
-    return { success: true };
+    return { success: true, is_following: true };
   }
 
-  async unfollow(userId: number, username: string): Promise<{ success: boolean }> {
-    const tipster = await this.tipsterRepo.findOne({ where: { username } });
+  async unfollow(userId: number, username: string): Promise<{ success: boolean; is_following: false }> {
+    const tipster = await this.findTipsterByUsernameOrAlias(username);
     if (!tipster) throw new NotFoundException('Tipster not found');
 
     await this.followRepo.delete({ userId, tipsterId: tipster.id });
-    return { success: true };
+    return { success: true, is_following: false };
   }
 
   async isFollowing(userId: number, tipsterId: number): Promise<boolean> {
-    const found = await this.followRepo.findOne({
-      where: { userId, tipsterId },
-    });
-    return !!found;
+    const uid = Number(userId);
+    const tid = Number(tipsterId);
+    if (!Number.isFinite(uid) || !Number.isFinite(tid)) return false;
+    const count = await this.followRepo
+      .createQueryBuilder('f')
+      .where('f.user_id = :uid', { uid })
+      .andWhere('f.tipster_id = :tid', { tid })
+      .getCount();
+    return count > 0;
   }
 
   async getFollowedTipsters(userId: number): Promise<{ id: number; username: string; displayName: string; avatarUrl: string | null }[]> {

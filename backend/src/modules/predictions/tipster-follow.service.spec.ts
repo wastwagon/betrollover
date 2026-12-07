@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { NotFoundException, ConflictException } from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { TipsterFollowService } from './tipster-follow.service';
@@ -27,6 +27,7 @@ describe('TipsterFollowService', () => {
       find: jest.fn(),
       save: jest.fn(),
       delete: jest.fn(),
+      createQueryBuilder: jest.fn(),
     };
     tipsterRepo = {
       findOne: jest.fn(),
@@ -56,7 +57,7 @@ describe('TipsterFollowService', () => {
 
       const result = await service.follow(5, 'test_tipster');
 
-      expect(result).toEqual({ success: true });
+      expect(result).toEqual({ success: true, is_following: true });
       expect(tipsterRepo.findOne).toHaveBeenCalledWith({ where: { username: 'test_tipster' } });
       expect(followRepo.findOne).toHaveBeenCalledWith({ where: { userId: 5, tipsterId: 1 } });
       expect(followRepo.save).toHaveBeenCalledWith({ userId: 5, tipsterId: 1 });
@@ -70,13 +71,15 @@ describe('TipsterFollowService', () => {
       expect(followRepo.save).not.toHaveBeenCalled();
     });
 
-    it('should throw ConflictException when already following', async () => {
+    it('should return success when already following (idempotent)', async () => {
       (tipsterRepo.findOne as jest.Mock).mockResolvedValue(mockTipster);
       (followRepo.findOne as jest.Mock).mockResolvedValue({ userId: 5, tipsterId: 1 });
 
-      await expect(service.follow(5, 'test_tipster')).rejects.toThrow(ConflictException);
-      await expect(service.follow(5, 'test_tipster')).rejects.toThrow('Already following this tipster');
+      const result = await service.follow(5, 'test_tipster');
+
+      expect(result).toEqual({ success: true, is_following: true });
       expect(followRepo.save).not.toHaveBeenCalled();
+      expect(notificationsService.create).not.toHaveBeenCalled();
     });
   });
 
@@ -87,7 +90,7 @@ describe('TipsterFollowService', () => {
 
       const result = await service.unfollow(5, 'test_tipster');
 
-      expect(result).toEqual({ success: true });
+      expect(result).toEqual({ success: true, is_following: false });
       expect(followRepo.delete).toHaveBeenCalledWith({ userId: 5, tipsterId: 1 });
     });
 
@@ -101,15 +104,28 @@ describe('TipsterFollowService', () => {
 
   describe('isFollowing', () => {
     it('should return true when user follows tipster', async () => {
-      (followRepo.findOne as jest.Mock).mockResolvedValue({ userId: 5, tipsterId: 1 });
+      const qb = {
+        where: jest.fn().mockReturnThis(),
+        andWhere: jest.fn().mockReturnThis(),
+        getCount: jest.fn().mockResolvedValue(1),
+      };
+      (followRepo.createQueryBuilder as jest.Mock).mockReturnValue(qb);
 
       const result = await service.isFollowing(5, 1);
 
       expect(result).toBe(true);
+      expect(followRepo.createQueryBuilder).toHaveBeenCalledWith('f');
+      expect(qb.where).toHaveBeenCalledWith('f.user_id = :uid', { uid: 5 });
+      expect(qb.andWhere).toHaveBeenCalledWith('f.tipster_id = :tid', { tid: 1 });
     });
 
     it('should return false when user does not follow tipster', async () => {
-      (followRepo.findOne as jest.Mock).mockResolvedValue(null);
+      const qb = {
+        where: jest.fn().mockReturnThis(),
+        andWhere: jest.fn().mockReturnThis(),
+        getCount: jest.fn().mockResolvedValue(0),
+      };
+      (followRepo.createQueryBuilder as jest.Mock).mockReturnValue(qb);
 
       const result = await service.isFollowing(5, 1);
 

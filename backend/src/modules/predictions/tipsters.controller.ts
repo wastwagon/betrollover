@@ -1,4 +1,5 @@
-import { Controller, Get, Post, Delete, Param, Query, NotFoundException, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Param, Query, NotFoundException, UseGuards, Res } from '@nestjs/common';
+import type { Response } from 'express';
 import { TipstersApiService, buildTipsterProfilePerformanceWindow } from './tipsters-api.service';
 import { TipsterFollowService } from './tipster-follow.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -42,7 +43,10 @@ export class TipstersController {
     @Query('limit') limit?: string,
     @Query('offset') offset?: string,
     @CurrentUser() user?: User | null,
+    @Res({ passthrough: true }) res: Response,
   ) {
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Vary', 'Authorization, Origin');
     const limitVal = Math.min(Math.max(parseInt(limit || '50', 10) || 50, 1), 100);
     const offsetVal = Math.max(parseInt(offset || '0', 10) || 0, 0);
     return this.followService.getFollowersOfTipster(username, user?.id, limitVal, offsetVal);
@@ -58,7 +62,11 @@ export class TipstersController {
     @Query('search') search?: string,
     @Query('sport') sport?: string,
     @CurrentUser() user?: User | null,
+    @Res({ passthrough: true }) res: Response,
   ) {
+    // Includes per-viewer is_following — do not share anonymous cached bodies.
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Vary', 'Authorization, Origin');
     const limitVal = Math.min(Math.max(parseInt(limit || '25', 10) || 25, 1), 100);
     const sortByVal = SORT_OPTIONS.includes(sortBy as any) ? sortBy! : 'roi';
     const orderVal = ORDER_OPTIONS.includes(order as any) ? order! : 'desc';
@@ -91,7 +99,11 @@ export class TipstersController {
     @Query('from') from: string | undefined,
     @Query('to') to: string | undefined,
     @CurrentUser() user: User | null,
+    @Res({ passthrough: true }) res: Response,
   ) {
+    // Personalized (is_following); never let CF/browser reuse an anonymous body.
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Vary', 'Authorization, Origin');
     const window = buildTipsterProfilePerformanceWindow(performance, from, to);
     const profile = await this.tipstersApi.getTipsterProfile(username, window, user?.id);
     if (!profile) {

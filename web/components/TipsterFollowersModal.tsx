@@ -128,15 +128,17 @@ export function TipsterFollowersModal({
     }
     setActionUserId(row.user_id);
     const next = !row.you_follow_them;
+    setFollowers((prev) =>
+      prev.map((f) => (f.user_id === row.user_id ? { ...f, you_follow_them: next } : f)),
+    );
     try {
       const res = await fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(row.tipster_username)}/follow`, {
         method: next ? 'POST' : 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
       });
-      if (res.ok) {
-        setFollowers((prev) =>
-          prev.map((f) => (f.user_id === row.user_id ? { ...f, you_follow_them: next } : f)),
-        );
+      const ok = res.ok || (res.status === 409 && next);
+      if (ok) {
         const msg = next ? t('tipster.toast_following') : t('tipster.toast_unfollowed');
         setFeedback(msg);
         if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
@@ -145,7 +147,15 @@ export function TipsterFollowersModal({
           feedbackTimerRef.current = null;
         }, 3500);
         onFollowersMutate?.();
+      } else {
+        setFollowers((prev) =>
+          prev.map((f) => (f.user_id === row.user_id ? { ...f, you_follow_them: !next } : f)),
+        );
       }
+    } catch {
+      setFollowers((prev) =>
+        prev.map((f) => (f.user_id === row.user_id ? { ...f, you_follow_them: !next } : f)),
+      );
     } finally {
       setActionUserId(null);
     }

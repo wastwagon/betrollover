@@ -32,7 +32,7 @@ function mapLeaderboardToTipsterCard(entry: Record<string, unknown>, index: numb
     total_losses: totalLosses,
     leaderboard_rank: rank,
     follower_count: (entry.follower_count as number | undefined) ?? 0,
-    is_following: false,
+    is_following: !!(entry.is_following as boolean | undefined),
     is_ai: !!(entry.is_ai as boolean | undefined),
     is_verified: !!(entry.is_verified as boolean | undefined),
     tipster_type: (entry.tipster_type as string | null | undefined) ?? null,

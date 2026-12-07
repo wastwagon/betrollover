@@ -49,7 +49,7 @@ function mapLeaderboardToTipsterCard(entry: Record<string, unknown>, index: numb
     total_losses: totalLosses,
     leaderboard_rank: rank,
     follower_count: (entry.follower_count as number | undefined) ?? 0,
-    is_following: false,
+    is_following: !!(entry.is_following as boolean | undefined),
     vip_package_id: (entry.vip_package_id as number | null | undefined) ?? null,
     is_ai: !!(entry.is_ai as boolean | undefined),
     is_verified: !!(entry.is_verified as boolean | undefined),
@@ -59,6 +59,34 @@ function mapLeaderboardToTipsterCard(entry: Record<string, unknown>, index: numb
     avg_odds: (entry.avg_odds as number | null | undefined) ?? null,
     form_points: typeof entry.form_points === 'number' ? entry.form_points : null,
   };
+}
+
+/** Leaderboard rows omit is_following — overlay from /me/following when signed in. */
+async function withFollowingFlags(
+  tipsters: TipsterCardData[],
+  token: string | null,
+): Promise<TipsterCardData[]> {
+  if (!token || tipsters.length === 0) return tipsters;
+  try {
+    const res = await fetch(`${getApiUrl()}/tipsters/me/following`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+    });
+    if (!res.ok) return tipsters;
+    const list = (await res.json()) as Array<{ username?: string }>;
+    if (!Array.isArray(list)) return tipsters;
+    const following = new Set(
+      list
+        .map((row) => (typeof row?.username === 'string' ? row.username.toLowerCase() : ''))
+        .filter(Boolean),
+    );
+    return tipsters.map((t) => ({
+      ...t,
+      is_following: following.has(t.username.toLowerCase()),
+    }));
+  } catch {
+    return tipsters;
+  }
 }
 
 export default function TipstersPage({
@@ -113,9 +141,10 @@ export default function TipstersPage({
         if (s && s !== 'all') params.set('sport', s);
         fetch(`${getApiUrl()}/leaderboard?${params}`, { headers, cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : { leaderboard: [] }))
-          .then((data) => {
+          .then(async (data) => {
             const entries = (data.leaderboard || []) as Record<string, unknown>[];
-            setTipsters(entries.map((e, i) => mapLeaderboardToTipsterCard(e, i)));
+            const mapped = entries.map((e, i) => mapLeaderboardToTipsterCard(e, i));
+            setTipsters(await withFollowingFlags(mapped, token));
           })
           .catch(() => setTipsters([]))
           .finally(() => setLoading(false));
@@ -125,7 +154,11 @@ export default function TipstersPage({
         if (s && s !== 'all') params.set('sport', s);
         fetch(`${getApiUrl()}/tipsters?${params}`, { headers, cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : { tipsters: [] }))
-          .then((data) => setTipsters(data.tipsters || []))
+          .then(async (data) => {
+            const list = (data.tipsters || []) as TipsterCardData[];
+            // Auth tipsters payload already has is_following; still overlay for cache/stale safety.
+            setTipsters(await withFollowingFlags(list, token));
+          })
           .catch(() => setTipsters([]))
           .finally(() => setLoading(false));
       }
@@ -159,8 +192,10 @@ export default function TipstersPage({
       const res = await fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(tipster.username)}/follow`, {
         method: isFollowing ? 'DELETE' : 'POST',
         headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
       });
-      if (res.ok) {
+      const ok = res.ok || (res.status === 409 && !isFollowing);
+      if (ok) {
         try { (await import('@/lib/analytics')).trackEvent(isFollowing ? 'unfollowed_tipster' : 'followed_tipster', { username: tipster.username }, token); } catch { /* noop */ }
         showSuccess(isFollowing ? t('tipster.toast_unfollowed') : t('tipster.toast_following'));
       } else {

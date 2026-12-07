@@ -121,6 +121,8 @@ export default function LeaderboardPage({
   const [loggedIn, setLoggedIn] = useState(false);
   const [meResolved, setMeResolved] = useState(false);
   const [subscribedPackageIds, setSubscribedPackageIds] = useState<Set<number>>(new Set());
+  const [followingUsernames, setFollowingUsernames] = useState<Set<string>>(() => new Set());
+  const [followLoadingUsername, setFollowLoadingUsername] = useState<string | null>(null);
 
   useEffect(() => {
     const sync = () => setLoggedIn(!!(typeof window !== 'undefined' && localStorage.getItem('token')));
@@ -140,18 +142,39 @@ export default function LeaderboardPage({
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
     if (!token) {
       setMeResolved(true);
+      setFollowingUsernames(new Set());
       return;
     }
     const apiUrl = getApiUrl();
-    fetch(`${apiUrl}/subscriptions/me`, { headers: { Authorization: `Bearer ${token}` } })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((raw: unknown) => {
-        const subs = Array.isArray(raw) ? (raw as MySubscriptionRow[]) : [];
+    const headers = { Authorization: `Bearer ${token}` };
+    Promise.all([
+      fetch(`${apiUrl}/subscriptions/me`, { headers, cache: 'no-store' }).then((r) =>
+        r.ok ? r.json() : [],
+      ),
+      fetch(`${apiUrl}/tipsters/me/following`, { headers, cache: 'no-store' }).then((r) =>
+        r.ok ? r.json() : [],
+      ),
+    ])
+      .then(([subsRaw, followingRaw]: [unknown, unknown]) => {
+        const subs = Array.isArray(subsRaw) ? (subsRaw as MySubscriptionRow[]) : [];
         setSubscribedPackageIds(activeSubscriptionPackageIds(subs));
+        const following = Array.isArray(followingRaw) ? followingRaw : [];
+        setFollowingUsernames(
+          new Set(
+            following
+              .map((row: { username?: string }) =>
+                typeof row?.username === 'string' ? row.username.toLowerCase() : '',
+              )
+              .filter(Boolean),
+          ),
+        );
       })
-      .catch(() => setSubscribedPackageIds(new Set()))
+      .catch(() => {
+        setSubscribedPackageIds(new Set());
+        setFollowingUsernames(new Set());
+      })
       .finally(() => setMeResolved(true));
-  }, []);
+  }, [loggedIn]);
 
   const fetchLeaderboard = useCallback((p: Period, s: SportFilter, silent = false) => {
     const skipLoading = silent || skipNextLoadingRef.current;
@@ -187,11 +210,47 @@ export default function LeaderboardPage({
   }, [period, sport, fetchLeaderboard]);
 
   const handleFollow = async (username: string) => {
+    if (followLoadingUsername) return;
     const token = localStorage.getItem('token');
-    if (!token) { router.push('/login?redirect=/leaderboard'); return; }
-    await fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(username)}/follow`, {
-      method: 'POST', headers: { Authorization: `Bearer ${token}` },
-    }).catch(() => {});
+    if (!token) {
+      router.push('/login?redirect=/leaderboard');
+      return;
+    }
+    const key = username.toLowerCase();
+    const isFollowing = followingUsernames.has(key);
+    const nextFollowing = !isFollowing;
+    setFollowLoadingUsername(username);
+    setFollowingUsernames((prev) => {
+      const next = new Set(prev);
+      if (nextFollowing) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+    try {
+      const res = await fetch(`${getApiUrl()}/tipsters/${encodeURIComponent(username)}/follow`, {
+        method: isFollowing ? 'DELETE' : 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      });
+      const ok = res.ok || (res.status === 409 && nextFollowing);
+      if (!ok) {
+        setFollowingUsernames((prev) => {
+          const next = new Set(prev);
+          if (isFollowing) next.add(key);
+          else next.delete(key);
+          return next;
+        });
+      }
+    } catch {
+      setFollowingUsernames((prev) => {
+        const next = new Set(prev);
+        if (isFollowing) next.add(key);
+        else next.delete(key);
+        return next;
+      });
+    } finally {
+      setFollowLoadingUsername(null);
+    }
   };
 
   return (
@@ -505,11 +564,16 @@ export default function LeaderboardPage({
                       </Link>
                       <Button
                         type="button"
-                        variant="secondary"
+                        variant={followingUsernames.has(entry.username.toLowerCase()) ? 'secondary' : 'primary'}
                         size="sm"
+                        disabled={followLoadingUsername === entry.username}
                         onClick={() => handleFollow(entry.username)}
                       >
-                        {t('tipster.follow')}
+                        {followLoadingUsername === entry.username
+                          ? '...'
+                          : followingUsernames.has(entry.username.toLowerCase())
+                            ? t('tipster.following')
+                            : t('tipster.follow')}
                       </Button>
                     </div>
                   </div>
@@ -542,11 +606,16 @@ export default function LeaderboardPage({
                       </Link>
                       <Button
                         type="button"
-                        variant="secondary"
+                        variant={followingUsernames.has(entry.username.toLowerCase()) ? 'secondary' : 'primary'}
                         size="sm"
+                        disabled={followLoadingUsername === entry.username}
                         onClick={() => handleFollow(entry.username)}
                       >
-                        {t('tipster.follow')}
+                        {followLoadingUsername === entry.username
+                          ? '...'
+                          : followingUsernames.has(entry.username.toLowerCase())
+                            ? t('tipster.following')
+                            : t('tipster.follow')}
                       </Button>
                     </div>
                   </div>
