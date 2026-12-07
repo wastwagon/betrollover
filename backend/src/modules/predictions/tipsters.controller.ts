@@ -39,11 +39,11 @@ export class TipstersController {
   @Get(':username/followers')
   @UseGuards(OptionalJwtGuard)
   async getTipsterFollowers(
+    @Res({ passthrough: true }) res: Response,
     @Param('username') username: string,
     @Query('limit') limit?: string,
     @Query('offset') offset?: string,
     @CurrentUser() user?: User | null,
-    @Res({ passthrough: true }) res: Response,
   ) {
     res.setHeader('Cache-Control', 'private, no-store');
     res.setHeader('Vary', 'Authorization, Origin');
@@ -55,6 +55,7 @@ export class TipstersController {
   @Get()
   @UseGuards(OptionalJwtGuard)
   async getTipsters(
+    @Res({ passthrough: true }) res: Response,
     @Query('limit') limit?: string,
     @Query('sort_by') sortBy?: string,
     @Query('order') order?: string,
@@ -62,7 +63,6 @@ export class TipstersController {
     @Query('search') search?: string,
     @Query('sport') sport?: string,
     @CurrentUser() user?: User | null,
-    @Res({ passthrough: true }) res: Response,
   ) {
     // Includes per-viewer is_following — do not share anonymous cached bodies.
     res.setHeader('Cache-Control', 'private, no-store');
@@ -94,12 +94,12 @@ export class TipstersController {
   @Get(':username')
   @UseGuards(OptionalJwtGuard)
   async getTipsterProfile(
+    @Res({ passthrough: true }) res: Response,
     @Param('username') username: string,
     @Query('performance') performance: string | undefined,
     @Query('from') from: string | undefined,
     @Query('to') to: string | undefined,
     @CurrentUser() user: User | null,
-    @Res({ passthrough: true }) res: Response,
   ) {
     // Personalized (is_following); never let CF/browser reuse an anonymous body.
     res.setHeader('Cache-Control', 'private, no-store');
