@@ -1,4 +1,5 @@
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, TELEGRAM_ADS_URL, PLAY_STORE_URL, APP_STORE_URL } from '@/lib/site-config';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 
 const sameAs = [TELEGRAM_ADS_URL, PLAY_STORE_URL, APP_STORE_URL].filter(Boolean);
 
@@ -47,7 +48,7 @@ const jsonLd = [
       'Football tipster marketplace',
       'Purchase-protected football predictions',
       'Tipster ROI and win rate leaderboard',
-      'Match Winner Tips VIP subscriptions',
+      isFreeVipEnabled() ? 'Free VIP football tips (Match Winner Tips)' : 'Match Winner Tips VIP subscriptions',
       '7-Day Rollover board',
       'Free Accumulator Builder for signed-in users',
       'Ghana Premier League tipster predictions',

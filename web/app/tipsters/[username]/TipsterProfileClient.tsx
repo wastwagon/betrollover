@@ -832,7 +832,7 @@ export default function TipsterProfileClient({
           <EscrowTrustCallout
             className="section-ux-gutter mb-8"
             title={t('tipster.trust_callout_title')}
-            body={t('tipster.trust_callout_body')}
+            body={t(isSubscriptionsEnabled() ? 'tipster.trust_callout_body' : 'tipster.trust_callout_body_free_vip')}
             linkLabel={t('home.how_it_works')}
           />
         )}

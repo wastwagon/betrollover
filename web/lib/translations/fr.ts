@@ -1407,6 +1407,8 @@ const fr: Record<string, string> = {
   'tipster.commission_note_full': 'Selon nos Conditions, 30 % de chaque vente de pronostic gagnant est retenu par la Plateforme ; 70 % sont crédités au tipster.',
   'tipster.learn_more': 'En savoir plus',
   'tipster.trust_callout_title': 'Protection des pronostics marketplace',
+  'tipster.trust_callout_body_free_vip':
+    'Les pronostics payants de ce profil utilisent la protection d\'achat du coupon — votre portefeuille est crédité automatiquement si ce coupon perd. Les pronostics gratuits et les coupons VIP gratuits ne coûtent rien, et leurs résultats restent publics.',
   'tipster.trust_callout_body':
     'Les pronostics payants de ce profil utilisent la protection d\'achat du coupon — votre portefeuille est crédité automatiquement si ce coupon perd. Les mois VIP sont un produit séparé : les tickets VIP perdants ne sont pas remboursés, et les pronostics payants ne sont pas inclus dans un forfait VIP.',
   'tipster.subscription_packages': 'Forfaits d\'Abonnement',
@@ -2043,7 +2045,7 @@ const fr: Record<string, string> = {
     'Un outil gratuit pour composer un accumulateur football du jour une fois connecté. Il choisit des sélections dans les bandes Lowest, Low, Medium ou High Odds. Vous pouvez générer un exemple de coupon et le publier gratuitement sur le marketplace.',
   'seo.acca_faq_2_q': 'Faut-il un abonnement VIP pour utiliser le générateur Acca ?',
   'seo.acca_faq_2_a':
-    'Non. Connectez-vous avec un compte gratuit pour générer et publier. Une limite quotidienne s’applique. Les abonnements VIP sont des plans tipsters distincts.',
+    'Non. Connectez-vous avec un compte gratuit pour générer et publier. Une limite quotidienne s’applique.',
   'seo.acca_faq_3_q': 'Les coupons Acca sont-ils des pronostics garantis ?',
   'seo.acca_faq_3_a':
     'Non. Les niveaux de risque ne sont que des bandes de cotes. Les résultats sont éducatifs et informatifs — pas des paris sûrs. Jouez responsablement. 18+ uniquement.',
@@ -2058,6 +2060,13 @@ const fr: Record<string, string> = {
   'seo.rollover_faq_2_q': 'Puis-je voir le tip du jour sans abonnement VIP ?',
   'seo.rollover_faq_2_a':
     'Oui. Connectez-vous avec un compte gratuit pour débloquer les tips live de la relance. Les abonnements VIP restent payants et séparés. Les coupons gagnés/perdus réglés sont visibles pour tout le monde.',
+  'seo.rollover_desc_free_vip':
+    'VIP gratuit : tips live de la relance à deux sélections par Match Winner Tips, ouverts à tous. L’historique réglé est public pour juger la forme. Gagnez un jour, enchaînez jusqu’au jour 7, puis l’exemple repart. Pas un paiement bookmaker. 18+.',
+  'seo.rollover_faq_1_a_free_vip':
+    'Un tableau éducatif public de picks à deux sélections de Match Winner Tips (@AccaSure1X2), notre desk VIP gratuit. Victoire : la mise d’exemple passe au jour suivant ; victoire jour 7 : cycle terminé (exemple de prise de profit) et nouveau tableau au jour 1. Une perte coupe la série. Les tips live et réglés sont gratuits pour tous. Nous ne payons pas les cotes ni ne créditons les portefeuilles.',
+  'seo.rollover_faq_2_q_free_vip': 'Dois-je payer pour voir le tip du jour ?',
+  'seo.rollover_faq_2_a_free_vip':
+    'Non. Le coupon de la relance fait partie du VIP gratuit — ouvert à tous, sans abonnement ni paiement. Les coupons gagnés/perdus réglés restent aussi visibles.',
   'seo.rollover_faq_3_q': 'Est-ce parier sur les cotes ?',
   'seo.rollover_faq_3_a':
     'Non. BetRollover n’est pas un bookmaker. Le coupon est une information tipster. Toute mise chez un bookmaker tiers est en dehors de l’app.',

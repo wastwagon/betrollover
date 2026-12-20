@@ -106,7 +106,9 @@ export default async function BuyFootballTipsPage() {
   const faqs = [
     { question: t('buy.faq_q1'), answer: t('buy.faq_a1') },
     { question: t('buy.faq_q2'), answer: t('buy.faq_a2') },
-    { question: t('buy.faq_q3'), answer: t('buy.faq_a3') },
+    vipOpen || !freeVipOn
+      ? { question: t('buy.faq_q3'), answer: t('buy.faq_a3') }
+      : { question: t('free_vip.faq_q'), answer: t('free_vip.faq_a') },
   ];
 
   const productItems = plans.map((row) => {

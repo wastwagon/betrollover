@@ -1417,6 +1417,8 @@ const en = {
   'tipster.commission_note_full': 'Per our Terms, 30% of each winning pick sale is retained by the Platform; 70% is credited to the tipster.',
   'tipster.learn_more': 'Learn more',
   'tipster.trust_callout_title': 'Marketplace pick protection',
+  'tipster.trust_callout_body_free_vip':
+    'Paid marketplace picks on this profile use pick purchase protection — your wallet is credited automatically if that pick loses. Free picks and Free VIP slips cost nothing, and their results stay public.',
   'tipster.trust_callout_body':
     'Paid marketplace picks on this profile use pick purchase protection — your wallet is credited automatically if that pick loses. VIP months are a separate product: losing VIP picks are not refunded, and paid marketplace picks are not included in a VIP plan.',
   'tipster.subscription_packages': 'Subscription Packages',
@@ -2056,7 +2058,7 @@ const en = {
     'It is a free same-day football accumulator builder for signed-in users. It picks legs from synced odds within Lowest, Low, Medium, or High odds bands. You can generate a sample pick and optionally publish it as a marketplace pick.',
   'seo.acca_faq_2_q': 'Do I need VIP to use Accumulator Builder?',
   'seo.acca_faq_2_a':
-    'No. Sign in with a free account to generate and publish. A daily generation limit still applies. VIP subscriptions are separate tipster plans.',
+    'No. Sign in with a free account to generate and publish. A daily generation limit still applies.',
   'seo.acca_faq_3_q': 'Are Accumulator Builder picks guaranteed tips?',
   'seo.acca_faq_3_a':
     'No. Risk levels are odd bands only. Outputs are educational and informational — not sure bets. Gamble responsibly. 18+ only.',
@@ -2071,6 +2073,13 @@ const en = {
   'seo.rollover_faq_2_q': 'Can I see today’s tip without a VIP subscription?',
   'seo.rollover_faq_2_a':
     'Yes. Sign in with a free account to unlock live rollover tips. VIP subscriptions are separate and stay paid. Settled won/lost picks are fully visible to everyone.',
+  'seo.rollover_desc_free_vip':
+    'Free VIP: live two-fold rollover tips from Match Winner Tips, open to everyone. Settled history is public so you can judge form first. Win Day 1, roll through Day 7, then the example restarts. Not a bookmaker payout. 18+.',
+  'seo.rollover_faq_1_a_free_vip':
+    'It is a public educational board of two-match picks from Match Winner Tips (@AccaSure1X2), our Free VIP desk. Win a day and the example money rolls to the next; win Day 7 and the cycle finishes (take-profit example) and a new board starts at Day 1. A loss cuts the run and starts Day 1. Live and result-confirmed tips are free for everyone. We do not pay odds or credit wallets for this board.',
+  'seo.rollover_faq_2_q_free_vip': 'Do I need to pay to see today’s tip?',
+  'seo.rollover_faq_2_a_free_vip':
+    'No. The rollover coupon is part of Free VIP — open to everyone with no subscription and no payment. Settled won/lost picks stay fully visible too.',
   'seo.rollover_faq_3_q': 'Is this betting on the odds?',
   'seo.rollover_faq_3_a':
     'No. BetRollover is not a bookmaker. The pick is tipster information. Any wager you place with a third-party bookmaker is outside this app.',
@@ -2158,7 +2167,7 @@ const en = {
   'about.what_we_do': 'What We Do',
   'about.what_we_do_desc': 'We give tipsters — anyone with a consistent football analysis track record — a professional platform to publish and monetise predictions. Buyers browse football picks, purchase with purchase protection, and track results in real time.',
   'about.escrow_title': 'Purchase-protected picks',
-  'about.escrow_desc': 'Paid marketplace picks are purchase-protected. If any selection in that pick loses, the purchase price is automatically refunded to the buyer\'s wallet. VIP subscription plans use a separate period-end refund rule. This keeps tipsters honest and gives buyers clear terms.',
+  'about.escrow_desc': 'Paid marketplace picks are purchase-protected. If any selection in that pick loses, the purchase price is automatically refunded to the buyer\'s wallet. This keeps tipsters honest and gives buyers clear terms.',
   'about.escrow_disclaimer': 'Refunds cover the pick purchase price only. BetRollover does not facilitate betting and accepts no liability for any wagers placed on the basis of our picks.',
   'about.tipster_status_title': 'How tipsters are checked',
   'about.tipster_status_desc': 'All registered users can publish picks. Paid marketplace listings and VIP packages require maintaining the platform minimum result-confirmed profit per GHS 100 bet ({minRoi}%) and win rate ({minWr}%) — values are set by admin and can change. Consistent performers earn leaderboard placement and visibility — if either metric falls below the minimum, tipsters can still post free picks until they recover.',

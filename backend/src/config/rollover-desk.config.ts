@@ -2,7 +2,7 @@
  * Public 7-day educational rollover — AccaSure1X2 only.
  * One 2-fold per plan day. Win Day N → roll to Day N+1; win Day 7 → harvest & new cycle at Day 1.
  * Loss cuts the run and starts Day 1. Auto-attaches after AccaSure1X2 publish; admin can still attach manually.
- * Live tips on this board are free for logged-in users. VIP subscriptions stay paid elsewhere.
+ * Live tips on this board are free for logged-in users; while Free VIP is on they are open to everyone.
  * Settled tips are public. Not a payout. Selection rules on AccaSure1X2 are unchanged.
  */
 
