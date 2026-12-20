@@ -54,11 +54,12 @@ export function AdminFreeVipSwitch() {
       const data = (await r.json()) as SwitchState;
       setState(data);
       globalThis.__BR_FREE_VIP__ = data.enabled;
+      await fetch('/api/free-vip-sync', { method: 'POST' }).catch(() => null);
       const extras = [
         data.vipSetupOk ? 'VIP setup re-run' : 'VIP setup failed — run it from Sure · Two-Fold',
         data.telegramSynced ? 'Telegram About synced' : 'Telegram About not synced',
       ];
-      setNote(`Saved. The site follows within ~30 seconds. ${extras.join(' · ')}.`);
+      setNote(`Saved. Other servers follow within ~30 seconds. ${extras.join(' · ')}.`);
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Failed to save');
     } finally {
@@ -98,7 +99,14 @@ export function AdminFreeVipSwitch() {
           {saving ? 'Saving…' : state.enabled ? 'Switch to paid VIP' : 'Switch to Free VIP'}
         </button>
       </div>
-      {note ? <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">{note}</p> : null}
+      {note ? (
+        <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
+          {note}{' '}
+          <button type="button" onClick={() => window.location.reload()} className="font-semibold underline">
+            Reload page
+          </button>
+        </p>
+      ) : null}
       {error ? <p className="mt-2 text-xs text-red-600 dark:text-red-400">{error}</p> : null}
     </section>
   );

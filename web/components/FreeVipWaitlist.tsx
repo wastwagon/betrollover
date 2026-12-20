@@ -14,6 +14,7 @@ export function FreeVipWaitlist({ source = 'home' }: { source?: string }) {
   const [token, setToken] = useState<string | null>(null);
   const [joined, setJoined] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem('token');
@@ -28,6 +29,7 @@ export function FreeVipWaitlist({ source = 'home' }: { source?: string }) {
   const join = async (priceGhs: number) => {
     if (!token || saving) return;
     setSaving(true);
+    setFailed(false);
     try {
       const res = await fetch(`${getApiUrl()}/free-vip/waitlist`, {
         method: 'POST',
@@ -35,6 +37,9 @@ export function FreeVipWaitlist({ source = 'home' }: { source?: string }) {
         body: JSON.stringify({ priceGhs, source }),
       });
       if (res.ok) setJoined(true);
+      else setFailed(true);
+    } catch {
+      setFailed(true);
     } finally {
       setSaving(false);
     }
@@ -49,6 +54,11 @@ export function FreeVipWaitlist({ source = 'home' }: { source?: string }) {
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[var(--text)]">{t('free_vip.waitlist_title')}</p>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">{t('free_vip.waitlist_sub')}</p>
+            {failed ? (
+              <p role="alert" className="text-xs text-[var(--destructive)] mt-1">
+                {t('free_vip.waitlist_error')}
+              </p>
+            ) : null}
           </div>
           {token ? (
             <div className="flex flex-wrap gap-2 shrink-0">

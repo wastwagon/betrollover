@@ -242,7 +242,6 @@ const fr: Record<string, string> = {
   'free_vip.badge': 'VIP gratuit',
   'free_vip.badge_hint': 'Coupon de notre desk VIP, débloqué gratuitement pour tous',
   'free_vip.nav': 'VIP gratuit',
-  'free_vip.nav_desc': 'Les coupons de notre desk VIP, gratuits pour tous',
   'free_vip.section_title': 'Tips VIP gratuits du jour',
   'free_vip.section_sub':
     'Les coupons de nos desks VIP, débloqués pour tous. Sans abonnement ni paiement. Chaque résultat confirmé reste public.',
