@@ -30,6 +30,7 @@ export type TelegramPickPostInput = {
   bookmakerKey?: string | null;
   bookingCode?: string | null;
   legs?: TelegramSlipLeg[];
+  isFreeVip?: boolean;
 };
 
 export type TelegramWinPostInput = {
@@ -301,7 +302,7 @@ export class TelegramChannelService {
     const head = hasLegs
       ? `${telegramHeadlineWhenLegsListed(title, 'Free pick')}${odds ? ` · Combined ${odds}` : ''}`
       : `${title} · free${odds ? ` · ${odds} odds` : ''}`;
-    const lines = [head];
+    const lines = [input.isFreeVip ? `🎁 Free VIP · ${head}` : head];
     if (tipster) lines.push(`Tipster: ${tipster}`);
     for (const leg of input.legs || []) {
       const line = formatTelegramLegLine(leg, 'open');

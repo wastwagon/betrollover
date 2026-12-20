@@ -45,10 +45,12 @@ describe('telegram-copy', () => {
     expect(out).not.toContain('I’m on it');
   });
 
-  it('formats growth post for free rollover board + VIP contact', () => {
+  it('formats growth post for free rollover board + VIP contact (paid VIP)', () => {
     process.env.NEXT_PUBLIC_TELEGRAM_ADS_HANDLE = 'betrollovertips';
     delete process.env.TELEGRAM_CONTACT_HANDLE;
+    process.env.FREE_VIP_ENABLED = 'false';
     const text = formatGrowthPost('https://betrollover.com', 0);
+    delete process.env.FREE_VIP_ENABLED;
     expect(text).toContain('7-Day Rollover');
     expect(text).toContain('/rollover');
     expect(text).toContain('@wastwagon');
@@ -74,9 +76,10 @@ describe('telegram-copy', () => {
     expect(text).toContain('/rollover');
   });
 
-  it('formats VIP free-channel win with contact CTA', () => {
+  it('formats VIP free-channel win with contact CTA (paid VIP)', () => {
     process.env.NEXT_PUBLIC_TELEGRAM_ADS_HANDLE = 'betrollovertips';
     delete process.env.TELEGRAM_CONTACT_HANDLE;
+    process.env.FREE_VIP_ENABLED = 'false';
     const text = formatVipPublicWinPost({
       siteOrigin: 'https://betrollover.com',
       title: 'Sure · Two-Fold',
@@ -84,6 +87,7 @@ describe('telegram-copy', () => {
       totalOdds: 1.59,
       legs: [{ matchDescription: 'Team A vs Team B', prediction: 'Home', result: 'won', homeScore: 2, awayScore: 0 }],
     });
+    delete process.env.FREE_VIP_ENABLED;
     expect(text).toContain('VIP won');
     expect(text).toContain('LateBloomer');
     expect(text).toContain('Team A vs Team B');
@@ -329,8 +333,9 @@ describe('TelegramChannelService engagement', () => {
     expect(calls[0].text).toContain('/coupons/9');
   });
 
-  it('posts growth message', async () => {
+  it('posts growth message (paid VIP)', async () => {
     delete process.env.TELEGRAM_CONTACT_HANDLE;
+    process.env.FREE_VIP_ENABLED = 'false';
     const svc = new TelegramChannelService();
     const calls: unknown[] = [];
     global.fetch = jest.fn(async (_url, init) => {
@@ -339,6 +344,7 @@ describe('TelegramChannelService engagement', () => {
     }) as typeof fetch;
 
     const r = await svc.postGrowthMessage(0);
+    delete process.env.FREE_VIP_ENABLED;
     expect(r.ok).toBe(true);
     const body = calls[0] as { text: string };
     expect(body.text).toContain('7-Day Rollover');

@@ -1,5 +1,6 @@
 import { LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING } from '@betrollover/shared-types';
 import { PUBLIC_CHANNEL_SURE_USERNAME } from '../../config/rollover-desk.config';
+import { isFreeVipEnabled } from '../../common/free-vip';
 import {
   formatTelegramLegLine,
   telegramHeadlineWhenLegsListed,
@@ -67,6 +68,40 @@ ${LEGAL_LINE}`,
 
 Paid pick loses → tip price returns to your BetRollover wallet.
 Free tips stay free here. VIP slips: message @{contact}.
+
+↗️ Forward · 👉 Join: {channel}
+
+{site}?utm_source=telegram&utm_medium=social&utm_campaign=channel_growth
+
+${LEGAL_LINE}`,
+] as const;
+
+/** Growth rotation while Free VIP is on — no paid VIP / DM-to-join ask. */
+export const TELEGRAM_FREE_VIP_GROWTH_POSTS = [
+  `📌 Free VIP · Match Winner Tips
+
+Our VIP desk slips are now free for everyone — full legs post right here.
+No subscription. No payment. Every result stays public.
+
+Today's 7-day rollover coupon:
+{site}/rollover?utm_source=telegram&utm_medium=social&utm_campaign=channel_free_vip
+
+${LEGAL_LINE}`,
+
+  `📌 Don't pay for "fixed" tickets
+
+There are no real fixed matches. You lose twice: the ticket fee and your stake.
+Our Free VIP slips cost nothing and every result is tracked in public.
+
+👉 {channel}
+{site}/tipsters/AccaSure1X2?tab=archive&utm_source=telegram&utm_medium=social&utm_campaign=channel_free_vip
+
+${LEGAL_LINE}`,
+
+  `📌 Discover · Purchase-protected tips
+
+Paid pick loses → tip price returns to your BetRollover wallet.
+Free VIP slips stay free here.
 
 ↗️ Forward · 👉 Join: {channel}
 
@@ -180,7 +215,9 @@ ${LEGAL_LINE}`,
  */
 export function telegramChannelSeoDescription(): string {
   return applyTelegramCopyVars(
-    'Football tips & 7-day Rollover | Free Acca picks daily | Sign in for live rollover | VIP slips — message @{contact} | Refund if paid pick loses | 18+ education only',
+    isFreeVipEnabled()
+      ? 'Football tips & 7-day Rollover | Free VIP slips daily — full legs, no subscription | Refund if paid pick loses | 18+ education only'
+      : 'Football tips & 7-day Rollover | Free Acca picks daily | Sign in for live rollover | VIP slips — message @{contact} | Refund if paid pick loses | 18+ education only',
     '',
   );
 }
@@ -290,13 +327,18 @@ export function formatVipPublicWinPost(input: {
   const label = hasLegs
     ? telegramHeadlineWhenLegsListed(input.title, 'Two-Fold')
     : (input.title || 'Two-Fold').trim() || 'Two-Fold';
-  const lines = [`VIP won ✅${who ? ` · ${who}` : ''} · ${label}${odds ? ` · ${odds}` : ''}`];
+  const freeVip = isFreeVipEnabled();
+  const lines = [`${freeVip ? 'Free VIP' : 'VIP'} won ✅${who ? ` · ${who}` : ''} · ${label}${odds ? ` · ${odds}` : ''}`];
   for (const leg of input.legs || []) {
     const line = formatTelegramLegLine(leg, 'settled');
     if (line) lines.push(line);
   }
   lines.push('');
-  lines.push('VIP desk slips: message @{contact} · Free 7-day board: {site}/rollover');
+  lines.push(
+    freeVip
+      ? 'Free VIP slips post here free · 7-day board: {site}/rollover'
+      : 'VIP desk slips: message @{contact} · Free 7-day board: {site}/rollover',
+  );
   lines.push('👉 {channel}');
   lines.push('');
   lines.push(LEGAL_LINE);
@@ -310,7 +352,8 @@ export function appendEngagementFooter(body: string, salt: number | string): str
 }
 
 export function formatGrowthPost(siteOrigin: string, salt: number | string): string {
-  return applyTelegramCopyVars(pickRotatingLine(TELEGRAM_GROWTH_POSTS, salt), siteOrigin);
+  const posts = isFreeVipEnabled() ? TELEGRAM_FREE_VIP_GROWTH_POSTS : TELEGRAM_GROWTH_POSTS;
+  return applyTelegramCopyVars(pickRotatingLine(posts, salt), siteOrigin);
 }
 
 export function formatCommunityAppealPost(): string {

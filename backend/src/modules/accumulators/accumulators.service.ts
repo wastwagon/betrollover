@@ -547,6 +547,7 @@ export class AccumulatorsService {
                 odds: Number(s.odds),
                 matchDate: s.matchDate || null,
               })),
+              isFreeVip: onVipRoster && price === 0,
             })
             .catch(() => {});
         }
