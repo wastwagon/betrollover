@@ -14,6 +14,7 @@ import { ApiSettings } from '../admin/entities/api-settings.entity';
 import { getSportApiBaseUrl } from '../../config/sports.config';
 import { normalizeFixtureElapsed } from './fixture-status-elapsed.util';
 import { extractHalftimeScores } from './fixture-halftime.util';
+import { safeJson } from '../../common/fetch-json.util';
 import { extractTeamNames, isPlaceholderTeamNames } from './fixture-team-names.util';
 import {
   API_ODDS_CALL_DELAY_MS,
@@ -118,7 +119,7 @@ export class OddsSyncService {
   private async upsertFixtureWithOdds(
     fixturePayload: Partial<Fixture> & { apiId: number },
     filteredOdds: OddRowInput[],
-  ): Promise<{ fixtureDbId: number; rowCount: number } | null> {
+  ): Promise<{ fixtureDbId: number; rowCount: number; isPlaceholder: boolean } | null> {
     try {
       return await this.oddsRepo.manager.transaction(async (em) => {
         // /odds?date= often omits teams — keep any previously backfilled names.
@@ -157,7 +158,11 @@ export class OddsSyncService {
         if (rows.length > 0) {
           await em.insert(FixtureOdd, rows);
         }
-        return { fixtureDbId: locked.id, rowCount: rows.length };
+        return {
+          fixtureDbId: locked.id,
+          rowCount: rows.length,
+          isPlaceholder: isPlaceholderTeamNames(locked.homeTeamName, locked.awayTeamName),
+        };
       });
     } catch (err) {
       if (isFkViolation(err)) {
@@ -366,6 +371,7 @@ export class OddsSyncService {
     let fixturesStored = 0;
     let oddsStored = 0;
     let skipped = 0;
+    const placeholderApiIds = new Set<number>();
     let requestIdx = 0;
 
     for (const date of dates) {
@@ -457,6 +463,7 @@ export class OddsSyncService {
               continue;
             }
             this.clearEmptyOdds(fix.id);
+            if (persisted.isPlaceholder) placeholderApiIds.add(fix.id);
             oddsStored += persisted.rowCount;
             fixturesStored++;
           }
@@ -472,7 +479,65 @@ export class OddsSyncService {
       }
     }
 
+    if (placeholderApiIds.size > 0) {
+      await this.backfillPlaceholderApiIds([...placeholderApiIds], headers);
+    }
+
     this.logger.log(`Odds-first sync: ${fixturesStored} fixtures, ${oddsStored} odds, ${skipped} skipped (no Tier 1/2 odds or disabled league)`);
     return { fixtures: fixturesStored, odds: oddsStored, skipped };
+  }
+
+  /** Immediately resolve team names/logos for fixtures that /odds?date= inserted as "Home vs Away". */
+  private async backfillPlaceholderApiIds(
+    apiIds: number[],
+    headers: Record<string, string>,
+  ): Promise<number> {
+    let fixed = 0;
+    for (let i = 0; i < apiIds.length; i += 20) {
+      const chunk = apiIds.slice(i, i + 20);
+      try {
+        const res = await fetch(
+          `${getSportApiBaseUrl('football')}/fixtures?ids=${chunk.join('-')}`,
+          { headers },
+        );
+        if (!res.ok) {
+          this.logger.warn(`Odds-first team backfill failed: HTTP ${res.status}`);
+          continue;
+        }
+        const data = await safeJson<any>(res);
+        const items = data?.response || [];
+        for (const item of items) {
+          const { home, away } = extractTeamNames(item);
+          if (isPlaceholderTeamNames(home, away)) continue;
+          const apiId = item.fixture?.id;
+          if (!apiId) continue;
+          const homeLogo = typeof item?.teams?.home?.logo === 'string' && item.teams.home.logo.trim()
+            ? item.teams.home.logo.trim()
+            : null;
+          const awayLogo = typeof item?.teams?.away?.logo === 'string' && item.teams.away.logo.trim()
+            ? item.teams.away.logo.trim()
+            : null;
+          await this.fixtureRepo.update(
+            { apiId },
+            {
+              homeTeamName: home,
+              awayTeamName: away,
+              ...(homeLogo ? { homeTeamLogo: homeLogo } : {}),
+              ...(awayLogo ? { awayTeamLogo: awayLogo } : {}),
+              syncedAt: new Date(),
+            },
+          );
+          fixed++;
+        }
+      } catch (err) {
+        this.logger.warn(
+          `Odds-first team backfill error: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    }
+    if (fixed > 0) {
+      this.logger.log(`Odds-first sync backfilled ${fixed}/${apiIds.length} placeholder fixture(s) with real team names`);
+    }
+    return fixed;
   }
 }

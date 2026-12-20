@@ -158,12 +158,13 @@ export class PredictionEngineService {
     const endOfDay = new Date(dateStr + 'T23:59:59.999Z');
     let apiRequestsUsed = 0;
 
-    // 1. Get fixtures for target day only (no advance/future coupons)
+    // 1. Get fixtures for target day only (no advance/future coupons, never Home vs Away placeholders)
     const allFixtures = await this.fixtureRepo
       .createQueryBuilder('f')
       .leftJoinAndSelect('f.odds', 'o')
       .leftJoinAndSelect('f.league', 'league')
       .where("f.status IN ('NS', 'TBD')")
+      .andWhere("NOT (f.homeTeamName = 'Home' AND f.awayTeamName = 'Away')")
       .andWhere('f.match_date >= :startOfDay', { startOfDay })
       .andWhere('f.match_date <= :endOfDay', { endOfDay })
       .orderBy('f.match_date', 'ASC')
@@ -185,12 +186,13 @@ export class PredictionEngineService {
       }
     }
 
-    // 3. Re-fetch fixtures with odds (same day only)
+    // 3. Re-fetch fixtures with odds (same day only, never Home vs Away placeholders)
     const fixturesWithOdds = await this.fixtureRepo
       .createQueryBuilder('f')
       .leftJoinAndSelect('f.odds', 'o')
       .leftJoinAndSelect('f.league', 'league')
       .where("f.status IN ('NS', 'TBD')")
+      .andWhere("NOT (f.homeTeamName = 'Home' AND f.awayTeamName = 'Away')")
       .andWhere('f.match_date >= :startOfDay', { startOfDay })
       .andWhere('f.match_date <= :endOfDay', { endOfDay })
       .orderBy('f.match_date', 'ASC')
