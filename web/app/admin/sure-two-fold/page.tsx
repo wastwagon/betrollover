@@ -281,8 +281,8 @@ export default function AdminSureTwoFoldPage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Sure · Two-Fold (free)</h1>
           <p className="text-gray-600 dark:text-gray-400">
             {isFreeVipEnabled()
-              ? 'Free Home+Home desk — part of Free VIP (pinned in Tips of the Day), separate from AccaSure1X2 and the 7-day Rollover board.'
-              : 'Free Home+Home desk only — not VIP, not AccaSure1X2, not the 7-day Rollover board.'}{' '}
+              ? 'Free Home+Home desk — part of Free VIP, separate from AccaSure1X2 and the 7-day Rollover board. Public name: “Low Odds · Two-match” (@SureTwoFold). The homepage Free VIP section shows Match Winner Tips only, so these slips are on the desk and leaderboard, not the homepage.'
+              : 'Free Home+Home desk only — not VIP, not AccaSure1X2, not the 7-day Rollover board. Public name: “Low Odds · Two-match” (@SureTwoFold).'}{' '}
             Two Home wins at 1.20–1.40 (combined 1.50–1.99), up to 2 slips per desk day. Publishes before Acca Desk so those
             fixtures are claimed first. {isFreeVipEnabled() ? 'AccaSure1X2 Telegram' : 'Paid VIP + Telegram'}:{' '}
             <Link href="/admin/acca-desk#vip-telegram" className="font-medium text-teal-700 dark:text-teal-300 hover:underline">
