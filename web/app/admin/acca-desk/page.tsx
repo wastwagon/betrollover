@@ -12,6 +12,7 @@ import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { AdminVipTelegramPanel } from '@/components/admin/AdminVipTelegramPanel';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 
 type RosterRow = {
   username: string;
@@ -392,8 +393,13 @@ export default function AdminAccaDeskPage() {
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Acca Desk</h1>
+          {isFreeVipEnabled() ? (
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
+              Free VIP on · AccaSure1X2 slips are open to everyone, pinned in Tips of the Day and posted in full to the free Telegram channel
+            </p>
+          ) : null}
           <p className="text-gray-600 dark:text-gray-400">
-            Acca Desk personas (AccaSure*, AccaSafe*, …) plus AccaSure1X2 VIP Telegram and the{' '}
+            Acca Desk personas (AccaSure*, AccaSafe*, …) plus AccaSure1X2 {isFreeVipEnabled() ? 'Free VIP' : 'VIP Telegram'} and the{' '}
             <strong>7-day Rollover</strong> board. Free Sure · Two-Fold Home+Home is a separate desk —{' '}
             <Link href="/admin/sure-two-fold" className="font-medium text-teal-700 dark:text-teal-300 hover:underline">
               open Sure · Two-Fold
@@ -554,8 +560,11 @@ export default function AdminAccaDeskPage() {
                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                       Owner is AccaSure1X2. Flow: win a day → roll to the next → Day 7 finish &amp; new cycle; a loss starts Day 1.
                       Two same-day slips → Day N and Day N+1. Live tips on{' '}
-                      <span className="font-medium text-gray-700 dark:text-gray-200">/rollover</span> are free for signed-in
-                      users (VIP plans stay paid). Manual attach below is still available. AccaSure1X2 publishes with the Acca Desk
+                      <span className="font-medium text-gray-700 dark:text-gray-200">/rollover</span>{' '}
+                      {isFreeVipEnabled()
+                        ? 'are open to everyone (Free VIP) and lead the homepage Free VIP section.'
+                        : 'are free for signed-in users (VIP plans stay paid).'}{' '}
+                      Manual attach below is still available. AccaSure1X2 publishes with the Acca Desk
                       cron. Example-money multiplier on the board is ×{Number(overview.rollover.targetOdds ?? 1.6).toFixed(2)} only.
                     </p>
                   </div>
