@@ -209,6 +209,7 @@ const fr: Record<string, string> = {
   'home.today_matches_see_all': 'Tous les scores',
   'home.today_matches_browse': 'Voir les pronostics',
   'home.today_matches_picks': '{count} pronostics',
+  'home.today_matches_picks_one': '1 pronostic',
   'home.today_matches_details': 'Détails',
   'home.today_matches_player_watch': 'Joueur à suivre',
   'home.today_matches_player_goals': '{count} buts en championnat',
@@ -259,6 +260,7 @@ const fr: Record<string, string> = {
   'free_vip.waitlist_price': 'GHS {price} / mois',
   'free_vip.waitlist_sign_in': 'Connectez-vous pour voter',
   'free_vip.waitlist_thanks': 'Merci — vous êtes sur la liste VIP. Le VIP gratuit reste gratuit, et vous serez prévenu en premier si cela change.',
+  'free_vip.waitlist_error': 'Impossible d\'enregistrer votre vote. Veuillez réessayer.',
   'free_vip.cta': 'Voir les tips VIP gratuits',
   'free_vip.hero_badge': 'Tips VIP gratuits chaque jour · Pronostics payants remboursés s\'ils perdent ou sont annulés',
   'free_vip.faq_q': 'Qu\'est-ce que le VIP gratuit ?',
@@ -2027,6 +2029,8 @@ const fr: Record<string, string> = {
   'seo.marketplace_title': 'Marketplace pronostics football — du jour',
   'seo.marketplace_desc':
     'Parcourez les pronostics football gratuits et payants de tipsters vérifiés. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Comparez taux de victoire et ROI. Pas un bookmaker. 18+.',
+  'marketplace.seo_intro':
+    'Le marketplace recense les pronostics football publiés par les tipsters. Chaque carte indique le tipster, le taux de réussite, le marché, la cote et l’heure du coup d’envoi. Les pronostics gratuits affichent la sélection ; les pronostics payants se débloquent après achat et sont remboursés au portefeuille s’ils perdent ou sont annulés après confirmation du résultat. BetRollover n’est pas un bookmaker. 18+.',
   'seo.marketplace_title_multisport': 'Marketplace pronostics sportifs — du jour',
   'seo.marketplace_desc_multisport':
     'Parcourez les pronostics de tipsters vérifiés — football et plus. Comparez taux de victoire et ROI. Pronostics gratuits et payants ; protection d’achat si un pick payant perd.',

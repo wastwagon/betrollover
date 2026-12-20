@@ -23,7 +23,7 @@ BetRollover is a Ghana-based football tipster marketplace where buyers compare p
 
 ## Free VIP and the free Rollover
 
-- **Free VIP (Match Winner Tips / account `@AccaSure1X2`, plus Sure · Two-Fold):** slips from the in-house VIP desks, unlocked free for every user. No subscription and no payment. They are pinned at the top of “Free VIP tips today” on the home page, led by the current 7-day rollover coupon, and posted to the public Telegram channel. Settled picks stay public. Public label prefers “Match Winner Tips” — not “sure win”.
+- **Free VIP (Match Winner Tips / account `@AccaSure1X2`):** slips from our Match Winner Tips VIP desk, unlocked free for every user. No subscription and no payment. Shown in “Free VIP tips today” on the home page, led by the current 7-day rollover coupon, and posted to the public Telegram channel. Settled picks stay public. Public label prefers “Match Winner Tips” — not “sure win”.
 - **7-Day Rollover board:** public educational ladder using platform two-match picks. Live tips on that board are **free for signed-in users**. Settled tips are public.
 - Independent tipsters may offer their own paid plans when they meet platform ROI / win-rate thresholds. Those plan fees are returned only if zero plan picks are posted during the period.
 

@@ -263,6 +263,7 @@ const en = {
   'free_vip.waitlist_price': 'GHS {price} / month',
   'free_vip.waitlist_sign_in': 'Sign in to vote',
   'free_vip.waitlist_thanks': 'Thanks — you are on the VIP list. Free VIP stays free, and you will hear first if that changes.',
+  'free_vip.waitlist_error': 'Could not save your vote. Please try again.',
   'free_vip.cta': 'See Free VIP tips',
   'free_vip.hero_badge': 'Free VIP tips daily · Paid picks refunded if they lose or are cancelled',
   'free_vip.faq_q': 'What is Free VIP?',
@@ -2102,6 +2103,7 @@ const en = {
     'No tipsters match this filter right now. Try another period or sport, or browse all profiles.',
   'leaderboard.empty_logged_cta': 'Browse all tipsters',
   'leaderboard.form_col': 'Recent form',
+  'leaderboard.actions_col': 'Actions',
   'leaderboard.form_hint': 'Activity score: win rate, capped positive profit per GHS 100 bet, and marketplace posting days in the last {days} days (max {cap} days count). Rank uses this plus signed profit per GHS 100 bet.',
   'leaderboard.important_note_title': 'Important note',
   'leaderboard.rank_notice_all_time':
