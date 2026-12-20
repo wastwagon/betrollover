@@ -133,10 +133,12 @@ type Overview = {
       totalOdds: number;
       totalPicks: number;
       result: string;
+      kickedOff?: boolean;
       eligible: boolean;
       attached: boolean;
       canAttach: boolean;
     }[];
+    pendingLocked?: boolean;
     canAttachEarliest?: boolean;
     blockReason?: string | null;
   };
@@ -622,7 +624,8 @@ export default function AdminAccaDeskPage() {
                     type="button"
                     size="sm"
                     variant="secondary"
-                    disabled={!!rolloverBusy}
+                    disabled={!!rolloverBusy || !!overview.rollover.pendingLocked}
+                    title={overview.rollover.pendingLocked ? 'Locked while a rollover coupon is in play' : undefined}
                     onClick={() => {
                       if (
                         !window.confirm(
@@ -677,6 +680,9 @@ export default function AdminAccaDeskPage() {
                     )}
                     {overview.rollover.pendingDay.combinedOdds != null
                       ? ` · ${overview.rollover.pendingDay.combinedOdds.toFixed(2)}`
+                      : ''}
+                    {overview.rollover.pendingLocked
+                      ? ' · in play (locked until settlement)'
                       : ''}
                     {overview.rollover.blockReason === 'awaiting_settlement'
                       ? ' · wait for this coupon to settle before attaching today'
@@ -751,7 +757,7 @@ export default function AdminAccaDeskPage() {
                             {c.deskDay ? ` ${c.deskDay}` : ''} · {c.slotKey ?? 'slot?'} · {c.totalOdds.toFixed(2)} ·{' '}
                             {c.totalPicks}-fold · {c.result}
                             {c.attached ? ' · on board' : ''}
-                            {c.eligible ? ' · eligible' : ' · not eligible'}
+                            {c.kickedOff ? ' · kicked off' : c.eligible ? ' · eligible' : ' · not eligible'}
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -781,6 +787,7 @@ export default function AdminAccaDeskPage() {
                           ) : null}
                           {c.canAttach &&
                           overview.rollover?.pendingDay?.ticketId &&
+                          !overview.rollover.pendingLocked &&
                           overview.rollover.blockReason !== 'awaiting_settlement' &&
                           (overview.rollover.lastDay?.dayNumber ?? overview.rollover.pendingDay.dayNumber) ===
                             overview.rollover.pendingDay.dayNumber ? (

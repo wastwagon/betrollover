@@ -13,6 +13,7 @@ import { accraDateStr, addDateStrDays } from '../../config/acca-desk-slots';
 import { SyncStatus } from '../fixtures/entities/sync-status.entity';
 import { SyncLockService } from '../fixtures/sync-lock.service';
 import { AccaDeskPublisherService } from './acca-desk-publisher.service';
+import { RolloverDeskService } from './rollover-desk.service';
 import {
   accraMinutesSinceMidnight,
   isSchedulingEnabled,
@@ -29,6 +30,7 @@ export class AccaDeskSchedulerService implements OnModuleInit {
 
   constructor(
     private readonly publisher: AccaDeskPublisherService,
+    private readonly rollover: RolloverDeskService,
     private readonly syncLock: SyncLockService,
     @InjectRepository(SyncStatus)
     private readonly syncStatusRepo: Repository<SyncStatus>,
@@ -79,6 +81,13 @@ export class AccaDeskSchedulerService implements OnModuleInit {
   async handlePreDigestCatchup(): Promise<void> {
     const today = accraDateStr(new Date(), PREDICTION_TIME_ZONE);
     await this.runLocked('08:45 catch-up', today, 'acca_desk');
+  }
+
+  /** Keep rollover settlement and pre-kickoff auto-attach fresh for the homepage + /rollover. */
+  @Cron('*/10 * * * *', { timeZone: PREDICTION_TIME_ZONE })
+  async handleRolloverSync(): Promise<void> {
+    if (!isSchedulingEnabled()) return;
+    await this.rollover.syncBoard();
   }
 
   private async catchUpIfDue(reason: string): Promise<void> {

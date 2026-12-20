@@ -21,6 +21,7 @@ import { RolloverSettings } from './entities/rollover-settings.entity';
 import {
   archiveMoneyForRun,
   buildBoardMoneyLadder,
+  decisiveTicketIdForRun,
   isEligibleRolloverTicket,
   selectEligibleRolloverTicket,
   slotKeyFromTitle,
@@ -28,6 +29,8 @@ import {
   utcDayBounds,
   fillPlanCalendarDates,
 } from './rollover-desk.util';
+
+type AttachableRolloverTicket = AccumulatorTicket & { earliestKickoff: Date | null };
 
 @Injectable()
 export class RolloverDeskService {
@@ -136,7 +139,7 @@ export class RolloverDeskService {
     let skipReason: 'no_coupon' | 'awaiting_settlement' | null = null;
     if (run?.status === 'active') {
       const oldestPending = pendingDays[0] ?? null;
-      if (oldestPending?.ticketId && this.dateOnly(oldestPending.calendarDate) !== date && !todayRow?.ticketId) {
+      if (oldestPending?.ticketId && this.dateOnly(oldestPending.calendarDate) < date && !todayRow?.ticketId) {
         skipReason = 'awaiting_settlement';
       } else if (!todayRow?.ticketId) {
         skipReason = 'no_coupon';
@@ -211,6 +214,11 @@ export class RolloverDeskService {
         : null,
       today: {
         dayNumber: todayRow?.dayNumber ?? latestPending?.dayNumber ?? (run?.currentDay || 1),
+        calendarDate: todayRow
+          ? this.dateOnly(todayRow.calendarDate)
+          : latestPending
+            ? this.dateOnly(latestPending.calendarDate)
+            : date,
         status: todayRow?.status ?? latestPending?.status ?? 'empty',
         ticketId: couponTicketId,
         combinedOdds:
@@ -269,6 +277,15 @@ export class RolloverDeskService {
     await this.syncSettledDays();
     const run = await this.runRepo.findOne({ where: { status: 'active' }, order: { id: 'DESC' } });
     if (run) {
+      const pending = await this.dayRepo.findOne({
+        where: { runId: run.id, status: 'pending' },
+        order: { dayNumber: 'ASC' },
+      });
+      if (pending?.ticketId && (await this.hasTicketKickedOff(pending.ticketId))) {
+        throw new BadRequestException(
+          `Day ${pending.dayNumber} (coupon #${pending.ticketId}) has already kicked off. Wait for settlement before resetting the table.`,
+        );
+      }
       await this.releaseOpenDays(run.id);
       run.status = 'reset';
       run.resetAt = new Date();
@@ -309,15 +326,18 @@ export class RolloverDeskService {
     const tickets = await this.listAttachableOwnerTickets();
     const used = await this.usedTicketIds();
     const pendingId = snapshot.pendingDay?.ticketId ?? null;
+    const pendingLocked = pendingId ? await this.hasTicketKickedOff(pendingId) : false;
     const lastDay = snapshot.lastDay;
     const date = snapshot.calendarDate;
     const tomorrowStamp = addDateStrDays(date, 1);
+    const now = new Date();
     const candidates = tickets.map((t) => {
       const odds = Number(t.totalOdds);
       const result = (t.result || 'pending').toLowerCase();
       const slotKey = slotKeyFromTitle(t.title);
       const deskDay = deskDayFromTitle(t.title);
-      const eligible = isEligibleRolloverTicket(t);
+      const kickedOff = t.earliestKickoff != null && t.earliestKickoff.getTime() <= now.getTime();
+      const eligible = isEligibleRolloverTicket(t, now);
       const attached = pendingId === t.id || used.has(t.id);
       return {
         id: t.id,
@@ -327,6 +347,7 @@ export class RolloverDeskService {
         totalOdds: odds,
         totalPicks: t.totalPicks,
         result,
+        kickedOff,
         eligible,
         attached,
         canAttach: eligible && !attached,
@@ -343,7 +364,7 @@ export class RolloverDeskService {
     let blockReason: string | null = null;
     if (
       snapshot.pendingDay?.ticketId &&
-      snapshot.pendingDay.calendarDate !== snapshot.calendarDate
+      snapshot.pendingDay.calendarDate < snapshot.calendarDate
     ) {
       blockReason = 'awaiting_settlement';
     }
@@ -353,7 +374,7 @@ export class RolloverDeskService {
       lastDay.dayNumber < ROLLOVER_PLAN_DAYS &&
       lastDay.calendarDate === date &&
       lastDay.status === 'won' &&
-      candidates.some((c) => c.eligible && !c.attached);
+      candidates.some((c) => c.eligible && !c.attached && (c.deskDay ?? date) === date);
 
     return {
       ...snapshot,
@@ -362,7 +383,8 @@ export class RolloverDeskService {
       tomorrowDeskDay: tomorrowStamp,
       postedSlots,
       candidates,
-      canAttachEarliest: !blockReason && candidates.some((c) => c.eligible && !c.attached) && !canAttachNextDay,
+      pendingLocked,
+      canAttachEarliest: !blockReason && !pendingLocked && candidates.some((c) => c.eligible && !c.attached) && !canAttachNextDay,
       canAttachNextDay,
       nextDayNumber: lastDay ? lastDay.dayNumber + 1 : 1,
       blockReason,
@@ -498,18 +520,19 @@ export class RolloverDeskService {
         continue;
       }
 
-      const todayAlreadyHasCoupon = !!(
-        last &&
-        last.ticketId &&
-        this.dateOnly(last.calendarDate) === date &&
-        last.status === 'won'
-      );
-      const asNextDay =
-        todayAlreadyHasCoupon && !!last && last.dayNumber < ROLLOVER_PLAN_DAYS;
-
       const used = await this.usedTicketIds();
       const ticket = selectEligibleRolloverTicket(await this.listAttachableOwnerTickets(), used);
       if (!ticket) return;
+
+      const ticketDate = deskDayFromTitle(ticket.title) ?? date;
+      const sameCalendarDayWon = !!(
+        last &&
+        last.ticketId &&
+        this.dateOnly(last.calendarDate) === ticketDate &&
+        last.status === 'won'
+      );
+      const asNextDay =
+        sameCalendarDayWon && !!last && last.dayNumber < ROLLOVER_PLAN_DAYS;
 
       const result = await this.commitAttach(ticket, {
         replaceSameDay: false,
@@ -528,10 +551,11 @@ export class RolloverDeskService {
     opts: { replaceSameDay: boolean; strict: boolean; asNextDay?: boolean },
   ): Promise<{ attached: boolean; dayNumber: number; ticketId: number; combinedOdds: number; replaced: boolean }> {
     const date = utcDateStamp();
+    const ticketDate = deskDayFromTitle(ticket.title) ?? date;
     let run = await this.runRepo.findOne({ where: { status: 'active' }, order: { id: 'DESC' } });
 
     if (opts.asNextDay) {
-      return this.commitNextDaySameDate(ticket, run, date);
+      return this.commitNextDaySameDate(ticket, run, ticketDate);
     }
 
     const pending = run
@@ -553,7 +577,7 @@ export class RolloverDeskService {
 
     if (pending?.ticketId) {
       const pendingDate = this.dateOnly(pending.calendarDate);
-      if (pendingDate !== date) {
+      if (pendingDate < date) {
         if (opts.strict) {
           throw new BadRequestException(
             `Day ${pending.dayNumber} is still live (coupon #${pending.ticketId}). Wait for settlement before attaching today’s coupon.`,
@@ -576,9 +600,23 @@ export class RolloverDeskService {
           replaced: false,
         };
       }
+      if (await this.hasTicketKickedOff(pending.ticketId)) {
+        if (opts.strict) {
+          throw new BadRequestException(
+            `Day ${pending.dayNumber} (coupon #${pending.ticketId}) has already kicked off and can no longer be swapped.`,
+          );
+        }
+        return {
+          attached: false,
+          dayNumber: pending.dayNumber,
+          ticketId: pending.ticketId,
+          combinedOdds: Number(pending.combinedOdds ?? 0),
+          replaced: false,
+        };
+      }
       pending.ticketId = ticket.id;
       pending.combinedOdds = Number(ticket.totalOdds);
-      pending.calendarDate = date;
+      pending.calendarDate = ticketDate;
       await this.dayRepo.save(pending);
       if (run) {
         run.currentDay = pending.dayNumber;
@@ -600,7 +638,7 @@ export class RolloverDeskService {
       if (!run) run = await this.createRun();
       pending.ticketId = ticket.id;
       pending.combinedOdds = Number(ticket.totalOdds);
-      pending.calendarDate = date;
+      pending.calendarDate = ticketDate;
       await this.dayRepo.save(pending);
       run.currentDay = pending.dayNumber;
       await this.runRepo.save(run);
@@ -618,22 +656,22 @@ export class RolloverDeskService {
       run = await this.createRun();
     }
 
-    const takenToday = await this.dayRepo
+    const takenForDate = await this.dayRepo
       .createQueryBuilder('d')
       .where('d.runId = :runId', { runId: run.id })
-      .andWhere('d.calendarDate = :date', { date })
+      .andWhere('d.calendarDate = :ticketDate', { ticketDate })
       .getOne();
-    if (takenToday) {
+    if (takenForDate) {
       if (opts.strict) {
         throw new BadRequestException(
-          `A rollover coupon is already recorded for ${date}. Use Attach as Day ${takenToday.dayNumber + 1} for a later slot the same day.`,
+          `A rollover coupon is already recorded for ${ticketDate}. Use Attach as Day ${takenForDate.dayNumber + 1} for a later slot the same day.`,
         );
       }
       return {
         attached: false,
-        dayNumber: takenToday.dayNumber,
-        ticketId: takenToday.ticketId ?? ticket.id,
-        combinedOdds: Number(takenToday.combinedOdds ?? ticket.totalOdds),
+        dayNumber: takenForDate.dayNumber,
+        ticketId: takenForDate.ticketId ?? ticket.id,
+        combinedOdds: Number(takenForDate.combinedOdds ?? ticket.totalOdds),
         replaced: false,
       };
     }
@@ -654,7 +692,7 @@ export class RolloverDeskService {
       nextDay = 1;
     }
 
-    return this.insertPlanDay(run, nextDay, date, ticket, opts.strict);
+    return this.insertPlanDay(run, nextDay, ticketDate, ticket, opts.strict);
   }
 
   /** Evening (or later slot) as the next plan day on the same Accra calendar date. */
@@ -766,14 +804,17 @@ export class RolloverDeskService {
     if ((ticket.result || 'pending').toLowerCase() !== 'pending') {
       throw new BadRequestException('Coupon has already settled.');
     }
+    if (await this.hasTicketKickedOff(ticket.id)) {
+      throw new BadRequestException('Coupon has already kicked off and cannot be attached to the rollover board.');
+    }
     return ticket;
   }
 
   /**
-   * AccaSure1X2 coupons for today’s desk day plus tomorrow’s (20:00 early board).
-   * After today’s slots settle, unused tomorrow pending coupons can start the next Day 1.
+   * AccaSure1X2 coupons for today’s desk day plus tomorrow’s (20:00 early board),
+   * annotated with earliest leg kickoff so already-started games can never attach.
    */
-  private async listAttachableOwnerTickets(): Promise<AccumulatorTicket[]> {
+  private async listAttachableOwnerTickets(): Promise<AttachableRolloverTicket[]> {
     const tipster = await this.tipsterRepo.findOne({
       where: { username: ROLLOVER_OWNER_USERNAME },
       select: ['userId', 'username'],
@@ -799,13 +840,49 @@ export class RolloverDeskService {
       if (desk) return desk === todayStamp || desk === tomorrowStamp;
       return t.createdAt >= start && t.createdAt < createdTo;
     });
+    const kickoffs = await this.earliestKickoffByTicketId(filtered.map((t) => t.id));
     // Today’s board first, then tomorrow; within a day keep create order (slot order).
-    return filtered.sort((a, b) => {
-      const da = deskDayFromTitle(a.title) ?? todayStamp;
-      const db = deskDayFromTitle(b.title) ?? todayStamp;
-      if (da !== db) return da.localeCompare(db);
-      return a.createdAt.getTime() - b.createdAt.getTime();
-    });
+    return filtered
+      .sort((a, b) => {
+        const da = deskDayFromTitle(a.title) ?? todayStamp;
+        const db = deskDayFromTitle(b.title) ?? todayStamp;
+        if (da !== db) return da.localeCompare(db);
+        return a.createdAt.getTime() - b.createdAt.getTime();
+      })
+      .map((t) => Object.assign(t, { earliestKickoff: kickoffs.get(t.id) ?? null }));
+  }
+
+  private async earliestKickoffByTicketId(ticketIds: number[]): Promise<Map<number, Date>> {
+    const out = new Map<number, Date>();
+    if (!ticketIds.length) return out;
+    const rows: Array<{ accumulator_id: number | string; earliest: Date | string | null }> =
+      await this.ticketRepo.query(
+        `SELECT accumulator_id, MIN(match_date) AS earliest
+           FROM accumulator_picks
+          WHERE accumulator_id = ANY($1)
+            AND match_date IS NOT NULL
+          GROUP BY accumulator_id`,
+        [ticketIds],
+      );
+    for (const r of rows) {
+      if (!r.earliest) continue;
+      const d = new Date(r.earliest);
+      if (Number.isFinite(d.getTime())) out.set(Number(r.accumulator_id), d);
+    }
+    return out;
+  }
+
+  private async hasTicketKickedOff(ticketId: number, now = new Date()): Promise<boolean> {
+    const rows: Array<{ started: boolean }> = await this.ticketRepo.query(
+      `SELECT EXISTS (
+         SELECT 1 FROM accumulator_picks
+          WHERE accumulator_id = $1
+            AND match_date IS NOT NULL
+            AND match_date <= $2
+       ) AS started`,
+      [ticketId, now],
+    );
+    return !!rows[0]?.started;
   }
 
   private async usedTicketIds(): Promise<Set<number>> {
@@ -952,6 +1029,7 @@ export class RolloverDeskService {
         wonDays: number;
         endedDay: number;
         endedAt: Date | null;
+        decisiveTicketId: number | null;
       } | null,
     };
     if (!runs.length) return empty;
@@ -1006,6 +1084,7 @@ export class RolloverDeskService {
             wonDays: lastEndedMoney?.wonDays ?? 0,
             endedDay: lastEndedRun.currentDay,
             endedAt: lastEndedRun.brokenAt ?? lastEndedRun.completedAt ?? lastEndedRun.resetAt ?? lastEndedRun.startedAt,
+            decisiveTicketId: decisiveTicketIdForRun(daysByRun.get(lastEndedRun.id) ?? []),
           }
         : null,
     };

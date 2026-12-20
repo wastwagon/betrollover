@@ -70,6 +70,7 @@ type Board = {
   exampleFinishGhs?: number | null;
   calendarDate: string;
   archive?: {
+    bestWonDays?: number;
     campaignsCompleted: number;
     campaignsCut: number;
     lastEnded?: {
@@ -77,6 +78,7 @@ type Board = {
       wonDays: number;
       endedDay?: number;
       endedAt: string | null;
+      decisiveTicketId?: number | null;
     } | null;
   };
   run: {
@@ -88,6 +90,7 @@ type Board = {
   } | null;
   today: {
     dayNumber: number;
+    calendarDate?: string | null;
     status: string;
     ticketId: number | null;
     combinedOdds: number | null;
@@ -315,6 +318,13 @@ export function RolloverBoard() {
           : null;
 
   const startStake = formatAmount(board.exampleStakeStartGhs);
+  const pickIsFutureDate =
+    !!board.today.calendarDate && board.today.calendarDate > board.calendarDate;
+  const completedCount = archive?.campaignsCompleted ?? 0;
+  const cutCount = archive?.campaignsCut ?? 0;
+  const bestWonDays = archive?.bestWonDays ?? 0;
+  const hasPublicHistory = completedCount + cutCount > 0 || bestWonDays > 0;
+  const lastSlipId = archive?.lastEnded?.decisiveTicketId ?? null;
 
   return (
     <div className="space-y-6">
@@ -339,7 +349,9 @@ export function RolloverBoard() {
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[var(--text)]">{t('rollover.today')}</h2>
+        <h2 className="text-base font-semibold text-[var(--text)]">
+          {pickIsFutureDate ? t('rollover.next_pick') : t('rollover.today')}
+        </h2>
         <div className="w-full max-w-md">
           {coupon ? (
             <PickCard
@@ -414,8 +426,39 @@ export function RolloverBoard() {
           </Surface>
         </div>
 
-        {lastEndedNote ? (
-          <p className="text-xs text-[var(--text-muted)]">{lastEndedNote}</p>
+        {hasPublicHistory || lastEndedNote ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
+            {hasPublicHistory ? (
+              <span className="font-medium text-[var(--text)]">
+                {t('rollover.history_summary', {
+                  completed: String(completedCount),
+                  cut: String(cutCount),
+                })}
+                {bestWonDays > 0
+                  ? ` · ${t('rollover.history_best', {
+                      day: String(bestWonDays),
+                      total: String(board.planDays),
+                    })}`
+                  : ''}
+              </span>
+            ) : null}
+            {lastEndedNote ? (
+              <span>
+                {lastEndedNote}
+                {lastSlipId ? (
+                  <>
+                    {' '}
+                    <Link
+                      href={`/coupons/${lastSlipId}`}
+                      className="font-medium text-[var(--primary)] hover:underline"
+                    >
+                      {t('rollover.view_last_slip')} →
+                    </Link>
+                  </>
+                ) : null}
+              </span>
+            ) : null}
+          </div>
         ) : null}
 
         <ul className="md:hidden overflow-hidden rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)]">

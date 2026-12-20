@@ -12,6 +12,7 @@ export type RolloverTicketLike = {
   totalPicks: number;
   totalOdds: number | string;
   result?: string | null;
+  earliestKickoff?: Date | string | null;
 };
 
 const SLOT_RANK: Record<AccaDeskSlotKey, number> = {
@@ -39,11 +40,16 @@ export function slotKeyFromTitle(title: string | null | undefined): AccaDeskSlot
   return ACCA_DESK_TIME_SLOTS.find((s) => title.includes(`· ${s.label} ·`))?.key ?? null;
 }
 
-/** Pending marketplace 2-fold — eligibility for rollover attach (auto or admin). */
-export function isEligibleRolloverTicket(t: RolloverTicketLike): boolean {
+/** Pending marketplace 2-fold that has not kicked off — eligibility for rollover attach (auto or admin). */
+export function isEligibleRolloverTicket(t: RolloverTicketLike, now = new Date()): boolean {
   if (t.totalPicks !== 2) return false;
   const result = (t.result || 'pending').toLowerCase();
-  return result === 'pending';
+  if (result !== 'pending') return false;
+  if (t.earliestKickoff != null) {
+    const ko = new Date(t.earliestKickoff).getTime();
+    if (Number.isFinite(ko) && ko <= now.getTime()) return false;
+  }
+  return true;
 }
 
 /** Earliest Acca Desk slot; ties break toward ROLLOVER_TARGET_ODDS (example money only).
@@ -51,9 +57,10 @@ export function isEligibleRolloverTicket(t: RolloverTicketLike): boolean {
 export function selectEligibleRolloverTicket<T extends RolloverTicketLike>(
   tickets: T[],
   excludeTicketIds: Set<number> = new Set(),
-  opts?: { preferLatestSlot?: boolean },
+  opts?: { preferLatestSlot?: boolean; now?: Date },
 ): T | null {
-  const eligible = tickets.filter((t) => !excludeTicketIds.has(t.id) && isEligibleRolloverTicket(t));
+  const now = opts?.now ?? new Date();
+  const eligible = tickets.filter((t) => !excludeTicketIds.has(t.id) && isEligibleRolloverTicket(t, now));
 
   eligible.sort((a, b) => {
     const ra = SLOT_RANK[slotKeyFromTitle(a.title) ?? 'evening'] ?? 9;
@@ -113,7 +120,16 @@ export type RolloverDayStatLike = {
   dayNumber: number;
   status: string;
   combinedOdds?: number | null;
+  ticketId?: number | null;
 };
+
+/** Decisive coupon for an ended cycle: the losing slip on a broken run, or the final winning slip. */
+export function decisiveTicketIdForRun(days: RolloverDayStatLike[]): number | null {
+  const lost = days.find((d) => d.status === 'lost' && d.ticketId);
+  if (lost?.ticketId) return lost.ticketId;
+  const won = [...days].filter((d) => d.status === 'won' && d.ticketId).sort((a, b) => b.dayNumber - a.dayNumber);
+  return won[0]?.ticketId ?? null;
+}
 
 /**
  * Odds for won days from Day 1 until the first non-win.

@@ -2,6 +2,7 @@ import { ROLLOVER_SLOT_ORDER } from '../../config/rollover-desk.config';
 import {
   archiveMoneyForRun,
   buildBoardMoneyLadder,
+  decisiveTicketIdForRun,
   exampleMoneyForDay,
   exampleReturnGhs,
   exampleStakeGhs,
@@ -151,5 +152,29 @@ describe('rollover-desk.util', () => {
     expect(
       fillPlanCalendarDates(['2026-08-30', '2026-08-30', '2026-08-31', null, null], '2026-09-02'),
     ).toEqual(['2026-08-30', '2026-08-30', '2026-08-31', '2026-09-01', '2026-09-02']);
+  });
+
+  it('rejects coupons whose first match has already kicked off', () => {
+    const now = new Date('2026-08-18T15:00:00.000Z');
+    const kickedOff = { ...ticket(1, 1.6, 'Early'), earliestKickoff: new Date('2026-08-18T14:00:00.000Z') };
+    const upcoming = { ...ticket(2, 1.7, 'Afternoon'), earliestKickoff: new Date('2026-08-18T17:00:00.000Z') };
+    expect(isEligibleRolloverTicket(kickedOff, now)).toBe(false);
+    expect(isEligibleRolloverTicket(upcoming, now)).toBe(true);
+    expect(selectEligibleRolloverTicket([kickedOff, upcoming], new Set(), { now })?.id).toBe(2);
+  });
+
+  it('identifies the decisive slip (losing slip on cut, final winning slip on completion)', () => {
+    expect(
+      decisiveTicketIdForRun([
+        { dayNumber: 1, status: 'won', ticketId: 10 },
+        { dayNumber: 2, status: 'lost', ticketId: 11 },
+      ]),
+    ).toBe(11);
+    expect(
+      decisiveTicketIdForRun([
+        { dayNumber: 1, status: 'won', ticketId: 20 },
+        { dayNumber: 2, status: 'won', ticketId: 21 },
+      ]),
+    ).toBe(21);
   });
 });
