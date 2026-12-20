@@ -245,7 +245,6 @@ const fr: Record<string, string> = {
   'free_vip.section_title': 'Tips VIP gratuits du jour',
   'free_vip.section_sub':
     'Les coupons de nos desks VIP, débloqués pour tous. Sans abonnement ni paiement. Chaque résultat confirmé reste public.',
-  'free_vip.more_free_tips': 'Plus de tips gratuits',
   'free_vip.rollover_day': 'Jour {day} sur {total} · Rollover 7 jours',
   'free_vip.rollover_link': 'Voir le tableau rollover',
   'free_vip.record_title': 'Bilan {name} :',

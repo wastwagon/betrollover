@@ -60,7 +60,7 @@ interface FreeTip {
   commentCount?: number;
 }
 
-/** Pinned Free VIP slips, then one ranked free tip; other shelves skip these ids. */
+/** Free VIP on: only Match Winner Tips (AccaSure1X2) slips. Off: one ranked free tip. */
 function visibleFreeTips(items: FreeTip[]): FreeTip[] {
   return selectHomeTips(items.filter((item) => isDiscoverySportAllowed(item.sport)));
 }
@@ -199,14 +199,9 @@ export function HomeFreeTipOfTheDay({
 
         {freeVipOn ? <FreeVipWaitlist source="home" /> : null}
 
-        {rankedTips.length > 0 ? (
-          <div className={freeVipTips.length > 0 ? 'mt-8' : undefined}>
-            {freeVipTips.length > 0 ? (
-              <h3 className="text-sm font-semibold text-[var(--text)] mb-3">{t('free_vip.more_free_tips')}</h3>
-            ) : null}
-            <div className="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 max-w-md">
-              {rankedTips.map(renderCard)}
-            </div>
+        {!freeVipOn && rankedTips.length > 0 ? (
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 max-w-md">
+            {rankedTips.map(renderCard)}
           </div>
         ) : null}
       </div>

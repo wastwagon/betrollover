@@ -249,7 +249,6 @@ const en = {
   'free_vip.section_title': 'Free VIP tips today',
   'free_vip.section_sub':
     'Slips from our VIP desks, unlocked for everyone. No subscription and no payment. Every result-confirmed pick stays public.',
-  'free_vip.more_free_tips': 'More free tips',
   'free_vip.rollover_day': 'Day {day} of {total} · 7-day rollover',
   'free_vip.rollover_link': 'See the rollover board',
   'free_vip.record_title': '{name} record:',

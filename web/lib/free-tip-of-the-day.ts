@@ -1,4 +1,6 @@
 import { FOOTBALL_SPORT_KEY, isFootballOnlyDiscovery } from '@/lib/football-only-discovery';
+import { isFreeVipEnabled } from '@/lib/free-vip';
+import { isVipRosterUsername } from '@/lib/tipster-kind';
 
 export const FREE_TIP_OF_THE_DAY_LIMIT = 4;
 
@@ -8,15 +10,28 @@ export function freeTipOfTheDayQuery(limit = FREE_TIP_OF_THE_DAY_LIMIT): string 
   return params.toString();
 }
 
-/** Ranked free tips shown under the pinned Free VIP slips. */
+/** Ranked free tips shown when Free VIP is off (standard "Free tips today" shelf). */
 export const HOME_RANKED_FREE_TIP_LIMIT = 1;
 
-/** Home shelf: every pinned Free VIP slip first, then the top ranked free tip. */
+function isMatchWinnerVipTip(item: object): boolean {
+  const rec = item as { isFreeVip?: unknown; tipster?: { username?: string | null } | null };
+  if (rec.isFreeVip !== true) return false;
+  if (rec.tipster?.username) return isVipRosterUsername(rec.tipster.username);
+  return true;
+}
+
+/**
+ * Home shelf:
+ * - Free VIP on: only Match Winner Tips (AccaSure1X2) coupons.
+ * - Free VIP off: the top ranked free tip.
+ */
 export function selectHomeTips<T extends object>(items: T[]): T[] {
-  const isFreeVip = (item: T) => (item as { isFreeVip?: unknown }).isFreeVip === true;
-  const freeVip = items.filter(isFreeVip);
-  const ranked = items.filter((item) => !isFreeVip(item)).slice(0, HOME_RANKED_FREE_TIP_LIMIT);
-  return [...freeVip, ...ranked];
+  if (isFreeVipEnabled()) {
+    return items.filter(isMatchWinnerVipTip);
+  }
+  return items
+    .filter((item) => (item as { isFreeVip?: unknown }).isFreeVip !== true)
+    .slice(0, HOME_RANKED_FREE_TIP_LIMIT);
 }
 
 export function parseFreeTipItems<T extends { id: unknown } = Record<string, unknown> & { id: unknown }>(

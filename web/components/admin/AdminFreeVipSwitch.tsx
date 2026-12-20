@@ -54,6 +54,7 @@ export function AdminFreeVipSwitch() {
       const data = (await r.json()) as SwitchState;
       setState(data);
       globalThis.__BR_FREE_VIP__ = data.enabled;
+      void fetch('/api/free-vip-sync', { method: 'POST' }).catch(() => {});
       await fetch('/api/free-vip-sync', { method: 'POST' }).catch(() => null);
       const extras = [
         data.vipSetupOk ? 'VIP setup re-run' : 'VIP setup failed — run it from Sure · Two-Fold',
