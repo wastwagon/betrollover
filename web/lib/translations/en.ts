@@ -251,11 +251,13 @@ const en = {
   'free_vip.section_sub':
     'Slips from our VIP desks, unlocked for everyone. No subscription and no payment. Every result-confirmed pick stays public.',
   'free_vip.more_free_tips': 'More free tips',
+  'free_vip.rollover_day': 'Day {day} of {total} · 7-day rollover',
+  'free_vip.rollover_link': 'See the rollover board',
   'free_vip.cta': 'See Free VIP tips',
   'free_vip.hero_badge': 'Free VIP tips daily · Paid picks refunded if they lose or are cancelled',
   'free_vip.faq_q': 'What is Free VIP?',
   'free_vip.faq_a':
-    'Free VIP is the slip feed from our in-house VIP desks, unlocked for every user at no cost. You will find it at the top of Free tips today. Results are tracked and settled picks stay public, so you can judge the record yourself.',
+    'Free VIP is the slip feed from our in-house VIP desks, unlocked for every user at no cost. You will find it at the top of the home page, led by the Match Winner Tips coupon from our 7-day rollover. Results are tracked and settled picks stay public, so you can judge the record yourself.',
   'free_vip.rollover_note': 'Sign in free to unlock this live Rollover tip. Free VIP tips are open to everyone.',
   'home.marketplace_active_badge': 'Marketplace',
   'home.marketplace_active_title': 'Latest from top tipsters',

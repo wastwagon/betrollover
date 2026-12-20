@@ -247,11 +247,13 @@ const fr: Record<string, string> = {
   'free_vip.section_sub':
     'Les coupons de nos desks VIP, débloqués pour tous. Sans abonnement ni paiement. Chaque résultat confirmé reste public.',
   'free_vip.more_free_tips': 'Plus de tips gratuits',
+  'free_vip.rollover_day': 'Jour {day} sur {total} · Rollover 7 jours',
+  'free_vip.rollover_link': 'Voir le tableau rollover',
   'free_vip.cta': 'Voir les tips VIP gratuits',
   'free_vip.hero_badge': 'Tips VIP gratuits chaque jour · Pronostics payants remboursés s\'ils perdent ou sont annulés',
   'free_vip.faq_q': 'Qu\'est-ce que le VIP gratuit ?',
   'free_vip.faq_a':
-    'Le VIP gratuit, ce sont les coupons de nos desks VIP internes, débloqués gratuitement pour tous les utilisateurs. Vous les trouvez en haut de Tips gratuits aujourd\'hui. Les résultats sont suivis et les pronostics réglés restent publics pour que vous puissiez juger le bilan.',
+    'Le VIP gratuit, ce sont les coupons de nos desks VIP internes, débloqués gratuitement pour tous les utilisateurs. Vous les trouvez en haut de la page d\'accueil, à commencer par le coupon Match Winner Tips de notre rollover 7 jours. Les résultats sont suivis et les pronostics réglés restent publics pour que vous puissiez juger le bilan.',
   'free_vip.rollover_note': 'Connectez-vous gratuitement pour débloquer ce tip Rollover en direct. Les tips VIP gratuits sont ouverts à tous.',
   'home.marketplace_active_badge': 'Marché',
   'home.marketplace_active_title': 'Activité des meilleurs tipsters',

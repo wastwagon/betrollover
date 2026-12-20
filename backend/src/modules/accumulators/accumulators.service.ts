@@ -54,7 +54,7 @@ import {
   accaDeskPausedUsernames,
   isAccaDeskPublishingPaused,
 } from '../../config/acca-desk-tipsters.config';
-import { PUBLIC_CHANNEL_SURE_USERNAME } from '../../config/rollover-desk.config';
+import { PUBLIC_CHANNEL_SURE_USERNAME, ROLLOVER_PLAN_DAYS } from '../../config/rollover-desk.config';
 import {
   classicAiMarketplaceTicketExcludeRawSql,
   classicAiPublicExcludeRawSql,
@@ -2060,17 +2060,20 @@ export class AccumulatorsService {
   ): Promise<{ items: Record<string, unknown>[] }> {
     const take = Math.min(Math.max(limit, 1), 8);
     const now = new Date();
+    const rollover = isFreeVipEnabled() ? await this.queryRolloverFreeVipTicket(sport) : null;
     const pinned = isFreeVipEnabled()
-      ? await this.queryPinnedFreeVipTicketIds(now, sport)
+      ? await this.queryPinnedFreeVipTicketIds(now, sport, rollover ? [rollover.userId] : [])
       : { ids: [], userIds: [] };
+    const pinnedIds = rollover ? [rollover.id, ...pinned.ids.filter((id) => id !== rollover.id)] : pinned.ids;
+    const pinnedUserIds = rollover ? [rollover.userId, ...pinned.userIds] : pinned.userIds;
     const rankedIds = await this.queryRankedFreeHomepageTicketIds(
       now,
       LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING,
       take,
       sport,
-      pinned.userIds,
+      pinnedUserIds,
     );
-    const ticketIds = [...pinned.ids, ...rankedIds];
+    const ticketIds = [...pinnedIds, ...rankedIds.filter((id) => !pinnedIds.includes(id))];
     if (!ticketIds.length) return { items: [] };
 
     const tickets = await this.ticketRepo.find({
@@ -2090,7 +2093,61 @@ export class AccumulatorsService {
     await this.mergeBookingCodeCopyCountsForTicketsPlain(
       items as Array<Record<string, unknown> & { id: number }>,
     );
+    if (rollover) {
+      for (const item of items as Array<Record<string, unknown> & { id: number }>) {
+        if (item.id !== rollover.id) continue;
+        item.isFreeVip = true;
+        if (rollover.dayNumber) {
+          item.rolloverDay = rollover.dayNumber;
+          item.rolloverPlanDays = ROLLOVER_PLAN_DAYS;
+        }
+      }
+    }
     return { items: items as Record<string, unknown>[] };
+  }
+
+  /**
+   * AccaSure1X2's 7-day rollover coupon, always pinned first in Free VIP: the active run's latest
+   * pending day (shown even after kickoff), else the most recent rollover day with a ticket,
+   * else AccaSure1X2's latest slip.
+   */
+  private async queryRolloverFreeVipTicket(
+    sport?: string,
+  ): Promise<{ id: number; userId: number; dayNumber: number | null } | null> {
+    const sportFilter = sport ? 'AND t.sport = $1' : '';
+    const params = sport ? [ticketSportFilterValue(sport)] : [];
+    const rows: Array<{ id: number | string; user_id: number | string; day_number: number | string }> =
+      await this.ticketRepo.query(
+        `SELECT t.id, t.user_id, rd.day_number
+           FROM rollover_days rd
+           JOIN rollover_runs rr ON rr.id = rd.run_id
+           JOIN accumulator_tickets t ON t.id = rd.ticket_id
+           JOIN tipsters ts ON ts.user_id = t.user_id
+          WHERE t.status NOT IN ('cancelled', 'removed', 'deleted')
+            AND LOWER(ts.username) IN (${vipRosterUsernameSqlList()}) ${sportFilter}
+          ORDER BY (rr.status = 'active' AND t.result = 'pending') DESC,
+                   (rr.status = 'active') DESC,
+                   rd.run_id DESC,
+                   rd.day_number DESC
+          LIMIT 1`,
+        params,
+      );
+    const row = rows[0];
+    if (row) return { id: Number(row.id), userId: Number(row.user_id), dayNumber: Number(row.day_number) };
+
+    const latest: Array<{ id: number | string; user_id: number | string }> = await this.ticketRepo.query(
+      `SELECT t.id, t.user_id
+         FROM accumulator_tickets t
+         JOIN tipsters ts ON ts.user_id = t.user_id
+        WHERE t.status NOT IN ('cancelled', 'removed', 'deleted')
+          AND t.is_marketplace = true
+          AND LOWER(ts.username) IN (${vipRosterUsernameSqlList()}) ${sportFilter}
+        ORDER BY (t.result = 'pending') DESC, t.created_at DESC
+        LIMIT 1`,
+      params,
+    );
+    if (!latest[0]) return null;
+    return { id: Number(latest[0].id), userId: Number(latest[0].user_id), dayNumber: null };
   }
 
   /**
@@ -2100,6 +2157,7 @@ export class AccumulatorsService {
   private async queryPinnedFreeVipTicketIds(
     now: Date,
     sport?: string,
+    excludeUserIds: number[] = [],
   ): Promise<{ ids: number[]; userIds: number[] }> {
     const qb = this.ticketRepo
       .createQueryBuilder('t')
@@ -2122,6 +2180,9 @@ export class AccumulatorsService {
       );
     if (sport) {
       qb.andWhere('t.sport = :sport', { sport: ticketSportFilterValue(sport) });
+    }
+    if (excludeUserIds.length > 0) {
+      qb.andWhere('t.user_id NOT IN (:...excludeUserIds)', { excludeUserIds });
     }
     const pausedDesks = accaDeskPausedUsernames();
     if (pausedDesks.length > 0) {

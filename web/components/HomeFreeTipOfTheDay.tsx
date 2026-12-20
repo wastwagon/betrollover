@@ -8,6 +8,7 @@ import { getPickCardSocialProps, mergeSocialCountsIntoList } from '@/lib/pick-ca
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { useT } from '@/context/LanguageContext';
 import { isDiscoverySportAllowed } from '@/lib/football-only-discovery';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 import {
   freeTipOfTheDayQuery,
   parseFreeTipItems,
@@ -47,6 +48,8 @@ interface FreeTip {
   picks: Pick[];
   tipster?: Tipster | null;
   isFreeVip?: boolean;
+  rolloverDay?: number | null;
+  rolloverPlanDays?: number | null;
   bookmakerKey?: string | null;
   bookingCode?: string | null;
   bookingCodeCopyCount?: number;
@@ -66,6 +69,7 @@ export function HomeFreeTipOfTheDay({
   initialFreeTips?: Record<string, unknown>[];
 }) {
   const t = useT();
+  const freeVipOn = isFreeVipEnabled();
   const seeded = visibleFreeTips(parseFreeTipItems<FreeTip>({ items: initialFreeTips }));
   const [tips, setTips] = useState<FreeTip[]>(seeded);
   const [loading, setLoading] = useState(seeded.length === 0);
@@ -90,7 +94,9 @@ export function HomeFreeTipOfTheDay({
     return (
       <section className="py-12 md:py-16 border-t border-[var(--separator)] bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
         <div className="section-ux-gutter-wide w-full min-w-0">
-          <h2 className="text-base font-semibold text-[var(--text)] mb-4 sm:mb-6 sm:text-lg md:text-xl">{t('home.free_tip')}</h2>
+          <h2 className="text-base font-semibold text-[var(--text)] mb-4 sm:mb-6 sm:text-lg md:text-xl">
+            {freeVipOn ? t('free_vip.section_title') : t('home.free_tip')}
+          </h2>
           <div className="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 max-w-md">
             <div className="h-40 sm:h-44 rounded-2xl bg-[var(--card)] animate-pulse border border-[var(--separator)]" />
           </div>
@@ -103,42 +109,56 @@ export function HomeFreeTipOfTheDay({
 
   const freeVipTips = tips.filter((item) => item.isFreeVip);
   const rankedTips = tips.filter((item) => !item.isFreeVip);
-  const hasFreeVip = freeVipTips.length > 0;
+  const hasFreeVip = freeVipOn || freeVipTips.length > 0;
 
   const renderCard = (item: FreeTip) => (
-    <PickCard
-      key={item.id}
-      id={item.id}
-      title={item.title}
-      sport={item.sport}
-      totalPicks={item.totalPicks}
-      totalOdds={item.totalOdds}
-      price={0}
-      picks={item.picks}
-      tipster={
-        item.tipster
-          ? {
-              ...item.tipster,
-              totalPicks: item.tipster.totalPicks ?? 0,
-              wonPicks: item.tipster.wonPicks ?? 0,
-              lostPicks: item.tipster.lostPicks ?? 0,
-            }
-          : null
-      }
-      isFreeVip={!!item.isFreeVip}
-      viewOnly
-      picksRevealed
-      detailsHref={`/coupons/${item.id}`}
-      onPurchase={() => {}}
-      bookmakerKey={item.bookmakerKey}
-      bookingCode={item.bookingCode}
-      bookingCodeCopyCount={item.bookingCodeCopyCount ?? 0}
-      {...getPickCardSocialProps(item, {
-        onCountsChange: (pickId, counts) =>
-          setTips((prev) => mergeSocialCountsIntoList(prev, pickId, counts)),
-        loginRedirectPath: loginRedirectUrl('/'),
-      })}
-    />
+    <div key={item.id} className="min-w-0">
+      {item.rolloverDay ? (
+        <div className="flex items-center justify-between gap-2 mb-2 text-xs">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] font-semibold">
+            {t('free_vip.rollover_day', {
+              day: String(item.rolloverDay),
+              total: String(item.rolloverPlanDays ?? 7),
+            })}
+          </span>
+          <Link href="/rollover" className="font-medium text-[var(--primary)] hover:underline">
+            {t('free_vip.rollover_link')}
+          </Link>
+        </div>
+      ) : null}
+      <PickCard
+        id={item.id}
+        title={item.title}
+        sport={item.sport}
+        totalPicks={item.totalPicks}
+        totalOdds={item.totalOdds}
+        price={0}
+        picks={item.picks}
+        tipster={
+          item.tipster
+            ? {
+                ...item.tipster,
+                totalPicks: item.tipster.totalPicks ?? 0,
+                wonPicks: item.tipster.wonPicks ?? 0,
+                lostPicks: item.tipster.lostPicks ?? 0,
+              }
+            : null
+        }
+        isFreeVip={!!item.isFreeVip}
+        viewOnly
+        picksRevealed
+        detailsHref={`/coupons/${item.id}`}
+        onPurchase={() => {}}
+        bookmakerKey={item.bookmakerKey}
+        bookingCode={item.bookingCode}
+        bookingCodeCopyCount={item.bookingCodeCopyCount ?? 0}
+        {...getPickCardSocialProps(item, {
+          onCountsChange: (pickId, counts) =>
+            setTips((prev) => mergeSocialCountsIntoList(prev, pickId, counts)),
+          loginRedirectPath: loginRedirectUrl('/'),
+        })}
+      />
+    </div>
   );
 
   return (
@@ -167,15 +187,15 @@ export function HomeFreeTipOfTheDay({
           </Link>
         </div>
 
-        {hasFreeVip ? (
+        {freeVipTips.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 min-w-0 max-w-4xl">
             {freeVipTips.map(renderCard)}
           </div>
         ) : null}
 
         {rankedTips.length > 0 ? (
-          <div className={hasFreeVip ? 'mt-8' : undefined}>
-            {hasFreeVip ? (
+          <div className={freeVipTips.length > 0 ? 'mt-8' : undefined}>
+            {freeVipTips.length > 0 ? (
               <h3 className="text-sm font-semibold text-[var(--text)] mb-3">{t('free_vip.more_free_tips')}</h3>
             ) : null}
             <div className="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 max-w-md">
