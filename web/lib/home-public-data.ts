@@ -5,7 +5,7 @@ import {
   isDiscoverySportAllowed,
   isFootballOnlyDiscovery,
 } from '@/lib/football-only-discovery';
-import { freeTipOfTheDayQuery, parseFreeTipItems } from '@/lib/free-tip-of-the-day';
+import { freeTipOfTheDayQuery, parseFreeTipItems, selectHomeTips } from '@/lib/free-tip-of-the-day';
 import {
   parseHeadlineMatchesPayload,
   type TodayMatchRow,
@@ -120,8 +120,8 @@ export async function fetchHomePublicData(options?: { revalidate?: number }): Pr
       freeTips = freeTips.filter((item) => isDiscoverySportAllowed(item.sport as string | undefined));
     }
 
-    // One free tip on the home free shelf; keep other shelves from repeating the same pick ids.
-    freeTips = freeTips.slice(0, 1);
+    // Pinned Free VIP slips + one ranked free tip; keep other shelves from repeating the same pick ids.
+    freeTips = selectHomeTips(freeTips);
     const freeIds = new Set(
       freeTips.map((item) => Number((item as { id?: number }).id)).filter((id) => Number.isFinite(id) && id > 0),
     );

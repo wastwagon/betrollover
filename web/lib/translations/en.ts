@@ -160,10 +160,10 @@ const en = {
   // ── Home page ────────────────────────────────────────────────────────────
   'home.hero_title': 'Football predictions with purchase protection.',
   'home.hero_subtitle': 'Buy tips from tipsters. Built in Ghana for football fans across Africa.',
-  'home.hero_escrow_line': 'Paid marketplace picks are refunded if they lose or are cancelled after the result is confirmed. VIP plans have their own refund rule.',
+  'home.hero_escrow_line': 'Paid marketplace picks are refunded if they lose or are cancelled after the result is confirmed. Tipster plans have their own refund rule.',
   'home.hero_informational_note': 'Tipster predictions are for information and education only. BetRollover is not a bookmaker or betting operator. 18+ only.',
   'home.hero_cta_primary': 'Buy today\'s tips',
-  'home.hero_cta_vip': 'VIP plans',
+  'home.hero_cta_vip': 'Tipster plans',
   'home.hero_cta_secondary': 'Become a tipster',
   'home.hero_cta_live': 'Live scores',
   'home.hero_badge': 'Paid picks refunded if they lose or are cancelled · VIP has its own rule',
@@ -174,14 +174,14 @@ const en = {
   'home.seo_body_p2':
     'The main audience is Ghana, then Nigeria, Kenya, South Africa, and Francophone Africa. Wallets use Ghana cedis (GHS). Payment methods for top-up and withdrawal are listed in your wallet when they are live. Create an account, add money to your wallet, then buy a pick or open a free tip.',
   'home.seo_body_p3':
-    'Paid marketplace predictions use purchase protection. When you buy a paid pick, the tipster is not paid until every selection has a result confirmed. If the pick loses, the purchase price is refunded to your BetRollover wallet automatically. Free tips cost nothing because you did not pay a tip fee. VIP plans are separate subscriptions. Losing VIP picks are not refunded the same way as paid marketplace picks. A VIP plan fee is returned only if zero VIP picks are published in your plan period.',
+    'Paid marketplace predictions use purchase protection. When you buy a paid pick, the tipster is not paid until every selection has a result confirmed. If the pick loses, the purchase price is refunded to your BetRollover wallet automatically. Free tips cost nothing because you did not pay a tip fee. Tipster plans are separate subscriptions. Losing VIP picks are not refunded the same way as paid marketplace picks. A VIP plan fee is returned only if zero VIP picks are published in your plan period.',
   'home.seo_body_p4':
-    'Before you buy, read each tipster’s record of finished picks: win rate, profit per GHS 100 bet, and recent form. Use the marketplace for today’s tips, the Ghana guide for local context, the buy page for VIP plans, and How it works for refund steps. Short guides cover purchase protection, tipster stats, and leaderboard ranking. Verified means the account passed platform checks — it is not a promise of profit.',
+    'Before you buy, read each tipster’s record of finished picks: win rate, profit per GHS 100 bet, and recent form. Use the marketplace for today’s tips, the Ghana guide for local context, the buy page for tipster plans, and How it works for refund steps. Short guides cover purchase protection, tipster stats, and leaderboard ranking. Verified means the account passed platform checks — it is not a promise of profit.',
   'home.seo_body_p5':
     'You can see the teams, odds and tipster stats without signing in. Sign in to read the tipster\'s write-up, buy, follow, set alerts, like or comment. 18+ only. Predictions are for information. Use tips responsibly if you choose to bet elsewhere.',
   'home.seo_body_links': 'Useful pages',
   'home.seo_link_ghana': 'Football predictions in Ghana',
-  'home.seo_link_buy': 'Buy football tips and VIP plans',
+  'home.seo_link_buy': 'Buy football tips and tipster plans',
   'home.seo_link_how': 'How it works and refunds',
   'home.seo_link_guides': 'Short guides',
 
@@ -241,6 +241,22 @@ const en = {
   'home.free_tip_sub': 'Live free picks from tipsters with a high win rate and positive profit per GHS 100 bet',
   'home.free_tip_browse_all': 'All picks →',
   'home.free_tip_badge_free': 'Free',
+
+  // ── Free VIP (house VIP desks unlocked for everyone) ───────────────────
+  'free_vip.badge': 'Free VIP',
+  'free_vip.badge_hint': 'Slip from our VIP desk, unlocked free for everyone',
+  'free_vip.nav': 'Free VIP',
+  'free_vip.nav_desc': 'Our VIP desk slips, free for everyone',
+  'free_vip.section_title': 'Free VIP tips today',
+  'free_vip.section_sub':
+    'Slips from our VIP desks, unlocked for everyone. No subscription and no payment. Every result-confirmed pick stays public.',
+  'free_vip.more_free_tips': 'More free tips',
+  'free_vip.cta': 'See Free VIP tips',
+  'free_vip.hero_badge': 'Free VIP tips daily · Paid picks refunded if they lose or are cancelled',
+  'free_vip.faq_q': 'What is Free VIP?',
+  'free_vip.faq_a':
+    'Free VIP is the slip feed from our in-house VIP desks, unlocked for every user at no cost. You will find it at the top of Free tips today. Results are tracked and settled picks stay public, so you can judge the record yourself.',
+  'free_vip.rollover_note': 'Sign in free to unlock this live Rollover tip. Free VIP tips are open to everyone.',
   'home.marketplace_active_badge': 'Marketplace',
   'home.marketplace_active_title': 'Latest from top tipsters',
   'home.marketplace_active_sub':
@@ -251,13 +267,13 @@ const en = {
   'home.for_buyers': 'For buyers',
   'home.for_sellers': 'Sell your football predictions on BetRollover',
   'home.how_it_works_sub': 'Start in Three Simple Steps',
-  'home.escrow_note': 'Pay only for the marketplace picks you want. Paid marketplace picks use purchase protection. VIP plans have their own refund rule.',
+  'home.escrow_note': 'Pay only for the marketplace picks you want. Paid marketplace picks use purchase protection. Tipster plans have their own refund rule.',
   'home.step1_title': 'Create an account and add money to your wallet',
   'home.step1_desc': 'Register for free, then add funds with the payment methods available in your wallet when they are live. You buy predictions here — you do not place bets on BetRollover.',
   'home.step2_title': 'Browse and buy a prediction',
   'home.step2_desc': 'Compare tipsters by win rate and profit per GHS 100 bet, then buy a pick or open a free one. The tipster is not paid until every selection has a result confirmed. If a paid marketplace pick loses, the tip price returns to your wallet.',
   'home.step3_title': 'Result confirmed — payout or refund',
-  'home.step3_desc': 'Results are tracked automatically. If a paid marketplace pick wins, the tipster receives their share after the platform fee. If it loses, the amount you paid is refunded to your wallet. VIP plans follow the plan refund rule instead.',
+  'home.step3_desc': 'Results are tracked automatically. If a paid marketplace pick wins, the tipster receives their share after the platform fee. If it loses, the amount you paid is refunded to your wallet. Tipster plans follow the plan refund rule instead.',
   'home.news_guides_title': 'Football News & Guides',
   'home.news_guides_desc': 'Transfer updates, injury reports, and tipster strategy guides for football.',
   'home.explore_cta_title': 'Ready to explore?',
@@ -290,7 +306,7 @@ const en = {
   'how_it_works.refund_where':
     'Where the money goes: the tip purchase price is credited back to your BetRollover wallet (not to SportyBet, Bet9ja, or any other bookmaker). Bookmaker stakes are never refunded by BetRollover. We are not a bookmaker.',
   'how_it_works.faq_escrow_q': 'How does purchase protection work for buyers?',
-  'how_it_works.faq_escrow_a': 'When you purchase a paid marketplace pick, the tipster is not paid until the pick has a result confirmed. If the pick loses or is cancelled, your purchase is refunded to your wallet automatically. VIP plans use a separate refund rule.',
+  'how_it_works.faq_escrow_a': 'When you purchase a paid marketplace pick, the tipster is not paid until the pick has a result confirmed. If the pick loses or is cancelled, your purchase is refunded to your wallet automatically. Tipster plans use a separate refund rule.',
   'how_it_works.faq_lose_q': 'What happens if the picks lose?',
   'how_it_works.faq_lose_a': 'The amount you paid for the pick is refunded to your wallet. The tipster only earns on winning picks.',
   'how_it_works.faq_sell_q': 'How do I start selling paid picks?',
@@ -330,7 +346,7 @@ const en = {
   'learn.cta_marketplace': 'Browse Marketplace',
   'learn.cta_how_it_works': 'How it works',
   'learn.cta_discover': 'Discover news & guides',
-  'learn.platform_p1': '{site} is a tipster marketplace: analysts publish picks and you can buy or get free access. Every paid marketplace purchase has purchase protection until the pick has a result confirmed. If the pick loses or is cancelled, the tip price is refunded to your wallet. If it wins, the tipster is paid after results. VIP plans use a separate refund rule.',
+  'learn.platform_p1': '{site} is a tipster marketplace: analysts publish picks and you can buy or get free access. Every paid marketplace purchase has purchase protection until the pick has a result confirmed. If the pick loses or is cancelled, the tip price is refunded to your wallet. If it wins, the tipster is paid after results. Tipster plans use a separate refund rule.',
   'learn.platform_p2': 'Tips settle automatically: we use official data (API-Sports, The Odds API) to mark each pick as won, lost, or cancelled. A published pick wins only if every non-cancelled selection wins. All tipsters are verified; performance stats (win rate, profit per GHS 100 bet, streak) are calculated from result-confirmed results only, so you see real track records.',
   'learn.platform_more_prefix': 'For more detail, see',
   'learn.platform_more_and': 'and our',
@@ -416,7 +432,7 @@ const en = {
   'home.features_title': 'Why buyers choose BetRollover',
   'home.features_sub': 'Every feature exists to protect your purchase, surface verified tipsters, and give you full transparency before you pay.',
   'home.feature_escrow_title': 'Purchase Protection',
-  'home.feature_escrow_desc': 'When you buy a paid marketplace pick, the tipster is not paid until every selection settles. If the pick loses or is cancelled after the result is confirmed, the tip price is refunded to your wallet automatically. VIP plans use a separate refund rule.',
+  'home.feature_escrow_desc': 'When you buy a paid marketplace pick, the tipster is not paid until every selection settles. If the pick loses or is cancelled after the result is confirmed, the tip price is refunded to your wallet automatically. Tipster plans use a separate refund rule.',
   'home.feature_escrow_bullet1': 'Waiting for result on purchase',
   'home.feature_escrow_bullet2': 'Results confirmed automatically across supported sports',
   'home.feature_escrow_bullet3': 'Automatic refund after the result is confirmed',
@@ -551,7 +567,7 @@ const en = {
   'guides.escrow_s3_title': '3) Automatic refund on losing paid picks',
   'guides.escrow_s3_body_before': 'If a paid pick loses, your purchase amount is credited back to wallet automatically. You can review every credit in',
   'guides.escrow_s3_body_and': 'and past picks in',
-  'guides.escrow_s4_title': '4) VIP plans use period-end payout',
+  'guides.escrow_s4_title': '4) tipster plans use period-end payout',
   'guides.escrow_s4_body':
     'A VIP plan fee stays waiting for result until the period ends, then settles overnight (period-end payout). Losing VIP picks are not refunded. Full refund only if zero VIP picks are published on that plan during your period. If at least one is published, the tipster is paid 70% and the platform keeps 30% at period end — even if those picks lose. That is not the same as a paid marketplace pick (refunded if it loses or is cancelled after the result is confirmed). Paid marketplace picks are not included in the plan; those still use purchase protection.',
   'guides.escrow_callout': 'Pick refunds cover the marketplace purchase price only. VIP months refund only when zero VIP picks were posted on the plan. BetRollover is educational and does not facilitate wagering.',
@@ -979,17 +995,17 @@ const en = {
   'dashboard.bottom_nav.close_fold_aria': 'Close {label} menu',
   'dashboard.bottom_nav.sign_out_help': 'End your session on this device',
   'dashboard.card_vip_marketplace': 'VIP subscription shop',
-  'dashboard.card_vip_marketplace_desc': 'Browse and buy tipster VIP plans',
+  'dashboard.card_vip_marketplace_desc': 'Browse and buy tipster tipster plans',
   'dashboard.vip_picks_section_title': 'VIP picks',
   'dashboard.vip_picks_see_all': 'All subscriptions →',
-  'subscriptions.empty_cta_vip_marketplace': 'Find VIP plans',
+  'subscriptions.empty_cta_vip_marketplace': 'Find tipster plans',
   'subscriptions.empty_cta_tipsters': 'Browse tipsters',
   'subscriptions.page_empty_title': 'No active subscriptions yet.',
   'subscriptions.page_empty_sub':
     'Subscription-only picks from tipsters you follow will show up here.',
   'subscriptions.page_empty_hint':
     'You have not joined a VIP plan yet. Use the options below to open the VIP shop or browse tipsters and subscribe — that is how you add one.',
-  'subscriptions.browse_more_vip': 'Browse more VIP plans',
+  'subscriptions.browse_more_vip': 'Browse more tipster plans',
   'subscriptions.view_tipster_archive': 'View result-confirmed archive →',
   'subscriptions.feed_section_title': 'Subscription picks',
   'subscriptions.page_label': 'Subscriptions',
@@ -1260,7 +1276,7 @@ const en = {
   'pick_detail.access_subscription_note': 'This pick is included in your VIP plan.',
   'pick_detail.access_rollover_note': 'Signed-in members can open live tips attached to the public Rollover board.',
   'pick_detail.access_granted_note': 'You can view this paid pick without buying it.',
-  'pick_detail.rollover_sign_in_intro': 'Sign in free to unlock this live Rollover tip. VIP plans stay separate and paid.',
+  'pick_detail.rollover_sign_in_intro': 'Sign in free to unlock this live Rollover tip. Tipster plans stay separate and paid.',
   'pick_detail.manage_subscriptions_link': 'Manage subscriptions →',
   'pick_detail.wallet_balance': 'Balance: GHS {amount}',
   'pick_detail.insufficient_balance_link': 'Insufficient balance — Top up wallet →',
@@ -1405,7 +1421,7 @@ const en = {
   'tipster.subscription_packages_desc': 'Set recurring tip subscriptions',
   'subscriptions.marketplace_title': 'VIP subscriptions',
   'subscriptions.marketplace_tagline':
-    'Match Winner Tips VIP with private Telegram, plus independent tipster VIP plans (in-app). Paid marketplace picks are sold separately. Pay from your wallet.',
+    'Match Winner Tips VIP with private Telegram, plus independent tipster tipster plans (in-app). Paid marketplace picks are sold separately. Pay from your wallet.',
   'subscriptions.marketplace_empty_title': 'No VIP packages yet',
   'subscriptions.marketplace_empty_desc':
     'When the house desk or a tipster publishes a plan, it will appear here.',
@@ -1861,7 +1877,7 @@ const en = {
   'header.browse_picks': 'Browse Picks',
   'header.home': 'Home',
   'header.sports': 'Sports',
-  'header.escrow_box': 'Paid marketplace picks are refunded if they lose or are cancelled after the result is confirmed. VIP plans use a separate refund rule.',
+  'header.escrow_box': 'Paid marketplace picks are refunded if they lose or are cancelled after the result is confirmed. Tipster plans use a separate refund rule.',
   'resources.new_to_platform': 'New to the platform?',
   'resources.how_it_works_link': 'How it works & FAQs',
   'resources.popular_guides': 'Buyer how-tos',
@@ -2012,12 +2028,12 @@ const en = {
     'The marketplace lists football predictions from tipsters. Each card shows tipster name, win rate, market, odds, and kickoff when available. Free tips show the selection. Paid tips show a public preview; the exact selection unlocks after purchase. If a paid pick loses or is cancelled after the result is confirmed, the purchase price returns to your wallet. You do not place bets here — BetRollover is not a bookmaker. Use filters to narrow by free or paid, day, or tipster. Filtered views without unique copy point back to this main marketplace page for search. 18+ only. Use tips responsibly.',
   'seo.marketplace_title_multisport': 'Sports Predictions Marketplace — Today’s Picks',
   'seo.marketplace_desc_multisport':
-    'Browse verified tipster picks across football and more. Compare win rate and profit per GHS 100 bet. Free and paid marketplace picks; paid marketplace picks refund if they lose or are cancelled after the result is confirmed. VIP plans use a separate refund rule.',
+    'Browse verified tipster picks across football and more. Compare win rate and profit per GHS 100 bet. Free and paid marketplace picks; paid marketplace picks refund if they lose or are cancelled after the result is confirmed. Tipster plans use a separate refund rule.',
   'seo.tipsters_title': 'Verified Football Tipsters — profit per GHS 100 bet & Win Rate',
   'seo.tipsters_desc':
-    'Compare verified football tipsters by result-confirmed profit per GHS 100 bet and win rate. Open VIP plans or browse marketplace picks. Purchase-protected. Ghana-based, worldwide audience.',
+    'Compare verified football tipsters by result-confirmed profit per GHS 100 bet and win rate. Open tipster plans or browse marketplace picks. Purchase-protected. Ghana-based, worldwide audience.',
   'seo.vip_title': 'VIP Football Tipster Subscriptions',
-  'seo.vip_desc': 'Subscribe to Match Winner Tips VIP football tips or independent tipster VIP plans, paid from your wallet. The fee is returned if no VIP picks are posted during your period. 18+.',
+  'seo.vip_desc': 'Subscribe to Match Winner Tips VIP football tips or independent tipster tipster plans, paid from your wallet. The fee is returned if no VIP picks are posted during your period. 18+.',
   'seo.leaderboard_title': 'Football Tipster Recent-Form Leaderboard',
   'seo.leaderboard_desc': 'Active football tipsters ranked by form plus profit per GHS 100 bet. Positive profit per GHS 100 bet lists above negative. Inactive accounts are not listed. Separate from the searchable directory.',
   'seo.marketplace_keywords':
@@ -2688,7 +2704,7 @@ const en = {
   'buy.vip_h': 'VIP tipster plans',
   'buy.vip_body':
     'Each plan below shows the tipster name, plan name, price in GHS, length in days, what is included, and the refund rule. Automated tipsters are labelled. Losing VIP picks are not refunded like marketplace picks. The plan fee is returned only if zero VIP picks are published during your period.',
-  'buy.vip_empty': 'No VIP plans are listed right now. Check the VIP marketplace later or buy a single prediction.',
+  'buy.vip_empty': 'No tipster plans are listed right now. Check the VIP marketplace later or buy a single prediction.',
   'buy.vip_included': 'Included: subscriber-only VIP picks for the plan period (see tipster cadence).',
   'buy.vip_refund_rule':
     'Refund rule: full plan fee returned to your wallet only if zero VIP picks are published on this plan during your period. Losing VIP picks are not refunded.',

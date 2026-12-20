@@ -17,6 +17,8 @@ import { TipsterSubscriptionPackage } from '../subscriptions/entities/tipster-su
 import { Subscription } from '../subscriptions/entities/subscription.entity';
 import { SubscriptionCouponAccess } from '../subscriptions/entities/subscription-coupon-access.entity';
 import { isVipRosterUsername, VIP_PACKAGE_OWNER_USERNAME } from '../../config/vip-roster.config';
+import { isFreeVipEnabled, isHouseVipGated } from '../../common/free-vip';
+import { listingIsSubscriptionGated } from '../../common/subscription-gated-listing.util';
 import { FORMER_FREE_DESK_USERNAMES, VIP_TIPSTER } from '../../config/vip-tipster.config';
 import { TelegramVipService } from '../telegram/telegram-vip.service';
 import { TelegramChannelService } from '../telegram/telegram-channel.service';
@@ -92,7 +94,8 @@ export class PredictionMarketplaceSyncService {
       }
     }
 
-    const onRoster = isVipRosterUsername(tipster.username);
+    const onRoster = isVipRosterUsername(tipster.username) && isHouseVipGated();
+    const freeVip = isFreeVipEnabled();
     const policy = await this.loadAiMarketplacePricing();
     // Same basis as human paid coupons (accumulators.create) and marketplace listings:
     // ROI / win rate from settled accumulator tickets — not tipsters.roi/winRate, which the
@@ -101,7 +104,8 @@ export class PredictionMarketplaceSyncService {
     const roi = ticketStats.roi;
     const winRate = ticketStats.winRate;
     const meetsThresholds = roi >= policy.minimumROI && winRate >= policy.minimumWinRate;
-    const listPrice = onRoster
+    // Free VIP trust phase: every AI coupon is free.
+    const listPrice = onRoster || freeVip
       ? 0
       : meetsThresholds && policy.aiMarketplaceCouponPrice > 0
         ? policy.aiMarketplaceCouponPrice
@@ -120,6 +124,14 @@ export class PredictionMarketplaceSyncService {
       const pending = !!ticket && ticket.status === 'active' && ticket.result === 'pending';
       if (pending && onRoster) {
         await this.gateExistingRosterListing(prediction.id, ticket!, existing, housePackageId);
+      } else if (pending && listingIsSubscriptionGated(existing) && isVipRosterUsername(tipster.username)) {
+        await this.ticketRepo.update(ticket!.id, { price: 0 });
+        await this.marketplaceRepo.update(
+          { id: existing.id },
+          { price: 0, placement: 'marketplace', subscriptionPackageId: null },
+        );
+        await this.couponAccessRepo.delete({ accumulatorId: ticket!.id });
+        this.logger.log(`Free VIP: ungated roster listing for prediction ${prediction.id} (accumulator ${ticket!.id})`);
       } else if (pending && Number(ticket!.price) !== listPrice) {
         await this.ticketRepo.update(ticket!.id, { price: listPrice });
         await this.marketplaceRepo.update({ id: existing.id }, { price: listPrice });
@@ -177,7 +189,9 @@ export class PredictionMarketplaceSyncService {
       title,
       description: onRoster
         ? 'Free on the Rollover board when signed in; VIP plans stay separate. Settled record is public.'
-        : isMulti
+        : isVipRosterUsername(tipster.username)
+          ? 'Free VIP — unlocked for everyone. Settled record is public.'
+          : isMulti
           ? 'Hand-picked accumulator from our tipsters.'
           : 'Single-fixture tip from our AI tipsters.',
       sport: 'Football',

@@ -26,6 +26,7 @@ import {
   IconSearch,
 } from '@/components/ios/icons';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 
 export type AdminNavItem = {
   href: string;
@@ -37,19 +38,20 @@ export type AdminNavItem = {
 
 export function getAdminNavItems(): AdminNavItem[] {
   const vip = isSubscriptionsEnabled();
+  const freeVip = isFreeVipEnabled();
   const items: AdminNavItem[] = [
     { href: '/', icon: IconHome, label: 'Home', where: 'sidebar' },
     { href: '/dashboard', icon: IconDashboard, label: 'Dashboard', where: 'sidebar' },
     { href: '/admin/analytics', icon: IconTrending, label: 'Analytics' },
     { href: '/admin/ai-predictions', icon: IconTarget, label: 'AI Predictions' },
-    { href: '/admin/acca-desk', icon: IconChart, label: 'Acca Desk' },
+    { href: '/admin/acca-desk', icon: IconChart, label: freeVip ? 'Acca Desk · Free VIP' : 'Acca Desk' },
     { href: '/admin/acca-desk#rollover', icon: IconTrending, label: '7-day Rollover' },
-    { href: '/admin/sure-two-fold', icon: IconTarget, label: 'Sure · Two-Fold' },
+    { href: '/admin/sure-two-fold', icon: IconTarget, label: freeVip ? 'Sure · Two-Fold · Free VIP' : 'Sure · Two-Fold' },
   ];
   if (vip) {
     items.push(
-      { href: '/admin/ai-tipster-packages', icon: IconPackage, label: 'AI Packages' },
-      { href: '/admin/subscriptions', icon: IconStar, label: 'VIP subscribers' },
+      { href: '/admin/ai-tipster-packages', icon: IconPackage, label: freeVip ? 'AI Packages (paused)' : 'AI Packages' },
+      { href: '/admin/subscriptions', icon: IconStar, label: freeVip ? 'Tipster subscribers' : 'VIP subscribers' },
       { href: '/admin/acca-desk#vip-telegram', icon: IconBell, label: 'VIP Telegram' },
     );
   }

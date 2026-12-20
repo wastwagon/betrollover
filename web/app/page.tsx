@@ -27,6 +27,7 @@ import { fetchSellingThresholds } from '@/lib/selling-thresholds';
 import { fetchHomePublicData } from '@/lib/home-public-data';
 import { fetchNewsHub } from '@/lib/seo/hub-public-data';
 import { getLocale, buildT } from '@/lib/i18n';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 import { buttonClassName } from '@/components/ui/button-styles';
 import type { Metadata } from 'next';
 
@@ -88,10 +89,13 @@ async function HomeBelowFold() {
     })
     .filter((x): x is NonNullable<typeof x> => !!x)
     .slice(0, 3);
+  const freeVipOn = isFreeVipEnabled();
   const homeFaqs = [
     { question: t('home.faq_q1'), answer: t('home.faq_a1') },
     { question: t('home.faq_q2'), answer: t('home.faq_a2') },
-    { question: t('home.faq_q3'), answer: t('home.faq_a3') },
+    freeVipOn
+      ? { question: t('free_vip.faq_q'), answer: t('free_vip.faq_a') }
+      : { question: t('home.faq_q3'), answer: t('home.faq_a3') },
     { question: t('home.faq_q4'), answer: t('home.faq_a4') },
   ];
 
@@ -103,13 +107,20 @@ async function HomeBelowFold() {
           initialTodayMatches={homeData.todayMatches}
           marketplaceItems={homeData.marketplaceItems}
         />
+        {freeVipOn ? (
+          <section id="free-tip-of-the-day" className="w-full min-w-0">
+            <HomeFreeTipOfTheDay initialFreeTips={homeData.freeTips} />
+          </section>
+        ) : null}
         {/* Tipsters immediately after the banner — Tipstrr-style discovery */}
         <HomePopularTipsters initialLeaderboard={homeData.topTipsters} />
         <HomeFollowingShelf />
         <FeaturedPicks initialFeatured={homeData.featuredPicks} />
-        <section id="free-tip-of-the-day" className="w-full min-w-0">
-          <HomeFreeTipOfTheDay initialFreeTips={homeData.freeTips} />
-        </section>
+        {freeVipOn ? null : (
+          <section id="free-tip-of-the-day" className="w-full min-w-0">
+            <HomeFreeTipOfTheDay initialFreeTips={homeData.freeTips} />
+          </section>
+        )}
         <HomeQuickMarketplaceSections initialMarketItems={homeData.marketplaceItems} initialLeaderboard={homeData.topTipsters} />
 
         <div className="section-ux-cap-4xl w-full min-w-0 space-y-4 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">

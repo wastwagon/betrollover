@@ -26,6 +26,7 @@ import { AccumulatorsService } from '../accumulators/accumulators.service';
 import { isHumanVipPackagesEnabled, isSubscriptionsEnabled } from '../../common/subscriptions-enabled';
 import { VIP_TIPSTER_TYPE } from '../../config/vip-tipster.config';
 import { isVipRosterUsername, VIP_PACKAGE_OWNER_USERNAME, VIP_ROSTER_USERNAMES } from '../../config/vip-roster.config';
+import { isFreeVipEnabled, isHouseVipGated } from '../../common/free-vip';
 import {
   accaDeskPausedPublicExcludeRawSql,
   accaDeskPausedPublicExcludeSql,
@@ -223,6 +224,9 @@ export class TipstersApiService {
       .andWhere('p.status = :status', { status: 'active' });
     if (!isHumanVipPackagesEnabled()) {
       qb.andWhere('t.tipsterType = :vipDesk', { vipDesk: VIP_TIPSTER_TYPE });
+    }
+    if (isFreeVipEnabled()) {
+      qb.andWhere('t.isAi = false');
     }
     const rows = await qb.select(['p.id', 'p.tipsterUserId']).getMany();
     const m = new Map<number, number>();
@@ -723,6 +727,7 @@ export class TipstersApiService {
     tipsterUserId: number,
     username?: string | null,
   ): Promise<boolean> {
+    if (isVipRosterUsername(username) && !isHouseVipGated()) return true;
     if (!viewerUserId) return false;
     if (viewerUserId === tipsterUserId) return true;
     const viewer = await this.usersRepo.findOne({

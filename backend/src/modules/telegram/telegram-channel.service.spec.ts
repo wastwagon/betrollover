@@ -428,7 +428,7 @@ describe('TelegramEligibilityService', () => {
     });
     expect(sure.ok).toBe(true);
 
-    const roster = await svc.evaluateTipster({
+    const rosterTipster = {
       username: 'AccaSure1X2',
       tipsterType: ACCA_DESK_TIPSTER_TYPE,
       isActive: true,
@@ -436,9 +436,22 @@ describe('TelegramEligibilityService', () => {
       totalLosses: 10,
       winRate: 90,
       roi: 50,
-    });
-    expect(roster.ok).toBe(false);
-    expect(roster.reason).toBe('vip_roster');
+    };
+    const prevFreeVip = process.env.FREE_VIP_ENABLED;
+    try {
+      process.env.FREE_VIP_ENABLED = 'false';
+      const roster = await svc.evaluateTipster(rosterTipster);
+      expect(roster.ok).toBe(false);
+      expect(roster.reason).toBe('vip_roster');
+
+      process.env.FREE_VIP_ENABLED = 'true';
+      const freeVip = await svc.evaluateTipster(rosterTipster);
+      expect(freeVip.ok).toBe(true);
+      expect(freeVip.reason).toBe('free_vip');
+    } finally {
+      if (prevFreeVip === undefined) delete process.env.FREE_VIP_ENABLED;
+      else process.env.FREE_VIP_ENABLED = prevFreeVip;
+    }
 
     const other = await svc.evaluateTipster({
       username: 'AccaSafe1X2',

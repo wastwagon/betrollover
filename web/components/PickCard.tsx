@@ -28,6 +28,7 @@ import { AiTipsterBadge } from '@/components/AiTipsterBadge';
 import { accaDeskBoardBadge } from '@/lib/acca-desk-board-badge';
 import { resultChipClass } from '@/lib/result-chip';
 import { isAccaDeskTipsterType } from '@/lib/tipster-kind';
+import { isFreeVipTipster } from '@/lib/free-vip';
 
 interface Pick {
   id?: number;
@@ -149,6 +150,8 @@ interface PickCardProps {
   picksRevealed?: boolean;
   /** Price 0 but legs stay covered until an active AccaSure1X2 VIP subscription. */
   requiresSubscription?: boolean;
+  /** House VIP desk slip unlocked for everyone (Free VIP). Falls back to tipster username/type. */
+  isFreeVip?: boolean;
   /** When legs are visible, API may include bookmaker + code (withheld for locked paid picks). */
   bookmakerKey?: string | null;
   bookingCode?: string | null;
@@ -192,6 +195,7 @@ export function PickCard({
   reviewCount,
   picksRevealed = false,
   requiresSubscription = false,
+  isFreeVip,
   bookmakerKey,
   bookingCode,
   bookingCodeCopyCount = 0,
@@ -257,6 +261,8 @@ export function PickCard({
   );
 
   const tipsterType = tipster?.tipsterType ?? tipster?.tipster_type;
+  const showFreeVip =
+    !requiresSubscription && (isFreeVip ?? isFreeVipTipster(tipster?.username, tipsterType));
   const isAutomatedTipster = !!(
     tipster?.isAi ||
     tipster?.is_ai ||
@@ -285,7 +291,7 @@ export function PickCard({
   /** Football is the marketplace default — keep the chip for other sports only. */
   const showSportChip = Boolean(sportKey && sportKey !== 'football' && SPORT_META[sportKey]);
   const showMetaChips = Boolean(
-    purchaseActivityLabel || showSportChip || showCouponStatus || requiresSubscription,
+    purchaseActivityLabel || showSportChip || showCouponStatus || requiresSubscription || showFreeVip,
   );
 
   const handlePurchase = () => {
@@ -464,6 +470,14 @@ export function PickCard({
             ) : null}
             {showMetaChips ? (
             <div className="flex flex-wrap items-center gap-1.5 mt-2">
+              {showFreeVip ? (
+                <span
+                  className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20"
+                  title={t('free_vip.badge_hint')}
+                >
+                  {t('free_vip.badge')}
+                </span>
+              ) : null}
               {purchaseActivityLabel && (
                 <span
                   className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--primary-light)] text-[var(--primary)] border border-[var(--primary)]/20"

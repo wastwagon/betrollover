@@ -30,6 +30,7 @@ import {
 import { VIP_TIPSTER_TYPE } from '../../config/vip-tipster.config';
 import { isVipRosterUsername, VIP_PACKAGE_OWNER_USERNAME } from '../../config/vip-roster.config';
 import { isHumanVipPackagesEnabled } from '../../common/subscriptions-enabled';
+import { isFreeVipEnabled } from '../../common/free-vip';
 import { TelegramVipService } from '../telegram/telegram-vip.service';
 import {
   HUMAN_VIP_INCLUDED_SLIPS_PER_PERIOD,
@@ -216,9 +217,10 @@ export class SubscriptionsService {
   async getPackagesByTipster(tipsterUserId: number) {
     const tipster = await this.tipsterRepo.findOne({
       where: { userId: tipsterUserId },
-      select: ['tipsterType', 'username'],
+      select: ['tipsterType', 'username', 'isAi'],
     });
     const roster = isVipRosterUsername(tipster?.username);
+    if (isFreeVipEnabled() && (roster || tipster?.isAi)) return [];
     if (
       !isHumanVipPackagesEnabled() &&
       !roster &&
@@ -263,6 +265,9 @@ export class SubscriptionsService {
     }
     if (isClassicAiHiddenFromPublic()) {
       baseQb.andWhere(classicAiPublicExcludeSql('t'), { classicAiTipsterType: CLASSIC_AI_TIPSTER_TYPE });
+    }
+    if (isFreeVipEnabled()) {
+      baseQb.andWhere('t.isAi = false');
     }
 
     const total = await baseQb.clone().getCount();
@@ -451,6 +456,15 @@ export class SubscriptionsService {
       !(await this.telegramVip.isHouseVipUserId(pkg.tipsterUserId))
     ) {
       throw new BadRequestException('This subscription package is not available');
+    }
+    if (isFreeVipEnabled()) {
+      const seller = await this.tipsterRepo.findOne({
+        where: { userId: pkg.tipsterUserId },
+        select: ['isAi', 'username', 'tipsterType'],
+      });
+      if (seller?.isAi || isVipRosterUsername(seller?.username) || seller?.tipsterType === VIP_TIPSTER_TYPE) {
+        throw new BadRequestException('These tips are free during Free VIP. No subscription needed.');
+      }
     }
     if (pkg.tipsterUserId === userId) {
       throw new BadRequestException('You cannot subscribe to your own package');

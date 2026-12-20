@@ -11,6 +11,7 @@ import { isDiscoverySportAllowed } from '@/lib/football-only-discovery';
 import {
   freeTipOfTheDayQuery,
   parseFreeTipItems,
+  selectHomeTips,
 } from '@/lib/free-tip-of-the-day';
 
 interface Pick {
@@ -27,6 +28,7 @@ interface Tipster {
   username: string;
   avatarUrl?: string | null;
   isAi?: boolean;
+  tipsterType?: string | null;
   winRate: number;
   roi?: number;
   totalPicks?: number;
@@ -44,6 +46,7 @@ interface FreeTip {
   price: number;
   picks: Pick[];
   tipster?: Tipster | null;
+  isFreeVip?: boolean;
   bookmakerKey?: string | null;
   bookingCode?: string | null;
   bookingCodeCopyCount?: number;
@@ -52,11 +55,9 @@ interface FreeTip {
   commentCount?: number;
 }
 
-/** Home free shelf shows one tip; keep other shelves from repeating the same free picks. */
-const HOME_FREE_TIP_LIMIT = 1;
-
+/** Pinned Free VIP slips, then one ranked free tip; other shelves skip these ids. */
 function visibleFreeTips(items: FreeTip[]): FreeTip[] {
-  return items.filter((item) => isDiscoverySportAllowed(item.sport)).slice(0, HOME_FREE_TIP_LIMIT);
+  return selectHomeTips(items.filter((item) => isDiscoverySportAllowed(item.sport)));
 }
 
 export function HomeFreeTipOfTheDay({
@@ -100,16 +101,63 @@ export function HomeFreeTipOfTheDay({
 
   if (tips.length === 0) return null;
 
+  const freeVipTips = tips.filter((item) => item.isFreeVip);
+  const rankedTips = tips.filter((item) => !item.isFreeVip);
+  const hasFreeVip = freeVipTips.length > 0;
+
+  const renderCard = (item: FreeTip) => (
+    <PickCard
+      key={item.id}
+      id={item.id}
+      title={item.title}
+      sport={item.sport}
+      totalPicks={item.totalPicks}
+      totalOdds={item.totalOdds}
+      price={0}
+      picks={item.picks}
+      tipster={
+        item.tipster
+          ? {
+              ...item.tipster,
+              totalPicks: item.tipster.totalPicks ?? 0,
+              wonPicks: item.tipster.wonPicks ?? 0,
+              lostPicks: item.tipster.lostPicks ?? 0,
+            }
+          : null
+      }
+      isFreeVip={!!item.isFreeVip}
+      viewOnly
+      picksRevealed
+      detailsHref={`/coupons/${item.id}`}
+      onPurchase={() => {}}
+      bookmakerKey={item.bookmakerKey}
+      bookingCode={item.bookingCode}
+      bookingCodeCopyCount={item.bookingCodeCopyCount ?? 0}
+      {...getPickCardSocialProps(item, {
+        onCountsChange: (pickId, counts) =>
+          setTips((prev) => mergeSocialCountsIntoList(prev, pickId, counts)),
+        loginRedirectPath: loginRedirectUrl('/'),
+      })}
+    />
+  );
+
   return (
-    <section className="py-12 md:py-16 border-t border-[var(--separator)] bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
+    <section
+      id="free-vip"
+      className="py-12 md:py-16 border-t border-[var(--separator)] bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden scroll-mt-20"
+    >
       <div className="section-ux-gutter-wide w-full min-w-0">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
           <div className="min-w-0">
             <span className="inline-block px-3 py-1 rounded-full bg-[var(--accent)]/20 text-[var(--text)] text-xs font-semibold mb-2">
-              {t('home.free_tip_badge_free')}
+              {hasFreeVip ? t('free_vip.badge') : t('home.free_tip_badge_free')}
             </span>
-            <h2 className="text-base font-semibold text-[var(--text)] sm:text-lg md:text-xl">{t('home.free_tip')}</h2>
-            <p className="text-sm text-[var(--text-muted)] mt-0.5">{t('home.free_tip_sub')}</p>
+            <h2 className="text-base font-semibold text-[var(--text)] sm:text-lg md:text-xl">
+              {hasFreeVip ? t('free_vip.section_title') : t('home.free_tip')}
+            </h2>
+            <p className="text-sm text-[var(--text-muted)] mt-0.5 max-w-2xl">
+              {hasFreeVip ? t('free_vip.section_sub') : t('home.free_tip_sub')}
+            </p>
           </div>
           <Link
             href="/marketplace"
@@ -118,42 +166,23 @@ export function HomeFreeTipOfTheDay({
             {t('home.free_tip_browse_all')}
           </Link>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 max-w-md">
-          {tips.map((item) => (
-            <PickCard
-              key={item.id}
-              id={item.id}
-              title={item.title}
-              sport={item.sport}
-              totalPicks={item.totalPicks}
-              totalOdds={item.totalOdds}
-              price={0}
-              picks={item.picks}
-              tipster={
-                item.tipster
-                  ? {
-                      ...item.tipster,
-                      totalPicks: item.tipster.totalPicks ?? 0,
-                      wonPicks: item.tipster.wonPicks ?? 0,
-                      lostPicks: item.tipster.lostPicks ?? 0,
-                    }
-                  : null
-              }
-              viewOnly
-              picksRevealed
-              detailsHref={`/coupons/${item.id}`}
-              onPurchase={() => {}}
-              bookmakerKey={item.bookmakerKey}
-              bookingCode={item.bookingCode}
-              bookingCodeCopyCount={item.bookingCodeCopyCount ?? 0}
-              {...getPickCardSocialProps(item, {
-                onCountsChange: (pickId, counts) =>
-                  setTips((prev) => mergeSocialCountsIntoList(prev, pickId, counts)),
-                loginRedirectPath: loginRedirectUrl('/'),
-              })}
-            />
-          ))}
-        </div>
+
+        {hasFreeVip ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 min-w-0 max-w-4xl">
+            {freeVipTips.map(renderCard)}
+          </div>
+        ) : null}
+
+        {rankedTips.length > 0 ? (
+          <div className={hasFreeVip ? 'mt-8' : undefined}>
+            {hasFreeVip ? (
+              <h3 className="text-sm font-semibold text-[var(--text)] mb-3">{t('free_vip.more_free_tips')}</h3>
+            ) : null}
+            <div className="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 max-w-md">
+              {rankedTips.map(renderCard)}
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ import { Prediction } from './entities/prediction.entity';
 import { PredictionFixture } from './entities/prediction-fixture.entity';
 import { Tipster } from './entities/tipster.entity';
 import { isVipRosterUsername } from '../../config/vip-roster.config';
+import { isHouseVipGated } from '../../common/free-vip';
 
 @Injectable()
 export class PredictionsApiService {
@@ -42,8 +43,10 @@ export class PredictionsApiService {
       fixturesByPredictionId.set(f.predictionId, list);
     }
 
-    // Live VIP roster slips are members-only. This feed is pending-only, so drop those tipsters.
-    const publicPredictions = predictions.filter((p) => !isVipRosterUsername((p.tipster as Tipster)?.username));
+    // Paid VIP roster slips are members-only. This feed is pending-only, so drop those tipsters unless Free VIP is on.
+    const publicPredictions = isHouseVipGated()
+      ? predictions.filter((p) => !isVipRosterUsername((p.tipster as Tipster)?.username))
+      : predictions;
 
     // Compatibility payload: return camelCase (preferred) plus legacy snake_case keys.
     const enriched = publicPredictions.map((p) => {
@@ -109,7 +112,11 @@ export class PredictionsApiService {
     if (!prediction) return null;
     const tipster = prediction.tipster as Tipster | null;
     const status = (prediction.status || 'pending').toLowerCase();
-    if (isVipRosterUsername(tipster?.username) && (status === 'pending' || status === 'active')) {
+    if (
+      isHouseVipGated() &&
+      isVipRosterUsername(tipster?.username) &&
+      (status === 'pending' || status === 'active')
+    ) {
       return null;
     }
 

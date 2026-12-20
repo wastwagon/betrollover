@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { getLocale, buildT } from '@/lib/i18n';
 import { HERO_LCP_MOBILE_AVIF, HERO_LCP_DESKTOP_AVIF } from '@/lib/marketing-assets';
+import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 
 /**
  * Static hero. Kept out of the homepage data fetch so the LCP image and H1
@@ -9,6 +10,7 @@ import { HERO_LCP_MOBILE_AVIF, HERO_LCP_DESKTOP_AVIF } from '@/lib/marketing-ass
  */
 export async function HomeHeroBanner() {
   const t = buildT(await getLocale());
+  const freeVip = isFreeVipEnabled();
 
   return (
     <section
@@ -63,7 +65,7 @@ export async function HomeHeroBanner() {
       <div className="relative mx-auto flex min-h-[min(68svh,480px)] w-full max-w-7xl flex-col justify-end px-4 pb-8 pt-14 sm:min-h-[400px] sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pb-12">
         <div className="max-w-xl">
           <p className="mb-3 max-w-full rounded-2xl border border-white/40 bg-black/50 px-3 py-1.5 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-white sm:text-[11px]">
-            {t('home.hero_badge')}
+            {freeVip ? t('free_vip.hero_badge') : t('home.hero_badge')}
           </p>
           <h1
             id="home-hero-title"
@@ -89,10 +91,10 @@ export async function HomeHeroBanner() {
             {t('home.hero_cta_primary')}
           </Link>
           <Link
-            href="/buy-football-tips"
+            href={freeVip ? FREE_VIP_HREF : '/buy-football-tips'}
             className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl border border-white/45 bg-white/15 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/25 sm:flex-none sm:min-w-[10.5rem]"
           >
-            {t('home.hero_cta_vip')}
+            {freeVip ? t('free_vip.cta') : t('home.hero_cta_vip')}
           </Link>
           <Link
             href="/register"

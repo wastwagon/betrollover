@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import {
   VIP_PACKAGE_DURATION_DAYS,
@@ -15,6 +15,7 @@ import {
   VIP_PACKAGE_OWNER_USERNAME,
   VIP_ROSTER_USERNAMES,
 } from '../../config/vip-roster.config';
+import { isFreeVipEnabled } from '../../common/free-vip';
 import { Tipster } from '../predictions/entities/tipster.entity';
 import { User, UserRole, UserStatus } from '../users/entities/user.entity';
 import { TipsterSubscriptionPackage } from '../subscriptions/entities/tipster-subscription-package.entity';
@@ -94,6 +95,15 @@ export class VipTipsterSetupService {
       where: { username: VIP_PACKAGE_OWNER_USERNAME },
       select: ['userId', 'username'],
     });
+
+    if (isFreeVipEnabled()) {
+      await this.applyFreeVip(owner?.userId ?? null, user.id);
+      this.logger.log(
+        `Free VIP on: ${owner?.username || VIP_PACKAGE_OWNER_USERNAME} + ${config.username} publish open free slips (house package inactive)`,
+      );
+      return { created, updated, packageCreated: false, userId: user.id, packageId: null };
+    }
+
     const pkgResult = owner?.userId
       ? await this.ensureHouseVipPackage(owner.userId, user.id)
       : await this.ensurePackage(user.id);
@@ -143,6 +153,26 @@ export class VipTipsterSetupService {
       return { id: ownerPkg.id, created: false };
     }
     return this.ensurePackage(ownerUserId);
+  }
+
+  /**
+   * Free VIP: every house desk (roster, free desk, former roster) publishes open free slips,
+   * and the house VIP package stays out of the catalog.
+   */
+  private async applyFreeVip(ownerUserId: number | null, freeUserId: number): Promise<void> {
+    const houseUserIds = [freeUserId, ...(ownerUserId ? [ownerUserId] : [])];
+    const roster = await this.tipsterRepo.find({
+      where: [...VIP_ROSTER_USERNAMES, ...FORMER_VIP_ROSTER_USERNAMES].map((username) => ({ username })),
+      select: ['userId'],
+    });
+    for (const t of roster) if (t.userId) houseUserIds.push(t.userId);
+    await this.ungatePendingVipUserIds(houseUserIds);
+
+    const packageOwners = [...new Set(houseUserIds)];
+    await this.packageRepo.update(
+      { tipsterUserId: In(packageOwners), status: 'active' },
+      { status: 'inactive' },
+    );
   }
 
   /** Pending slips follow the swap. Settled archive stays public either way. */

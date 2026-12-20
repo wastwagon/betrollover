@@ -163,14 +163,14 @@ const fr: Record<string, string> = {
   'home.seo_body_p2':
     'Le public principal est le Ghana, puis le Nigeria, le Kenya, l\'Afrique du Sud et l\'Afrique francophone. Les portefeuilles utilisent le cedi ghanéen (GHS). Rechargez et retirez avec les méthodes affichées dans votre compte lorsqu\'elles sont actives. Créez un compte, ajoutez de l\'argent, puis achetez un pick ou ouvrez un tip gratuit.',
   'home.seo_body_p3':
-    'Les pronostics marketplace payants ont une protection d\'achat. Quand vous achetez un pick payant, le tipster n\'est pas payé tant que chaque sélection n\'a pas un résultat confirmé. Si le pick perd, le prix est remboursé automatiquement sur votre portefeuille. Les tips gratuits ne coûtent rien. Les plans VIP sont des abonnements séparés. Les picks VIP perdants ne sont pas remboursés comme les picks marketplace. Les frais VIP ne sont rendus que si zéro pick VIP est publié pendant votre période.',
+    'Les pronostics marketplace payants ont une protection d\'achat. Quand vous achetez un pick payant, le tipster n\'est pas payé tant que chaque sélection n\'a pas un résultat confirmé. Si le pick perd, le prix est remboursé automatiquement sur votre portefeuille. Les tips gratuits ne coûtent rien. Les plans tipster sont des abonnements séparés. Les picks VIP perdants ne sont pas remboursés comme les picks marketplace. Les frais VIP ne sont rendus que si zéro pick VIP est publié pendant votre période.',
   'home.seo_body_p4':
-    'Avant d\'acheter, lisez le record à résultat confirmé de chaque tipster : taux de victoire, profit pour 100 GHS misés et forme récente. Utilisez le marketplace pour les tips du jour, le guide Ghana, la page d\'achat pour les plans VIP, et Comment ça marche pour les remboursements. Les guides courts couvrent la protection d\'achat, les stats et le classement. « Vérifié » signifie que le compte a passé les contrôles plateforme — ce n\'est pas une promesse de profit.',
+    'Avant d\'acheter, lisez le record à résultat confirmé de chaque tipster : taux de victoire, profit pour 100 GHS misés et forme récente. Utilisez le marketplace pour les tips du jour, le guide Ghana, la page d\'achat pour les plans tipster, et Comment ça marche pour les remboursements. Les guides courts couvrent la protection d\'achat, les stats et le classement. « Vérifié » signifie que le compte a passé les contrôles plateforme — ce n\'est pas une promesse de profit.',
   'home.seo_body_p5':
     'Vous voyez les équipes, les cotes et les stats tipster sans vous connecter. Connectez-vous pour lire le texte du tipster, acheter, suivre, définir des alertes, aimer ou commenter. 18+ uniquement. Pronostics informatifs. Utilisez les tips de façon responsable si vous pariez ailleurs.',
   'home.seo_body_links': 'Pages utiles',
   'home.seo_link_ghana': 'Pronostics football au Ghana',
-  'home.seo_link_buy': 'Acheter des tips et plans VIP',
+  'home.seo_link_buy': 'Acheter des tips et plans tipster',
   'home.seo_link_how': 'Comment ça marche et remboursements',
   'home.seo_link_guides': 'Guides courts',
 
@@ -192,7 +192,7 @@ const fr: Record<string, string> = {
     '18+ uniquement. Les pronostics sont informatifs. BetRollover n\'est pas un bookmaker. Utilisez les tips de façon responsable.',
   'home.hero_image_alt': 'Lumières d\'un stade de football la nuit — marketplace de pronostics BetRollover',
   'home.hero_subtitle': 'Achetez des tips de tipsters. Basé au Ghana pour les fans de football en Afrique.',
-  'home.hero_escrow_line': 'Les picks marketplace payants sont remboursés s\'ils perdent. Les plans VIP ont leur propre règle de remboursement.',
+  'home.hero_escrow_line': 'Les picks marketplace payants sont remboursés s\'ils perdent. Les plans tipster ont leur propre règle de remboursement.',
   'home.hero_informational_note': 'Les pronostics et analyses de tipsters sont à titre informatif et éducatif uniquement. BetRollover n\'est pas un bookmaker ni un opérateur de paris. 18 ans et plus.',
   'home.hero_cta_primary': 'Acheter les pronos du jour',
   'home.hero_cta_vip': 'Offres VIP',
@@ -237,6 +237,22 @@ const fr: Record<string, string> = {
   'home.free_tip_sub': 'Pronostics gratuits en cours des tipsters au meilleur taux de réussite et ROI positif',
   'home.free_tip_browse_all': 'Tous les pronostics →',
   'home.free_tip_badge_free': 'Gratuit',
+
+  // ── Free VIP ────────────────────────────────────────────────────────────
+  'free_vip.badge': 'VIP gratuit',
+  'free_vip.badge_hint': 'Coupon de notre desk VIP, débloqué gratuitement pour tous',
+  'free_vip.nav': 'VIP gratuit',
+  'free_vip.nav_desc': 'Les coupons de notre desk VIP, gratuits pour tous',
+  'free_vip.section_title': 'Tips VIP gratuits du jour',
+  'free_vip.section_sub':
+    'Les coupons de nos desks VIP, débloqués pour tous. Sans abonnement ni paiement. Chaque résultat confirmé reste public.',
+  'free_vip.more_free_tips': 'Plus de tips gratuits',
+  'free_vip.cta': 'Voir les tips VIP gratuits',
+  'free_vip.hero_badge': 'Tips VIP gratuits chaque jour · Pronostics payants remboursés s\'ils perdent ou sont annulés',
+  'free_vip.faq_q': 'Qu\'est-ce que le VIP gratuit ?',
+  'free_vip.faq_a':
+    'Le VIP gratuit, ce sont les coupons de nos desks VIP internes, débloqués gratuitement pour tous les utilisateurs. Vous les trouvez en haut de Tips gratuits aujourd\'hui. Les résultats sont suivis et les pronostics réglés restent publics pour que vous puissiez juger le bilan.',
+  'free_vip.rollover_note': 'Connectez-vous gratuitement pour débloquer ce tip Rollover en direct. Les tips VIP gratuits sont ouverts à tous.',
   'home.marketplace_active_badge': 'Marché',
   'home.marketplace_active_title': 'Activité des meilleurs tipsters',
   'home.marketplace_active_sub':
@@ -247,13 +263,13 @@ const fr: Record<string, string> = {
   'home.for_buyers': 'Pour les acheteurs',
   'home.for_sellers': 'Vendez vos pronostics football sur BetRollover',
   'home.how_it_works_sub': 'Commencez en Trois Étapes Simples',
-  'home.escrow_note': 'Payez seulement les picks marketplace que vous voulez. Les picks marketplace payants ont une protection d\'achat. Les plans VIP ont leur propre règle de remboursement.',
+  'home.escrow_note': 'Payez seulement les picks marketplace que vous voulez. Les picks marketplace payants ont une protection d\'achat. Les plans tipster ont leur propre règle de remboursement.',
   'home.step1_title': 'Créer un compte et ajouter de l\'argent au portefeuille',
   'home.step1_desc': 'Inscrivez-vous gratuitement, puis ajoutez des fonds avec les méthodes affichées dans votre portefeuille. Vous achetez des pronostics ici — vous ne placez pas de paris sur BetRollover.',
   'home.step2_title': 'Parcourir et acheter un pronostic',
   'home.step2_desc': 'Comparez les tipsters (taux de victoire, profit pour 100 GHS), puis achetez un pick ou ouvrez un gratuit. Le tipster n\'est pas payé tant que le résultat n\'est pas confirmé. Si un pick marketplace payant perd, le prix revient au portefeuille.',
   'home.step3_title': 'Résultat confirmé — paiement ou remboursement',
-  'home.step3_desc': 'Les résultats sont suivis automatiquement. Si un pick marketplace payant gagne, le tipster reçoit sa part après les frais plateforme. S\'il perd, le montant payé est remboursé. Les plans VIP suivent la règle VIP.',
+  'home.step3_desc': 'Les résultats sont suivis automatiquement. Si un pick marketplace payant gagne, le tipster reçoit sa part après les frais plateforme. S\'il perd, le montant payé est remboursé. Les plans tipster suivent la règle VIP.',
   'home.news_guides_title': 'Actualités & Guides Football',
   'home.news_guides_desc': 'Mises à jour des transferts, rapports de blessures et guides stratégiques pour tipsters football.',
   'home.explore_cta_title': 'Prêt à explorer ?',
@@ -1851,7 +1867,7 @@ const fr: Record<string, string> = {
   'header.browse_picks': 'Parcourir les pronostics',
   'header.home': 'Accueil',
   'header.sports': 'Sports',
-  'header.escrow_box': 'Les picks marketplace payants sont remboursés s\'ils perdent. Les plans VIP ont une règle séparée.',
+  'header.escrow_box': 'Les picks marketplace payants sont remboursés s\'ils perdent. Les plans tipster ont une règle séparée.',
   'resources.new_to_platform': 'Nouveau sur la plateforme ?',
   'resources.how_it_works_link': 'Comment ça marche & FAQ',
   'resources.popular_guides': 'Guides acheteur',
@@ -2678,7 +2694,7 @@ const fr: Record<string, string> = {
   'buy.title': 'Pronostics football VIP et abonnements',
   'buy.tagline': 'Payez un prono unique ou un plan VIP. Les résultats réglés restent publics pour juger la forme avant de vous abonner.',
   'buy.intro':
-    'Les plans VIP et les picks marketplace protégés partagent un historique réglé public, un prix clair et un remboursement portefeuille si un pick payant perd. C\'est ce que propose BetRollover. Nous ne sommes pas un bookmaker. 18+ uniquement.',
+    'Les plans tipster et les picks marketplace protégés partagent un historique réglé public, un prix clair et un remboursement portefeuille si un pick payant perd. C\'est ce que propose BetRollover. Nous ne sommes pas un bookmaker. 18+ uniquement.',
   'buy.regions_h': 'Devise et pays',
   'buy.regions_body':
     'Les prix sont affichés en GHS (cedi ghanéen). Le portefeuille peut montrer d\'autres devises. BetRollover est basé au Ghana et utilisé au Nigeria, Kenya, Afrique du Sud, Afrique francophone et au-delà. Pour acheter des pronostics tipster — pas pour parier sur ce site. Mobile Money lorsque disponible.',
@@ -2734,7 +2750,7 @@ const fr: Record<string, string> = {
     'Si vous cherchez des pronostics ou une plateforme tipsters au Ghana, vous voulez en général un historique public, des prix clairs et une aide quand un prono payant perd. BetRollover est basé au Ghana pour cela. Plateforme tipsters et contenu pédagogique — pas un bookmaker ni un canal Telegram « gain sûr ». Chaque pick payant sur le marketplace inclut la protection d\'achat : en cas de perte, remboursement automatique au portefeuille. 18+ uniquement.',
   'ghana_hub.platform_h': 'Qu\'est-ce que BetRollover ?',
   'ghana_hub.platform_body':
-    'Parcourez des tipsters vérifiés, achetez les pronos du jour sur le marketplace ou suivez des plans VIP. Les coupons réglés restent publics pour juger la forme avant de payer. Portefeuille en GHS, Mobile Money lorsque disponible. Acheteurs aussi au Nigeria, Kenya, Afrique du Sud et dans le monde.',
+    'Parcourez des tipsters vérifiés, achetez les pronos du jour sur le marketplace ou suivez des plans tipster. Les coupons réglés restent publics pour juger la forme avant de payer. Portefeuille en GHS, Mobile Money lorsque disponible. Acheteurs aussi au Nigeria, Kenya, Afrique du Sud et dans le monde.',
   'ghana_hub.gpl_h': 'Pronostics Ghana Premier League',
   'ghana_hub.gpl_body':
     'Les matchs et picks Ghana Premier League apparaissent quand notre flux et les tipsters les publient. Nous n\'inventons pas les matchs ni les résultats. Pour le hub GPL dédié, utilisez le lien ci-dessous.',

@@ -8,7 +8,8 @@ BetRollover provides tipster information — not bets. Any stake at SportyBet, B
 
 - [Home](https://betrollover.com/): Marketplace overview, free tips, and tipster form
 - [How it works](https://betrollover.com/how-it-works): Purchase protection, how tips settle, and selling rules
-- [VIP & paid tips](https://betrollover.com/buy-football-tips): Match Winner Tips VIP (@AccaSure1X2) and purchase-protected marketplace picks — prices in GHS, plan length, refund rule, countries listed clearly
+- [Free VIP](https://betrollover.com/#free-vip): Slips from the in-house VIP desks (Match Winner Tips @AccaSure1X2 and Sure · Two-Fold), unlocked free for every user and pinned at the top of Free tips today
+- [Buy football tips](https://betrollover.com/buy-football-tips): Purchase-protected marketplace picks and independent tipster plans — prices in GHS, plan length, refund rule, countries listed clearly
 - [7-Day Rollover](https://betrollover.com/rollover): Free platform two-fold board for signed-in users
 - [Accumulator Builder](https://betrollover.com/acca-generator): Free signed-in Accumulator Builder
 - [Leaderboard](https://betrollover.com/leaderboard): Tipsters ranked by form and profit per GHS 100 bet
@@ -32,8 +33,9 @@ BetRollover provides tipster information — not bets. Any stake at SportyBet, B
 - BetRollover does not share booking codes
 - Paid marketplace picks: tip price refunded to wallet if the pick loses or is cancelled after the result is confirmed
 - Refund destination: BetRollover wallet only — never bookmaker stakes
-- VIP plan fee: refunded only if zero VIP slips were posted in the plan period
-- 7-Day Rollover live tips: free after sign-in; Match Winner Tips VIP (@AccaSure1X2) stays a separate paid plan
+- Free VIP: Match Winner Tips (@AccaSure1X2) and Sure · Two-Fold slips are free for everyone — no subscription or payment
+- Independent tipster plan fee: refunded only if zero plan slips were posted in the plan period
+- 7-Day Rollover live tips: free after sign-in
 - Support / disputes: support@betrollover.com · https://betrollover.com/support · https://betrollover.com/how-it-works#refund-rule
 - Currency: prices shown in GHS; wallet may display other currencies
 - Countries / audience: Ghana-based; used across Nigeria, Kenya, South Africa, Francophone Africa, and a wider football audience

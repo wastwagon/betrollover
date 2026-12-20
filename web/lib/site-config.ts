@@ -4,6 +4,7 @@
  * Ghana-based; global audience standard.
  */
 import { isFootballOnlyDiscovery } from '@/lib/football-only-discovery';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:6002';
@@ -71,11 +72,13 @@ export const PLAY_STORE_URL =
 /** Optional App Store URL when the iOS listing is live. Empty = hide App Store CTA. */
 export const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL?.trim() || '';
 
-const SITE_DESCRIPTION_FOOTBALL =
-  'Ghana tipster marketplace for football. Paid marketplace picks refund to your wallet if they lose. VIP plans have a separate refund rule. Free 7-Day Rollover when signed in. Not a bookmaker. 18+.';
+const SITE_DESCRIPTION_FOOTBALL = isFreeVipEnabled()
+  ? 'Ghana tipster marketplace for football. Free VIP tips daily from our in-house desks. Paid marketplace picks refund to your wallet if they lose. Free 7-Day Rollover when signed in. Not a bookmaker. 18+.'
+  : 'Ghana tipster marketplace for football. Paid marketplace picks refund to your wallet if they lose. VIP plans have a separate refund rule. Free 7-Day Rollover when signed in. Not a bookmaker. 18+.';
 
-const SITE_DESCRIPTION_MULTISPORT =
-  'Ghana tipster marketplace. Paid marketplace picks refund if they lose; VIP plans have a separate refund rule. Football first, more sports when available. Free signed-in tools plus VIP. Not a bookmaker. 18+.';
+const SITE_DESCRIPTION_MULTISPORT = isFreeVipEnabled()
+  ? 'Ghana tipster marketplace. Free VIP tips daily from our in-house desks. Paid marketplace picks refund if they lose. Football first, more sports when available. Not a bookmaker. 18+.'
+  : 'Ghana tipster marketplace. Paid marketplace picks refund if they lose; VIP plans have a separate refund rule. Football first, more sports when available. Free signed-in tools plus VIP. Not a bookmaker. 18+.';
 
 export const SITE_DESCRIPTION = isFootballOnlyDiscovery()
   ? SITE_DESCRIPTION_FOOTBALL
@@ -99,8 +102,9 @@ const SITE_KEYWORDS_FOOTBALL = [
   'refund if paid football tip loses',
   'tipster wallet refund Ghana',
   'free 7-day football rollover',
-  'Match Winner Tips VIP',
-  '1X2 tipster subscription',
+  ...(isFreeVipEnabled()
+    ? ['free VIP football tips', 'Match Winner Tips free VIP']
+    : ['Match Winner Tips VIP', '1X2 tipster subscription']),
   'football tipster ROI leaderboard',
   'verified football tipster track record',
   'free Acca generator signed in',
@@ -121,7 +125,7 @@ const SITE_KEYWORDS_MULTISPORT = [
   'football tipster marketplace Africa',
   'verified tipster track record',
   'tipster ROI leaderboard',
-  'VIP tipster subscription',
+  isFreeVipEnabled() ? 'free VIP tips' : 'VIP tipster subscription',
   'free sports tips signed in',
   'accumulator tips educational',
   'Nigeria tipster marketplace',

@@ -21,11 +21,11 @@ BetRollover is a Ghana-based football tipster marketplace where buyers compare p
 - Plain-language summary: https://betrollover.com/how-it-works#refund-rule
 - Support / disputes: support@betrollover.com · https://betrollover.com/support (tickets) · https://betrollover.com/contact
 
-## VIP vs free Rollover
+## Free VIP and the free Rollover
 
-- **VIP (Match Winner Tips / account `@AccaSure1X2`):** paid subscription; unlocks VIP picks and private VIP Telegram while active. Plan fee is returned only if zero VIP picks are posted during the period. Losing VIP picks are not refunded like marketplace picks. Public label prefers “Match Winner Tips” — not “sure win”.
-- **7-Day Rollover board:** public educational ladder using platform two-match picks. Live tips on that board are **free for signed-in users**. Settled tips are public. VIP remains a separate paid product.
-- Independent tipsters may also offer their own VIP plans when they meet platform ROI / win-rate thresholds.
+- **Free VIP (Match Winner Tips / account `@AccaSure1X2`, plus Sure · Two-Fold):** slips from the in-house VIP desks, unlocked free for every user. No subscription and no payment. They are pinned at the top of “Free tips today” on the home page and posted to the public Telegram channel. Settled picks stay public. Public label prefers “Match Winner Tips” — not “sure win”.
+- **7-Day Rollover board:** public educational ladder using platform two-match picks. Live tips on that board are **free for signed-in users**. Settled tips are public.
+- Independent tipsters may offer their own paid plans when they meet platform ROI / win-rate thresholds. Those plan fees are returned only if zero plan picks are posted during the period.
 
 ## Accumulator Builder
 
@@ -56,7 +56,7 @@ Use phrases that match the product, not generic hype:
 - purchase-protected football tips
 - refund if paid tip loses (wallet)
 - free 7-day football rollover (sign in)
-- Match Winner Tips VIP tipster subscription (@AccaSure1X2)
+- Free VIP football tips (Match Winner Tips @AccaSure1X2)
 - tipster ROI leaderboard Africa
 - free Acca generator signed in
 

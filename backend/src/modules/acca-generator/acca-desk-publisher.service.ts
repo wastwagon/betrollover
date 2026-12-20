@@ -39,6 +39,7 @@ import { SyncLockService } from '../fixtures/sync-lock.service';
 import { ROLLOVER_OWNER_USERNAME } from '../../config/rollover-desk.config';
 import { VIP_TIPSTER, VIP_TIPSTER_TYPE } from '../../config/vip-tipster.config';
 import { isVipRosterUsername } from '../../config/vip-roster.config';
+import { isHouseVipGated } from '../../common/free-vip';
 import { VipTipsterSetupService } from './vip-tipster-setup.service';
 import type { AccaDeskShort } from '../email/acca-desk-shorts.config';
 
@@ -539,14 +540,17 @@ export class AccaDeskPublisherService {
         : `${config.display_name} · ${slot.label} · ${generated.legs.length}-match @ ${Number(generated.combinedOdds).toFixed(2)} · ${deskDayStr}`
     ).slice(0, 255);
     const onRoster = isVipRosterUsername(config.username);
+    const gated = onRoster && isHouseVipGated();
     const description = (
-      onRoster
+      gated
         ? `${config.bio} ${slot.label} · ${deskDayStr}. Free on the Rollover board when signed in; VIP plans stay separate. Settled record is public. Educational only.`
-        : `${config.bio} ${slot.label} · ${deskDayStr}. Free pick — educational only.`
+        : onRoster
+          ? `${config.bio} ${slot.label} · ${deskDayStr}. Free VIP — unlocked for everyone. Settled record is public. Educational only.`
+          : `${config.bio} ${slot.label} · ${deskDayStr}. Free pick — educational only.`
     ).slice(0, 2000);
 
     let subscriptionPackageIds: number[] | undefined;
-    if (onRoster) {
+    if (gated) {
       const ready = await this.vipSetup.initializeVipTipster();
       if (!ready.packageId) {
         return {
@@ -565,7 +569,7 @@ export class AccaDeskPublisherService {
       generationId: generated.generationId,
       title,
       description,
-      placement: onRoster ? 'both' : 'marketplace',
+      placement: gated ? 'both' : 'marketplace',
       subscriptionPackageIds,
     });
 
@@ -585,7 +589,7 @@ export class AccaDeskPublisherService {
     );
 
     const short: AccaDeskShort | undefined =
-      !onRoster && Number.isFinite(ticketId) && ticketId > 0
+      !gated && Number.isFinite(ticketId) && ticketId > 0
         ? {
             ticketId,
             tipsterUserId: tipster.userId,

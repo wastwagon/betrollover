@@ -16,6 +16,7 @@ import { MobileAccountSheet } from '@/components/ios/MobileAccountSheet';
 import { NotificationBellMenu } from '@/components/notifications/NotificationBellMenu';
 import { localizeHref, stripLocalePrefix } from '@/lib/locale-path';
 import { isHumanVipPackagesEnabled, isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
+import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { useAccaGeneratorEnabled } from '@/hooks/useAccaGeneratorEnabled';
 import { buttonClassName } from '@/components/ui/Button';
 import { LocaleSwitchers, TopBar } from '@/components/TopBar';
@@ -547,6 +548,14 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                         label={t('nav.picks_marketplace')}
                         onClick={closeAll}
                       />
+                      {isFreeVipEnabled() ? (
+                        <CompactNavLink
+                          href={FREE_VIP_HREF}
+                          icon={<IconDiamond />}
+                          label={t('free_vip.nav')}
+                          onClick={closeAll}
+                        />
+                      ) : null}
                       {isSubscriptionsEnabled() ? (
                         <CompactNavLink
                           href="/subscriptions/marketplace"

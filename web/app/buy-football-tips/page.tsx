@@ -8,6 +8,7 @@ import { buttonClassName } from '@/components/ui/button-styles';
 import { localizedUrl, seoAlternates, SITE_URL } from '@/lib/site-config';
 import { getLocale, buildT } from '@/lib/i18n';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
+import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { getServerBackendOrigin } from '@/lib/seo/server-backend';
 import { isAccaDeskTipsterType, isVipRosterUsername } from '@/lib/tipster-kind';
 
@@ -100,6 +101,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BuyFootballTipsPage() {
   const t = buildT(await getLocale());
   const vipOpen = isSubscriptionsEnabled();
+  const freeVipOn = isFreeVipEnabled();
   const plans = vipOpen ? await fetchVipPlans() : [];
   const faqs = [
     { question: t('buy.faq_q1'), answer: t('buy.faq_a1') },
@@ -152,6 +154,18 @@ export default async function BuyFootballTipsPage() {
         </div>
 
         <div className="space-y-3.5">
+          {freeVipOn ? (
+            <section className="rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 px-4 py-4 sm:px-5 sm:py-5">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-[11px] font-semibold">
+                {t('free_vip.badge')}
+              </span>
+              <h2 className="mt-2 text-[17px] font-semibold tracking-tight text-[var(--text)]">{t('free_vip.section_title')}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-muted)]">{t('free_vip.section_sub')}</p>
+              <Link href={FREE_VIP_HREF} className={buttonClassName({ size: 'sm', className: 'mt-4 min-h-[44px]' })}>
+                {t('free_vip.cta')}
+              </Link>
+            </section>
+          ) : null}
           <section className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-4 sm:px-5 sm:py-5">
             <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">{t('buy.intro')}</p>
           </section>

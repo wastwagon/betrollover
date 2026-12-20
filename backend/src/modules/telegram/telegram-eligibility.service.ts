@@ -7,6 +7,7 @@ import { ACCA_DESK_TIPSTER_TYPE } from '../../config/acca-desk-tipsters.config';
 import { VIP_TIPSTER_TYPE } from '../../config/vip-tipster.config';
 import { PUBLIC_CHANNEL_SURE_USERNAME } from '../../config/rollover-desk.config';
 import { isVipRosterUsername } from '../../config/vip-roster.config';
+import { isFreeVipEnabled } from '../../common/free-vip';
 import {
   telegramAlwaysAllowUsernames,
   telegramMinRoi,
@@ -20,6 +21,7 @@ export type TelegramEligibilityReason =
   | 'performance'
   | 'acca_desk_other'
   | 'vip_roster'
+  | 'free_vip'
   | 'below_bar'
   | 'no_tipster'
   | 'inactive';
@@ -37,7 +39,7 @@ export class TelegramEligibilityService {
 
   /**
    * Public channel full slips: SureTwoFold (free Sure face) + allowlist + tipsters above the bar.
-   * VIP roster never posts legs here. Other Acca Desk brands stay off this channel.
+   * VIP roster posts legs here only while Free VIP is on. Other Acca Desk brands stay off this channel.
    */
   async canPostForUserId(userId: number | null | undefined): Promise<{
     ok: boolean;
@@ -76,7 +78,9 @@ export class TelegramEligibilityService {
     if (!username) return { ok: false, reason: 'no_tipster' };
     if (tipster.isActive === false) return { ok: false, reason: 'inactive', username };
     if (isVipRosterUsername(username)) {
-      return { ok: false, reason: 'vip_roster', username };
+      return isFreeVipEnabled()
+        ? { ok: true, reason: 'free_vip', username }
+        : { ok: false, reason: 'vip_roster', username };
     }
 
     const allow = telegramAlwaysAllowUsernames().map((u) => u.toLowerCase());

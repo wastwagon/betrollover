@@ -29,6 +29,7 @@ import { PickSocialBar } from '@/components/pick-social/PickSocialBar';
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import type { PickSocialCounts } from '@/components/pick-social/PickSocialBar';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { resultChipClass, resultSurfaceClass } from '@/lib/result-chip';
 import { Textarea } from '@/components/ui/Input';
@@ -910,7 +911,9 @@ export default function CouponDetailPage({
                       <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                         {isSettled
                           ? t('pick_detail.settled_guest_intro')
-                          : t('pick_detail.rollover_sign_in_intro')}
+                          : isFreeVipEnabled()
+                            ? t('free_vip.rollover_note')
+                            : t('pick_detail.rollover_sign_in_intro')}
                       </p>
                       <Link
                         href={`/register?redirect=${encodeURIComponent(`/coupons/${id}`)}`}

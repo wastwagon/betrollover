@@ -44,6 +44,7 @@ import { clampPlatformCommissionPercent } from '../../common/platform-commission
 import { couponUserFacingRef } from '../../common/coupon-public-label';
 import { isAllowedAfricanBookmakerKey, LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING } from '@betrollover/shared-types';
 import { isSubscriptionsEnabled } from '../../common/subscriptions-enabled';
+import { isFreeVipEnabled, isFreeVipTipster, isHouseVipGated } from '../../common/free-vip';
 import { ACCA_GENERATOR_LEGS_MAX } from '../acca-generator/acca-generator.constants';
 import {
   ACCA_DESK_TIPSTER_TYPE,
@@ -65,7 +66,11 @@ import {
   marketplaceOpenFreeListingSql,
 } from '../../common/subscription-gated-listing.util';
 import { VIP_TIPSTER, VIP_TIPSTER_TYPE } from '../../config/vip-tipster.config';
-import { isVipRosterUsername, VIP_PACKAGE_OWNER_USERNAME } from '../../config/vip-roster.config';
+import {
+  isVipRosterUsername,
+  VIP_PACKAGE_OWNER_USERNAME,
+  vipRosterUsernameSqlList,
+} from '../../config/vip-roster.config';
 import { RolloverDay } from '../acca-generator/entities/rollover-day.entity';
 
 /** Keep pick create aligned with Acca Generator max legs (admin can still lower Acca range). */
@@ -517,11 +522,12 @@ export class AccumulatorsService {
       });
       const isAccaDesk = tipster?.tipsterType === ACCA_DESK_TIPSTER_TYPE;
       const onVipRoster = isVipRosterUsername(tipster?.username);
+      const vipGated = onVipRoster && isHouseVipGated();
       const isFreePublicFace =
         (tipster?.username || '').toLowerCase() === PUBLIC_CHANNEL_SURE_USERNAME.toLowerCase();
-      // Acca Desk stays off the public channel except the free face (SureTwoFold).
-      // VIP roster posts to the private VIP channel, not the free channel.
-      const mayTelegram = !onVipRoster && (!isAccaDesk || isFreePublicFace);
+      // Acca Desk stays off the public channel except the free faces (SureTwoFold, Free VIP roster).
+      // Paid VIP roster posts to the private VIP channel, not the free channel.
+      const mayTelegram = !vipGated && (!isAccaDesk || isFreePublicFace || onVipRoster);
       if (mayTelegram) {
         const elig = await this.telegramEligibility.canPostForUserId(userId);
         if (elig.ok) {
@@ -545,7 +551,7 @@ export class AccumulatorsService {
             .catch(() => {});
         }
       }
-      if (tipster && !onVipRoster) {
+      if (tipster && !vipGated) {
         await this.notificationsService.notifyFollowersOfNewCoupon({
           tipsterId: tipster.id,
           tipsterUserId: userId,
@@ -1730,10 +1736,11 @@ export class AccumulatorsService {
   }
 
   private async ensureDeskMarketplaceListingsInner(): Promise<number> {
+    const gated = isHouseVipGated();
     const vipListed = await this.ensureTipsterMarketplaceBackfill({
       username: VIP_PACKAGE_OWNER_USERNAME,
-      placement: 'both',
-      attachVipPackage: true,
+      placement: gated ? 'both' : 'marketplace',
+      attachVipPackage: gated,
     });
     const freeListed = await this.ensureTipsterMarketplaceBackfill({
       username: VIP_TIPSTER.username,
@@ -2014,6 +2021,7 @@ export class AccumulatorsService {
 
       return {
         ...ticket,
+        isFreeVip: isFreeVipTipster(tipster?.username, tipsterTypeByUserId.get(ticket.userId)),
         price: priceMap.get(ticket.id) ?? ticket.price,
         purchaseCount: purchaseCountMap.get(ticket.id) ?? 0,
         viewCount: viewCountMap.get(ticket.id) ?? 0,
@@ -2052,12 +2060,17 @@ export class AccumulatorsService {
   ): Promise<{ items: Record<string, unknown>[] }> {
     const take = Math.min(Math.max(limit, 1), 8);
     const now = new Date();
-    const ticketIds = await this.queryRankedFreeHomepageTicketIds(
+    const pinned = isFreeVipEnabled()
+      ? await this.queryPinnedFreeVipTicketIds(now, sport)
+      : { ids: [], userIds: [] };
+    const rankedIds = await this.queryRankedFreeHomepageTicketIds(
       now,
       LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING,
       take,
       sport,
+      pinned.userIds,
     );
+    const ticketIds = [...pinned.ids, ...rankedIds];
     if (!ticketIds.length) return { items: [] };
 
     const tickets = await this.ticketRepo.find({
@@ -2080,11 +2093,67 @@ export class AccumulatorsService {
     return { items: items as Record<string, unknown>[] };
   }
 
+  /**
+   * Free VIP desks (VIP roster + Sure · Two-Fold): latest open free slip per desk that has not kicked off.
+   * Pinned ahead of the ranked list with no ROI / settled-count bar.
+   */
+  private async queryPinnedFreeVipTicketIds(
+    now: Date,
+    sport?: string,
+  ): Promise<{ ids: number[]; userIds: number[] }> {
+    const qb = this.ticketRepo
+      .createQueryBuilder('t')
+      .innerJoin(PickMarketplace, 'pm', `pm.accumulator_id = t.id AND pm.status = 'active' AND ${marketplaceOpenFreeListingSql('pm')}`)
+      .innerJoin(Tipster, 'ts', 'ts.user_id = t.user_id')
+      .where("t.status = 'active'")
+      .andWhere("t.result = 'pending'")
+      .andWhere('t.is_marketplace = true')
+      .andWhere(`(LOWER(ts.username) IN (${vipRosterUsernameSqlList()}) OR ts.tipster_type = :vipDesk)`, {
+        vipDesk: VIP_TIPSTER_TYPE,
+      })
+      .andWhere(
+        `NOT EXISTS (
+          SELECT 1 FROM accumulator_picks ap
+          WHERE ap.accumulator_id = t.id
+            AND ap.match_date IS NOT NULL
+            AND ap.match_date <= :now
+        )`,
+        { now },
+      );
+    if (sport) {
+      qb.andWhere('t.sport = :sport', { sport: ticketSportFilterValue(sport) });
+    }
+    const pausedDesks = accaDeskPausedUsernames();
+    if (pausedDesks.length > 0) {
+      qb.andWhere(accaDeskPausedPublicExcludeSql('ts'), { accaDeskPaused: pausedDesks });
+    }
+    const rows = await qb
+      .select('t.id', 'id')
+      .addSelect('t.user_id', 'userId')
+      .addSelect(`CASE WHEN LOWER(ts.username) IN (${vipRosterUsernameSqlList()}) THEN 0 ELSE 1 END`, 'desk_order')
+      .orderBy('desk_order', 'ASC')
+      .addOrderBy('t.created_at', 'DESC')
+      .limit(40)
+      .getRawMany<{ id: string | number; userId: string | number }>();
+
+    const ids: number[] = [];
+    const userIds: number[] = [];
+    for (const row of rows) {
+      const userId = Number(row.userId);
+      const id = Number(row.id);
+      if (!userId || !id || userIds.includes(userId)) continue;
+      userIds.push(userId);
+      ids.push(id);
+    }
+    return { ids, userIds };
+  }
+
   private async queryRankedFreeHomepageTicketIds(
     now: Date,
     minSettled: number,
     limit: number,
     sport?: string,
+    excludeUserIds: number[] = [],
   ): Promise<number[]> {
     const qb = this.ticketRepo
       .createQueryBuilder('t')
@@ -2108,6 +2177,10 @@ export class AccumulatorsService {
 
     if (sport) {
       qb.andWhere('t.sport = :sport', { sport: ticketSportFilterValue(sport) });
+    }
+
+    if (excludeUserIds.length > 0) {
+      qb.andWhere('t.user_id NOT IN (:...excludeUserIds)', { excludeUserIds });
     }
 
     if (isClassicAiHiddenFromPublic()) {
