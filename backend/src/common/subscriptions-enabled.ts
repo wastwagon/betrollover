@@ -4,7 +4,12 @@
  *
  * Independent (human) VIP packages can be paused without taking down the house Two-Fold desk:
  * HUMAN_VIP_PACKAGES_ENABLED=false
+ *
+ * While Free VIP is on, subscriptions stay hidden regardless of SUBSCRIPTIONS_ENABLED.
+ * Pay-per-coupon marketplace sales by tipsters are unaffected.
  */
+
+import { isFreeVipEnabled } from './free-vip';
 
 function parseFlag(raw: string | undefined): boolean | null {
   if (raw === undefined || raw === '') return null;
@@ -15,6 +20,7 @@ function parseFlag(raw: string | undefined): boolean | null {
 }
 
 export function isSubscriptionsEnabled(): boolean {
+  if (isFreeVipEnabled()) return false;
   const flag = parseFlag(process.env.SUBSCRIPTIONS_ENABLED);
   if (flag !== null) return flag;
   const publicFlag = parseFlag(process.env.NEXT_PUBLIC_SUBSCRIPTIONS_ENABLED);

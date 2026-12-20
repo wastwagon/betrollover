@@ -12,7 +12,12 @@
  *
  * Free Sure · Two-Fold publish does not depend on this flag.
  * Default: false (hidden).
+ *
+ * While Free VIP is on, subscriptions stay hidden regardless of this flag.
+ * Pay-per-coupon marketplace sales by tipsters are unaffected.
  */
+
+import { isFreeVipEnabled } from '@/lib/free-vip';
 
 function parseFlag(raw: string | undefined): boolean | null {
   if (raw === undefined || raw === '') return null;
@@ -24,6 +29,7 @@ function parseFlag(raw: string | undefined): boolean | null {
 
 /** True when VIP / subscription surfaces should be shown. */
 export function isSubscriptionsEnabled(): boolean {
+  if (isFreeVipEnabled()) return false;
   const publicFlag = parseFlag(process.env.NEXT_PUBLIC_SUBSCRIPTIONS_ENABLED);
   if (publicFlag !== null) return publicFlag;
   const serverFlag = parseFlag(process.env.SUBSCRIPTIONS_ENABLED);
