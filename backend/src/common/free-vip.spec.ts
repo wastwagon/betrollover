@@ -1,4 +1,10 @@
-import { isFreeVipEnabled, isFreeVipTipster, isHouseVipGated } from './free-vip';
+import {
+  isFreeVipEnabled,
+  isFreeVipEnvDefault,
+  isFreeVipTipster,
+  isHouseVipGated,
+  setFreeVipOverride,
+} from './free-vip';
 import { isSubscriptionsEnabled } from './subscriptions-enabled';
 
 describe('free-vip', () => {
@@ -45,5 +51,20 @@ describe('free-vip', () => {
     expect(isSubscriptionsEnabled()).toBe(false);
     process.env.FREE_VIP_ENABLED = 'false';
     expect(isSubscriptionsEnabled()).toBe(true);
+  });
+
+  it('admin switch overrides the env flag until cleared', () => {
+    process.env.FREE_VIP_ENABLED = 'true';
+    process.env.SUBSCRIPTIONS_ENABLED = 'true';
+    setFreeVipOverride(false);
+    try {
+      expect(isFreeVipEnabled()).toBe(false);
+      expect(isFreeVipEnvDefault()).toBe(true);
+      expect(isSubscriptionsEnabled()).toBe(true);
+      setFreeVipOverride(null);
+      expect(isFreeVipEnabled()).toBe(true);
+    } finally {
+      setFreeVipOverride(null);
+    }
   });
 });

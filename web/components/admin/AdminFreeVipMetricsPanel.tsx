@@ -77,7 +77,7 @@ export function AdminFreeVipMetricsPanel() {
         </p>
       ) : null}
       <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-        Switch back to paid with FREE_VIP_ENABLED=false (API + web rebuild). Subscriptions return automatically.
+        Use the VIP mode switch above to go paid. Subscriptions return automatically.
       </p>
     </section>
   );

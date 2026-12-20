@@ -6,6 +6,8 @@
  * kept inactive and AI coupons are free.
  *
  * Off (FREE_VIP_ENABLED=false): restores the paid house VIP plan and subscription gating.
+ *
+ * The admin switch (platform_flags.free_vip) overrides the env value at runtime.
  */
 
 import { isVipRosterUsername } from '../config/vip-roster.config';
@@ -19,12 +21,24 @@ function parseFlag(raw: string | undefined): boolean | null {
   return null;
 }
 
-export function isFreeVipEnabled(): boolean {
+let runtimeOverride: boolean | null = null;
+
+/** Set by FreeVipFlagService from platform_flags; null falls back to env. */
+export function setFreeVipOverride(value: boolean | null): void {
+  runtimeOverride = value;
+}
+
+export function isFreeVipEnvDefault(): boolean {
   const flag = parseFlag(process.env.FREE_VIP_ENABLED);
   if (flag !== null) return flag;
   const publicFlag = parseFlag(process.env.NEXT_PUBLIC_FREE_VIP_ENABLED);
   if (publicFlag !== null) return publicFlag;
   return true;
+}
+
+export function isFreeVipEnabled(): boolean {
+  if (runtimeOverride !== null) return runtimeOverride;
+  return isFreeVipEnvDefault();
 }
 
 /** House VIP slips are subscription-gated only while Free VIP is off. */

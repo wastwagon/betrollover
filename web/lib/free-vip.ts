@@ -4,9 +4,17 @@
  * On (default): house VIP desks publish free coupons labelled "Free VIP", pinned in Tips of the Day,
  * and the paid house VIP checkout is hidden.
  * Set NEXT_PUBLIC_FREE_VIP_ENABLED=false to restore the paid VIP plan.
+ *
+ * The admin switch overrides the env value at runtime: the Node server polls /free-vip/status
+ * (instrumentation.ts) and the root layout hands the same value to the browser.
  */
 
 import { isVipDeskTipsterType, isVipRosterUsername } from '@/lib/tipster-kind';
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __BR_FREE_VIP__: boolean | undefined;
+}
 
 function parseFlag(raw: string | undefined): boolean | null {
   if (raw === undefined || raw === '') return null;
@@ -17,6 +25,12 @@ function parseFlag(raw: string | undefined): boolean | null {
 }
 
 export function isFreeVipEnabled(): boolean {
+  const runtime = globalThis.__BR_FREE_VIP__;
+  if (typeof runtime === 'boolean') return runtime;
+  return isFreeVipEnvDefault();
+}
+
+export function isFreeVipEnvDefault(): boolean {
   const publicFlag = parseFlag(process.env.NEXT_PUBLIC_FREE_VIP_ENABLED);
   if (publicFlag !== null) return publicFlag;
   const serverFlag = parseFlag(process.env.FREE_VIP_ENABLED);

@@ -12,6 +12,7 @@ import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { AdminVipTelegramPanel } from '@/components/admin/AdminVipTelegramPanel';
 import { AdminFreeVipMetricsPanel } from '@/components/admin/AdminFreeVipMetricsPanel';
+import { AdminFreeVipSwitch } from '@/components/admin/AdminFreeVipSwitch';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { isFreeVipEnabled } from '@/lib/free-vip';
 
@@ -412,7 +413,8 @@ export default function AdminAccaDeskPage() {
           </p>
         </div>
 
-        {isFreeVipEnabled() ? <AdminFreeVipMetricsPanel /> : null}
+        <AdminFreeVipSwitch />
+        <AdminFreeVipMetricsPanel />
 
         {message && (
           <div

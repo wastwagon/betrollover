@@ -15,6 +15,7 @@ import { JsonLdScript } from '@/components/JsonLdScript';
 import { PathBreadcrumbJsonLd } from '@/components/seo/PathBreadcrumbJsonLd';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_DEFAULT_TITLE } from '@/lib/site-config';
 import { getLocale } from '@/lib/i18n';
+import { isFreeVipEnabled } from '@/lib/free-vip';
 import './globals.css';
 
 /** Self-hosted so Coolify/Docker builds do not fetch fonts.googleapis.com (flaky / blocked → next/font null parse). */
@@ -140,6 +141,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={fontClassName}>
       <body className="min-h-[100dvh] min-h-screen bg-[var(--bg)] font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: `window.__BR_FREE_VIP__=${isFreeVipEnabled()};` }} />
         {!offThirdParty && <GoogleTagManagerNoScript />}
         <JsonLdScript />
         <PathBreadcrumbJsonLd />
