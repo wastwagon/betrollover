@@ -9,6 +9,8 @@ import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { useT } from '@/context/LanguageContext';
 import { isDiscoverySportAllowed } from '@/lib/football-only-discovery';
 import { isFreeVipEnabled } from '@/lib/free-vip';
+import { FreeVipTrackRecord } from '@/components/FreeVipTrackRecord';
+import { FreeVipWaitlist } from '@/components/FreeVipWaitlist';
 import {
   freeTipOfTheDayQuery,
   parseFreeTipItems,
@@ -187,11 +189,15 @@ export function HomeFreeTipOfTheDay({
           </Link>
         </div>
 
+        {freeVipOn ? <FreeVipTrackRecord /> : null}
+
         {freeVipTips.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 min-w-0 max-w-4xl">
             {freeVipTips.map(renderCard)}
           </div>
         ) : null}
+
+        {freeVipOn ? <FreeVipWaitlist source="home" /> : null}
 
         {rankedTips.length > 0 ? (
           <div className={freeVipTips.length > 0 ? 'mt-8' : undefined}>

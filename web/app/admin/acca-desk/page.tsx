@@ -11,6 +11,7 @@ import { emitAuthStorageSync } from '@/lib/auth-storage-sync';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { AdminVipTelegramPanel } from '@/components/admin/AdminVipTelegramPanel';
+import { AdminFreeVipMetricsPanel } from '@/components/admin/AdminFreeVipMetricsPanel';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { isFreeVipEnabled } from '@/lib/free-vip';
 
@@ -410,6 +411,8 @@ export default function AdminAccaDeskPage() {
             {overview?.cron || '30 0 * * *'}, 06:00 and 08:45 for <strong>today</strong>.
           </p>
         </div>
+
+        {isFreeVipEnabled() ? <AdminFreeVipMetricsPanel /> : null}
 
         {message && (
           <div

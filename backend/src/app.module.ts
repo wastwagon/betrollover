@@ -41,6 +41,7 @@ import { ReferralsModule } from './modules/referrals/referrals.module';
 import { ChatModule } from './modules/chat/chat.module';
 import { AccaGeneratorModule } from './modules/acca-generator/acca-generator.module';
 import { TelegramModule } from './modules/telegram/telegram.module';
+import { FreeVipModule } from './modules/free-vip/free-vip.module';
 
 @Module({
   imports: [
@@ -103,6 +104,7 @@ import { TelegramModule } from './modules/telegram/telegram.module';
     ChatModule,
     AccaGeneratorModule,
     TelegramModule,
+    FreeVipModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
