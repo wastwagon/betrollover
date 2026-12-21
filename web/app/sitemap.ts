@@ -75,12 +75,30 @@ const EN_ONLY_PAGES: Array<{
   { path: '/agent-brief.md',    changeFrequency: 'weekly',  priority: 0.55 },
 ];
 
+type DynamicSitemapResult = {
+  entries: MetadataRoute.Sitemap;
+  latestCoupon?: Date;
+  latestMatch?: Date;
+  latestNews?: Date;
+};
+
+function maxValidDate(current: Date | undefined, candidate: string | null | undefined): Date | undefined {
+  if (!candidate) return current;
+  const d = new Date(candidate);
+  if (Number.isNaN(d.getTime())) return current;
+  if (!current || d.getTime() > current.getTime()) return d;
+  return current;
+}
+
 /**
  * Dynamic URLs from the API. Deep links are English-only here; pages still expose
  * hreflang for /fr. That cuts duplicate "crawled, not indexed" /fr/coupons/* noise.
  */
-async function dynamicSitemapEntries(origin: string): Promise<MetadataRoute.Sitemap> {
+async function dynamicSitemapEntries(origin: string): Promise<DynamicSitemapResult> {
   const out: MetadataRoute.Sitemap = [];
+  let latestCoupon: Date | undefined;
+  let latestMatch: Date | undefined;
+  let latestNews: Date | undefined;
   try {
     const [enNews, enResources, frResources, usernames, coupons, matches] = await Promise.all([
       fetchAllNewsArticlesForSitemap('en', 200, SITEMAP_NEWS_MAX_PER_LANGUAGE),
@@ -95,6 +113,7 @@ async function dynamicSitemapEntries(origin: string): Promise<MetadataRoute.Site
     for (const a of sortNewsByPublished(enNews)) {
       if (!a.slug || seenEn.has(a.slug)) continue;
       seenEn.add(a.slug);
+      latestNews = maxValidDate(latestNews, a.publishedAt);
       out.push({
         url: `${origin}/news/${encodeURIComponent(a.slug)}`,
         lastModified: a.publishedAt ? new Date(a.publishedAt) : undefined,
@@ -129,20 +148,8 @@ async function dynamicSitemapEntries(origin: string): Promise<MetadataRoute.Site
       });
     }
 
-    const tipsterSeen = new Set<string>();
-    for (const u of usernames) {
-      if (!u || isRedirectedTipsterUsername(u)) continue;
-      const key = u.toLowerCase();
-      if (tipsterSeen.has(key)) continue;
-      tipsterSeen.add(key);
-      out.push({
-        url: `${origin}/tipsters/${encodeURIComponent(u)}`,
-        changeFrequency: 'daily',
-        priority: 0.75,
-      });
-    }
-
     for (const c of coupons) {
+      latestCoupon = maxValidDate(latestCoupon, c.lastModified);
       const lastModified = c.lastModified ? new Date(c.lastModified) : undefined;
       out.push({
         url: `${origin}/coupons/${c.id}`,
@@ -153,6 +160,7 @@ async function dynamicSitemapEntries(origin: string): Promise<MetadataRoute.Site
     }
 
     for (const m of matches) {
+      latestMatch = maxValidDate(latestMatch, m.lastModified);
       const lastModified = m.lastModified ? new Date(m.lastModified) : undefined;
       out.push({
         url: `${origin}/matches/${m.id}`,
@@ -161,21 +169,65 @@ async function dynamicSitemapEntries(origin: string): Promise<MetadataRoute.Site
         priority: 0.7,
       });
     }
+
+    const tipsterSeen = new Set<string>();
+    for (const u of usernames) {
+      if (!u || isRedirectedTipsterUsername(u)) continue;
+      const key = u.toLowerCase();
+      if (tipsterSeen.has(key)) continue;
+      tipsterSeen.add(key);
+      out.push({
+        url: `${origin}/tipsters/${encodeURIComponent(u)}`,
+        ...(latestCoupon ? { lastModified: latestCoupon } : {}),
+        changeFrequency: 'daily',
+        priority: 0.75,
+      });
+    }
   } catch {
     /* backend unavailable during build — static hub URLs still valid */
   }
-  return out;
+  return { entries: out, latestCoupon, latestMatch, latestNews };
+}
+
+function hubLastModified(path: string, latest: DynamicSitemapResult): Date | undefined {
+  const newestAny = [latest.latestCoupon, latest.latestMatch, latest.latestNews]
+    .filter((d): d is Date => Boolean(d))
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+
+  if (path === '/') return newestAny;
+  if (path === '/news') return latest.latestNews;
+  if (path === '/live-scores' || path === '/league-tables') return latest.latestMatch ?? latest.latestCoupon;
+  if (
+    path === '/marketplace' ||
+    path === '/tipsters' ||
+    path === '/leaderboard' ||
+    path === '/track-record' ||
+    path === '/rollover' ||
+    path === '/coupons/archive' ||
+    path === '/football-predictions-today' ||
+    path === '/football-tips-ghana' ||
+    path === '/buy-football-tips' ||
+    path === '/ghana-premier-league-predictions' ||
+    path === '/btts-predictions' ||
+    path === '/over-2-5-goals-predictions'
+  ) {
+    return latest.latestCoupon ?? latest.latestMatch;
+  }
+  return undefined;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE_URL.replace(/\/$/, '');
+  const dynamic = await dynamicSitemapEntries(base);
 
   const localised: MetadataRoute.Sitemap = LOCALISED_PAGES.flatMap(({ path, changeFrequency, priority }) => {
     const enUrl  = path === '/' ? base : `${base}${path}`;
     const frUrl  = `${base}/fr${path === '/' ? '' : path}`;
+    const lastModified = hubLastModified(path, dynamic);
+    const mod = lastModified ? { lastModified } : {};
     return [
-      { url: enUrl, changeFrequency, priority },
-      { url: frUrl, changeFrequency, priority: Math.max(priority - 0.05, 0.1) },
+      { url: enUrl, ...mod, changeFrequency, priority },
+      { url: frUrl, ...mod, changeFrequency, priority: Math.max(priority - 0.05, 0.1) },
     ];
   });
 
@@ -185,7 +237,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const dynamic = await dynamicSitemapEntries(base);
-
-  return [...localised, ...enOnly, ...dynamic];
+  return [...localised, ...enOnly, ...dynamic.entries];
 }

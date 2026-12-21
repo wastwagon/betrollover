@@ -46,6 +46,15 @@ export default async function TrackRecordPage() {
   const locale = await getLocale();
   const t = buildT(locale);
   const stats = await fetchTrustPublicStats({ revalidate: 120 });
+  const updatedAt = new Date();
+  const updatedLabel = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'UTC',
+  }).format(updatedAt);
 
   const refundsGhs =
     stats && stats.purchaseProtectionRefundsGhs > 0
@@ -67,6 +76,10 @@ export default async function TrackRecordPage() {
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
             {t('track_record.tagline')}
+          </p>
+          <p className="mt-2 text-xs text-[var(--text-tertiary)]">
+            {locale === 'fr' ? 'Mis à jour :' : 'Updated:'}{' '}
+            <time dateTime={updatedAt.toISOString()}>{updatedLabel} UTC</time>
           </p>
         </header>
 

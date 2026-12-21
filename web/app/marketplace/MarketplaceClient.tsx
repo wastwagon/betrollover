@@ -121,6 +121,7 @@ export default function MarketplacePage({
   initialSettledFallback = false,
   introText,
   pageHeading,
+  latestPickIso,
 }: {
   initialPicks?: Accumulator[] | Record<string, unknown>[];
   initialTotal?: number;
@@ -128,6 +129,7 @@ export default function MarketplacePage({
   initialSettledFallback?: boolean;
   introText?: string;
   pageHeading?: string;
+  latestPickIso?: string;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -632,11 +634,28 @@ export default function MarketplacePage({
         <PullToRefresh onRefresh={() => fetchMarketplaceRef.current()} disabled={loading}>
         <div className="section-ux-dashboard-shell">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-0 min-w-0">
-            <PageHeader
-              label={t('nav.marketplace')}
-              title={pageHeading || t('marketplace.title')}
-              tagline={t('marketplace.subtitle')}
-            />
+            <div className="min-w-0">
+              <PageHeader
+                label={t('nav.marketplace')}
+                title={pageHeading || t('marketplace.title')}
+                tagline={t('marketplace.subtitle')}
+              />
+              {latestPickIso ? (
+                <p className="mt-1 text-xs text-[var(--text-tertiary)]">
+                  Latest pick posted:{' '}
+                  <time dateTime={latestPickIso}>
+                    {new Intl.DateTimeFormat('en-GB', {
+                      day: 'numeric',
+                      month: 'short',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      timeZone: 'UTC',
+                    }).format(new Date(latestPickIso))}{' '}
+                    UTC
+                  </time>
+                </p>
+              ) : null}
+            </div>
             {/* Contextual smart buttons — no hamburger needed */}
             <div className="hidden sm:flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto self-stretch sm:self-auto shrink-0 min-w-0">
               <Link

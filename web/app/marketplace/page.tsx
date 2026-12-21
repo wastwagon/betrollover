@@ -66,6 +66,15 @@ export default async function MarketplacePage({
   const tipster = firstSearchParam(sp, 'tipster');
   const priceFilter = firstSearchParam(sp, 'priceFilter');
   const data = await fetchMarketplaceHub({ sport, tipster, priceFilter });
+  let latestPickIso: string | undefined;
+  for (const item of data.items) {
+    const raw = (item as { createdAt?: unknown }).createdAt;
+    if (typeof raw !== 'string') continue;
+    const ms = Date.parse(raw);
+    if (!Number.isNaN(ms) && (!latestPickIso || ms > Date.parse(latestPickIso))) {
+      latestPickIso = new Date(ms).toISOString();
+    }
+  }
 
   return (
     <>
@@ -87,6 +96,7 @@ export default async function MarketplacePage({
           initialSettledFallback={data.showingSettledFallback === true}
           introText={t('marketplace.seo_intro')}
           pageHeading={t('seo.marketplace_title')}
+          latestPickIso={latestPickIso}
         />
       </Suspense>
     </>

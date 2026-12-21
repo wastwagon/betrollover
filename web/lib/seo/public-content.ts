@@ -264,6 +264,7 @@ export type PublicCouponMeta = {
   title?: string | null;
   totalOdds?: number | string | null;
   price?: number | string | null;
+  status?: string | null;
   result?: string | null;
   requiresSubscription?: boolean;
   tipster?: {

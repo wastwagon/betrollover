@@ -81,6 +81,10 @@ export default async function CouponDetailLayout({
   const title = coupon ? couponDisplayTitle(coupon) : `Pick #${raw}`;
   const price = coupon?.price != null ? Number(coupon.price) : NaN;
   const paid = Number.isFinite(price) && price > 0;
+  // Only emit Product/Offer while a paid pick is still live & unsettled; settled slips are records, not items for sale.
+  const isActiveOffer =
+    (!coupon?.result || coupon.result === 'pending') &&
+    (!coupon?.status || coupon.status === 'active');
 
   return (
     <>
@@ -91,7 +95,7 @@ export default async function CouponDetailLayout({
           { name: title, url: pageUrl },
         ]}
       />
-      {paid && coupon ? (
+      {paid && coupon && isActiveOffer ? (
         <ProductOfferJsonLd
           items={[
             {
