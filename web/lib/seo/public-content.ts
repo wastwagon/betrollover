@@ -313,7 +313,8 @@ export function couponDisplayTitle(coupon: PublicCouponMeta, locale: SupportedLa
       outcomeKey: p.outcomeKey,
       matchDate: p.matchDate,
     })),
-  ) || serverT('seo.pick_fallback_title', locale);
+    serverT('seo.pick_fallback_title', locale),
+  );
 }
 
 export function couponMetaTitle(coupon: PublicCouponMeta, locale: SupportedLanguage = 'en'): string {

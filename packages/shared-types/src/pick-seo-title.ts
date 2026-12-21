@@ -90,6 +90,7 @@ export function buildPickSeoTitle(legs: PickSeoTitleLeg[]): string | null {
 export function displayPickTitle(
   storedTitle: string | null | undefined,
   legs: PickSeoTitleLeg[],
+  fallback = 'Football pick',
 ): string {
   const seo = buildPickSeoTitle(legs);
   const stored = stripPickTitleMachineStamp(storedTitle);
@@ -97,7 +98,7 @@ export function displayPickTitle(
     return seo;
   }
   if (seo && stored.includes('· #')) return seo;
-  return stored || seo || 'Football pick';
+  return stored || seo || fallback;
 }
 
 /** True for legacy AI / Acca Desk titles that should not be shown publicly. */

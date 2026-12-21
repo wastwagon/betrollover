@@ -258,6 +258,7 @@ export function PickCard({
       prediction: p.prediction,
       matchDate: p.matchDate,
     })),
+    t('seo.pick_fallback_title'),
   );
 
   const tipsterType = tipster?.tipsterType ?? tipster?.tipster_type;

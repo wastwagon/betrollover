@@ -548,6 +548,7 @@ export default function CouponDetailPage({
               prediction: p.redacted ? undefined : p.prediction,
               matchDate: p.matchDate,
             })),
+            t('seo.pick_fallback_title'),
           )}
         </h1>
 
@@ -1156,6 +1157,7 @@ export default function CouponDetailPage({
                       prediction: p.redacted ? undefined : p.prediction,
                       matchDate: p.matchDate,
                     })),
+                    t('seo.pick_fallback_title'),
                   )}
                   tipsterName={coupon.tipster?.displayName}
                   totalOdds={Number(coupon.totalOdds)}
