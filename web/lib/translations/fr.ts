@@ -278,7 +278,7 @@ const fr: Record<string, string> = {
   'home.marketplace_active_badge': 'Marché',
   'home.marketplace_active_title': 'Activité des meilleurs tipsters',
   'home.marketplace_active_sub':
-    'Pronostics live des tipsters du classement all-time avec assez de picks terminés et un profit positif pour 100 GHS.',
+    'Pronostics en direct des pronostiqueurs du classement général ayant un historique suffisant et un profit positif sur 100 GHS.',
   'home.marketplace_active_cta': 'Voir tous les tipsters',
   'home.marketplace_login_to_browse': 'Connectez-vous pour voir les pronostics du marché en direct.',
   'home.how_it_works': 'Comment Ça Marche',
@@ -465,7 +465,7 @@ const fr: Record<string, string> = {
   'home.feature_stats_title': 'Statistiques de Performance en Direct',
   'home.feature_stats_desc': 'Taux de victoire, ROI, série de victoires et classement mensuel pour chaque tipster — mis à jour en temps réel pour que vous décidiez toujours avec des données actuelles.',
   'home.feature_leaderboard_title': 'Classement & Rankings',
-  'home.feature_leaderboard_desc': 'Les tipsters obtiennent leur rang selon des résultats vérifiés et des publications récentes — pas des statistiques auto-déclarées. Les comptes inactifs sortent du classement all-time.',
+  'home.feature_leaderboard_desc': 'Les pronostiqueurs obtiennent leur rang selon des résultats vérifiés et des publications récentes — pas des statistiques auto-déclarées. Les comptes inactifs sortent du classement général.',
   'home.feature_community_title': 'Chat Communauté',
   'home.stats_tipsters': 'Tipsters actifs',
   'home.stats_picks': 'Pronostics réglés',
@@ -604,7 +604,7 @@ const fr: Record<string, string> = {
   'guides.eval_checklist_h': 'Checklist d\'évaluation',
   'guides.eval_c1': 'Vérifiez d\'abord la taille d\'échantillon réglée (méfiez-vous des toutes petites séries).',
   'guides.eval_c2': 'Comparez ROI et taux de victoire ensemble ; une seule métrique peut tromper.',
-  'guides.eval_c3': 'Regardez l\'historique réglé récent, pas seulement les highlights all-time.',
+  'guides.eval_c3': 'Regardez l’historique réglé récent, pas seulement les meilleurs résultats passés.',
   'guides.eval_c4': 'Lisez les issues archive au niveau pick pour voir la volatilité et les drawdowns.',
   'guides.eval_c5': 'Préférez un process régulier à un coup isolé à très forte cote.',
   'guides.eval_verify_h': 'Où vérifier',
@@ -693,16 +693,16 @@ const fr: Record<string, string> = {
   'guides.free_faq_a3': 'Il n’y a pas de candidature. Le compte peut fixer un prix seulement quand le ROI réglé est d’au moins {minRoi} % et le taux de victoire réglé d’au moins {minWr} %.',
   'guides.board_short': 'Classement',
   'guides.board_card_title': 'Comment le classement des tipsters est calculé',
-  'guides.board_card_summary': 'Qui apparaît, pourquoi les historiques inactifs sortent, et en quoi le classement all-time diffère de la semaine et du mois.',
+  'guides.board_card_summary': 'Qui apparaît, pourquoi les comptes inactifs sortent, et en quoi le classement général diffère de la semaine et du mois.',
   'guides.board_meta_title': 'Comment le classement des tipsters est calculé',
-  'guides.board_meta_desc': 'BetRollover classe les tipsters actifs selon la forme et le ROI. Un ROI positif passe avant un ROI négatif. Les comptes inactifs sont absents du classement all-time.',
+  'guides.board_meta_desc': 'BetRollover classe les pronostiqueurs actifs selon la forme et le rendement (ROI). Un rendement positif passe avant un rendement négatif. Les comptes inactifs sont absents du classement général.',
   'guides.board_label': 'Classement',
   'guides.board_title': 'Comment le classement des tipsters est calculé',
   'guides.board_tagline': 'Le classement est la liste ordonnée. L’annuaire tipsters est la liste à parcourir.',
-  'guides.board_intro': 'Le classement ordonne les tipsters qui publient encore. L’annuaire tipsters est une autre page, que l’on peut chercher et filtrer. Un ROI all-time élevé ne garde pas un compte silencieux en tête.',
-  'guides.board_who_h': 'Qui apparaît au classement all-time',
-  'guides.board_who_body': 'Le all-time ne comprend que les tipsters qui ont publié un pronostic marketplace dans les {days} derniers jours. Les comptes inactifs en sont absents, même avec un ancien historique solide. Les jours de publication sont comptés au calendrier d’Accra.',
-  'guides.board_order_h': 'Comment l’ordre all-time est décidé',
+  'guides.board_intro': 'Le classement ordonne les pronostiqueurs qui publient encore. L’annuaire est une autre page, que l’on peut chercher et filtrer. Un bon historique passé ne garde pas un compte inactif en tête.',
+  'guides.board_who_h': 'Qui apparaît au classement général',
+  'guides.board_who_body': 'Le classement général ne comprend que les pronostiqueurs ayant publié un pronostic sur le marché dans les {days} derniers jours. Les comptes inactifs en sont absents, même avec un ancien historique solide. Les jours de publication sont comptés selon le calendrier d’Accra.',
+  'guides.board_order_h': 'Comment l’ordre du classement général est décidé',
   'guides.board_order_body': 'Les tipsters avec au moins {n} pronostics réglés passent en premier. Dans ce groupe, chaque historique à 0 % de ROI ou mieux est au-dessus de chaque historique à ROI négatif. L’ordre dans chaque groupe utilise un score : forme plus ROI signé. La forme récompense le taux de victoire, le ROI positif (plafonné) et les jours de publication marketplace sur les {days} derniers jours. Au-delà de {cap} jours dans cette fenêtre, les jours en plus n’ajoutent plus de forme. Les tipsters qui publient encore mais ont moins de {n} pronostics réglés sont listés sous ce groupe.',
   'guides.board_period_h': 'Ce mois-ci et cette semaine',
   'guides.board_period_body': 'Ces listes ne comprennent que les tipsters avec au moins un pronostic réglé publié dans le mois ou la semaine civile en cours. Ceux qui ont au moins {n} pronostics réglés dans le mois, ou au moins {nWeek} dans la semaine, sont classés d’abord par ROI, puis par profit, puis par taux de victoire. Les autres de la période suivent en dessous, toujours par ROI.',
@@ -711,9 +711,9 @@ const fr: Record<string, string> = {
   'guides.board_check_mid': 'et ouvrez un profil pour le taux de victoire, le ROI et la série. Puis lisez',
   'guides.board_check_after': 'pour chaque résultat réglé derrière ces chiffres.',
   'guides.board_faq_q1': 'Un tipster inactif peut-il rester en tête ?',
-  'guides.board_faq_a1': 'Pas au classement all-time. Le compte doit avoir publié un pronostic marketplace dans les {days} derniers jours.',
+  'guides.board_faq_a1': 'Pas au classement général. Le compte doit avoir publié un pronostic sur le marché dans les {days} derniers jours.',
   'guides.board_faq_q2': 'Un ROI négatif peut-il passer devant un ROI positif ?',
-  'guides.board_faq_a2': 'Pas dans le groupe principal all-time. Les historiques à 0 % de ROI ou mieux sont au-dessus des historiques à ROI négatif. Un petit échantillon peut encore apparaître plus bas tant qu’il n’a pas {n} pronostics réglés.',
+  'guides.board_faq_a2': 'Pas dans le groupe principal du classement général. Les historiques à 0 % de rendement ou mieux sont au-dessus des historiques négatifs. Un petit échantillon peut apparaître plus bas tant qu’il n’atteint pas {n} pronostics réglés.',
   'guides.board_faq_q3': 'Le classement est-il le même que l’annuaire tipsters ?',
   'guides.board_faq_a3': 'Non. Le classement est la liste ordonnée. L’annuaire est l’endroit où parcourir et filtrer les profils.',
   'acca.family_label': 'Outils tips',
@@ -724,7 +724,7 @@ const fr: Record<string, string> = {
   'acca.job_climb': 'Série relance 7 jours',
   'acca.job_climb_short': 'Rollover',
   'acca.landing_how': 'Comment ça marche',
-  'acca.landing_step1': 'Choisissez Lowest, Low, Medium ou High Odds (bande de cotes par sélection).',
+  'acca.landing_step1': 'Choisissez Cotes Très Basses, Basses, Moyennes ou Élevées (tranche de cotes par sélection).',
   'acca.landing_step2': 'Sélectionnez les marchés qui ont des cotes dans cette bande aujourd’hui.',
   'acca.landing_step3': 'Fixez le nombre de matchs — plus de sélections, plus d’exposition.',
   'acca.landing_step4': 'Générez un ticket combiné, puis utilisez-le ou publiez-le gratuitement sur BetRollover.',
@@ -1381,7 +1381,7 @@ const fr: Record<string, string> = {
   'tipster.sort_followers': 'Trier par Abonnés',
   'tipster.streak': 'Série',
   'tipster.rank_prefix': 'Rang #',
-  'tipster.leaderboard_rank_title': 'Position au classement all-time parmi les tipsters ayant publié dans les {days} derniers jours (forme + ROI ; le ROI positif passe d’abord)',
+  'tipster.leaderboard_rank_title': 'Position au classement général parmi les pronostiqueurs actifs ces {days} derniers jours (forme + rendement positif en priorité)',
   'tipster.x_follower': '{n} abonné',
   'tipster.x_followers': '{n} abonnés',
   'tipster.followers_title': 'Abonnés',
@@ -1450,24 +1450,24 @@ const fr: Record<string, string> = {
   'subscriptions.vip_already_subscribed_hint':
     'Vous avez déjà un forfait VIP actif avec ce tipster. Gérez-le depuis la page Mes abonnements.',
   'subscriptions.marketplace_footnote':
-    'Match Winner Tips VIP publie un ticket la plupart des jours sur Telegram privé. Les tipsters indépendants publient jusqu’à 2 tickets VIP in-app par période et ont besoin d’au moins {minRoi} % de ROI réglé et {minWr} % de taux de victoire pour proposer un forfait. Les tickets VIP perdants ne sont pas remboursés. Remboursement intégral uniquement si zéro ticket VIP est publié sur le forfait pendant la période. Les pronostics payants du marché restent remboursés si ce coupon perd, et ne sont pas inclus dans le VIP. Le tableau Relance 7 jours est gratuit une fois connecté.',
+    'Match Winner Tips VIP publie un ticket la plupart des jours sur Telegram privé. Les pronostiqueurs indépendants publient jusqu’à 2 tickets VIP dans l’application par période et doivent afficher au moins {minRoi} % de rendement et {minWr} % de taux de victoire pour proposer un forfait. Les tickets VIP perdants ne sont pas remboursés à l’unité ; remboursement intégral uniquement si aucun ticket VIP n’est publié pendant la période. Les pronostics payants du marché restent remboursés automatiquement s’ils perdent, et ne sont pas inclus dans un forfait VIP. Le tableau Relance 7 jours est gratuit une fois connecté.',
   'subscriptions.trust_callout_title': 'Protection d\'achat du forfait VIP',
   'subscriptions.trust_callout_body':
     'Le prix du forfait reste en attente jusqu’au paiement en fin de période. Ce n’est pas la protection d\'achat d’un pronostic : les tickets VIP perdants ne sont pas remboursés. Remboursement intégral uniquement si zéro ticket VIP est publié sur ce forfait pendant votre période. Si au moins un ticket est publié, le tipster reçoit 70 % et la plateforme conserve 30 % à la fin — même si ces tickets perdent. Les pronostics payants du même tipster ne sont pas inclus.',
   'subscriptions.period_end_split':
     'Zéro ticket VIP sur ce forfait pendant votre période → remboursement intégral. Au moins un publié → 70 % au tipster et 30 % de frais plateforme à la fin, même si tous les tickets perdent.',
   'subscriptions.channel_house': 'Maison · quotidien + Telegram',
-  'subscriptions.channel_tipster': 'Tipster · in-app',
+  'subscriptions.channel_tipster': 'Pronostiqueur · dans l’application',
   'subscriptions.cadence_house': 'Un ticket la plupart des jours, publié sur le canal Telegram privé BETROLLOVER VIP.',
   'subscriptions.cadence_tipster':
-    'Jusqu’à {n} tickets VIP inclus sur ce forfait de {days} jours, in-app uniquement. Les pronostics payants de ce tipster se vendent à part.',
+    'Jusqu’à {n} tickets VIP inclus sur ce forfait de {days} jours, dans l’application uniquement. Les pronostics payants de ce pronostiqueur se vendent à part.',
   'subscriptions.checkout_house_includes':
     'Débloque le canal Telegram privé et les tickets VIP Match Winner Tips pendant la durée du forfait.',
   'subscriptions.checkout_tipster_includes':
     'Débloque les tickets VIP inclus de ce tipster dans Mes abonnements. Ne débloque pas ses pronostics payants.',
   'subscriptions.checkout_tagline_house': 'Payez depuis votre portefeuille pour rejoindre Match Winner Tips VIP Telegram.',
   'subscriptions.seller_package_tagline':
-    'Un forfait VIP actif par tipster. Les abonnés paient depuis le portefeuille. Les tickets VIP inclus sont in-app uniquement.',
+    'Un forfait VIP actif par pronostiqueur. Les abonnés paient depuis leur portefeuille. Les tickets VIP inclus sont accessibles dans l’application.',
   'subscriptions.seller_package_rules':
     'Les abonnés reçoivent jusqu’à 2 tickets VIP par période. Publiez-les depuis Créer un pronostic → VIP / abonnement uniquement (le prix est inclus). Les pronostics payants restent une vente séparée. Si vous ne publiez aucun ticket VIP pendant la période d’un abonné, son forfait est remboursé intégralement.',
   'subscriptions.marketplace_link_escrow': 'Protection d\'achat & remboursements',
@@ -1588,7 +1588,7 @@ const fr: Record<string, string> = {
   'wallet.escrow': 'En attente de règlement',
   'wallet.payout': 'Paiement',
   'wallet.refund': 'Remboursement',
-  'wallet.refund_pick': 'Remboursement d\'un pick perdu crédité',
+  'wallet.refund_pick': 'Remboursement d’un pronostic perdu crédité',
   'wallet.deposit_label': 'Déposer des fonds',
   'wallet.withdraw_label': 'Demander un retrait',
   'wallet.amount': 'Montant',
@@ -1613,7 +1613,7 @@ const fr: Record<string, string> = {
   'wallet.payout_momo_hint': 'Le Mobile Money ghanéen est versé automatiquement via Paystack. Enregistrez à nouveau votre numéro si les retraits restent en attente d’un admin.',
   'wallet.payout_momo_hint_manual': 'Un administrateur enverra ce paiement Mobile Money après examen de votre demande.',
   'wallet.payout_bank_hint': 'Les virements bancaires sont traités manuellement par un administrateur.',
-  'wallet.payout_crypto_hint': 'Un admin envoie USDT ou USDC après examen — pas d’API on-chain. L’adresse n’expire pas. Un mauvais réseau est irréversible.',
+  'wallet.payout_crypto_hint': 'Un administrateur envoie USDT ou USDC après vérification manuelle. L’adresse n’expire pas. Un mauvais réseau est irréversible.',
   'wallet.crypto_asset': 'Actif',
   'wallet.crypto_network': 'Réseau',
   'wallet.wallet_address': 'Adresse du portefeuille',
@@ -1915,7 +1915,7 @@ const fr: Record<string, string> = {
   'resources.skill_overview_beginner_desc':
     'Cotes expliquées, comment lire les pronostics d’un tipster et quoi vérifier avant d’acheter un pronostic.',
   'resources.skill_overview_intermediate_desc':
-    'Gestion de bankroll, value bets, et utilisation du ROI et du taux de victoire pour comparer les tipsters.',
+    'Gestion de budget, cotes de valeur, et utilisation du rendement (ROI) et du taux de victoire pour comparer les pronostiqueurs.',
   'resources.skill_overview_advanced_desc':
     'Stratégie combinée multi-sélections, valeur attendue et sélection de tipsters multi-sports façon portefeuille.',
   'resources.page_tagline':
@@ -2071,12 +2071,12 @@ const fr: Record<string, string> = {
     'classement tipsters football|forme tipster|ROI tipster football|classement tipsters',
   'seo.acca_title': 'Générateur d’accumulateur — pronostics football combinés',
   'seo.acca_desc':
-    'Composez des accumulateurs football du jour à partir des cotes synchronisées. Compte gratuit, bandes Lowest, Low, Medium ou High Odds, générez un coupon et publiez-le sur le marketplace. Outil éducatif — 18+.',
+    'Composez des combinés football du jour à partir des cotes synchronisées. Compte gratuit, tranches Cotes Très Basses, Basses, Moyennes ou Élevées, générez un ticket et publiez-le gratuitement sur le marché. Outil éducatif — 18+.',
   'seo.acca_keywords':
     'pronostics accumulateur football|générateur acca|combiné football|acca du jour|accumulateur éducatif|pronostics football Ghana',
   'seo.acca_faq_1_q': 'Qu’est-ce que le générateur Acca BetRollover ?',
   'seo.acca_faq_1_a':
-    'Un outil gratuit pour composer un accumulateur football du jour une fois connecté. Il choisit des sélections dans les bandes Lowest, Low, Medium ou High Odds. Vous pouvez générer un exemple de coupon et le publier gratuitement sur le marketplace.',
+    'Un outil gratuit pour composer un combiné football du jour une fois connecté. Il choisit des sélections selon votre tranche (Cotes Très Basses, Basses, Moyennes ou Élevées). Vous pouvez générer un exemple de ticket et le publier gratuitement sur le marché.',
   'seo.acca_faq_2_q': 'Faut-il un abonnement VIP pour utiliser le générateur Acca ?',
   'seo.acca_faq_2_a':
     'Non. Connectez-vous avec un compte gratuit pour générer et publier. Une limite quotidienne s’applique.',
@@ -2117,7 +2117,7 @@ const fr: Record<string, string> = {
   'leaderboard.actions_col': 'Actions',
   'leaderboard.important_note_title': 'Note importante',
   'leaderboard.rank_notice_all_time':
-    'Classement all-time : uniquement les tipsters qui ont publié un pronostic marketplace dans les {days} derniers jours — un compte inactif ne peut pas mener, même avec un ROI all-time élevé. Ceux avec au moins {n} pronostics arbitrés sont classés ainsi : tout ROI à 0 % ou plus passe au-dessus de tout ROI négatif, puis par score de tête (points de forme + ROI). La forme récompense encore le taux de réussite et les publications récentes (au-delà de {cap} jours dans la fenêtre, pas de points en plus). Les autres encore actifs figurent en dessous jusqu’à {n} pronostics arbitrés.',
+    'Classement général : uniquement les pronostiqueurs ayant publié un pronostic sur le marché dans les {days} derniers jours — un compte inactif ne peut pas mener, même avec un bon historique passé. Ceux ayant au moins {n} pronostics réglés sont classés ainsi : tout rendement positif (0 % ou plus) passe devant tout rendement négatif, puis par score global (points de forme + rendement). La forme récompense le taux de réussite et les publications récentes (au-delà de {cap} jours dans la fenêtre, pas de points en plus). Les autres comptes actifs figurent en dessous jusqu’à {n} pronostics réglés.',
   'leaderboard.rank_notice_monthly':
     'Ce mois-ci : seuls les tipsters avec au moins un pronostic arbitré publié dans le mois civil en cours apparaissent. Ceux avec au moins {n} pronostics arbitrés publiés ce mois-là sont classés en premier par ROI, puis profit, puis taux de réussite ; les autres sur le mois suivent en dessous, par ROI.',
   'leaderboard.rank_notice_weekly':
@@ -2280,7 +2280,7 @@ const fr: Record<string, string> = {
   'create_pick.preview_paid_note': 'Les picks payants restent verrouillés jusqu’à l’achat ; le code bookmaker apparaît après.',
   'create_pick.paid_marketplace_rules_title': 'Pronostics payants — minimums plateforme',
   'create_pick.paid_marketplace_rules_body':
-    'Un listing payant sur le marché exige un ROI réglé ≥ {minRoi} % et un taux de victoire ≥ {minWr} % (réglages admin en direct). Si l\'un des deux baisse, utilisez le prix 0 (gratuit) jusqu\'à rétablissement. L\'admin peut modifier ces seuils à tout moment.',
+    'Un pronostic payant sur le marché exige un rendement (ROI) réglé ≥ {minRoi} % et un taux de victoire ≥ {minWr} % (réglages plateforme en direct). Si l’un des deux baisse, publiez gratuitement jusqu’à rétablissement. La plateforme peut ajuster ces seuils à tout moment.',
   'create_pick.vip_included_hint':
     'Inclus dans votre forfait VIP (prix 0). Non listé sur le marché, non publié sur Telegram, et non vendu comme pronostic payant. Les abonnés le voient dans Mes abonnements.',
   'create_pick.placement_label': 'Emplacement',
@@ -2427,7 +2427,7 @@ const fr: Record<string, string> = {
   'privacy.section9_title': '9. Mineurs',
   'privacy.section9_content': 'La Plateforme est strictement réservée aux utilisateurs de 18 ans et plus. Nous ne collectons pas sciemment de données auprès de mineurs. Si vous pensez qu\'un mineur a créé un compte, contactez-nous immédiatement à',
   'privacy.section10_title': '10. Modifications',
-  'privacy.section10_content': 'Nous pouvons mettre à jour cette politique. Les changements importants seront communiqués par notification in-app ou e-mail. L\'utilisation continue de la Plateforme après l\'entrée en vigueur des changements constitue une acceptation.',
+  'privacy.section10_content': 'Nous pouvons mettre à jour cette politique. Les changements importants seront communiqués par notification dans l’application ou par e-mail. L’utilisation continue de la Plateforme après l’entrée en vigueur des changements constitue une acceptation.',
   'privacy.questions': 'Des questions sur vos données ? Contactez',
 
   // ── Terms page ────────────────────────────────────────────────────────────
@@ -2470,7 +2470,7 @@ const fr: Record<string, string> = {
   'terms.section10_title': '10. Droit Applicable',
   'terms.section10_content': 'Ces Conditions sont régies par les lois du Ghana. Tout litige sera résolu par arbitrage obligatoire avant de recourir à une procédure judiciaire.',
   'terms.section11_title': '11. Modifications des Conditions',
-  'terms.section11_content': 'Nous pouvons mettre à jour ces Conditions de temps à autre. L\'utilisation continue de la Plateforme après la publication des modifications constitue une acceptation des Conditions révisées. Nous informerons les utilisateurs des changements importants par e-mail ou notification in-app.',
+  'terms.section11_content': 'Nous pouvons mettre à jour ces Conditions de temps à autre. L’utilisation continue de la Plateforme après la publication des modifications constitue une acceptation des Conditions révisées. Nous informerons les utilisateurs des changements importants par e-mail ou par notification dans l’application.',
   'terms.questions': 'Des questions ? Contactez-nous à',
 
   // ── Auth pages ───────────────────────────────────────────────────────────

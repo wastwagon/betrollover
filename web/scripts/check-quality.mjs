@@ -74,6 +74,12 @@ checkBannedCopy(frPath, 'lib/translations/fr.ts', [
   { pattern: /\bdesks?\b/i, reason: 'Avoid Franglais "desk" (use "équipe")' },
   { pattern: /transactions wallet/i, reason: 'Avoid internal backend jargon "transactions wallet"' },
   { pattern: /(?<![\p{L}])(tu|toi|ton|ta|tes|te revoir)(?![\p{L}])/iu, reason: 'Keep consistent formal vous in French copy' },
+  { pattern: /Lowest, Low|High Odds/i, reason: 'Translate English odds band labels into French' },
+  { pattern: /\bin-app\b/i, reason: 'Avoid Franglais "in-app" (use "dans l’application")' },
+  { pattern: /\blisting\b/i, reason: 'Avoid English "listing" (use "pronostic")' },
+  { pattern: /\ball-time\b/i, reason: 'Avoid English "all-time" (use "général" or "historique complet")' },
+  { pattern: /\bon-chain\b/i, reason: 'Avoid developer jargon "on-chain" in user copy' },
+  { pattern: /\bvalue bets?\b/i, reason: 'Avoid English "value bets" (use "cotes de valeur")' },
   { pattern: /localhost:|127\.0\.0\.1/i, reason: 'Never expose localhost/127.0.0.1 in user-facing copy' },
 ]);
 
