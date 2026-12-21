@@ -2059,7 +2059,7 @@ const fr: Record<string, string> = {
   'seo.tipsters_desc':
     'Comparez des tipsters football vérifiés par ROI et taux de réussite. Ouvrez un plan VIP ou parcourez le marketplace. Protection d’achat. Basé au Ghana.',
   'seo.vip_title': 'Abonnements tipsters football VIP',
-  'seo.vip_desc': 'Abonnez-vous aux pronostics VIP Match Winner Tips ou aux forfaits VIP de tipsters indépendants, payés depuis le portefeuille. Les frais sont rendus si aucun coupon VIP n\'est publié pendant votre période. 18+.',
+  'seo.vip_desc': 'Abonnez-vous aux pronostics VIP Match Winner Tips ou aux forfaits VIP de tipsters indépendants, payés depuis le portefeuille. Les frais sont rendus si aucun pronostic VIP n’est publié pendant votre période. 18+.',
   'seo.leaderboard_title': 'Classement de forme des tipsters',
   'seo.leaderboard_desc': 'Tipsters football actifs classés par forme plus ROI. Le ROI positif passe au-dessus du négatif. Les comptes inactifs n’apparaissent pas. Distinct de l’annuaire.',
   'seo.marketplace_keywords':
