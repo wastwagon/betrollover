@@ -241,32 +241,8 @@ export default function EarningsPage() {
           tagline={t('earnings.track_desc_full')}
         />
 
-        <div className="mb-6">
-          <AdSlot zoneSlug="earnings-full" fullWidth className="w-full max-w-3xl" />
-        </div>
-
-        {/* ── Fee explainer (always visible for tipsters) ── */}
-        <div className="ios-grouped-section px-5 py-4 mb-6 min-w-0">
-          <p className="text-sm font-semibold text-[var(--text)]">{t('earnings.fee_how_title')}</p>
-          <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">{t('earnings.fee_how_body')}</p>
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs">
-            <div className="rounded-xl bg-[var(--fill-secondary)]/60 border border-[var(--separator)] px-3 py-2">
-              <p className="text-[11px] uppercase text-[var(--text-muted)]">{t('seller_payout.buyer_pays')}</p>
-              <p className="font-bold text-[var(--text)]">{t('earnings.fee_how_100')}</p>
-            </div>
-            <div className="rounded-xl bg-[var(--success-light)] border border-[var(--success)]/25 px-3 py-2">
-              <p className="text-[11px] uppercase text-[var(--success)]">{t('seller_payout.you_get')}</p>
-              <p className="font-bold text-[var(--success)]">70%</p>
-            </div>
-            <div className="rounded-xl bg-[var(--accent-light)] border border-[var(--accent)]/25 px-3 py-2">
-              <p className="text-[11px] uppercase text-[var(--accent)]">{t('seller_payout.platform')}</p>
-              <p className="font-bold text-[var(--accent)]">30%</p>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Summary cards ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4 min-w-0">
+        {/* ── Summary cards (KPIs first) ── */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5 min-w-0">
           <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-5 min-w-0">
             <p className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-1">{t('earnings.wallet_balance')}</p>
             <p className="text-lg font-semibold text-[var(--primary)] tabular-nums">
@@ -320,6 +296,16 @@ export default function EarningsPage() {
             </button>
           </div>
         )}
+
+        {/* ── Compact collapsible payout split reference ── */}
+        <details className="group ios-grouped-section px-4 py-3 mb-6 min-w-0">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[var(--text)] select-none [&::-webkit-details-marker]:hidden">
+            <span>{t('earnings.fee_how_title')} · 70% tipster / 30% platform</span>
+            <span className="text-[var(--primary)] group-open:hidden">Details ▾</span>
+            <span className="hidden text-[var(--primary)] group-open:inline">Hide ▴</span>
+          </summary>
+          <p className="text-xs text-[var(--text-muted)] mt-2 leading-relaxed">{t('earnings.fee_how_body')}</p>
+        </details>
 
         {/* ── Earnings chart ── */}
         {chartData.length > 0 && (
@@ -552,6 +538,9 @@ export default function EarningsPage() {
               })}
             </ul>
           )}
+        </div>
+        <div className="mt-6">
+          <AdSlot zoneSlug="earnings-full" fullWidth className="w-full max-w-3xl" />
         </div>
         </PullToRefresh>
       </main>

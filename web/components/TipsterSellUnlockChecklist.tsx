@@ -99,43 +99,31 @@ export function TipsterSellUnlockChecklist({
     },
   ];
 
+  if (canSell) {
+    return null;
+  }
+
   return (
-    <aside
-      className={`rounded-2xl border ${
-        canSell
-          ? 'border-[var(--primary)]/25 bg-[var(--primary-light)]'
-          : 'border-[var(--accent)]/40 bg-[var(--accent)]/10'
-      } ${compact ? 'px-3 py-2.5' : 'px-4 py-3.5'} min-w-0 ${className}`}
+    <details
+      className={`group rounded-2xl border border-[var(--accent)]/35 bg-[var(--accent)]/10 ${compact ? 'px-3 py-2.5' : 'px-4 py-3'} min-w-0 ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
-        <div className="min-w-0">
-          <p
-            className={`font-bold ${compact ? 'text-[11px]' : 'text-xs'} ${
-              canSell
-                ? 'text-[var(--primary)]'
-                : 'text-[var(--accent)]'
-            }`}
-          >
-            {canSell ? t('seller_checklist.title_ready') : t('seller_checklist.title_build')}
-          </p>
-          <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-snug">
-            {canSell ? t('seller_checklist.sub_ready') : t('seller_checklist.sub_build')}
-          </p>
-        </div>
-        <Link
-          href="/create-pick"
-          className={`shrink-0 text-xs font-semibold ${
-            canSell ? 'text-[var(--primary)]' : 'text-[var(--accent)]'
-          } hover:underline`}
-        >
-          {canSell ? t('dashboard.create_paid_pick') : t('dashboard.create_free_pick')} →
-        </Link>
-      </div>
-      <ul className="space-y-1.5">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 select-none [&::-webkit-details-marker]:hidden">
+        <span className="text-xs font-semibold text-[var(--accent)]">
+          {t('seller_checklist.title_build')}
+        </span>
+        <span className="flex items-center gap-3 text-xs font-semibold">
+          <span className="text-[var(--text-muted)] group-open:hidden">View progress ▾</span>
+          <span className="hidden text-[var(--text-muted)] group-open:inline">Hide ▴</span>
+          <Link href="/create-pick" className="text-[var(--accent)] hover:underline">
+            {t('dashboard.create_free_pick')} →
+          </Link>
+        </span>
+      </summary>
+      <ul className="mt-3 space-y-1.5 border-t border-[var(--accent)]/20 pt-2.5">
         {steps.map((s) => (
           <li key={s.id} className="flex items-start gap-2 text-xs text-[var(--text)]">
             <span
-              className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${
+              className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
                 s.done
                   ? 'bg-[var(--primary)] text-white'
                   : 'bg-[var(--card)] border border-[var(--separator)] text-[var(--text-muted)]'
@@ -148,6 +136,6 @@ export function TipsterSellUnlockChecklist({
           </li>
         ))}
       </ul>
-    </aside>
+    </details>
   );
 }

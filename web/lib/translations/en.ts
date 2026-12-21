@@ -968,8 +968,8 @@ const en = {
   'dashboard.tip_performance': 'Your picks are performing well. Keep it up!',
   'dashboard.tipster_label': 'Tipster Dashboard',
   'dashboard.tagline': 'Your performance, picks, and earnings at a glance.',
-  'dashboard.buy_tagline': 'Purchases, people you follow, and marketplace picks.',
-  'dashboard.sell_tagline': 'Quota, results, and payouts for picks you publish.',
+  'dashboard.buy_tagline': 'Your picks, followed tipsters, and purchases.',
+  'dashboard.sell_tagline': 'Your record, published picks, and payouts.',
   // Admin home — pick vs marketplace listing counts (different tables; numbers often differ)
   'admin.stats_all_picks_title': 'All picks (platform)',
   'admin.stats_all_picks_hint':
@@ -1054,19 +1054,17 @@ const en = {
   'dashboard.purchase_summary': 'Purchase Summary',
   'dashboard.purchases': 'Purchases',
   'dashboard.total_spent': 'Total spent',
-  'dashboard.total_spent_hint':
-    'Only winning picks — you were refunded for lost or cancelled ones, so that money is available to spend again.',
-  'dashboard.pending_escrow_note':
-    '{amount} is waiting for result for active picks that are still awaiting results.',
-  'dashboard.earn_ready': 'You Can Sell Picks & Earn',
-  'dashboard.earn_build_roi': 'Build profit on GHS 100 to Start Earning',
-  'dashboard.earn_meets_min': 'Profit on GHS 100 {roi}% meets minimum ({min}%). Sell picks and earn from every purchase.',
-  'dashboard.earn_below_min': 'Profit on GHS 100 {roi}% is below minimum ({min}%). Publish free picks to build your track record.',
-  'dashboard.earn_build_performance': 'Build profit on GHS 100 & Win Rate to Sell Paid Picks',
+  'dashboard.total_spent_hint': 'Winning picks only (losses refund automatically).',
+  'dashboard.pending_escrow_note': '{amount} held pending match results.',
+  'dashboard.earn_ready': 'Paid picks unlocked',
+  'dashboard.earn_build_roi': 'Paid picks locked',
+  'dashboard.earn_meets_min': 'Profit {roi}% meets the {min}% minimum for paid picks.',
+  'dashboard.earn_below_min': 'Current: {roi}% profit · Target: {min}% to unlock paid picks.',
+  'dashboard.earn_build_performance': 'Paid picks locked',
   'dashboard.earn_meets_both':
-    'Profit on GHS 100 {roi}% and win rate {wr}% meet the minimums ({minRoi}% profit on GHS 100, {minWr}% win rate). You can price paid picks for the marketplace or subscribers.',
+    'Current: {roi}% profit, {wr}% win rate · Meets the {minRoi}% / {minWr}% threshold.',
   'dashboard.earn_below_detail':
-    'Profit on GHS 100 {roi}% (min {minRoi}%) · Win rate {wr}% (min {minWr}%). Publish free picks until both meet the platform minimum for any paid pick.',
+    'Current: {roi}% profit, {wr}% win rate · Target: {minRoi}% profit, {minWr}% win rate to sell paid picks.',
   'dashboard.loading': 'Loading your dashboard...',
   'dashboard.create_paid_pick': 'Create Paid Pick',
   'dashboard.create_free_pick': 'Create Free Pick',

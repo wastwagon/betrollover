@@ -113,6 +113,36 @@ export function UserDashboardHome({
               <PickQuotaBanner dailyQuota={dailyQuota} atDailyLimit={atDailyLimit} className="mb-5 rounded-2xl" />
             ) : null}
 
+            {surface === 'sell' && tipsterStats ? (
+              <section className="mb-6 sm:mb-8">
+                <h2 className="text-[13px] font-semibold text-[var(--text-tertiary)] uppercase tracking-[0.08em] mb-2 sm:mb-3 px-0.5">
+                  {t('dashboard.performance')}
+                </h2>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                  <StatCard
+                    title={t('dashboard.roi')}
+                    value={tipsterStats.roi}
+                    displayValue={`${tipsterStats.roi > 0 ? '+' : tipsterStats.roi < 0 ? '-' : ''}GHS ${Math.abs(tipsterStats.roi).toFixed(1)}`}
+                    variant="teal"
+                    glass
+                    index={0}
+                  />
+                  <StatCard title={t('dashboard.win_rate')} value={tipsterStats.winRate} suffix="%" variant="emerald" glass index={1} />
+                  <StatCard title={t('dashboard.total_picks')} value={tipsterStats.totalPicks} variant="amber" glass index={2} />
+                  <StatCard
+                    title={t('dashboard.card_wallet')}
+                    value={walletBalance ?? 0}
+                    format="currency"
+                    displayValue={formatPrimary(walletBalance ?? 0)}
+                    variant="teal"
+                    link="/wallet"
+                    glass
+                    index={3}
+                  />
+                </div>
+              </section>
+            ) : null}
+
             <DashboardActionGroups
               surface={surface}
               user={user}
@@ -120,20 +150,6 @@ export function UserDashboardHome({
               pendingWithdrawalCount={pendingWithdrawalCount}
               unreadNotifications={unreadNotifications}
             />
-
-            <div className="mb-6 max-w-3xl">
-              <PartnerRegisterCard placement={surface === 'sell' ? 'dashboard-sell' : 'dashboard'} />
-            </div>
-
-            {surface === 'buy' ? (
-              <div className="mb-6 max-w-3xl">
-                <GrowthDistributionStrip compact />
-              </div>
-            ) : null}
-
-            <div className="mb-6">
-              <AdSlot zoneSlug="dashboard-full" fullWidth className="w-full max-w-3xl" />
-            </div>
 
             {surface === 'buy' && !isFootballOnlyDiscovery() ? (
               <section className="mb-6 sm:mb-8">
@@ -161,36 +177,6 @@ export function UserDashboardHome({
                       ))}
                     </div>
                   </div>
-                </div>
-              </section>
-            ) : null}
-
-            {surface === 'sell' && tipsterStats ? (
-              <section className="mb-6 sm:mb-8">
-                <h2 className="text-[13px] font-semibold text-[var(--text-tertiary)] uppercase tracking-[0.08em] mb-2 sm:mb-3 px-0.5">
-                  {t('dashboard.performance')}
-                </h2>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                  <StatCard
-                    title={t('dashboard.roi')}
-                    value={tipsterStats.roi}
-                    displayValue={`${tipsterStats.roi > 0 ? '+' : tipsterStats.roi < 0 ? '-' : ''}GHS ${Math.abs(tipsterStats.roi).toFixed(1)}`}
-                    variant="teal"
-                    glass
-                    index={0}
-                  />
-                  <StatCard title={t('dashboard.win_rate')} value={tipsterStats.winRate} suffix="%" variant="emerald" glass index={1} />
-                  <StatCard title={t('dashboard.total_picks')} value={tipsterStats.totalPicks} variant="amber" glass index={2} />
-                  <StatCard
-                    title={t('dashboard.card_wallet')}
-                    value={walletBalance ?? 0}
-                    format="currency"
-                    displayValue={formatPrimary(walletBalance ?? 0)}
-                    variant="teal"
-                    link="/wallet"
-                    glass
-                    index={3}
-                  />
                 </div>
               </section>
             ) : null}
@@ -513,6 +499,12 @@ export function UserDashboardHome({
               )}
             </section>
             ) : null}
+
+            <div className="mt-6 space-y-5 max-w-3xl">
+              <PartnerRegisterCard placement={surface === 'sell' ? 'dashboard-sell' : 'dashboard'} />
+              {surface === 'buy' ? <GrowthDistributionStrip compact /> : null}
+              <AdSlot zoneSlug="dashboard-full" fullWidth className="w-full" />
+            </div>
           </div>
         </PullToRefresh>
       </div>
