@@ -189,15 +189,27 @@ export function HomeFreeTipOfTheDay({
           </Link>
         </div>
 
-        {freeVipOn ? <FreeVipTrackRecord /> : null}
-
-        {freeVipTips.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 min-w-0 max-w-4xl">
-            {freeVipTips.map(renderCard)}
+        {freeVipOn && freeVipTips.length === 1 ? (
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,440px)_1fr] lg:items-start gap-4 sm:gap-5 min-w-0">
+            <div className="min-w-0">{renderCard(freeVipTips[0])}</div>
+            <div className="flex flex-col gap-4 min-w-0">
+              <FreeVipTrackRecord className="mb-0" />
+              <FreeVipWaitlist source="home" className="mt-0 max-w-none" />
+            </div>
           </div>
-        ) : null}
+        ) : (
+          <>
+            {freeVipOn ? <FreeVipTrackRecord /> : null}
 
-        {freeVipOn ? <FreeVipWaitlist source="home" /> : null}
+            {freeVipTips.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 min-w-0 max-w-5xl">
+                {freeVipTips.map(renderCard)}
+              </div>
+            ) : null}
+
+            {freeVipOn ? <FreeVipWaitlist source="home" /> : null}
+          </>
+        )}
 
         {!freeVipOn && rankedTips.length > 0 ? (
           <div className="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 max-w-md">

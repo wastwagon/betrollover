@@ -337,7 +337,7 @@ export default function LeaderboardPage({
         ) : null}
 
         <details
-          className="group mb-5 rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary-light)]/70 px-4 py-3 text-[13px] sm:text-[14px] text-[var(--text-muted)] leading-relaxed max-w-4xl"
+          className="group mb-5 rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary-light)]/70 px-4 py-3 text-[13px] sm:text-[14px] text-[var(--text-muted)] leading-relaxed"
           role="note"
         >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-[var(--text)] text-[13px] select-none [&::-webkit-details-marker]:hidden">

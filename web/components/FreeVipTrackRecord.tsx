@@ -19,7 +19,7 @@ interface DeskRecord {
 }
 
 /** Free VIP trust strip: lead desk win rate, current streak and last results (newest on the left). */
-export function FreeVipTrackRecord() {
+export function FreeVipTrackRecord({ className = 'mb-5' }: { className?: string } = {}) {
   const t = useT();
   const [desk, setDesk] = useState<DeskRecord | null>(null);
 
@@ -38,7 +38,7 @@ export function FreeVipTrackRecord() {
       : null;
 
   return (
-    <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className={`${className} flex flex-col gap-2 rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between`}>
       <div className="min-w-0 text-sm text-[var(--text)]">
         <span className="font-semibold">{t('free_vip.record_title', { name: desk.displayName })}</span>{' '}
         <span className="text-[var(--text-muted)]">
@@ -56,7 +56,7 @@ export function FreeVipTrackRecord() {
             <span
               key={i}
               title={r === 'won' ? t('free_vip.record_won') : t('free_vip.record_lost')}
-              className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
+              className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                 r === 'won'
                   ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
                   : 'bg-[var(--destructive-light)] text-[var(--destructive)]'

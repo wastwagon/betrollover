@@ -9,7 +9,7 @@ import { useT } from '@/context/LanguageContext';
 const PRICES = [20, 50, 100] as const;
 
 /** "Would you pay for VIP later?" — trust-phase signal for when to switch Free VIP to paid. */
-export function FreeVipWaitlist({ source = 'home' }: { source?: string }) {
+export function FreeVipWaitlist({ source = 'home', className = 'mt-6 max-w-4xl' }: { source?: string; className?: string }) {
   const t = useT();
   const [token, setToken] = useState<string | null>(null);
   const [joined, setJoined] = useState(false);
@@ -46,7 +46,7 @@ export function FreeVipWaitlist({ source = 'home' }: { source?: string }) {
   };
 
   return (
-    <div className="mt-6 max-w-4xl rounded-2xl border border-dashed border-[var(--separator)] px-4 py-4">
+    <div className={`${className} rounded-2xl border border-dashed border-[var(--separator)] px-4 py-4`}>
       {joined ? (
         <p className="text-sm text-[var(--text)]">{t('free_vip.waitlist_thanks')}</p>
       ) : (

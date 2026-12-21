@@ -609,7 +609,7 @@ const en = {
   'guides.eval_profiles': 'Tipster profiles',
   'guides.eval_archive': 'settled picks archive',
   'guides.eval_risk_h': 'Risk discipline',
-  'guides.eval_risk_body': 'Diversify instead of concentrating spend on one profile. Purchase protection covers the pick price, but smart buyer behavior still matters for long-term outcomes.',
+  'guides.eval_risk_body': 'Diversify instead of concentrating spend on one profile. Purchase protection covers the pick price, but smart buyer behaviour still matters for long-term outcomes.',
   'guides.stats_short': 'Read profit on GHS 100 & win rate',
   'guides.stats_card_title': 'How to read profit on GHS 100, win rate, and streak',
   'guides.stats_card_summary': 'What each number on a tipster profile means, and why a short streak is not the same as a record of finished picks.',
@@ -804,7 +804,7 @@ const en = {
   'acca.generate_failed': 'Generation failed',
   'acca.default_title': 'Acca {n}-fold @ {odds}',
   'acca.risk_sure_desc':
-    'Shortest per-leg prices — often favorites / DC / totals. Higher hit-rate per leg; still not guaranteed.',
+    'Shortest per-leg prices — often favourites / DC / totals. Higher hit-rate per leg; still not guaranteed.',
   'acca.risk_safe_desc': 'Shorter per-leg prices — steadier singles, still multiplies with more fixtures.',
   'acca.risk_medium_desc': 'Balanced per-leg prices — mix of value and hit-rate.',
   'acca.risk_high_desc': 'Longer per-leg prices — bigger upside, lower hit-rate per leg.',
