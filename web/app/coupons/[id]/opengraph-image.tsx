@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { serverT } from '@/lib/i18n';
 import { couponDisplayTitle, fetchPublicCouponMeta } from '@/lib/seo/public-content';
 
 export const runtime = 'nodejs';
@@ -16,7 +17,7 @@ export default async function CouponOpenGraphImage({
   const id = parseInt(raw, 10);
   const coupon = Number.isFinite(id) ? await fetchPublicCouponMeta(id, { revalidate: 120 }) : null;
 
-  const title = coupon ? couponDisplayTitle(coupon) : `Football Pick #${raw}`;
+  const title = coupon ? couponDisplayTitle(coupon) : serverT('seo.pick_fallback_title', 'en');
   const oddsNum = coupon?.totalOdds != null ? Number(coupon.totalOdds) : NaN;
   const oddsText = Number.isFinite(oddsNum) && oddsNum > 0 ? `${oddsNum.toFixed(2)}x` : 'Live odds';
   const priceNum = coupon?.price != null ? Number(coupon.price) : 0;
@@ -144,7 +145,7 @@ export default async function CouponOpenGraphImage({
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
             <span style={{ fontSize: '18px', fontWeight: 600, color: '#e5e7eb' }}>betrollover.com</span>
-            <span style={{ fontSize: '15px', color: '#9ca3af' }}>Lost paid picks refund to your wallet · 18+</span>
+            <span style={{ fontSize: '15px', color: '#9ca3af' }}>Paid picks that lose are refunded to your wallet · 18+</span>
           </div>
         </div>
       </div>

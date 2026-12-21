@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ArticleJsonLd } from '@/components/ArticleJsonLd';
 import { getAlternates, localizedUrl } from '@/lib/site-config';
-import { getLocale } from '@/lib/i18n';
+import { getLocale, serverT } from '@/lib/i18n';
 import {
   fetchNewsArticleBySlug,
   newsOgImageUrl,
@@ -23,7 +23,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: 'Article not found',
+      title: serverT('news.article_not_found', locale),
       robots: { index: false, follow: true },
     };
   }

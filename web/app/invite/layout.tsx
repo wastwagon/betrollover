@@ -1,20 +1,17 @@
 import type { Metadata } from 'next';
 import { localizedUrl, seoAlternates } from '@/lib/site-config';
-import { getLocale } from '@/lib/i18n';
+import { getLocale, serverT } from '@/lib/i18n';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const title = 'Invite & Earn';
-  const description =
-    'Invite friends to BetRollover and earn GHS 5 for every friend who makes their first purchase. Share your unique referral code today.';
   return {
-    title,
-    description,
+    title: serverT('invite.title', locale),
+    description: serverT('invite.invite_desc', locale, { amount: '5' }),
     alternates: seoAlternates('/invite', locale),
     openGraph: {
       url: localizedUrl('/invite', locale),
-      title: 'Invite & Earn — Share Your Referral Code',
-      description: 'Earn rewards by inviting friends to the BetRollover tipster marketplace.',
+      title: serverT('seo.invite_og_title', locale),
+      description: serverT('seo.invite_og_desc', locale),
     },
     robots: { index: false, follow: true },
   };

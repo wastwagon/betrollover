@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import { SITE_URL, SITE_NAME, localizedUrl, seoAlternates } from '@/lib/site-config';
-import { getLocale } from '@/lib/i18n';
+import { getLocale, serverT } from '@/lib/i18n';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const title = serverT('seo.learn_title', locale);
+  const description = serverT('seo.learn_desc', locale);
   return {
-    title: 'Tipster Marketplace Glossary',
-    description:
-      'Definitions for purchase protection, ROI, win rate, and settlement on BetRollover. How-to pages live under Guides; match stories live under News.',
+    title,
+    description,
     alternates: seoAlternates('/learn', locale),
     openGraph: {
       url: localizedUrl('/learn', locale),
-      title: 'Tipster Marketplace Glossary',
-      description:
-        'Purchase protection, ROI, win rate, and settlement terms. Educational copy — not betting advice.',
+      title,
+      description: serverT('seo.learn_og_desc', locale),
     },
   };
 }
@@ -24,9 +24,8 @@ export default async function LearnLayout({ children }: { children: React.ReactN
   const learnPageJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Tipster Marketplace Glossary',
-    description:
-      'Glossary of purchase protection, ROI, win rate, and settlement on the BetRollover marketplace.',
+    headline: serverT('seo.learn_title', locale),
+    description: serverT('seo.learn_og_desc', locale),
     url: pageUrl,
     publisher: {
       '@type': 'Organization',

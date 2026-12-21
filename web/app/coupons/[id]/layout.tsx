@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { localizedUrl, seoAlternates, SITE_URL } from '@/lib/site-config';
-import { getLocale } from '@/lib/i18n';
+import { getLocale, serverT } from '@/lib/i18n';
 import {
   couponDisplayTitle,
   couponMetaDescription,
@@ -18,11 +18,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id: raw } = await params;
   const id = parseInt(raw, 10);
+  const locale = await getLocale();
   if (!Number.isFinite(id)) {
-    return { title: 'Pick not found', robots: { index: false, follow: true } };
+    return { title: serverT('pick_detail.not_found_title', locale), robots: { index: false, follow: true } };
   }
 
-  const locale = await getLocale();
   const coupon = await fetchPublicCouponMeta(id, { revalidate: 120 });
   const path = `/coupons/${id}`;
   const canonical = localizedUrl(path, locale);
@@ -30,17 +30,16 @@ export async function generateMetadata({
   if (!coupon) {
     const alternates = seoAlternates(path, locale);
     return {
-      title: 'Pick unavailable',
-      description:
-        'View this football tipster pick on BetRollover. Public preview shows teams and odds; buy or sign in for full details.',
+      title: serverT('pick_detail.not_found_title', locale),
+      description: serverT('seo.pick_missing_desc', locale),
       alternates,
       openGraph: { url: alternates.canonical },
       robots: { index: false, follow: true },
     };
   }
 
-  const title = couponMetaTitle(coupon);
-  const description = couponMetaDescription(coupon);
+  const title = couponMetaTitle(coupon, locale);
+  const description = couponMetaDescription(coupon, locale);
 
   const alternates = seoAlternates(path, locale);
   const ogImage = `${SITE_URL.replace(/\/$/, '')}/coupons/${id}/opengraph-image`;
@@ -80,7 +79,9 @@ export default async function CouponDetailLayout({
   const pageUrl = localizedUrl(path, locale);
 
   const coupon = Number.isFinite(id) ? await fetchPublicCouponMeta(id, { revalidate: 120 }) : null;
-  const title = coupon ? couponDisplayTitle(coupon) : 'Pick unavailable';
+  const title = coupon
+    ? couponDisplayTitle(coupon, locale)
+    : serverT('pick_detail.not_found_title', locale);
   const price = coupon?.price != null ? Number(coupon.price) : NaN;
   const paid = Number.isFinite(price) && price > 0;
   // Only emit Product/Offer while a paid pick is still live & unsettled; settled slips are records, not items for sale.
@@ -102,7 +103,7 @@ export default async function CouponDetailLayout({
           items={[
             {
               name: title,
-              description: couponMetaDescription(coupon),
+              description: couponMetaDescription(coupon, locale),
               price,
               currency: 'GHS',
               url: `${SITE_URL.replace(/\/$/, '')}${path}`,

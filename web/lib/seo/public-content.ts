@@ -1,4 +1,4 @@
-import type { SupportedLanguage } from '@/lib/i18n';
+import { serverT, type SupportedLanguage } from '@/lib/i18n';
 import { SITE_URL, getAvatarUrl } from '@/lib/site-config';
 import { getServerBackendOrigin } from '@/lib/seo/server-backend';
 import { displayPickTitle } from '@betrollover/shared-types';
@@ -302,7 +302,7 @@ export async function fetchPublicCouponMeta(
   }
 }
 
-export function couponDisplayTitle(coupon: PublicCouponMeta): string {
+export function couponDisplayTitle(coupon: PublicCouponMeta, locale: SupportedLanguage = 'en'): string {
   return displayPickTitle(
     coupon.title,
     (coupon.picks || []).map((p) => ({
@@ -313,31 +313,43 @@ export function couponDisplayTitle(coupon: PublicCouponMeta): string {
       outcomeKey: p.outcomeKey,
       matchDate: p.matchDate,
     })),
-  ) || `Football pick #${coupon.id}`;
+  ) || serverT('seo.pick_fallback_title', locale);
 }
 
-export function couponMetaTitle(coupon: PublicCouponMeta): string {
-  return couponDisplayTitle(coupon);
+export function couponMetaTitle(coupon: PublicCouponMeta, locale: SupportedLanguage = 'en'): string {
+  return couponDisplayTitle(coupon, locale);
 }
 
-export function couponMetaDescription(coupon: PublicCouponMeta): string {
+export function couponMetaDescription(coupon: PublicCouponMeta, locale: SupportedLanguage = 'en'): string {
   const tipster =
     coupon.tipster?.displayName?.trim() ||
     coupon.tipster?.username?.trim() ||
-    'a tipster';
-  const display = couponDisplayTitle(coupon);
+    serverT('seo.pick_tipster_fallback', locale);
+  const display = couponDisplayTitle(coupon, locale);
   const oddsRaw = coupon.totalOdds != null ? Number(coupon.totalOdds) : NaN;
   const odds = Number.isFinite(oddsRaw) ? oddsRaw.toFixed(2) : null;
   const priceRaw = coupon.price != null ? Number(coupon.price) : NaN;
-  const priceLabel = Number.isFinite(priceRaw) && priceRaw > 0 ? 'Paid prediction' : 'Free prediction';
-  const result = (coupon.result || 'pending').toLowerCase();
-  const resultLabel =
-    result === 'won' ? 'Won' : result === 'lost' ? 'Lost' : result === 'void' ? 'Void' : 'Pending';
+  const priceLabel = Number.isFinite(priceRaw) && priceRaw > 0
+    ? serverT('seo.pick_meta_paid', locale)
+    : serverT('seo.pick_meta_free', locale);
+  const resultKey = (coupon.result || 'pending').toLowerCase();
+  const knownResults = ['won', 'lost', 'void'];
+  const result = serverT(
+    `seo.pick_meta_result_${knownResults.includes(resultKey) ? resultKey : 'pending'}`,
+    locale,
+  );
   const league = coupon.picks?.find((p) => p.leagueLabel?.trim())?.leagueLabel?.trim();
-  const leaguePart = league ? ` ${league}.` : '';
-  const oddsPart = odds ? ` Odds ${odds}.` : '';
+  const leaguePart = league ? serverT('seo.pick_meta_league', locale, { league }) : '';
+  const oddsPart = odds ? serverT('seo.pick_meta_odds', locale, { odds }) : '';
   return truncateMetaDescription(
-    `${display}. ${priceLabel} by ${tipster}.${leaguePart}${oddsPart} Result: ${resultLabel}. Not a bookmaker. 18+.`,
+    serverT('seo.pick_meta_desc', locale, {
+      title: display,
+      price: priceLabel,
+      tipster,
+      league: leaguePart,
+      odds: oddsPart,
+      result,
+    }),
     155,
   );
 }

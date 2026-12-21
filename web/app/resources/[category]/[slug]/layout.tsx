@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL, getAlternates } from '@/lib/site-config';
-import { getLocale } from '@/lib/i18n';
+import { getLocale, serverT } from '@/lib/i18n';
 import { fetchResourceItemForSeo, truncateMetaDescription } from '@/lib/seo/public-content';
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
 
   if (!item?.category?.slug) {
     return {
-      title: 'Resource not found',
+      title: serverT('discover.resource_not_found', locale),
       robots: { index: false, follow: true },
     };
   }
