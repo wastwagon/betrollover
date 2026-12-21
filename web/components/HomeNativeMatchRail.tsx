@@ -134,11 +134,11 @@ export function HomeNativeMatchRail({
             >
               <div className="px-2.5 pt-2 pb-1.5">
                 <div className="flex items-center justify-between gap-1.5 min-w-0">
-                  <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     {m.leagueName ?? '—'}
                   </p>
                   {live ? (
-                    <FixtureLiveChip label={livePeriod} className="px-1.5 py-px text-[9px]" />
+                    <FixtureLiveChip label={livePeriod} className="px-1.5 py-px text-[11px]" />
                   ) : null}
                 </div>
                 <p className="mt-0.5 truncate text-[11px] font-semibold tabular-nums text-[var(--text)]">
@@ -180,7 +180,7 @@ export function HomeNativeMatchRail({
                       unoptimized={shouldUnoptimizeRemoteImage(m.spotlightPlayer.playerPhoto)}
                     />
                   ) : (
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--card)] text-[9px] font-bold text-[var(--text-muted)]">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--card)] text-[11px] font-bold text-[var(--text-muted)]">
                       {m.spotlightPlayer.playerName.slice(0, 1)}
                     </span>
                   )}

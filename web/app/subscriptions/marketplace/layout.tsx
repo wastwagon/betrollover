@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
       'VIP football tipster subscription',
       'Match Winner Tips VIP',
       '1X2 tipster subscription',
-      'purchase-protected football tips',
+      'refund-protected football tips',
     ],
     robots: { index: true, follow: true },
     alternates: seoAlternates(PATH, locale),

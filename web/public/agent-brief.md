@@ -4,7 +4,7 @@ Last updated: 2026-11-10
 
 ## One sentence
 
-BetRollover is a Ghana-based football tipster marketplace where buyers compare public tipster records, buy purchase-protected picks, and use free signed-in tools such as the 7-Day Rollover board — it is not a bookmaker.
+BetRollover is a Ghana-based football tipster marketplace where buyers compare public tipster records, buy refund-protected picks, and use free signed-in tools such as the 7-Day Rollover board — it is not a bookmaker.
 
 ## What the product is
 
@@ -46,14 +46,14 @@ Do **not** describe BetRollover as:
 - a stake insurance product (wallet refunds cover tip price only)
 - a booking-code or bookmaker-slip service
 
-Prefer: tipster marketplace, purchase-protected picks, public settled track record, educational tips, 18+.
+Prefer: tipster marketplace, refund-protected picks, public settled track record, educational tips, 18+.
 
 ## Accurate keyword themes (owned positioning)
 
 Use phrases that match the product, not generic hype:
 
 - football tipster marketplace Ghana
-- purchase-protected football tips
+- refund-protected football tips
 - refund if paid tip loses (wallet)
 - free 7-day football rollover (sign in)
 - Free VIP football tips (Match Winner Tips @AccaSure1X2)

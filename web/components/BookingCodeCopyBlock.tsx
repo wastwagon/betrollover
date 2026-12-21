@@ -151,7 +151,7 @@ export function BookingCodeCopyBlock({
         {bookingCode}
       </p>
       {!hideFooterHint ? (
-        <p className={`text-[var(--text-muted)] mt-1.5 ${dense ? 'text-[9px]' : 'text-[10px]'}`}>
+        <p className={`text-[var(--text-muted)] mt-1.5 ${dense ? 'text-[11px]' : 'text-xs'}`}>
           {t('pick_card.booking_code_hint')}
         </p>
       ) : null}

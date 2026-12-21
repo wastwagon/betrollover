@@ -43,15 +43,15 @@ export function SellerPayoutSplitCallout({
       </p>
       <dl className="mt-2 grid grid-cols-3 gap-1.5 text-center">
         <div className="rounded-lg bg-[var(--card)]/80 border border-[var(--separator)] px-1.5 py-1.5">
-          <dt className="text-[9px] uppercase tracking-wide text-[var(--text-muted)]">{t('seller_payout.buyer_pays')}</dt>
+          <dt className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">{t('seller_payout.buyer_pays')}</dt>
           <dd className="text-xs font-bold text-[var(--text)] tabular-nums">GHS {price.toFixed(2)}</dd>
         </div>
         <div className="rounded-lg bg-[var(--card)]/80 border border-[var(--primary)]/25 px-1.5 py-1.5">
-          <dt className="text-[9px] uppercase tracking-wide text-[var(--primary)]">{t('seller_payout.you_get')}</dt>
+          <dt className="text-[11px] uppercase tracking-wide text-[var(--primary)]">{t('seller_payout.you_get')}</dt>
           <dd className="text-xs font-bold text-[var(--primary)] tabular-nums">GHS {tipsterNet.toFixed(2)}</dd>
         </div>
         <div className="rounded-lg bg-[var(--card)]/80 border border-[var(--accent)]/40 px-1.5 py-1.5">
-          <dt className="text-[9px] uppercase tracking-wide text-[var(--accent)]">{t('seller_payout.platform')}</dt>
+          <dt className="text-[11px] uppercase tracking-wide text-[var(--accent)]">{t('seller_payout.platform')}</dt>
           <dd className="text-xs font-bold text-[var(--text)] tabular-nums">GHS {platformFee.toFixed(2)}</dd>
         </div>
       </dl>

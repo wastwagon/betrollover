@@ -98,7 +98,7 @@ export const SITE_DEFAULT_TITLE = `${SITE_TITLE_CORE} — ${SITE_NAME}`;
  */
 const SITE_KEYWORDS_FOOTBALL = [
   'football tipster marketplace Ghana',
-  'purchase-protected football tips',
+  'refund-protected football tips',
   'refund if paid football tip loses',
   'tipster wallet refund Ghana',
   'free 7-day football rollover',
@@ -120,7 +120,7 @@ const SITE_KEYWORDS_FOOTBALL = [
 
 const SITE_KEYWORDS_MULTISPORT = [
   'tipster marketplace Ghana',
-  'purchase-protected sports tips',
+  'refund-protected sports tips',
   'refund if paid tip loses wallet',
   'football tipster marketplace Africa',
   'verified tipster track record',

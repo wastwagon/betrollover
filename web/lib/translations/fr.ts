@@ -231,6 +231,7 @@ const fr: Record<string, string> = {
   'match.related_picks_title': 'Pronostics pour ce match',
   'match.related_picks_sub': 'Pronostics publics liés à ce match — aperçus gratuits et picks payants protégés',
   'match.picks_count': '{count} pronostics',
+  'match.picks_count_one': '1 pronostic',
   'match.no_picks_yet': 'Aucun pronostic marketplace pour ce match — parcourez le football ou revenez avant le coup d\'envoi.',
   'home.featured_tipsters': 'Meilleurs Tipsters',
   'home.featured_tipsters_sub': 'Même ordre que le classement : tipsters ayant publié dans les {days} derniers jours, d\'abord par forme récente, puis profit pour 100 GHS (profit positif au-dessus des pertes). Il faut assez de picks terminés pour mener le classement.',

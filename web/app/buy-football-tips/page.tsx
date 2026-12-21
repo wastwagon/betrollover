@@ -78,7 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: [
       'buy football predictions',
       'VIP football tipster subscription',
-      'purchase-protected football tips',
+      'refund-protected football tips',
       'refund if paid football tip loses',
       'Match Winner Tips VIP',
     ],

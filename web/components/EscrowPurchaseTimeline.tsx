@@ -151,7 +151,7 @@ export function EscrowPurchaseTimeline({
               </span>
               <span
                 className={`mt-1.5 text-center leading-tight px-0.5 ${
-                  compact ? 'text-[9px]' : 'text-[10px]'
+                  compact ? 'text-[11px]' : 'text-xs'
                 } ${
                   current || complete
                     ? 'font-semibold text-[var(--primary)]'
