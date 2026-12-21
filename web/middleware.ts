@@ -115,7 +115,10 @@ export function middleware(req: NextRequest) {
   const reqHeaders = new Headers(req.headers);
   reqHeaders.set('x-locale', 'en');
   reqHeaders.set('x-pathname', pathname);
-  if (!cookieLocale && !isCrawler(req)) {
+  // Skip setting x-geo-fr on edge-cached marketing home (`/`) so Cloudflare never
+  // bakes a Francophone visitor's geo prop into shared HTML; client-side
+  // `navigator.languages` still triggers the banner on `/`.
+  if (pathname !== '/' && !cookieLocale && !isCrawler(req)) {
     const country = (
       req.headers.get('cf-ipcountry') ||
       req.headers.get('x-vercel-ip-country') ||
