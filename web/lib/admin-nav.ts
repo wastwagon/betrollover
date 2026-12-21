@@ -19,7 +19,7 @@ import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { isFreeVipEnabled } from '@/lib/free-vip';
 
 export type AdminNavGroup =
-  | 'Command'
+  | 'Overview'
   | 'Commerce & Finance'
   | 'People & Community'
   | 'Data, Content & System';
@@ -41,14 +41,14 @@ export function getAdminNavItems(): AdminNavItem[] {
   const vip = isSubscriptionsEnabled();
   const freeVip = isFreeVipEnabled();
   const items: AdminNavItem[] = [
-    { href: '/', icon: IconHome, label: 'Back to Site', group: 'Command', where: 'sidebar' },
-    { href: '/dashboard', icon: IconDashboard, label: 'Dashboard', group: 'Command', where: 'sidebar' },
-    { href: '/admin/analytics', icon: IconTrending, label: 'Analytics', group: 'Command', quick: true },
+    { href: '/', icon: IconHome, label: 'Back to Site', group: 'Overview', where: 'sidebar' },
+    { href: '/dashboard', icon: IconDashboard, label: 'Dashboard', group: 'Overview', where: 'sidebar' },
+    { href: '/admin/analytics', icon: IconTrending, label: 'Analytics', group: 'Overview', quick: true },
     {
       href: '/admin/acca-desk',
       icon: IconChart,
       label: freeVip ? 'Free VIP & Desks' : 'Desks & Rollover',
-      group: 'Command',
+      group: 'Overview',
       matchPrefixes: ['/admin/acca-desk', '/admin/sure-two-fold', '/admin/ai-predictions', '/admin/vip-tipster'],
       quick: true,
     },
@@ -149,7 +149,7 @@ export function isAdminNavItemActive(pathname: string | null, item: AdminNavItem
 }
 
 const GROUP_ORDER: AdminNavGroup[] = [
-  'Command',
+  'Overview',
   'Commerce & Finance',
   'People & Community',
   'Data, Content & System',
