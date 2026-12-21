@@ -448,40 +448,44 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
         className={`z-50 w-full min-w-0 max-w-full ${
           hideTopBar
             ? 'sticky top-0'
-            : 'max-md:fixed max-md:left-0 max-md:right-0 max-md:top-0 max-md:pt-[env(safe-area-inset-top,0px)] max-md:bg-[#047857] md:sticky md:top-0'
+            : 'br-mobile-header-wrap max-md:fixed max-md:left-0 max-md:right-0 max-md:top-0 max-md:pt-[env(safe-area-inset-top,0px)] max-md:bg-[var(--card)] md:sticky md:top-0'
         }`}
       >
         {!hideTopBar ? <TopBar /> : null}
       <header
         ref={headerRef}
-        className="w-full min-w-0 max-w-full max-md:bg-[#047857] max-md:text-white max-md:border-b max-md:border-white/15 md:ios-chrome md:border-b"
+        className="br-mobile-header w-full min-w-0 max-w-full ios-chrome border-b"
       >
         <div className="w-full min-w-0 max-w-none px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="flex items-center h-[var(--br-header-h)] min-w-0 gap-3 lg:gap-6">
 
             {/* ── Logo ── */}
             <Link href="/" className="flex items-center gap-2 min-w-0 shrink-0 group" aria-label="BetRollover home">
-              <Image
-                src="/favicon.svg"
-                alt=""
-                width={32}
-                height={32}
-                unoptimized
-                className="md:hidden h-8 w-8 rounded-lg ring-1 ring-white/25 object-contain shrink-0"
-              />
-              <span className="md:hidden font-semibold text-[16px] tracking-tight text-white">
-                BetRollover
+              <span className="br-mobile-header-brand-ios items-center gap-2">
+                <Image
+                  src="/favicon.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  unoptimized
+                  className="h-8 w-8 rounded-lg ring-1 ring-white/30 object-contain shrink-0"
+                />
+                <span className="font-semibold text-[16px] tracking-tight text-white">
+                  BetRollover
+                </span>
               </span>
-              <Image
-                src="/brand-mark.webp"
-                alt="BetRollover"
-                width={172}
-                height={96}
-                unoptimized
-                className="hidden md:block h-9 w-auto rounded-lg object-contain shrink-0"
-              />
-              <span className="hidden md:block font-semibold text-[15px] tracking-tight text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
-                BetRollover
+              <span className="br-mobile-header-brand-light flex items-center gap-2">
+                <Image
+                  src="/brand-mark.webp"
+                  alt="BetRollover"
+                  width={172}
+                  height={96}
+                  unoptimized
+                  className="h-8 w-auto sm:h-9 rounded-lg object-contain shrink-0"
+                />
+                <span className="hidden sm:block font-semibold text-[15px] tracking-tight text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
+                  BetRollover
+                </span>
               </span>
             </Link>
 
@@ -794,8 +798,8 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
             )}
 
             {/* Locale stays in the main header on small screens; desktop uses TopBar. */}
-            <div className="flex md:hidden items-center gap-1">
-              <LocaleSwitchers tone="onPrimary" />
+            <div className="br-mobile-header-ctrl flex md:hidden items-center gap-1">
+              <LocaleSwitchers tone="quiet" />
             </div>
             {!isAuthPath ? (
             <div className="lg:hidden flex items-center justify-end gap-1.5 min-w-0">
@@ -807,7 +811,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     aria-expanded={mobileOpen}
                     aria-haspopup="true"
                     onClick={() => setMobileOpen(o => !o)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full max-md:text-white max-md:hover:bg-white/15 md:text-[var(--text-muted)] md:hover:bg-[var(--fill-secondary)] md:hover:text-[var(--text)] transition-colors"
+                    className="br-mobile-header-ctrl flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -844,7 +848,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                 <div className="lg:hidden flex items-center gap-1.5">
                   <Link
                     href="/login"
-                    className="shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium max-md:text-white/90 max-md:hover:text-white md:text-[var(--text-muted)] md:hover:text-[var(--text)] transition-colors"
+                    className="br-mobile-header-ctrl shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors rounded-md"
                   >
                     {t('nav.login')}
                   </Link>
@@ -853,7 +857,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     className={buttonClassName({
                       size: 'sm',
                       className:
-                        'shrink-0 whitespace-nowrap h-8 rounded-full px-3.5 text-xs font-semibold shadow-none max-md:bg-white max-md:text-[#047857] max-md:hover:bg-emerald-50',
+                        'br-mobile-header-cta shrink-0 whitespace-nowrap h-8 rounded-full px-3.5 text-xs font-semibold shadow-none',
                     })}
                   >
                     <span className="sm:hidden">{t('nav.register_short')}</span>

@@ -16,7 +16,7 @@ export const THEME_CHANGE_EVENT = 'br-theme-change';
  * Inline script for <head>: sets data-theme before first paint so there is no flash.
  * Must stay dependency-free and ES5-safe.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem('${THEME_STORAGE_KEY}');var dark=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem('${THEME_STORAGE_KEY}');var dark=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){document.documentElement.setAttribute('data-ios','1');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
 
 export function readThemePreference(): ThemePreference {
   if (typeof window === 'undefined') return 'system';

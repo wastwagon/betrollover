@@ -153,9 +153,9 @@ export const viewport: Viewport = {
   userScalable: true,
   /** Default white first — some WebViews ignore media-query theme-color and keep a native green bar. */
   themeColor: [
-    { color: '#047857' },
-    { media: '(prefers-color-scheme: light)', color: '#047857' },
-    { media: '(prefers-color-scheme: dark)', color: '#064e3b' },
+    { color: '#ffffff' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#1c1c1e' },
   ],
   viewportFit: 'cover',
 };

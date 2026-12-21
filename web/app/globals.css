@@ -461,6 +461,39 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
+/* iPhone WebViewGold has a native lighter-green (#10b981) status bar while Android has white.
+ * Scope the green mobile header to iOS only so both platforms blend seamlessly with their native status bar. */
+.br-mobile-header-brand-ios {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  html[data-ios="1"] .br-mobile-header-wrap,
+  html[data-ios="1"] .br-mobile-header {
+    background-color: #10b981 !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+  }
+  html[data-ios="1"] .br-mobile-header-brand-light {
+    display: none !important;
+  }
+  html[data-ios="1"] .br-mobile-header-brand-ios {
+    display: inline-flex !important;
+  }
+  html[data-ios="1"] .br-mobile-header-ctrl,
+  html[data-ios="1"] .br-mobile-header-ctrl button {
+    color: #ffffff !important;
+  }
+  html[data-ios="1"] .br-mobile-header-ctrl button:hover,
+  html[data-ios="1"] .br-mobile-header-ctrl:hover {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+  }
+  html[data-ios="1"] .br-mobile-header-cta {
+    background-color: #ffffff !important;
+    color: #059669 !important;
+  }
+}
+
 /* ── iOS shell utilities ── */
 @layer components {
   .ios-chrome {
