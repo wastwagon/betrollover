@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { PersonJsonLd } from '@/components/PersonJsonLd';
-import { localizedUrl, seoAlternates } from '@/lib/site-config';
+import { localizedUrl, seoAlternates, SITE_URL } from '@/lib/site-config';
 import { getLocale, serverT } from '@/lib/i18n';
 import {
   fetchTipsterProfileForSeo,
-  tipsterOgImageUrl,
   truncateMetaDescription,
 } from '@/lib/seo/public-content';
 import { TIPSTER_SLUG_REDIRECTS } from '@/lib/seo/tipster-slug-redirects';
@@ -38,12 +37,14 @@ export async function generateMetadata({
 
   const tip = result.data.tipster;
   const title = `${tip.display_name} (@${tip.username})`;
-  const statsLine = `${Number(tip.win_rate).toFixed(1)}% ${serverT('tipster.win_rate', locale)} · ${Number(tip.roi).toFixed(1)}% ROI`;
+  const roiNum = Number(tip.roi || 0);
+  const profitLabel = `${roiNum >= 0 ? '+' : '-'}GHS ${Math.abs(roiNum).toFixed(1)} ${serverT('tipster.roi', locale)}`;
+  const statsLine = `${Number(tip.win_rate).toFixed(1)}% ${serverT('tipster.win_rate', locale)} · ${profitLabel}`;
   const description = truncateMetaDescription(
     tip.bio?.trim() || `${statsLine} · ${tip.total_predictions} ${serverT('tipster.predictions', locale)}`,
   );
   const canonical = localizedUrl(`/tipsters/${encodeURIComponent(tip.username)}`, locale);
-  const ogImage = tipsterOgImageUrl(tip.avatar_url);
+  const ogImage = `${SITE_URL.replace(/\/$/, '')}/tipsters/${encodeURIComponent(tip.username)}/opengraph-image`;
 
   return {
     title,

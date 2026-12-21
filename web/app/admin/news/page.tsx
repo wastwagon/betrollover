@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
 import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 
 import { getApiUrl } from '@/lib/site-config';
 import { buttonClassName } from '@/components/ui/Button';
@@ -121,14 +122,13 @@ export default function AdminNewsPage() {
     <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-start">
-          <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">News Articles</h1>
-            <AdminHubTabs hub="content" className="mb-3" />
-            <p className="text-gray-600 dark:text-gray-400">
-              Manage news across sports. Auto-sync: football transfers, football + NFL injuries. Use Probe APIs to test other sports.
-            </p>
-          </div>
+        <AdminPageHeader
+          label="Content & Growth"
+          title="News Articles"
+          tagline="Manage news across sports. Auto-sync covers football transfers and football + NFL injuries."
+        />
+        <AdminHubTabs hub="content" className="mb-5" />
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:justify-end sm:items-center">
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto shrink-0">
             <button
               type="button"

@@ -9,6 +9,13 @@ const fr: Record<string, string> = {
   // ── Navigation ──────────────────────────────────────────────────────────
   'nav.home': 'Accueil',
   'nav.browse': 'Parcourir',
+  'search.open': 'Rechercher pronostiqueurs et tickets',
+  'search.placeholder': 'Rechercher pronostiqueurs, équipes ou tickets…',
+  'search.quick_links': 'Accès rapide',
+  'search.tipsters': 'Pronostiqueurs',
+  'search.active_picks': 'Tickets actifs',
+  'search.no_results': 'Aucun pronostiqueur ou ticket correspondant.',
+  'search.close': 'Fermer la recherche',
   'nav.sports': 'Sports',
   'nav.football': 'Football',
   'nav.basketball': 'Basketball',

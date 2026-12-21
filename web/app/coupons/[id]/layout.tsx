@@ -43,6 +43,7 @@ export async function generateMetadata({
   const description = couponMetaDescription(coupon);
 
   const alternates = seoAlternates(path, locale);
+  const ogImage = `${SITE_URL.replace(/\/$/, '')}/coupons/${id}/opengraph-image`;
 
   return {
     title,
@@ -53,12 +54,13 @@ export async function generateMetadata({
       url: alternates.canonical ?? canonical,
       title,
       description,
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [ogImage],
     },
     robots: { index: true, follow: true },
   };

@@ -20,6 +20,7 @@ import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { useAccaGeneratorEnabled } from '@/hooks/useAccaGeneratorEnabled';
 import { buttonClassName } from '@/components/ui/Button';
 import { LocaleSwitchers, TopBar } from '@/components/TopBar';
+import { GlobalSearchModal } from '@/components/GlobalSearchModal';
 import {
   IconSearch,
   IconTrophy,
@@ -228,6 +229,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
   const { format, currency } = useCurrency();
 
   const [isSignedIn,       setIsSignedIn]       = useState(false);
+  const [searchOpen,       setSearchOpen]       = useState(false);
   const [balance,          setBalance]          = useState<number | null>(null);
   const [unreadCount,      setUnreadCount]      = useState(0);
   const pendingWithdrawalCount = usePendingWithdrawalCount();
@@ -258,6 +260,19 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
   useLayoutEffect(() => {
     syncAuth();
   }, [pathname, syncAuth]);
+
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, []);
 
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
@@ -615,7 +630,21 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
             ) : null}
 
             {/* ── Right: actions, identity, locale ── */}
-            <div className="ml-auto flex items-center justify-end gap-3 min-w-0 shrink-0">
+            <div className="ml-auto flex items-center justify-end gap-2 sm:gap-3 min-w-0 shrink-0">
+            {!isAuthPath ? (
+              <button
+                type="button"
+                onClick={() => {
+                  closeAll();
+                  setSearchOpen(true);
+                }}
+                aria-label={t('search.open')}
+                title={`${t('search.open')} (⌘K)`}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--separator)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--primary)]/50 hover:text-[var(--text)] transition-colors shrink-0"
+              >
+                <IconSearch className="w-4 h-4" />
+              </button>
+            ) : null}
             {!isAuthPath && !isSignedIn ? (
               <div className="hidden lg:flex items-center gap-1.5">
                 <Link href="/login" className="px-3 py-1.5 text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
@@ -843,6 +872,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
       {!hideTopBar ? (
         <div className="md:hidden w-full shrink-0 h-[var(--br-chrome-below-header)] pointer-events-none" aria-hidden />
       ) : null}
+      <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

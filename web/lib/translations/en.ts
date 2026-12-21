@@ -10,6 +10,13 @@ const en = {
   // ── Navigation ──────────────────────────────────────────────────────────
   'nav.home': 'Home',
   'nav.browse': 'Browse',
+  'search.open': 'Search tipsters and picks',
+  'search.placeholder': 'Search tipsters, teams, or active picks…',
+  'search.quick_links': 'Quick jump',
+  'search.tipsters': 'Tipsters',
+  'search.active_picks': 'Active picks',
+  'search.no_results': 'No matching tipsters or active picks found.',
+  'search.close': 'Close search',
   'nav.sports': 'Sports',
   'nav.football': 'Football',
   'nav.basketball': 'Basketball',
