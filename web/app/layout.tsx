@@ -72,6 +72,7 @@ export const metadata: Metadata = {
   /** Agent discovery: curated English map + full brief (not competitor copy). */
   alternates: {
     types: {
+      'application/rss+xml': [{ url: '/feed.xml', title: 'BetRollover Football News RSS' }],
       'text/plain': [{ url: '/llms.txt', title: 'llms.txt' }],
       'text/markdown': [{ url: '/agent-brief.md', title: 'BetRollover agent brief' }],
     },

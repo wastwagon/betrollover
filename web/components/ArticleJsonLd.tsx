@@ -5,24 +5,34 @@ interface ArticleJsonLdProps {
   excerpt?: string | null;
   imageUrl?: string | null;
   publishedAt?: string | null;
+  updatedAt?: string | null;
   slug: string;
   author?: string;
   /** Absolute canonical URL. Defaults to the English /news/{slug} page. */
   url?: string;
 }
 
-export function ArticleJsonLd({ title, excerpt, imageUrl, publishedAt, slug, author, url }: ArticleJsonLdProps) {
+export function ArticleJsonLd({
+  title,
+  excerpt,
+  imageUrl,
+  publishedAt,
+  updatedAt,
+  slug,
+  author,
+  url,
+}: ArticleJsonLdProps) {
   const pageUrl = url || `${SITE_URL}/news/${slug}`;
   const image = imageUrl?.startsWith('http') ? imageUrl : imageUrl ? `${SITE_URL}${imageUrl}` : `${SITE_URL}/og-image.png`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'NewsArticle',
     headline: title,
     description: excerpt || title,
     image: image,
     datePublished: publishedAt || undefined,
-    dateModified: publishedAt || undefined,
+    dateModified: updatedAt || publishedAt || undefined,
     author: author
       ? { '@type': 'Person', name: author }
       : { '@type': 'Organization', name: 'BetRollover', url: SITE_URL },

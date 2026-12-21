@@ -48,6 +48,7 @@ export async function generateMetadata({
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: article.title }],
       publishedTime: article.publishedAt || undefined,
+      modifiedTime: article.updatedAt || article.publishedAt || undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -78,6 +79,7 @@ export default async function NewsArticleSlugLayout({
           excerpt={article.excerpt}
           imageUrl={article.imageUrl}
           publishedAt={article.publishedAt}
+          updatedAt={article.updatedAt}
           slug={article.slug}
           url={newsCanonical(slug, articleLang)}
         />

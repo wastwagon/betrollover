@@ -16,6 +16,7 @@ export type NewsArticlePublic = {
   imageUrl: string | null;
   sourceUrl?: string | null;
   publishedAt: string | null;
+  updatedAt?: string | null;
   language?: string;
 };
 
@@ -62,6 +63,23 @@ export async function fetchRelatedNewsArticles(
     const batch = (await res.json()) as NewsArticlePublic[];
     if (!Array.isArray(batch)) return [];
     return batch.filter((a) => a?.slug && a.slug !== slug).slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
+/** Fetch the most recent published news articles for RSS and Google News sitemap. */
+export async function fetchRecentNewsForFeed(
+  language: SupportedLanguage = 'en',
+  limit = 50,
+): Promise<NewsArticlePublic[]> {
+  try {
+    const res = await fetch(`${API()}/news?language=${language}&limit=${limit}&offset=0`, {
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return [];
+    const batch = (await res.json()) as NewsArticlePublic[];
+    return Array.isArray(batch) ? batch.filter((a) => Boolean(a?.slug && a?.title)) : [];
   } catch {
     return [];
   }

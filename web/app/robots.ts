@@ -35,6 +35,8 @@ const PUBLIC_ALLOW = [
   '/coupons/archive',
   '/llms.txt',
   '/agent-brief.md',
+  '/feed.xml',
+  '/news-sitemap.xml',
 ];
 
 const PRIVATE_PATHS = [
@@ -90,7 +92,7 @@ export default function robots(): MetadataRoute.Robots {
       ...aiSearchAgents.map((userAgent) => ({ userAgent, ...crawlRule })),
       { userAgent: '*', ...crawlRule },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/news-sitemap.xml`],
     host: SITE_URL,
   };
 }
