@@ -6,13 +6,15 @@ import type { ReactNode } from 'react';
 export function DashAction({
   href,
   badge,
+  icon,
   title,
   desc,
   primary,
   overlay,
 }: {
   href: string;
-  badge: string;
+  badge?: string;
+  icon?: ReactNode;
   title: string;
   desc: ReactNode;
   primary?: boolean;
@@ -29,10 +31,10 @@ export function DashAction({
     >
       <span
         className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-[11px] font-semibold tracking-wide flex-shrink-0 ${
-          primary ? 'bg-white/15' : 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'
+          primary ? 'bg-white/15 text-white' : 'bg-[var(--fill-secondary)] text-[var(--primary)]'
         }`}
       >
-        {badge.slice(0, 4)}
+        {icon ?? (badge ? badge.slice(0, 4) : null)}
         {overlay}
       </span>
       <div className="min-w-0">

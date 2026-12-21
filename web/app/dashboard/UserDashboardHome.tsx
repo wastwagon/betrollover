@@ -10,7 +10,7 @@ import { GrowthDistributionStrip } from '@/components/GrowthDistributionStrip';
 import { PickCard } from '@/components/PickCard';
 import { PickQuotaBanner } from '@/components/PickQuotaBanner';
 import { PullToRefresh } from '@/components/ios/PullToRefresh';
-import { IconStar, IconEarnings, IconTrending } from '@/components/ios/icons';
+import { IconEarnings, IconTrending } from '@/components/ios/icons';
 import { useT } from '@/context/LanguageContext';
 import { getAvatarUrl, shouldUnoptimizeGoogleAvatar } from '@/lib/site-config';
 import { getPickCardSocialProps } from '@/lib/pick-card-social';
@@ -109,42 +109,8 @@ export function UserDashboardHome({
               />
             </div>
 
-            <div className="mb-6 max-w-3xl">
-              <PartnerRegisterCard placement={surface === 'sell' ? 'dashboard-sell' : 'dashboard'} />
-            </div>
-
-            <div className="mb-6">
-              <AdSlot zoneSlug="dashboard-full" fullWidth className="w-full max-w-3xl" />
-            </div>
-
-            {surface === 'buy' ? (
-              <div className="mb-6 max-w-3xl">
-                <GrowthDistributionStrip compact />
-              </div>
-            ) : null}
-
-            {surface === 'buy' ? (
-            <Link
-              href="/invite"
-              className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 sm:p-5 ios-grouped-section transition-colors hover:bg-[var(--fill-secondary)]/40"
-            >
-              <div className="flex items-start gap-4 min-w-0 flex-1">
-                <span className="w-12 h-12 rounded-xl bg-[var(--primary-light)] flex items-center justify-center flex-shrink-0 text-[var(--primary)]">
-                  <IconStar className="w-6 h-6" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <span className="font-semibold text-[var(--text)] block">{t('dashboard.invite')}</span>
-                  <span className="text-sm text-[var(--text-muted)]">
-                    {t('dashboard.card_invite_desc')} — {t('dashboard.invite_cta_short')}
-                  </span>
-                </div>
-              </div>
-              <span className="text-sm font-medium text-[var(--primary)] flex-shrink-0 self-end sm:self-center">→</span>
-            </Link>
-            ) : null}
-
             {surface === 'sell' && dailyQuota ? (
-              <PickQuotaBanner dailyQuota={dailyQuota} atDailyLimit={atDailyLimit} className="sm:mb-5 rounded-2xl" />
+              <PickQuotaBanner dailyQuota={dailyQuota} atDailyLimit={atDailyLimit} className="mb-5 rounded-2xl" />
             ) : null}
 
             <DashboardActionGroups
@@ -154,6 +120,20 @@ export function UserDashboardHome({
               pendingWithdrawalCount={pendingWithdrawalCount}
               unreadNotifications={unreadNotifications}
             />
+
+            <div className="mb-6 max-w-3xl">
+              <PartnerRegisterCard placement={surface === 'sell' ? 'dashboard-sell' : 'dashboard'} />
+            </div>
+
+            {surface === 'buy' ? (
+              <div className="mb-6 max-w-3xl">
+                <GrowthDistributionStrip compact />
+              </div>
+            ) : null}
+
+            <div className="mb-6">
+              <AdSlot zoneSlug="dashboard-full" fullWidth className="w-full max-w-3xl" />
+            </div>
 
             {surface === 'buy' && !isFootballOnlyDiscovery() ? (
               <section className="mb-6 sm:mb-8">
@@ -190,8 +170,15 @@ export function UserDashboardHome({
                 <h2 className="text-[13px] font-semibold text-[var(--text-tertiary)] uppercase tracking-[0.08em] mb-2 sm:mb-3 px-0.5">
                   {t('dashboard.performance')}
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                  <StatCard title={t('dashboard.roi')} value={tipsterStats.roi} suffix="%" variant="teal" glass index={0} />
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                  <StatCard
+                    title={t('dashboard.roi')}
+                    value={tipsterStats.roi}
+                    displayValue={`${tipsterStats.roi > 0 ? '+' : tipsterStats.roi < 0 ? '-' : ''}GHS ${Math.abs(tipsterStats.roi).toFixed(1)}`}
+                    variant="teal"
+                    glass
+                    index={0}
+                  />
                   <StatCard title={t('dashboard.win_rate')} value={tipsterStats.winRate} suffix="%" variant="emerald" glass index={1} />
                   <StatCard title={t('dashboard.total_picks')} value={tipsterStats.totalPicks} variant="amber" glass index={2} />
                   <StatCard
@@ -481,6 +468,11 @@ export function UserDashboardHome({
                         className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 px-4 py-3.5 sm:px-5 hover:bg-[var(--fill-secondary)]/50 transition-colors min-w-0"
                       >
                         <div className="flex-1 min-w-0">
+                          {purchase.pick.title ? (
+                            <p className="text-sm font-semibold text-[var(--text)] truncate">
+                              {purchase.pick.title}
+                            </p>
+                          ) : null}
                           <p className="text-[13px] text-[var(--text-muted)]">
                             {purchase.pick.totalPicks} picks · {totalOdds.toFixed(2)} odds
                           </p>

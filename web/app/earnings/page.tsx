@@ -251,15 +251,15 @@ export default function EarningsPage() {
           <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">{t('earnings.fee_how_body')}</p>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs">
             <div className="rounded-xl bg-[var(--fill-secondary)]/60 border border-[var(--separator)] px-3 py-2">
-              <p className="text-[10px] uppercase text-[var(--text-muted)]">{t('seller_payout.buyer_pays')}</p>
+              <p className="text-[11px] uppercase text-[var(--text-muted)]">{t('seller_payout.buyer_pays')}</p>
               <p className="font-bold text-[var(--text)]">{t('earnings.fee_how_100')}</p>
             </div>
             <div className="rounded-xl bg-[var(--success-light)] border border-[var(--success)]/25 px-3 py-2">
-              <p className="text-[10px] uppercase text-[var(--success)]">{t('seller_payout.you_get')}</p>
+              <p className="text-[11px] uppercase text-[var(--success)]">{t('seller_payout.you_get')}</p>
               <p className="font-bold text-[var(--success)]">70%</p>
             </div>
             <div className="rounded-xl bg-[var(--accent-light)] border border-[var(--accent)]/25 px-3 py-2">
-              <p className="text-[10px] uppercase text-[var(--accent)]">{t('seller_payout.platform')}</p>
+              <p className="text-[11px] uppercase text-[var(--accent)]">{t('seller_payout.platform')}</p>
               <p className="font-bold text-[var(--accent)]">30%</p>
             </div>
           </div>
@@ -417,7 +417,7 @@ export default function EarningsPage() {
               ].map(({ label, value, color }) => (
                 <div key={label} className="rounded-xl bg-[var(--bg)] border border-[var(--separator)] p-3 text-center">
                   <p className={`text-xl font-bold ${color ?? 'text-[var(--text)]'}`}>{value}</p>
-                  <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wide mt-0.5">{label}</p>
+                  <p className="text-[11px] text-[var(--text-muted)] uppercase tracking-wide mt-0.5">{label}</p>
                 </div>
               ))}
             </div>
@@ -526,7 +526,7 @@ export default function EarningsPage() {
                       </p>
                       {/* Gross/fee/net breakdown for payout rows */}
                       {gross !== null && matchedCommission !== null && (
-                        <p className="text-[10px] text-[var(--text-muted)] mt-0.5">
+                        <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                           {t('earnings.gross_minus_fee', { gross: gross.toFixed(2), fee: matchedCommission.toFixed(2), net: Number(tx.amount).toFixed(2) })}
                         </p>
                       )}
@@ -538,7 +538,7 @@ export default function EarningsPage() {
                       <p className={`text-sm font-bold tabular-nums ${isCredit ? OUTCOME_TEXT.positive : isPlatformFee ? 'text-[var(--accent)]' : colorClass}`}>
                         {amtSign}GHS {amtMag.toFixed(2)}
                       </p>
-                      <p className={`text-[10px] capitalize mt-0.5 ${
+                      <p className={`text-[11px] capitalize mt-0.5 ${
                         tx.status === 'completed' ? (isPlatformFee ? 'text-[var(--accent)]' : OUTCOME_TEXT.positive)
                           : tx.status === 'pending' || tx.status === 'processing' ? 'text-[var(--accent)]'
                           : tx.status === 'failed' ? OUTCOME_TEXT.negative

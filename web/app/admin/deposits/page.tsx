@@ -163,7 +163,7 @@ export default function AdminDepositsPage() {
                                 {d.userEmail}
                               </div>
                             ) : null}
-                            <div className="text-[10px] text-[var(--text-tertiary)] mt-0.5 font-mono">ID {d.userId}</div>
+                            <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5 font-mono">ID {d.userId}</div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-[var(--primary)]">
                             {d.currency} {Number(d.amount).toFixed(2)}

@@ -45,48 +45,13 @@ export function AdminDashboardHome({
     link?: { href: string; text: string };
     highlight?: boolean;
   }> = [
-    { label: 'Admin', value: user?.displayName ?? '—' },
-    { label: 'Email', value: user?.email ?? '—' },
-    { label: 'Members', value: stats?.users?.total != null ? `${stats.users.total}` : '—' },
-    { label: 'Active tipsters', value: stats?.users?.tipsters != null ? `${stats.users.tipsters}` : '—' },
-    {
-      label: 'Active listing rows',
-      value: stats?.picks?.activeMarketplace != null ? `${stats.picks.activeMarketplace}` : '—',
-    },
-    {
-      label: 'Live buyable (homepage)',
-      value: stats?.picks?.liveMarketplace != null ? `${stats.picks.liveMarketplace}` : '—',
-    },
-    { label: 'Pending settlement', value: escrowHeld, link: { href: '/admin/escrow', text: escrowHeld } },
-    {
-      label: 'Gross revenue (all purchases)',
-      value: stats?.purchases?.revenue != null ? `GHS ${Number(stats.purchases.revenue).toFixed(2)}` : '—',
-    },
-    {
-      label: 'Marketplace revenue',
-      value:
-        stats?.purchases?.marketplaceRevenue != null
-          ? `GHS ${Number(stats.purchases.marketplaceRevenue).toFixed(2)}`
-          : '—',
-    },
-    {
-      label: 'Pending Deposits',
-      value: stats?.deposits?.pending != null ? `${stats.deposits.pending}` : '—',
-      highlight: (stats?.deposits?.pending ?? 0) > 0,
-      link: { href: '/admin/deposits', text: stats?.deposits?.pending != null ? `${stats.deposits.pending}` : '—' },
-    },
-    {
-      label: 'Pending Withdrawals',
-      value: stats?.withdrawals?.pending != null ? `${stats.withdrawals.pending}` : '—',
-      highlight: (stats?.withdrawals?.pending ?? 0) > 0,
-      link: {
-        href: '/admin/withdrawals',
-        text: stats?.withdrawals?.pending != null ? `${stats.withdrawals.pending}` : '—',
-      },
-    },
-    { label: 'Discovery', value: 'Football marketplace' },
+    { label: 'Signed in as', value: user ? `${user.displayName} (${user.email})` : '—' },
+    { label: 'Settlement breakdown', value: escrowHeld, link: { href: '/admin/escrow', text: escrowHeld } },
+    { label: 'Discovery mode', value: 'Football marketplace' },
+    { label: 'Acca Desk & Free VIP', link: { href: '/admin/acca-desk', text: 'Manage desks & Rollover' } },
+    { label: 'Fixtures & Odds Sync', link: { href: '/admin/fixtures', text: 'View & sync' } },
     { label: 'Multi-Sport Sync', link: { href: '/admin/sports', text: 'View sync status' } },
-    { label: 'Fixtures', link: { href: '/admin/fixtures', text: 'View & sync' } },
+    { label: 'Platform Settings', link: { href: '/admin/settings', text: 'Free VIP switch & thresholds' } },
   ];
 
   return (
@@ -97,7 +62,7 @@ export function AdminDashboardHome({
           <PageHeader
             label="Admin"
             title={`Welcome, ${user?.displayName || 'Administrator'}`}
-            tagline="Marketplace health, escrow, and settlement at a glance."
+            tagline="Ops queue, settlement, and marketplace health at a glance."
             action={
               <button
                 type="button"
@@ -114,8 +79,35 @@ export function AdminDashboardHome({
           />
 
           <section className="mb-6 sm:mb-8">
+            <SectionLabel>Ops queue</SectionLabel>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+              <StatCard title="Pending Deposits" value={stats?.deposits?.pending ?? 0} link="/admin/deposits" variant="amber" glass />
+              <StatCard
+                title="Pending Withdrawals"
+                value={stats?.withdrawals?.pending ?? 0}
+                link="/admin/withdrawals"
+                variant="amber"
+                glass
+              />
+              <StatCard
+                title="Pending settlement (GHS)"
+                value={stats?.escrow?.held ?? 0}
+                format="currency"
+                link="/admin/escrow"
+                glass
+              />
+              <StatCard
+                title={t('admin.stats_marketplace_buyable_title')}
+                value={stats?.picks?.liveMarketplace ?? 0}
+                link="/admin/marketplace"
+                glass
+              />
+            </div>
+          </section>
+
+          <section className="mb-6 sm:mb-8">
             <SectionLabel>Accounts</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
               <StatCard
                 title="Member accounts"
                 hint="Users with role user or tipster (excludes admins)."
@@ -124,7 +116,7 @@ export function AdminDashboardHome({
               />
               <StatCard
                 title="Active tipster profiles"
-                hint="tipsters.is_active — matches public homepage count."
+                hint="Active tipsters matching the public homepage count."
                 value={stats?.users?.tipsters ?? 0}
                 glass
               />
@@ -135,7 +127,7 @@ export function AdminDashboardHome({
 
           <section className="mb-6 sm:mb-8">
             <SectionLabel>Marketplace picks</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
               <StatCard
                 title={t('admin.stats_all_picks_title')}
                 hint={t('admin.stats_all_picks_hint')}
@@ -159,7 +151,7 @@ export function AdminDashboardHome({
 
           <section className="mb-6 sm:mb-8">
             <SectionLabel>Purchases</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
               <StatCard
                 title="Total purchases"
                 hint="All pick checkouts (includes non-marketplace paths)."
@@ -175,7 +167,7 @@ export function AdminDashboardHome({
               />
               <StatCard
                 title="Marketplace purchases"
-                hint="Joined to pick_marketplace — aligns with public homepage."
+                hint="Aligns with public homepage purchase totals."
                 value={stats?.purchases?.marketplaceCount ?? 0}
                 glass
               />
@@ -186,43 +178,6 @@ export function AdminDashboardHome({
                 format="currency"
                 glass
               />
-            </div>
-          </section>
-
-          <section className="mb-6 sm:mb-8">
-            <SectionLabel>Ops queue</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-              <StatCard title="Pending Deposits" value={stats?.deposits?.pending ?? 0} link="/admin/deposits" variant="amber" glass />
-              <StatCard
-                title="Pending Withdrawals"
-                value={stats?.withdrawals?.pending ?? 0}
-                link="/admin/withdrawals"
-                variant="amber"
-                glass
-              />
-              <StatCard
-                title="Pending settlement (GHS)"
-                value={stats?.escrow?.held ?? 0}
-                format="currency"
-                link="/admin/escrow"
-                glass
-              />
-            </div>
-          </section>
-
-          <section className="mb-6 sm:mb-8">
-            <SectionLabel>Sports overview</SectionLabel>
-            <div className="ios-grouped-section p-4 sm:p-5 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="inline-flex items-center rounded-full bg-[var(--fill-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
-                  Football marketplace
-                </span>
-              </div>
-              <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
-                Public discovery is football-only. Multi-sport can be re-enabled via{' '}
-                <code className="text-[12px] text-[var(--text)]">NEXT_PUBLIC_FOOTBALL_ONLY_DISCOVERY=false</code> when API
-                access is funded.
-              </p>
             </div>
           </section>
 

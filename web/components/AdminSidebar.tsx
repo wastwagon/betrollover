@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { emitAuthStorageSync } from '@/lib/auth-storage-sync';
-import { adminNavFor } from '@/lib/admin-nav';
+import { getAdminNavGroups } from '@/lib/admin-nav';
 import { IconLogout } from '@/components/ios/icons';
 
 function SidebarContent({
@@ -43,25 +43,34 @@ function SidebarContent({
           </Link>
         </div>
       </div>
-      <nav className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-0.5 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' as const }}>
-        {adminNavFor('sidebar').map((item) => {
-          const isActive = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onNavLink(item.href)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors min-w-0 ${
-                isActive
-                  ? 'bg-[var(--primary-light)] text-[var(--primary)]'
-                  : 'text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)]'
-              }`}
-            >
-              <item.icon className="w-5 h-5" />
-              <span className="text-[13px] font-semibold min-w-0 truncate">{item.label}</span>
-            </Link>
-          );
-        })}
+      <nav className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-4 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' as const }}>
+        {getAdminNavGroups().map(({ group, items }) => (
+          <div key={group}>
+            <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
+              {group}
+            </p>
+            <div className="space-y-0.5">
+              {items.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavLink(item.href)}
+                    className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-colors min-w-0 ${
+                      isActive
+                        ? 'bg-[var(--primary-light)] text-[var(--primary)]'
+                        : 'text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    <item.icon className="w-5 h-5 shrink-0" />
+                    <span className="text-[13px] font-semibold min-w-0 truncate">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
       <div className="p-2.5 border-t border-[var(--separator)] shrink-0">
         <Link
@@ -109,11 +118,11 @@ export function AdminSidebar() {
 
   return (
     <>
-      {/* Hamburger button — visible on mobile only, positioned to not overlap content */}
+      {/* Hamburger button — visible on mobile & portrait tablet (<1024px) */}
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        className="admin-mobile-nav-trigger md:hidden fixed left-4 z-[60] p-2.5 rounded-xl bg-[var(--card)] border border-[var(--separator)] text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors top-[calc(env(safe-area-inset-top,0px)+0.75rem)]"
+        className="admin-mobile-nav-trigger lg:hidden fixed left-4 z-[60] p-2.5 rounded-xl bg-[var(--card)] border border-[var(--separator)] text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors top-[calc(env(safe-area-inset-top,0px)+0.75rem)]"
         aria-label="Open admin menu"
         aria-expanded={mobileOpen}
       >
@@ -122,15 +131,15 @@ export function AdminSidebar() {
         </svg>
       </button>
 
-      {/* Desktop sidebar — always visible on md+ */}
-      <aside className="hidden md:flex w-56 min-h-screen min-w-0 bg-[var(--card)] border-r border-[var(--separator)] flex-col fixed left-0 top-0 bottom-0 z-50 overflow-x-hidden">
+      {/* Desktop sidebar — always visible on lg+ (>=1024px) */}
+      <aside className="hidden lg:flex w-56 min-h-screen min-w-0 bg-[var(--card)] border-r border-[var(--separator)] flex-col fixed left-0 top-0 bottom-0 z-50 overflow-x-hidden">
         <SidebarContent onItemClick={() => {}} linkMode="default" />
       </aside>
 
-      {/* Mobile drawer — portal; drawer first, backdrop only beside it (no overlay on menu taps) */}
+      {/* Mobile & tablet drawer — portal; drawer first, backdrop only beside it */}
       {mobileOpen && mounted && createPortal(
         <div
-          className="fixed inset-0 z-[100] flex flex-row md:hidden"
+          className="fixed inset-0 z-[100] flex flex-row lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Admin navigation menu"

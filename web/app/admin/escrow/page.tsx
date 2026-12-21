@@ -256,7 +256,7 @@ export default function AdminEscrowPage() {
                                       GHS {(f.tipsterShareGhs ?? 0).toFixed(2)}
                                     </div>
                                     {netHint ? (
-                                      <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">{netHint}</div>
+                                      <div className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">{netHint}</div>
                                     ) : null}
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -264,7 +264,7 @@ export default function AdminEscrowPage() {
                                       GHS {(f.platformCommissionGhs ?? 0).toFixed(2)}
                                     </div>
                                     {feeHint ? (
-                                      <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">{feeHint}</div>
+                                      <div className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">{feeHint}</div>
                                     ) : null}
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -364,7 +364,7 @@ export default function AdminEscrowPage() {
                                       GHS {(f.tipsterShareGhs ?? 0).toFixed(2)}
                                     </div>
                                     {netHint ? (
-                                      <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">{netHint}</div>
+                                      <div className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">{netHint}</div>
                                     ) : null}
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -372,7 +372,7 @@ export default function AdminEscrowPage() {
                                       GHS {(f.platformCommissionGhs ?? 0).toFixed(2)}
                                     </div>
                                     {feeHint ? (
-                                      <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">{feeHint}</div>
+                                      <div className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">{feeHint}</div>
                                     ) : null}
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">

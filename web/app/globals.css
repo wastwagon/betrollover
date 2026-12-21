@@ -346,29 +346,29 @@ body {
    * These utilities only replace the repeated flex/padding tail.
    */
   .section-ux-admin-main {
-    @apply flex-1 w-full min-w-0 overflow-x-hidden p-6 md:p-8 md:ml-56;
+    @apply flex-1 w-full min-w-0 overflow-x-hidden p-6 md:p-8 lg:ml-56;
   }
 
   .section-ux-admin-main-scroll {
-    @apply flex-1 w-full min-w-0 overflow-x-hidden overflow-y-auto p-6 md:p-8 md:ml-56;
+    @apply flex-1 w-full min-w-0 overflow-x-hidden overflow-y-auto p-6 md:p-8 lg:ml-56;
   }
 
   .section-ux-admin-main-audit {
-    @apply flex-1 w-full min-w-0 overflow-x-hidden px-4 pb-8 pt-4 md:pl-8 md:pr-8 md:py-8 md:ml-56;
+    @apply flex-1 w-full min-w-0 overflow-x-hidden px-4 pb-8 pt-4 md:pl-8 md:pr-8 md:py-8 lg:ml-56;
   }
 
   .section-ux-admin-chat {
-    @apply flex-1 w-full min-w-0 overflow-x-hidden p-4 pt-4 md:p-6 md:ml-56 max-w-5xl;
+    @apply flex-1 w-full min-w-0 overflow-x-hidden p-4 pt-4 md:p-6 lg:ml-56 max-w-5xl;
   }
 
   /** Admin dashboard home — padding lives in inner max-w wrapper */
   .section-ux-admin-shell {
-    @apply flex-1 w-full min-w-0 overflow-x-hidden overflow-y-auto md:ml-56;
+    @apply flex-1 w-full min-w-0 overflow-x-hidden overflow-y-auto lg:ml-56;
   }
 
   /** Wide horizontal tables (sports sync) — inner column supplies padding */
   .section-ux-admin-main-wide {
-    @apply flex-1 w-full min-w-0 overflow-x-auto md:ml-56;
+    @apply flex-1 w-full min-w-0 overflow-x-auto lg:ml-56;
   }
 
   /** Alias kept so leftover class names still layout the same as auth-main */
@@ -435,7 +435,7 @@ body {
 /* Admin pages: main content clears fixed menu button (below site TopBar) on small screens */
 /* WebViewGold/Android: env() fallback value (0px) handles Android WebView gracefully */
 /* iOS: env(safe-area-inset-top) returns actual inset; Android: returns 0px (fallback) */
-@media (max-width: 767.98px) {
+@media (max-width: 1023.98px) {
   main.admin-main-sibling {
     /* Base padding for Android (env() returns 0px fallback) */
     padding-top: max(1.5rem, 5.75rem);

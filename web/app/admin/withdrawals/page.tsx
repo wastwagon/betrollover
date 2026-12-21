@@ -461,7 +461,7 @@ export default function AdminWithdrawalsPage() {
                               <div className="flex items-center gap-2 flex-wrap">
                                 <p className="font-medium text-[var(--text)]">{w.user?.displayName ?? `User #${w.userId}`}</p>
                                 {w.user?.role === 'tipster' && (
-                                  <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100">
+                                  <span className="text-[11px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100">
                                     Tipster
                                   </span>
                                 )}
@@ -494,7 +494,7 @@ export default function AdminWithdrawalsPage() {
                               <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${adminWithdrawalStatusBadgeClass(w.status)}`}>
                                 {adminWithdrawalStatusLabel(w.status)}
                               </span>
-                              <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-1">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-1">
                                 {payoutRailLabel(w)}
                               </p>
                               {w.failureReason && (
@@ -509,18 +509,18 @@ export default function AdminWithdrawalsPage() {
                               {w.updatedAt &&
                                 w.createdAt &&
                                 new Date(w.updatedAt).getTime() !== new Date(w.createdAt).getTime() && (
-                                  <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5">
+                                  <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">
                                     Updated {formatDate(w.updatedAt)}
                                   </p>
                                 )}
                               {w.paystackTransferCode && (
-                                <p className="text-[10px] font-mono text-gray-400 dark:text-gray-500 mt-0.5 truncate max-w-[140px]" title={w.paystackTransferCode}>
+                                <p className="text-[11px] font-mono text-gray-400 dark:text-gray-500 mt-0.5 truncate max-w-[140px]" title={w.paystackTransferCode}>
                                   PS: {w.paystackTransferCode.slice(0, 18)}
                                   {w.paystackTransferCode.length > 18 ? '…' : ''}
                                 </p>
                               )}
                               {w.externalTxHash && (
-                                <p className="text-[10px] font-mono text-gray-400 dark:text-gray-500 mt-0.5 truncate max-w-[140px]" title={w.externalTxHash}>
+                                <p className="text-[11px] font-mono text-gray-400 dark:text-gray-500 mt-0.5 truncate max-w-[140px]" title={w.externalTxHash}>
                                   TX: {w.externalTxHash.slice(0, 18)}
                                   {w.externalTxHash.length > 18 ? '…' : ''}
                                 </p>

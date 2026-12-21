@@ -128,7 +128,7 @@ export default function AdminSupportPage() {
                 className={`w-full text-left bg-white dark:bg-gray-800 rounded-2xl border p-4 shadow-sm hover:border-red-400 transition-colors ${selected?.id === t.id ? 'border-red-500' : 'border-gray-200 dark:border-gray-700'}`}>
                 <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2 mb-1">
                   <p className="font-semibold text-gray-900 dark:text-white text-sm min-w-0">{t.subject}</p>
-                  <span className={`self-start flex-shrink-0 text-[10px] px-2 py-0.5 rounded-full font-semibold capitalize ${STATUS_STYLE[t.status]}`}>
+                  <span className={`self-start flex-shrink-0 text-[11px] px-2 py-0.5 rounded-full font-semibold capitalize ${STATUS_STYLE[t.status]}`}>
                     {t.status.replace('_',' ')}
                   </span>
                 </div>

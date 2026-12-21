@@ -402,7 +402,7 @@ export default function AdminUsersPage() {
                               {u.winRate != null ? ` · ${Number(u.winRate).toFixed(0)}%` : ''}
                             </div>
                             {(u.totalCommissionPaid ?? 0) > 0 && (
-                              <div className="text-[10px] text-amber-600">
+                              <div className="text-[11px] text-amber-600">
                                 fee: GHS {Number(u.totalCommissionPaid).toFixed(2)}
                               </div>
                             )}

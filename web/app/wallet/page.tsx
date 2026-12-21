@@ -744,7 +744,7 @@ function WalletContent() {
                               {w.reference && <span className="ml-1 font-mono opacity-60">· {w.reference.slice(0, 12)}</span>}
                             </p>
                             {showUpdated && (
-                              <p className="text-[10px] text-[var(--text-muted)] mt-0.5">
+                              <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                                 {t('wallet.withdrawal_updated')}: {formatDateTime(w.updatedAt!)}
                               </p>
                             )}
@@ -764,7 +764,7 @@ function WalletContent() {
                             }`}
                           >
                             {reasonTitle && (
-                              <p className="text-[10px] font-bold uppercase tracking-wide opacity-90 mb-1">{reasonTitle}</p>
+                              <p className="text-[11px] font-bold uppercase tracking-wide opacity-90 mb-1">{reasonTitle}</p>
                             )}
                             <p className="leading-relaxed break-words">{w.failureReason}</p>
                           </div>
@@ -803,7 +803,7 @@ function WalletContent() {
                             <p className="font-medium text-sm text-[var(--text)]">{refundFromPick ? t('wallet.refund_pick') : (TX_LABEL[displayType] ?? displayType)}</p>
                             <p className="text-xs text-[var(--text-muted)] truncate">{tx.description || new Date(tx.createdAt).toLocaleDateString(locale, { day:'numeric', month:'short' })}</p>
                             {refundFromPick ? (
-                              <Link href="/my-purchases" className="text-[10px] text-[var(--primary)] hover:underline">
+                              <Link href="/my-purchases" className="text-[11px] text-[var(--primary)] hover:underline">
                                 {t('my_purchases.title')}
                               </Link>
                             ) : null}
@@ -814,7 +814,7 @@ function WalletContent() {
                             {isCommission ? '−' : isCredit ? '+' : '−'}{format(Math.abs(Number(tx.amount))).primary}
                           </span>
                           {currency.code !== 'GHS' && (
-                            <span className="text-[10px] text-[var(--text-muted)]">GHS {Math.abs(Number(tx.amount)).toFixed(2)}</span>
+                            <span className="text-[11px] text-[var(--text-muted)]">GHS {Math.abs(Number(tx.amount)).toFixed(2)}</span>
                           )}
                         </div>
                       </li>
@@ -823,7 +823,7 @@ function WalletContent() {
                 </ul>
               )}
               {transactions.some(tx => tx.type === 'commission' && (tx.reference?.startsWith('commission-') ?? false)) && (
-                <p className="text-[10px] text-[var(--text-muted)] mx-4 mb-3 pt-2 border-t border-[var(--separator)]">
+                <p className="text-[11px] text-[var(--text-muted)] mx-4 mb-3 pt-2 border-t border-[var(--separator)]">
                   {t('wallet.platform_fee_note')}
                   <Link href="/earnings" className="ml-1 text-[var(--primary)] hover:underline">{t('wallet.view_full_breakdown')}</Link>
                 </p>
