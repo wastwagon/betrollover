@@ -3,46 +3,37 @@ import {
   IconHome,
   IconDashboard,
   IconTrending,
-  IconTarget,
   IconChart,
-  IconPackage,
   IconStar,
   IconUsers,
   IconCart,
-  IconBag,
   IconCreditCard,
-  IconEarnings,
   IconChat,
   IconClipboard,
-  IconShield,
-  IconWallet,
   IconBell,
   IconLive,
-  IconGlobe,
   IconBook,
-  IconMegaphone,
-  IconMail,
   IconSettings,
-  IconSearch,
 } from '@/components/ios/icons';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { isFreeVipEnabled } from '@/lib/free-vip';
 
 export type AdminNavGroup =
-  | 'Overview & Desks'
-  | 'Money & Ops'
-  | 'Users & Community'
-  | 'Data & Content'
-  | 'System';
+  | 'Command'
+  | 'Commerce & Finance'
+  | 'People & Community'
+  | 'Data, Content & System';
 
 export type AdminNavItem = {
   href: string;
   icon: ComponentType<{ className?: string }>;
   label: string;
   group: AdminNavGroup;
+  /** Child route prefixes that should also highlight this hub in the sidebar. */
+  matchPrefixes?: string[];
   /** Default: both. Home/Dashboard stay sidebar-only. */
   where?: 'sidebar' | 'dashboard' | 'both';
-  /** Surface in Admin Home Quick Actions (top daily operator tasks). */
+  /** Surface in Admin Home Quick Actions (top daily operator hubs). */
   quick?: boolean;
 };
 
@@ -50,53 +41,118 @@ export function getAdminNavItems(): AdminNavItem[] {
   const vip = isSubscriptionsEnabled();
   const freeVip = isFreeVipEnabled();
   const items: AdminNavItem[] = [
-    { href: '/', icon: IconHome, label: 'Home', group: 'Overview & Desks', where: 'sidebar' },
-    { href: '/dashboard', icon: IconDashboard, label: 'Dashboard', group: 'Overview & Desks', where: 'sidebar' },
-    { href: '/admin/analytics', icon: IconTrending, label: 'Analytics', group: 'Overview & Desks', quick: true },
-    { href: '/admin/acca-desk', icon: IconChart, label: freeVip ? 'Acca Desk · Free VIP' : 'Acca Desk', group: 'Overview & Desks', quick: true },
-    { href: '/admin/acca-desk#rollover', icon: IconTrending, label: '7-day Rollover', group: 'Overview & Desks', quick: true },
-    { href: '/admin/sure-two-fold', icon: IconTarget, label: freeVip ? 'Sure · Two-Fold · Free VIP' : 'Sure · Two-Fold', group: 'Overview & Desks' },
-    { href: '/admin/ai-predictions', icon: IconTarget, label: 'AI Predictions', group: 'Overview & Desks' },
+    { href: '/', icon: IconHome, label: 'Back to Site', group: 'Command', where: 'sidebar' },
+    { href: '/dashboard', icon: IconDashboard, label: 'Dashboard', group: 'Command', where: 'sidebar' },
+    { href: '/admin/analytics', icon: IconTrending, label: 'Analytics', group: 'Command', quick: true },
+    {
+      href: '/admin/acca-desk',
+      icon: IconChart,
+      label: freeVip ? 'Free VIP & Desks' : 'Desks & Rollover',
+      group: 'Command',
+      matchPrefixes: ['/admin/acca-desk', '/admin/sure-two-fold', '/admin/ai-predictions', '/admin/vip-tipster'],
+      quick: true,
+    },
+    {
+      href: '/admin/marketplace',
+      icon: IconCart,
+      label: 'Marketplace',
+      group: 'Commerce & Finance',
+      matchPrefixes: ['/admin/marketplace', '/admin/picks'],
+      quick: true,
+    },
+    {
+      href: '/admin/deposits',
+      icon: IconCreditCard,
+      label: 'Finance & Payouts',
+      group: 'Commerce & Finance',
+      matchPrefixes: ['/admin/deposits', '/admin/withdrawals', '/admin/escrow', '/admin/wallet', '/admin/purchases'],
+      quick: true,
+    },
   ];
+
   if (vip) {
-    items.push(
-      { href: '/admin/ai-tipster-packages', icon: IconPackage, label: freeVip ? 'AI Packages (paused)' : 'AI Packages', group: 'Overview & Desks' },
-      { href: '/admin/subscriptions', icon: IconStar, label: freeVip ? 'Tipster subscribers' : 'VIP subscribers', group: 'Money & Ops' },
-      { href: '/admin/acca-desk#vip-telegram', icon: IconBell, label: 'VIP Telegram', group: 'Overview & Desks' },
-    );
+    items.push({
+      href: '/admin/subscriptions',
+      icon: IconStar,
+      label: 'Subscriptions',
+      group: 'Commerce & Finance',
+      matchPrefixes: ['/admin/subscriptions', '/admin/ai-tipster-packages'],
+    });
   }
+
   items.push(
-    { href: '/admin/deposits', icon: IconCreditCard, label: 'Deposits', group: 'Money & Ops', quick: true },
-    { href: '/admin/withdrawals', icon: IconEarnings, label: 'Withdrawals', group: 'Money & Ops', quick: true },
-    { href: '/admin/escrow', icon: IconShield, label: 'Settlement', group: 'Money & Ops', quick: true },
-    { href: '/admin/marketplace', icon: IconCart, label: 'Marketplace', group: 'Money & Ops' },
-    { href: '/admin/purchases', icon: IconBag, label: 'Purchases', group: 'Money & Ops' },
-    { href: '/admin/wallet', icon: IconWallet, label: 'Wallet', group: 'Money & Ops' },
-    { href: '/admin/users', icon: IconUsers, label: 'Users', group: 'Users & Community', quick: true },
-    { href: '/admin/support', icon: IconChat, label: 'Support', group: 'Users & Community' },
-    { href: '/admin/chat', icon: IconChat, label: 'Chat Moderation', group: 'Users & Community' },
-    { href: '/admin/pick-comments', icon: IconChat, label: 'Pick Comments', group: 'Users & Community' },
-    { href: '/admin/notifications', icon: IconBell, label: 'Notifications', group: 'Users & Community' },
-    { href: '/admin/fixtures', icon: IconLive, label: 'Fixtures', group: 'Data & Content', quick: true },
-    { href: '/admin/sports', icon: IconGlobe, label: 'Multi-Sport', group: 'Data & Content' },
-    { href: '/admin/content', icon: IconBook, label: 'Content', group: 'Data & Content' },
-    { href: '/admin/seo', icon: IconSearch, label: 'SEO / GSC', group: 'Data & Content' },
-    { href: '/admin/news', icon: IconBook, label: 'News', group: 'Data & Content' },
-    { href: '/admin/resources', icon: IconBook, label: 'Resources', group: 'Data & Content' },
-    { href: '/admin/ads', icon: IconMegaphone, label: 'Ads', group: 'Data & Content' },
-    { href: '/admin/email', icon: IconMail, label: 'Email', group: 'System' },
-    { href: '/admin/audit-log', icon: IconClipboard, label: 'Audit log', group: 'System' },
-    { href: '/admin/settings', icon: IconSettings, label: 'Settings', group: 'System' },
+    {
+      href: '/admin/users',
+      icon: IconUsers,
+      label: 'Users',
+      group: 'People & Community',
+      quick: true,
+    },
+    {
+      href: '/admin/support',
+      icon: IconChat,
+      label: 'Moderation & Support',
+      group: 'People & Community',
+      matchPrefixes: ['/admin/support', '/admin/chat', '/admin/pick-comments'],
+      quick: true,
+    },
+    {
+      href: '/admin/notifications',
+      icon: IconBell,
+      label: 'Notifications',
+      group: 'People & Community',
+    },
+    {
+      href: '/admin/fixtures',
+      icon: IconLive,
+      label: 'Fixtures & Sync',
+      group: 'Data, Content & System',
+      matchPrefixes: ['/admin/fixtures', '/admin/sports'],
+      quick: true,
+    },
+    {
+      href: '/admin/news',
+      icon: IconBook,
+      label: 'Content & SEO',
+      group: 'Data, Content & System',
+      matchPrefixes: ['/admin/news', '/admin/resources', '/admin/content', '/admin/ads', '/admin/seo'],
+    },
+    {
+      href: '/admin/settings',
+      icon: IconSettings,
+      label: 'Settings & Email',
+      group: 'Data, Content & System',
+      matchPrefixes: ['/admin/settings', '/admin/email'],
+      quick: true,
+    },
+    {
+      href: '/admin/audit-log',
+      icon: IconClipboard,
+      label: 'Audit Log',
+      group: 'Data, Content & System',
+    },
   );
+
   return items;
 }
 
+export function isAdminNavItemActive(pathname: string | null, item: AdminNavItem): boolean {
+  if (!pathname) return false;
+  if (pathname === item.href) return true;
+  if (item.href !== '/' && item.href !== '/dashboard' && pathname.startsWith(`${item.href}/`)) {
+    return true;
+  }
+  if (item.matchPrefixes) {
+    return item.matchPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  }
+  return false;
+}
+
 const GROUP_ORDER: AdminNavGroup[] = [
-  'Overview & Desks',
-  'Money & Ops',
-  'Users & Community',
-  'Data & Content',
-  'System',
+  'Command',
+  'Commerce & Finance',
+  'People & Community',
+  'Data, Content & System',
 ];
 
 export function adminNavFor(surface: 'sidebar' | 'dashboard'): AdminNavItem[] {

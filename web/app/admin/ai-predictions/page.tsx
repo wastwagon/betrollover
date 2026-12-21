@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
@@ -165,12 +166,13 @@ export default function AdminAiPredictionsPage() {
     <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
-        <div className="mb-8">
+        <div className="mb-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">AI Predictions</h1>
           <p className="text-gray-600 dark:text-gray-400">
             Generate and manage AI tipster predictions. Automatic run is 8:00 PM (Africa/Accra) with a 2:00 AM catch-up.
           </p>
         </div>
+        <AdminHubTabs hub="desks" />
 
         {message && (
           <div

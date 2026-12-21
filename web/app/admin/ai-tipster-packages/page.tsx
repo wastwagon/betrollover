@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { Button, buttonClassName } from '@/components/ui/Button';
@@ -221,6 +222,7 @@ export default function AdminAiTipsterPackagesPage() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">AI Tipster Packages</h1>
+            <AdminHubTabs hub="subscriptions" className="mb-3" />
             <p className="text-gray-600 dark:text-gray-400">
               Edit each AI tipster subscription package and toggle publish on/off safely.{' '}
               <span className="text-gray-500 dark:text-gray-500">

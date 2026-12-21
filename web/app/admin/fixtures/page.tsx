@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { Button, buttonClassName } from '@/components/ui/Button';
@@ -793,6 +794,7 @@ export default function AdminFixturesPage() {
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Fixtures</h1>
+          <AdminHubTabs hub="fixtures" className="mb-3" />
           <p className="text-gray-600 dark:text-gray-400">
             Upcoming matches from API-Sports. Sync and manage fixtures for your platform.
           </p>

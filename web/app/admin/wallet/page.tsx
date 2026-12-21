@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 import { Button, buttonClassName } from '@/components/ui/Button';
@@ -113,6 +114,7 @@ export default function AdminWalletPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <AdminPageHeader title="Wallets" tagline="View wallets and transaction history." />
+        <AdminHubTabs hub="finance" />
 
         <div className="flex flex-wrap gap-2 mb-6">
           <button type="button"

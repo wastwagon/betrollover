@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -81,9 +82,10 @@ export default function AdminPickCommentsPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0 max-w-5xl">
         <h1 className="text-2xl font-bold text-[var(--text)] mb-1">Pick comments</h1>
-        <p className="text-sm text-[var(--text-muted)] mb-6">
+        <p className="text-sm text-[var(--text-muted)] mb-4">
           Moderate comments on marketplace picks. Deletes are soft-deleted in the database.
         </p>
+        <AdminHubTabs hub="moderation" />
 
         <div className="flex flex-wrap gap-2 mb-6">
           <div className="w-40">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 
 import { getApiUrl } from '@/lib/site-config';
@@ -74,6 +75,7 @@ export default function AdminPurchasesPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <AdminPageHeader title="Purchases" tagline="View all pick purchases across the platform." />
+        <AdminHubTabs hub="finance" />
 
         <div className="mb-6 max-w-md">
           <AdminStatTile

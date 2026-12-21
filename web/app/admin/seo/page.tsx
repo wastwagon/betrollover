@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { Button } from '@/components/ui/Button';
 
@@ -101,6 +102,7 @@ export default function AdminSeoPage() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold text-[var(--text)]">SEO / GSC health</h1>
+            <AdminHubTabs hub="content" className="mt-3 mb-2" />
             <p className="text-sm text-[var(--text-muted)] mt-1">
               Probes public URLs as Googlebot and checks API paths that caused Search Console 5xx / robots reports.
             </p>

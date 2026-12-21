@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input, Field, fieldControlClassName } from '@/components/ui/Input';
@@ -188,14 +189,15 @@ export default function AdminChatPage() {
   ];
 
   return (
-    <div className="min-h-screen flex bg-gray-950 text-white w-full min-w-0 max-w-full overflow-x-hidden">
+    <div className="min-h-screen flex bg-[var(--bg)] text-[var(--text)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
 
       <main className="admin-main-sibling section-ux-admin-chat min-w-0">
-        <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold">Chat Moderation</h1>
-          <p className="text-gray-400 text-sm mt-1">Manage community chat rooms, moderate messages, and handle user bans.</p>
+        <div className="mb-4">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)]">Chat Moderation</h1>
+          <p className="text-[var(--text-muted)] text-sm mt-1">Manage community chat rooms, moderate messages, and handle user bans.</p>
         </div>
+        <AdminHubTabs hub="moderation" />
 
         {/* Toast */}
         {toast && (
@@ -205,7 +207,7 @@ export default function AdminChatPage() {
         )}
 
         {/* Tabs */}
-        <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-800 pb-0">
+        <div className="flex flex-wrap gap-2 mb-6 border-b border-[var(--separator)] pb-0">
           {TABS.map((t) => (
             <button type="button"
               key={t.id}
@@ -213,7 +215,7 @@ export default function AdminChatPage() {
               className={`flex-1 min-w-[min(100%,9rem)] sm:flex-none px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors text-center ${
                 tab === t.id
                   ? 'border-[var(--primary)] text-[var(--primary)]'
-                  : 'border-transparent text-gray-400 hover:text-white'
+                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
               }`}
             >
               {t.label}
@@ -229,17 +231,17 @@ export default function AdminChatPage() {
         {tab === 'flagged' && !loading && (
           <div className="space-y-3">
             {flagged.length === 0 ? (
-              <div className="text-center py-12 bg-gray-900 rounded-xl">
-                <p className="text-gray-400">No flagged messages — community is clean!</p>
+              <div className="text-center py-12 bg-[var(--card)] rounded-xl">
+                <p className="text-[var(--text-muted)]">No flagged messages — community is clean!</p>
               </div>
             ) : (
               flagged.map((msg) => (
-                <div key={msg.id} className="bg-gray-900 rounded-xl p-4 border border-gray-800">
+                <div key={msg.id} className="bg-[var(--card)] rounded-xl p-4 border border-[var(--separator)]">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1.5">
                         <span className="font-semibold text-sm">{msg.username}</span>
-                        <span className="text-xs bg-gray-800 px-2 py-0.5 rounded text-gray-400">
+                        <span className="text-xs bg-[var(--fill-secondary)] px-2 py-0.5 rounded text-[var(--text-muted)]">
                           {msg.room_name}
                         </span>
                         <span className="text-xs text-red-400 bg-red-900/30 px-2 py-0.5 rounded">
@@ -249,7 +251,7 @@ export default function AdminChatPage() {
                           <span className="text-xs text-amber-400">{msg.chat_warnings} warnings</span>
                         )}
                       </div>
-                      <p className="text-gray-200 text-sm bg-gray-800 rounded-lg px-3 py-2">{msg.content}</p>
+                      <p className="text-[var(--text)] text-sm bg-[var(--fill-secondary)] rounded-lg px-3 py-2">{msg.content}</p>
                       <p className="text-xs text-gray-500 mt-1">
                         {new Date(msg.created_at).toLocaleString()}
                       </p>
@@ -290,14 +292,14 @@ export default function AdminChatPage() {
               </button>
             </div>
             {bans.length === 0 ? (
-              <div className="text-center py-12 bg-gray-900 rounded-xl">
-                <p className="text-gray-400">No active bans</p>
+              <div className="text-center py-12 bg-[var(--card)] rounded-xl">
+                <p className="text-[var(--text-muted)]">No active bans</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-gray-400 border-b border-gray-800">
+                    <tr className="text-left text-[var(--text-muted)] border-b border-[var(--separator)]">
                       <th className="pb-3 pr-4">User</th>
                       <th className="pb-3 pr-4">Type</th>
                       <th className="pb-3 pr-4">Reason</th>
@@ -316,8 +318,8 @@ export default function AdminChatPage() {
                             {ban.ban_type.toUpperCase()}
                           </span>
                         </td>
-                        <td className="py-3 pr-4 text-gray-400">{ban.reason || '—'}</td>
-                        <td className="py-3 pr-4 text-gray-400">
+                        <td className="py-3 pr-4 text-[var(--text-muted)]">{ban.reason || '—'}</td>
+                        <td className="py-3 pr-4 text-[var(--text-muted)]">
                           {ban.expires_at ? new Date(ban.expires_at).toLocaleDateString() : 'Permanent'}
                         </td>
                         <td className="py-3">
@@ -341,7 +343,7 @@ export default function AdminChatPage() {
         {tab === 'rooms' && !loading && (
           <div className="space-y-3">
             {rooms.map((room) => (
-              <div key={room.id} className="bg-gray-900 rounded-xl p-4 border border-gray-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div key={room.id} className="bg-[var(--card)] rounded-xl p-4 border border-[var(--separator)] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="text-2xl">{room.icon}</span>
                   <div>
@@ -353,7 +355,7 @@ export default function AdminChatPage() {
                         {room.isActive ? 'Active' : 'Closed'}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-400">{room.description}</p>
+                    <p className="text-sm text-[var(--text-muted)]">{room.description}</p>
                   </div>
                 </div>
                 <button
@@ -372,7 +374,7 @@ export default function AdminChatPage() {
       {/* Ban modal */}
       {banModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-gray-900 rounded-xl p-6 w-full max-w-md border border-gray-700">
+          <div className="bg-[var(--card)] rounded-xl p-6 w-full max-w-md border border-gray-700">
             <h3 className="font-bold text-lg mb-4">
               {banModal.username ? `Mute / Ban ${banModal.username}` : 'Issue Ban'}
             </h3>
@@ -390,14 +392,14 @@ export default function AdminChatPage() {
             )}
 
             <div className="mb-4">
-              <label className="block text-sm text-gray-400 mb-1">Action</label>
+              <label className="block text-sm text-[var(--text-muted)] mb-1">Action</label>
               <div className="flex gap-2">
                 {(['mute', 'ban'] as const).map((t) => (
                   <button type="button"
                     key={t}
                     onClick={() => setBanType(t)}
                     className={`flex-1 py-2 rounded-lg text-sm font-medium border ${
-                      banType === t ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'border-gray-700 text-gray-400'
+                      banType === t ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'border-gray-700 text-[var(--text-muted)]'
                     }`}
                   >
                     {t === 'mute' ? 'Mute' : 'Ban'}
@@ -456,7 +458,7 @@ export default function AdminChatPage() {
       {/* Room edit modal */}
       {editRoom && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-gray-900 rounded-xl p-6 w-full max-w-md border border-gray-700">
+          <div className="bg-[var(--card)] rounded-xl p-6 w-full max-w-md border border-gray-700">
             <h3 className="font-bold text-lg mb-4">Edit Room: {editRoom.icon} {editRoom.name}</h3>
 
             <div className="mb-4">
@@ -480,7 +482,7 @@ export default function AdminChatPage() {
             </div>
 
             <div className="mb-6 flex items-center gap-3">
-              <label className="text-sm text-gray-400">Room Status</label>
+              <label className="text-sm text-[var(--text-muted)]">Room Status</label>
               <button type="button"
                 onClick={() => setEditRoom({ ...editRoom, isActive: !editRoom.isActive })}
                 className={`px-4 py-1.5 rounded-lg text-sm font-medium ${

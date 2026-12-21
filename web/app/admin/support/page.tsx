@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
@@ -89,6 +90,7 @@ export default function AdminSupportPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main-scroll min-w-0">
         <AdminPageHeader title="Support inbox" tagline="Review and respond to user tickets." />
+        <AdminHubTabs hub="moderation" />
 
         {stats && (
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 mb-6">

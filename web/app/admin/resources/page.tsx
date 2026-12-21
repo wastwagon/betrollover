@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 
 import { getApiUrl } from '@/lib/site-config';
 import { buttonClassName } from '@/components/ui/Button';
@@ -42,6 +43,7 @@ export default function AdminResourcesPage() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:justify-between sm:items-start">
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Resource Center</h1>
+            <AdminHubTabs hub="content" className="mb-3" />
             <p className="text-gray-600 dark:text-gray-400">Manage articles, strategies, and tools.</p>
           </div>
           <Link

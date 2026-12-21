@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { Button, buttonClassName } from '@/components/ui/Button';
@@ -256,10 +257,11 @@ export default function AdminSportsPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main-wide min-w-0">
         <div className="p-4 md:p-6 max-w-6xl">
-          <div className="mb-6">
+          <div className="mb-4">
             <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-1">Multi-Sport Management</h1>
             <p className="text-sm text-[var(--text-muted)]">View events and trigger sync for each sport. Football is managed via the Fixtures page.</p>
           </div>
+          <AdminHubTabs hub="fixtures" />
 
           {/* Sync health panel — always shown */}
           <div className="mb-6 bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4">

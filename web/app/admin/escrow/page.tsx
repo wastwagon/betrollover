@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 
@@ -143,6 +144,7 @@ export default function AdminEscrowPage() {
           title="Pending settlement"
           tagline="Marketplace picks settle after results; VIP pays out after the period ends minus platform commission."
         />
+        <AdminHubTabs hub="finance" />
         <p className="mb-6 -mt-2 text-[13px] font-medium text-[var(--accent)] px-0.5">
           Platform commission: {commissionRatePercent.toFixed(1)}% · tipster net {(100 - commissionRatePercent).toFixed(1)}%
         </p>

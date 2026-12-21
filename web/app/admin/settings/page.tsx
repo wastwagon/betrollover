@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { buttonClassName } from '@/components/ui/Button';
@@ -45,25 +46,6 @@ interface Settings {
   appName: string;
 }
 
-interface SyncStatus {
-  id: number;
-  syncType: string;
-  lastSyncAt: string | null;
-  status: string;
-  lastError: string | null;
-  lastSyncCount: number;
-}
-
-const pad2 = (n: number) => String(n).padStart(2, '0');
-
-/** ISO → `YYYY-MM-DD HH:mm:ss` in the viewer's local timezone (consistent padding, 24h). */
-function formatSyncTimestamp(iso: string | null): string {
-  if (!iso) return 'Never';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
-}
-
 export default function AdminSettingsPage() {
   const router = useRouter();
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -74,10 +56,6 @@ export default function AdminSettingsPage() {
   const [testResult, setTestResult] = useState<{ success: boolean; message: string; usage?: { used: number; limit: number } } | null>(null);
   const [saving, setSaving] = useState(false);
   const [usage, setUsage] = useState<{ used: number; limit: number; remaining: number } | null>(null);
-  const [syncStatuses, setSyncStatuses] = useState<SyncStatus[]>([]);
-  const [syncingFixtures, setSyncingFixtures] = useState(false);
-  const [syncingOdds, setSyncingOdds] = useState(false);
-  const [syncingArchive, setSyncingArchive] = useState(false);
   const [minimumROI, setMinimumROI] = useState<number>(20.0);
   const [savingROI, setSavingROI] = useState(false);
   const [minimumWinRate, setMinimumWinRate] = useState<number>(30.0);
@@ -101,12 +79,6 @@ export default function AdminSettingsPage() {
   const [runningMigrations, setRunningMigrations] = useState(false);
   const [markAllAppliedLoading, setMarkAllAppliedLoading] = useState(false);
   const [migrationMessage, setMigrationMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [testEmailTo, setTestEmailTo] = useState('');
-  const [testEmailLoading, setTestEmailLoading] = useState(false);
-  const [testEmailResult, setTestEmailResult] = useState<{ success: boolean; message: string } | null>(null);
-  const [adminNotificationEmail, setAdminNotificationEmail] = useState('');
-  const [savingAdminNotificationEmail, setSavingAdminNotificationEmail] = useState(false);
-  const [adminNotificationEmailMsg, setAdminNotificationEmailMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [paystackSecretKey, setPaystackSecretKey] = useState('');
   const [paystackPublicKey, setPaystackPublicKey] = useState('');
   const [paystackMode, setPaystackMode] = useState<'live' | 'test'>('live');
@@ -157,62 +129,10 @@ export default function AdminSettingsPage() {
       })
       .finally(() => setLoading(false));
 
-    // Load sync statuses and migration status
-    loadSyncStatus();
+    // Load migration and Paystack settings
     loadMigrationStatus();
     loadPaystackSettings();
-    loadSmtpNotificationInbox();
   }, [router]);
-
-  const loadSmtpNotificationInbox = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    try {
-      const res = await fetch(`${getApiUrl()}/admin/smtp-settings`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setAdminNotificationEmail(typeof data?.adminNotificationEmail === 'string' ? data.adminNotificationEmail : '');
-      }
-    } catch {
-      /* noop */
-    }
-  };
-
-  const saveAdminNotificationEmail = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    setSavingAdminNotificationEmail(true);
-    setAdminNotificationEmailMsg(null);
-    try {
-      const res = await fetch(`${getApiUrl()}/admin/smtp-settings`, {
-        method: 'PATCH',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ adminNotificationEmail: adminNotificationEmail.trim() || null }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        setAdminNotificationEmailMsg({ type: 'success', text: 'Admin notification inbox saved.' });
-        await loadSmtpNotificationInbox();
-      } else {
-        setAdminNotificationEmailMsg({
-          type: 'error',
-          text: getApiErrorMessage(data, `Save failed (${res.status}).`),
-        });
-      }
-    } catch (e: unknown) {
-      setAdminNotificationEmailMsg({
-        type: 'error',
-        text: e instanceof Error ? e.message : 'Network error.',
-      });
-    } finally {
-      setSavingAdminNotificationEmail(false);
-    }
-  };
 
   const loadPaystackSettings = async () => {
     const token = localStorage.getItem('token');
@@ -233,23 +153,6 @@ export default function AdminSettingsPage() {
       }
     } catch (e) {
       console.error('Failed to load Paystack settings:', e);
-    }
-  };
-
-  const loadSyncStatus = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    
-    try {
-      const res = await fetch(`${getApiUrl()}/fixtures/sync/status`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setSyncStatuses(data || []);
-      }
-    } catch (e) {
-      console.error('Failed to load sync status:', e);
     }
   };
 
@@ -332,85 +235,6 @@ export default function AdminSettingsPage() {
     }
   };
 
-  const syncFixtures = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    
-    setSyncingFixtures(true);
-    try {
-      const res = await fetch(`${getApiUrl()}/fixtures/sync`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.ok) {
-        await loadSyncStatus();
-        setTestResult({ success: true, message: 'Fixtures synced successfully!' });
-      } else {
-        const error = await res.json().catch(() => ({}));
-        setTestResult({ success: false, message: getApiErrorMessage(error, 'Failed to sync fixtures') });
-      }
-    } catch (e: any) {
-      setTestResult({ success: false, message: e.message || 'Failed to sync fixtures' });
-    } finally {
-      setSyncingFixtures(false);
-    }
-  };
-
-  const syncOdds = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    
-    setSyncingOdds(true);
-    try {
-      const res = await fetch(`${getApiUrl()}/fixtures/sync/odds`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        await loadSyncStatus();
-        setTestResult({ 
-          success: true, 
-          message: `Odds synced successfully! ${data.synced || 0} fixtures updated.` 
-        });
-      } else {
-        const error = await res.json().catch(() => ({}));
-        setTestResult({ success: false, message: getApiErrorMessage(error, 'Failed to sync odds') });
-      }
-    } catch (e: any) {
-      setTestResult({ success: false, message: e.message || 'Failed to sync odds' });
-    } finally {
-      setSyncingOdds(false);
-    }
-  };
-
-  const syncArchive = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
-    setSyncingArchive(true);
-    try {
-      const res = await fetch(`${getApiUrl()}/fixtures/sync/archive`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json().catch(() => ({}));
-      await loadSyncStatus();
-      if (res.ok) {
-        setTestResult({
-          success: true,
-          message: data.message || `Archive finished (${data.archived ?? 0} fixtures).`,
-        });
-      } else {
-        setTestResult({ success: false, message: getApiErrorMessage(data, 'Failed to run archive') });
-      }
-    } catch (e: any) {
-      setTestResult({ success: false, message: e.message || 'Failed to run archive' });
-    } finally {
-      setSyncingArchive(false);
-    }
-  };
-
   useEffect(() => {
     if (settings?.apiSportsKey) {
       setApiKey(settings.apiSportsKey);
@@ -441,50 +265,6 @@ export default function AdminSettingsPage() {
       }
     } catch (e) {
       console.error('Failed to load usage:', e);
-    }
-  };
-
-  const sendTestEmail = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      setTestEmailResult({ success: false, message: 'Please log in to send a test email.' });
-      return;
-    }
-    if (!testEmailTo.trim()) {
-      setTestEmailResult({ success: false, message: 'Enter an email address' });
-      return;
-    }
-    setTestEmailLoading(true);
-    setTestEmailResult(null);
-    try {
-      const res = await fetch(`${getApiUrl()}/admin/test-email`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ to: testEmailTo.trim() }),
-      });
-      let data: { sent?: boolean; error?: string; message?: string } = {};
-      try {
-        data = await res.json();
-      } catch {
-        setTestEmailResult({ success: false, message: `Request failed (${res.status}). Check that RESEND_API_KEY is set in Coolify.` });
-        setTestEmailLoading(false);
-        return;
-      }
-      const success = res.ok && data?.sent !== false;
-      const apiLine = getApiErrorMessage(data, '');
-      const message = apiLine
-        ? apiLine
-        : success
-          ? 'Test email sent! Check your inbox.'
-          : (typeof data?.error === 'string' && data.error.trim() ? data.error : `Failed to send (${res.status})`);
-      setTestEmailResult({ success, message });
-    } catch (e: any) {
-      setTestEmailResult({ success: false, message: e?.message || 'Network error. Check that the API is running.' });
-    } finally {
-      setTestEmailLoading(false);
     }
   };
 
@@ -580,14 +360,15 @@ export default function AdminSettingsPage() {
     <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
-        <div className="mb-8">
+        <div className="mb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Platform Settings</h1>
-              <p className="text-gray-600 dark:text-gray-400">API keys, migrations, and platform configuration.</p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1">Platform Settings</h1>
+              <p className="text-gray-600 dark:text-gray-400">API keys, Paystack, migrations, and marketplace thresholds.</p>
             </div>
           </div>
         </div>
+        <AdminHubTabs hub="settings" />
 
         {loading && (
           <div className="flex items-center justify-center py-12">
@@ -801,96 +582,17 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            {/* Resend / Email Test */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border-2 border-emerald-200 dark:border-emerald-800 overflow-hidden">
-              <div className="p-4 sm:p-8 bg-[var(--primary-light)]">
-                <div className="flex items-start gap-4 mb-6">
-                  <div className="p-3 rounded-xl bg-emerald-500 text-white">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">Email (Resend)</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Test email delivery. Production uses RESEND_API_KEY and SMTP_FROM in Coolify. Full SMTP fallback settings are on{' '}
-                      <Link href="/admin/email" className="text-emerald-700 dark:text-emerald-300 font-medium underline underline-offset-2">
-                        Admin → Email / SMTP
-                      </Link>
-                      .
-                    </p>
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <div className="rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/80 bg-white/80 dark:bg-gray-800/80 p-4 space-y-2">
-                    <Input
-                      id="admin-notification-inbox"
-                      label="Admin notification inbox"
-                      type="email"
-                      value={adminNotificationEmail}
-                      onChange={(e) => setAdminNotificationEmail(e.target.value)}
-                      placeholder="ops@yourcompany.com"
-                      hint="Receives system alerts (withdrawals, support tickets, etc.) in addition to every user with the admin role. Optional: set ADMIN_NOTIFICATION_EMAIL on the server (comma-separated)."
-                    />
-                    {adminNotificationEmailMsg && (
-                      <p
-                        role="status"
-                        className={`text-sm font-medium ${adminNotificationEmailMsg.type === 'success' ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}`}
-                      >
-                        {adminNotificationEmailMsg.text}
-                      </p>
-                    )}
-                    <button
-                      type="button"
-                      onClick={saveAdminNotificationEmail}
-                      disabled={savingAdminNotificationEmail}
-                      className={buttonClassName({ size: 'sm' })}
-                    >
-                      {savingAdminNotificationEmail ? 'Saving…' : 'Save notification inbox'}
-                    </button>
-                  </div>
-                  <Input
-                    id="admin-test-email"
-                    type="email"
-                    label="Send a test email"
-                    value={testEmailTo}
-                    onChange={(e) => setTestEmailTo(e.target.value)}
-                    placeholder="Enter email to receive test"
-                  />
-                  {testEmailResult && (
-                    <div
-                      role="alert"
-                      className={`p-4 rounded-xl text-sm font-medium border-2 ${
-                        testEmailResult.success
-                          ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-400 text-emerald-800 dark:text-emerald-200'
-                          : 'bg-red-50 dark:bg-red-900/20 border-red-400 text-red-800 dark:text-red-200'
-                      }`}
-                    >
-                      {testEmailResult.success ? '✓ ' : '✗ '}
-                      {testEmailResult.message}
-                    </div>
-                  )}
-                  <button type="button"
-                    onClick={sendTestEmail}
-                    disabled={testEmailLoading || !testEmailTo.trim()}
-                    className={buttonClassName()}
-                  >
-                    {testEmailLoading ? (
-                      <>
-                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        Send Test Email
-                      </>
-                    )}
-                  </button>
-                </div>
+            {/* Email & Campaigns lives in its dedicated tab */}
+            <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text)]">Email, SMTP & Campaigns</h3>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                  Configure Resend SMTP, admin notification inbox, test emails, and marketing runs in one place.
+                </p>
               </div>
+              <Link href="/admin/email" className={buttonClassName({ variant: 'secondary', size: 'sm', className: 'shrink-0 w-fit' })}>
+                Open Email & Campaigns →
+              </Link>
             </div>
 
             {/* Paystack Payment Gateway */}
@@ -1151,177 +853,18 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            {/* Sync Status & Manual Sync */}
-            {settings.apiSportsConfigured && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border-2 border-blue-200 dark:border-blue-800 overflow-hidden">
-                <div className="p-4 sm:p-8 bg-[var(--fill-secondary)]">
-                  <div className="flex items-start justify-between mb-6 min-w-0">
-                    <div className="flex items-start gap-4 min-w-0 flex-1">
-                      <div className="p-3 rounded-xl bg-blue-500 text-white shrink-0">
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">Data Synchronization</h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                          Automatic sync runs daily. You can also manually sync fixtures and odds.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Sync Status Cards */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    {syncStatuses.map((status) => {
-                      const borderClass =
-                        status.status === 'success'
-                          ? 'border-emerald-200 dark:border-emerald-800'
-                          : status.status === 'error'
-                            ? 'border-red-200 dark:border-red-800'
-                            : status.status === 'running'
-                              ? 'border-blue-200 dark:border-blue-800'
-                              : 'border-gray-200 dark:border-gray-600';
-
-                      const lastSync = formatSyncTimestamp(status.lastSyncAt);
-
-                      return (
-                        <div
-                          key={status.id}
-                          className={`bg-white dark:bg-gray-700 rounded-xl p-4 border-2 ${borderClass}`}
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 capitalize">
-                              {status.syncType.replace(/([A-Z])/g, ' $1').trim()}
-                            </span>
-                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                              status.status === 'success'
-                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
-                                : status.status === 'error'
-                                ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
-                                : status.status === 'running'
-                                ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-                                : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
-                            }`}>
-                              {status.status}
-                            </span>
-                          </div>
-                          <p className="text-xs text-gray-600 dark:text-gray-400">
-                            Last sync: {lastSync}
-                          </p>
-                          {status.lastSyncCount > 0 && (
-                            <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                              {status.lastSyncCount} items synced
-                            </p>
-                          )}
-                          {status.lastError && (
-                            <p className="text-xs text-red-600 dark:text-red-400 mt-1 truncate">
-                              Error: {status.lastError}
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Manual Sync Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <button type="button"
-                      onClick={syncFixtures}
-                      disabled={syncingFixtures || !settings.apiSportsConfigured}
-                      className={buttonClassName({ className: 'flex-1' })}
-                    >
-                      {syncingFixtures ? (
-                        <>
-                          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          Syncing Fixtures...
-                        </>
-                      ) : (
-                        <>
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                          </svg>
-                          Sync Fixtures Now
-                        </>
-                      )}
-                    </button>
-                    <button type="button"
-                      onClick={syncOdds}
-                      disabled={syncingOdds || !settings.apiSportsConfigured}
-                      className={buttonClassName({ className: 'flex-1' })}
-                    >
-                      {syncingOdds ? (
-                        <>
-                          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          Syncing Odds...
-                        </>
-                      ) : (
-                        <>
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                          </svg>
-                          Sync Odds Now
-                        </>
-                      )}
-                    </button>
-                    <button type="button"
-                      onClick={syncArchive}
-                      disabled={syncingArchive}
-                      className={buttonClassName({ className: 'flex-1' })}
-                    >
-                      {syncingArchive ? (
-                        <>
-                          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          Archiving...
-                        </>
-                      ) : (
-                        <>
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          Run Archive Now
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Automatic Sync Info */}
-                  <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
-                    <p className="text-xs text-blue-800 dark:text-blue-200">
-                      <strong>Automatic Sync Schedule:</strong> Full fixture import (same as &quot;Sync Fixtures&quot;) runs{' '}
-                      <strong>every 6 hours</strong> at 00:00, 06:00, 12:00, and 18:00 <strong>server local time</strong>.{' '}
-                      <strong>AI predictions</strong> generate daily at <strong>8:00 PM</strong> (Africa/Accra by default).{' '}
-                      <strong>Odds force refresh</strong> runs at <strong>23:45</strong> so markets are primed before that run. Set{' '}
-                      <code className="text-xs">TZ</code> on the API host (e.g. <code className="text-xs">Africa/Accra</code>) if
-                      those ticks should follow your region. Requires <code className="text-xs">ENABLE_SCHEDULING=true</code>.
-                      On startup, the API logs a warning if scheduling or football sync is disabled — check host logs if nothing
-                      updates automatically. Free/serverless hosts that sleep still need always-on or an external uptime ping so
-                      the process can run crons. Only <strong>enabled</strong> leagues are stored. Odds sync every 2 hours. Live
-                      updates about every minute; finished results about every minute; settlement about every minute. Last sync times below use your browser&apos;s local
-                      timezone, <strong>YYYY-MM-DD HH:mm:ss</strong> (24-hour).
-                    </p>
-                  </div>
-
-                  <div className="mt-4 p-3 bg-cyan-50 dark:bg-cyan-900/20 rounded-xl border border-cyan-200 dark:border-cyan-800">
-                    <p className="text-sm font-semibold text-cyan-900 dark:text-cyan-100 mb-1">
-                      Live scores stream (SSE)
-                    </p>
-                    <p className="text-xs text-cyan-800 dark:text-cyan-200 mb-2">
-                      Alert thresholds for the live stream metrics panel are stored in the database (
-                      <code className="text-[10px]">api_settings</code>) and apply to every admin. Run migration{' '}
-                      <code className="text-[10px]">074_stream_alert_thresholds</code> once, then edit values on Fixtures.
-                    </p>
-                    <Link
-                      href="/admin/fixtures"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:underline"
-                    >
-                      Open Fixtures — Live stream metrics
-                      <span aria-hidden>→</span>
-                    </Link>
-                  </div>
-                </div>
+            {/* Fixtures, Odds & Live Stream Sync live in the Fixtures & Sync hub */}
+            <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text)]">Fixtures, Odds & Live Stream Sync</h3>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                  Manual fixture/odds sync, stuck-fixture recovery, and SSE stream alert thresholds live in Fixtures & Sync.
+                </p>
               </div>
-            )}
+              <Link href="/admin/fixtures" className={buttonClassName({ variant: 'secondary', size: 'sm', className: 'shrink-0 w-fit' })}>
+                Open Fixtures & Sync →
+              </Link>
+            </div>
 
             {/* Platform Configuration Grid */}
             <div>

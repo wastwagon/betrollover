@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
@@ -374,6 +375,7 @@ export default function AdminWithdrawalsPage() {
           title="Withdrawals"
           tagline="Review and process payout requests. Reject or cancel & refund both return the debited amount; users get email and in-app updates."
         />
+        <AdminHubTabs hub="finance" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 mb-6">
           <AdminStatTile label="Total requests" value={totalCount} hint="All time" />

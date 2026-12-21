@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { PickCard } from '@/components/PickCard';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
@@ -277,7 +278,7 @@ export default function AdminSureTwoFoldPage() {
     <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
-        <div className="mb-8">
+        <div className="mb-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Sure · Two-Fold (free)</h1>
           <p className="text-gray-600 dark:text-gray-400">
             {isFreeVipEnabled()
@@ -295,6 +296,7 @@ export default function AdminSureTwoFoldPage() {
             .
           </p>
         </div>
+        <AdminHubTabs hub="desks" />
 
         {message && (
           <div

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 import { Input, fieldControlClassName } from '@/components/ui/Input';
@@ -79,6 +80,7 @@ export default function AdminDepositsPage() {
           title="Deposits"
           tagline="Review and approve deposit requests."
         />
+        <AdminHubTabs hub="finance" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 mb-6">
           <AdminStatTile label="Total deposits" value={deposits.length} />

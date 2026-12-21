@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { emitAuthStorageSync } from '@/lib/auth-storage-sync';
-import { getAdminNavGroups } from '@/lib/admin-nav';
+import { getAdminNavGroups, isAdminNavItemActive } from '@/lib/admin-nav';
 import { IconLogout } from '@/components/ios/icons';
 
 function SidebarContent({
@@ -51,7 +51,7 @@ function SidebarContent({
             </p>
             <div className="space-y-0.5">
               {items.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive = isAdminNavItemActive(pathname, item);
                 return (
                   <Link
                     key={item.href}

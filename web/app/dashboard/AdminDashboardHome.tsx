@@ -200,19 +200,6 @@ export function AdminDashboardHome({
                     </span>
                   </Link>
                 ))}
-                <button
-                  type="button"
-                  onClick={onSettle}
-                  disabled={settling}
-                  className="flex w-full items-center gap-3 px-4 py-3.5 sm:px-5 min-h-[48px] text-left text-[15px] font-medium text-[var(--text)] hover:bg-[var(--fill-secondary)]/50 transition-colors disabled:opacity-50"
-                >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--fill-secondary)] text-[var(--text-muted)]">
-                    <IconBolt className="w-[18px] h-[18px]" />
-                  </span>
-                  <span className="truncate min-w-0 flex-1">
-                    {settling ? 'Running settlement…' : 'Run settlement now'}
-                  </span>
-                </button>
               </div>
             </section>
 

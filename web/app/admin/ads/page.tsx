@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 
 import { getApiUrl, TELEGRAM_ADS_URL } from '@/lib/site-config';
 import { buttonClassName } from '@/components/ui/Button';
@@ -247,6 +248,7 @@ export default function AdminAdsPage() {
         <div className="mb-8 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Ads Manager</h1>
+            <AdminHubTabs hub="content" className="mb-3" />
             <p className="text-gray-600 dark:text-gray-400">Manage sponsored ads and monetization.</p>
             <div className="mt-3 p-4 rounded-xl bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-800">
               <p className="text-sm font-medium text-sky-800 dark:text-sky-200 mb-1">Advertising inquiries</p>

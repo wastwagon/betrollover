@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { emitAuthStorageSync } from '@/lib/auth-storage-sync';
@@ -395,7 +396,7 @@ export default function AdminAccaDeskPage() {
     <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
-        <div className="mb-8">
+        <div className="mb-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Acca Desk</h1>
           {isFreeVipEnabled() ? (
             <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
@@ -414,6 +415,8 @@ export default function AdminAccaDeskPage() {
             {overview?.cron || '30 0 * * *'}, 06:00 and 08:45 for <strong>today</strong>.
           </p>
         </div>
+
+        <AdminHubTabs hub="desks" />
 
         <AdminFreeVipSwitch />
         <AdminFreeVipMetricsPanel />

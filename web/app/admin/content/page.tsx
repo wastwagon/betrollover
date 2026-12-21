@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 
 import { getApiUrl } from '@/lib/site-config';
 import { buttonClassName } from '@/components/ui/Button';
@@ -86,10 +87,11 @@ export default function AdminContentPage() {
     <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
-        <div className="mb-8">
+        <div className="mb-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Content Pages</h1>
           <p className="text-gray-600 dark:text-gray-400">Edit About, Terms, Privacy, and Contact pages.</p>
         </div>
+        <AdminHubTabs hub="content" />
 
         {loading && (
           <div className="flex items-center justify-center py-12">

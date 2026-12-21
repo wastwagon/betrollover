@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { buttonClassName } from '@/components/ui/Button';
@@ -184,10 +185,11 @@ export default function AdminEmailPage() {
     <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
-        <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">SMTP Configuration</h1>
-          <p className="text-gray-600 dark:text-gray-400">Configure Resend SMTP for transactional emails (OTP, notifications).</p>
+        <div className="mb-4">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1">Email & Campaigns</h1>
+          <p className="text-gray-600 dark:text-gray-400">Configure Resend SMTP, admin alerts, test emails, and campaign triggers.</p>
         </div>
+        <AdminHubTabs hub="settings" />
 
         {loading && (
           <div className="flex items-center justify-center py-12">
