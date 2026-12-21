@@ -41,6 +41,17 @@ export default async function GuidesIndexPage() {
           : 'How a 7-day rollover works across 1.10, 1.20, 1.50, and 2.00 odds, plus honest risk rules and today’s public board.',
     },
     {
+      href: '/guides/how-1x2-predictions-work',
+      title:
+        locale === 'fr'
+          ? 'Pronostic 1X2 Football : Guide Complet & Double Chance'
+          : 'How 1X2 Football Predictions Work (1X2 vs Double Chance)',
+      summary:
+        locale === 'fr'
+          ? 'Comprendre le marché 1X2 (1, Nul X, 2), quand utiliser la Double Chance et comment juger un pronostiqueur.'
+          : 'Learn 1X2 match-winner markets, when Double Chance reduces variance, and how to judge verified 1X2 tipsters.',
+    },
+    {
       href: '/guides/purchase-protection',
       title: t('guides.escrow_card_title'),
       summary: t('guides.escrow_card_summary'),

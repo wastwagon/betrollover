@@ -44,6 +44,7 @@ const LOCALISED_PAGES: Array<{
   { path: '/resources',              changeFrequency: 'weekly',  priority: 0.7  },
   { path: '/guides',                 changeFrequency: 'weekly',  priority: 0.65 },
   { path: '/guides/what-is-rollover-in-betting', changeFrequency: 'monthly', priority: 0.75 },
+  { path: '/guides/how-1x2-predictions-work', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/guides/purchase-protection', changeFrequency: 'monthly', priority: 0.6  },
   { path: '/guides/ghana-free-tips-vs-protected', changeFrequency: 'monthly', priority: 0.65 },
   { path: '/guides/evaluate-tipsters', changeFrequency: 'monthly', priority: 0.6 },

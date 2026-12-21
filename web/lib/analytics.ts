@@ -32,6 +32,7 @@ export type AnalyticsEventType =
   | 'registration_completed'
   | 'language_change'
   | 'currency_change'
+  | 'share_click'
   | 'account_menu_open'
   | 'telegram_cta_clicked'
   | 'partner_register_clicked'

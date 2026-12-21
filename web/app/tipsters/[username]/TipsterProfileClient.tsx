@@ -16,6 +16,7 @@ import { getApiUrl, getAvatarUrl, shouldUnoptimizeGoogleAvatar } from '@/lib/sit
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { useT } from '@/context/LanguageContext';
 import { FollowersCountButton } from '@/components/TipsterFollowersModal';
+import { ShareCardBar } from '@/components/ShareCardBar';
 import { AiTipsterBadge } from '@/components/AiTipsterBadge';
 import { VerifiedTipsterBadge } from '@/components/VerifiedTipsterBadge';
 import { EscrowTrustCallout } from '@/components/EscrowTrustCallout';
@@ -639,6 +640,12 @@ export default function TipsterProfileClient({
                   tipsterDisplayName={tipster.display_name}
                   className="text-sm text-[var(--text-muted)]"
                   onFollowersMutate={refetchProfile}
+                />
+                <ShareCardBar
+                  path={`/tipsters/${encodeURIComponent(tipster.username)}`}
+                  shareText={`${tipster.display_name} (@${tipster.username}) — BetRollover`}
+                  source="tipster_profile"
+                  compact
                 />
               </div>
               {/* Sport specialization badges */}
