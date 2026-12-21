@@ -37,7 +37,6 @@ export function PartnerRegisterCard({ placement, className = '' }: PartnerRegist
           fill
           sizes="(max-width: 768px) 100vw, 896px"
           className="scale-105 object-cover object-[70%_40%]"
-          unoptimized
           priority={false}
         />
       </div>
@@ -65,7 +64,6 @@ export function PartnerRegisterCard({ placement, className = '' }: PartnerRegist
             width={120}
             height={35}
             className="h-8 w-auto rounded-md shadow-md ring-1 ring-white/20"
-            unoptimized
           />
           <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-100">
             {t('partner.sponsored')}
