@@ -386,7 +386,7 @@ export default function LeaderboardPage({
         ) : (
           <div className="space-y-2 min-w-0">
             {/* Desktop table header */}
-            <div className="hidden md:grid grid-cols-[3rem_1fr_5rem_8rem_8rem_8rem_10rem] gap-4 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] min-w-0">
+            <div className="hidden lg:grid grid-cols-[3rem_1fr_5rem_7.5rem_8rem_6.5rem_9.5rem] gap-3 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] min-w-0">
               <span>#</span>
               <span>{t('nav.tipsters')}</span>
               <span className="text-center" title={t('leaderboard.form_hint', { days: String(TIPSTER_ACTIVE_WITHIN_DAYS), cap: String(TIPSTER_FORM_POST_CAP) })}>{t('leaderboard.form_col')}</span>
@@ -436,12 +436,12 @@ export default function LeaderboardPage({
                   }`}
                 >
                 <div
-                  className={`flex flex-wrap md:grid md:grid-cols-[3rem_1fr_5rem_8rem_8rem_8rem_10rem] items-center gap-3 md:gap-4 px-4 py-3.5 min-w-0 w-full max-w-full overflow-x-hidden`}
+                  className={`flex flex-wrap lg:grid lg:grid-cols-[3rem_1fr_5rem_7.5rem_8rem_6.5rem_9.5rem] items-center gap-3 px-4 py-3.5 min-w-0 w-full max-w-full overflow-x-hidden`}
                 >
                   <div className="shrink-0"><RankBadge rank={rank} /></div>
 
                   {/* Tipster info */}
-                  <Link href={`/tipsters/${entry.username}`} className="flex flex-1 items-center gap-3 min-w-0 max-w-full group md:max-w-none md:flex-initial">
+                  <Link href={`/tipsters/${entry.username}`} className="flex flex-1 items-center gap-3 min-w-0 max-w-full group lg:max-w-none lg:flex-initial">
                     <div className="relative w-10 h-10 flex-shrink-0">
                       {avatarSrc ? (
                         <Image
@@ -493,31 +493,31 @@ export default function LeaderboardPage({
                   </Link>
 
                   {/* Stats */}
-                  <div className="hidden md:flex flex-col items-center">
+                  <div className="hidden lg:flex flex-col items-center">
                     <span className="text-sm font-bold text-[var(--text)]">
                       {period === 'all_time' && entry.form_points != null ? entry.form_points : '—'}
                     </span>
-                    <span className="text-[10px] text-[var(--text-muted)]">{t('leaderboard.form_col')}</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">{t('leaderboard.form_col')}</span>
                   </div>
-                  <div className="hidden md:flex flex-col items-center">
+                  <div className="hidden lg:flex flex-col items-center">
                     <span className={`text-sm font-bold ${winRate >= 60 ? 'text-[var(--success)]' : winRate >= 40 ? 'text-[var(--accent)]' : 'text-[var(--text)]'}`}>
                       {winRate.toFixed(1)}%
                     </span>
-                    <span className="text-[10px] text-[var(--text-muted)]">{t('tipster.win_rate')}</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">{t('tipster.win_rate')}</span>
                   </div>
-                  <div className="hidden md:flex flex-col items-center">
-                    <span className={`text-sm font-bold ${roi > 0 ? 'text-[var(--success)]' : roi < 0 ? 'text-[var(--destructive)]' : 'text-[var(--text)]'}`}>
-                      {roi > 0 ? '+' : ''}{roi.toFixed(1)}%
+                  <div className="hidden lg:flex flex-col items-center">
+                    <span className={`text-sm font-bold tabular-nums ${roi > 0 ? 'text-[var(--success)]' : roi < 0 ? 'text-[var(--destructive)]' : 'text-[var(--text)]'}`}>
+                      {roi > 0 ? '+' : roi < 0 ? '-' : ''}GHS {Math.abs(roi).toFixed(1)}
                     </span>
-                    <span className="text-[10px] text-[var(--text-muted)]">{t('tipster.roi')}</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">{t('tipster.roi')}</span>
                   </div>
-                  <div className="hidden md:flex flex-col items-center">
+                  <div className="hidden lg:flex flex-col items-center">
                     <span className="text-sm font-bold text-[var(--text)]">{entry.total_predictions}</span>
-                    <span className="text-[10px] text-[var(--text-muted)]">{t('tipster.total_picks')}</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">{t('tipster.total_picks')}</span>
                   </div>
 
-                  {/* Mobile stats — own row so Form/WR/ROI never collide with the name. */}
-                  <div className="md:hidden basis-full flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0 pl-[3.25rem]">
+                  {/* Mobile & tablet stats — own row so Form/WR/Profit never collide with the name. */}
+                  <div className="lg:hidden basis-full flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0 pl-[3.25rem]">
                     {period === 'all_time' && entry.form_points != null ? (
                       <span className="text-xs font-bold text-[var(--text)] tabular-nums">
                         {entry.form_points} {t('leaderboard.form_col')}
@@ -527,11 +527,11 @@ export default function LeaderboardPage({
                       {winRate.toFixed(0)}% {t('tipster.win_rate_short')}
                     </span>
                     <span className={`text-xs font-bold tabular-nums ${roi > 0 ? 'text-[var(--success)]' : 'text-[var(--destructive)]'}`}>
-                      {roi > 0 ? '+' : ''}{roi.toFixed(1)}% {t('tipster.roi')}
+                      {roi > 0 ? '+' : roi < 0 ? '-' : ''}GHS {Math.abs(roi).toFixed(1)} {t('tipster.roi')}
                     </span>
                   </div>
 
-                  <div className="hidden md:flex items-center justify-center gap-2 flex-wrap">
+                  <div className="hidden lg:flex items-center justify-center gap-2 flex-wrap">
                     {hasVipPackage ? (
                       !meResolved ? (
                         <div
@@ -579,7 +579,7 @@ export default function LeaderboardPage({
                   </div>
                 </div>
 
-                  <div className="md:hidden flex items-center gap-2 flex-wrap justify-end px-4 pb-3.5 pt-2 border-t border-[var(--separator)]/50">
+                  <div className="lg:hidden flex items-center gap-2 flex-wrap justify-end px-4 pb-3.5 pt-2 border-t border-[var(--separator)]/50">
                     {hasVipPackage ? (
                       !meResolved ? (
                         <div className="h-8 min-w-[7.5rem] rounded-lg bg-[var(--bg)] border border-[var(--separator)] animate-pulse" aria-hidden />

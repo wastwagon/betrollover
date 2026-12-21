@@ -469,7 +469,7 @@ const en = {
   'home.stats_purchases': 'Purchases',
   'home.stats_paid_out': 'Total paid to tipsters',
   'home.stats_marketplace_win_rate': 'Marketplace Win Rate',
-  'home.stats_hint_tipsters': 'Active tipster profiles (tipsters.is_active). Includes humans and Acca Desk. Classic 1-fixture AI is hidden from public totals.',
+  'home.stats_hint_tipsters': 'Active tipsters posting picks on BetRollover (people and automated desks).',
   'home.stats_hint_settled_picks': 'Marketplace picks with a final result (won + lost), same as the archive “Total result confirmed” (all time).',
   'home.stats_hint_marketplace_purchases': 'Purchases linked to a marketplace listing (same scope as public “marketplace purchases”).',
   'home.stats_hint_win_rate': 'Marketplace picks only: won ÷ (won + lost).',
@@ -2115,7 +2115,7 @@ const en = {
   'leaderboard.rank_notice_weekly':
     'This week: only tipsters with at least one result-confirmed pick posted in the current calendar week are listed. Those with at least {n} result-confirmed selections posted that week are ranked first by profit per GHS 100 bet, then profit, then win rate; everyone else in the week follows below, by profit per GHS 100 bet.',
   'leaderboard.rank_rule_under_table':
-    'Rank is not profit alone. “Profit per GHS 100 bet” (profit per GHS 100 bet) is one part. Tipsters who are still posting and have 0% profit or better list first, then by recent form points + profit. A tipster with higher profit can sit below one with lower profit if form is weaker. See how ranking works.',
+    'Rank is not profit alone. Active tipsters with 0% profit or better list first, ordered by recent form plus profit on GHS 100. A tipster with higher profit can sit below one with stronger recent form. See how ranking works.',
   'seo.discover_title': 'Football News and Guides Hub',
   'seo.discover_desc': 'One hub for match news and educational guides. For daily transfer and injury stories use News; for purchase protection and tipster how-tos use Guides.',
   'seo.news_title': 'Football Match News',

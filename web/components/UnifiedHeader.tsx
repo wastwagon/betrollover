@@ -639,7 +639,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
             ) : null}
 
             {isSignedIn && (
-              <div className="hidden xl:flex items-center gap-0.5">
+              <div className="hidden lg:flex items-center gap-0.5">
                 {balance !== null && (
                   <Link
                     href="/wallet"
@@ -783,7 +783,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
               <LocaleSwitchers tone="quiet" />
             </div>
             {!isAuthPath ? (
-            <div className="xl:hidden flex items-center justify-end gap-1 min-w-0">
+            <div className="lg:hidden flex items-center justify-end gap-1 min-w-0">
               {isSignedIn ? (
                 <>
                   <button
@@ -847,36 +847,6 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
             </div>
           </div>
 
-          {/* Tablet only: secondary browse chips (phones use bottom tab bar). */}
-          {!isAuthPath ? (
-          <nav
-            className="hidden md:flex lg:hidden border-t border-[var(--separator)] flex-nowrap justify-start gap-2 overflow-x-auto overscroll-x-contain scrollbar-hide py-2 -mx-6 px-4 snap-x snap-mandatory"
-            aria-label={t('nav.browse')}
-          >
-            {[
-              { href: '/create-pick', label: t('nav.create_pick_short') },
-              ...(accaEnabled ? [{ href: '/acca-generator', label: t('nav.acca_generator_short') }] : []),
-              { href: '/rollover', label: t('nav.rollover_short') },
-              { href: '/live-scores', label: t('nav.live_scores_short') },
-              { href: '/league-tables', label: t('nav.league_tables_short') },
-              { href: '/leaderboard', label: t('nav.leaderboard') },
-              { href: '/learn', label: t('nav.learn') },
-              { href: '/guides', label: t('nav.short_guides') },
-            ].map((q) => (
-              <Link
-                key={q.href}
-                href={localizeHref(q.href, pathname)}
-                className={`shrink-0 snap-start inline-flex items-center min-h-[44px] px-3 rounded-full text-[11px] font-semibold border transition-colors touch-manipulation ${
-                  isActive(pathname, q.href)
-                    ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
-                    : 'bg-[var(--card)] text-[var(--text-muted)] border-[var(--separator)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
-                }`}
-              >
-                {q.label}
-              </Link>
-            ))}
-          </nav>
-          ) : null}
         </div>
       </header>
       </div>

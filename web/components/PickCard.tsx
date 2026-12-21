@@ -556,7 +556,7 @@ export function PickCard({
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {(matchDate || hasLiveScore) && (
                           isFinished ? (
-                            <span className="text-[9px] font-semibold text-[var(--success)] tabular-nums">
+                            <span className="text-[11px] font-semibold text-[var(--success)] tabular-nums">
                               {hasLiveScore ? `FT ${p.homeScore}-${p.awayScore}` : 'FT'}
                             </span>
                           ) : isLive ? (
@@ -566,14 +566,14 @@ export function PickCard({
                                   ? `${formatLiveFixturePeriod(p.fixtureStatus, p.fixtureStatusElapsed)} ${p.homeScore}-${p.awayScore}`
                                   : formatLiveFixturePeriod(p.fixtureStatus, p.fixtureStatusElapsed)
                               }
-                              className="text-[9px] px-1.5 py-px"
+                              className="text-[11px] px-1.5 py-px"
                             />
                           ) : isStarted ? (
-                            <span className="text-[9px] font-medium text-[var(--primary)]">
+                            <span className="text-[11px] font-medium text-[var(--primary)]">
                               {t('kickoff.started_short')}
                             </span>
                           ) : matchDate ? (
-                            <span className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                            <span className="text-xs text-[var(--text-muted)] tabular-nums">
                               {formatDateTimeShort(matchDate, lang)}
                             </span>
                           ) : null
@@ -581,12 +581,12 @@ export function PickCard({
                         {(hasLiveScore || ((p.result || p.status) && !restingPickStatus(p.result || p.status))) && (
                           <div className="flex items-center gap-1">
                             {hasLiveScore && !isFinished && (
-                              <span className="text-[9px] font-bold text-[var(--primary)] bg-[var(--primary)]/10 px-1 py-0.5 rounded">
+                              <span className="text-[11px] font-bold text-[var(--primary)] bg-[var(--primary)]/10 px-1.5 py-0.5 rounded">
                                 {p.homeScore} - {p.awayScore}
                               </span>
                             )}
                             {(p.result || p.status) && !restingPickStatus(p.result || p.status) && (
-                              <span className={`text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-md ${resultChipClass(p.result || p.status)}`}>
+                              <span className={`text-[11px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-md ${resultChipClass(p.result || p.status)}`}>
                                 {p.result || p.status}
                               </span>
                             )}
@@ -601,7 +601,7 @@ export function PickCard({
                     <button
                       type="button"
                       onClick={() => setLegsExpanded((v) => !v)}
-                      className="touch-target text-[10px] font-semibold text-[var(--primary)] hover:underline py-0.5"
+                      className="touch-target text-xs font-semibold text-[var(--primary)] hover:underline py-0.5"
                     >
                       {legsExpanded
                         ? t('pick_card.collapse_legs')
@@ -609,7 +609,7 @@ export function PickCard({
                     </button>
                   </li>
                 ) : !expandableLegs && picks.length > 3 ? (
-                  <li className="text-[9px] text-[var(--text-muted)] italic">
+                  <li className="text-xs text-[var(--text-muted)] italic">
                     {t('pick_card.more_picks', { n: String(picks.length - 3) })}
                   </li>
                 ) : null}
@@ -645,7 +645,7 @@ export function PickCard({
                   </li>
                 ))}
               </ul>
-              <p className="mt-1.5 text-[10px] text-[var(--text-muted)] text-center pick-reasoning-gate">
+              <p className="mt-1.5 text-[11px] text-[var(--text-muted)] text-center pick-reasoning-gate">
                 {requiresSubscription
                   ? t('pick_card.subscribe_to_view')
                   : viewOnly || isFree
@@ -672,7 +672,7 @@ export function PickCard({
                   <rect x="5" y="11" width="14" height="10" rx="2" />
                   <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                 </svg>
-                <p className="text-[10px] text-[var(--text-muted)]">
+                <p className="text-[11px] text-[var(--text-muted)]">
                   {requiresSubscription
                     ? t('pick_card.subscribe_to_view')
                     : viewOnly || isFree
@@ -820,7 +820,7 @@ export function PickCard({
                         <p className="font-medium text-base text-[var(--text)]">{tipster.displayName}</p>
                         {deskBoard ? (
                           <span
-                            className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--primary)] text-white"
+                            className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--primary)] text-white"
                           >
                             {deskBoard === 'tomorrow' ? t('pick_card.desk_tomorrow') : t('pick_card.desk_today')}
                           </span>
@@ -907,12 +907,12 @@ export function PickCard({
                                 </span>
                               )}
                               {pickResult && (
-                                <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${resultChipClass(pickResult)}`}>
+                                <span className={`text-[11px] font-bold uppercase px-1.5 py-0.5 rounded ${resultChipClass(pickResult)}`}>
                                   {t(`status.${pickResult}`) || pickResult}
                                 </span>
                               )}
                               {p.fixtureStatus && (
-                                <span className="text-[10px] text-[var(--text-muted)] bg-[var(--border)]/30 px-1.5 py-0.5 rounded">
+                                <span className="text-[11px] text-[var(--text-muted)] bg-[var(--border)]/30 px-1.5 py-0.5 rounded">
                                   {p.fixtureStatus}
                                 </span>
                               )}
@@ -1001,7 +1001,7 @@ export function PickCard({
                           <p className="font-semibold text-[var(--text)]">{tipster.displayName}</p>
                           {deskBoard ? (
                             <span
-                              className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--primary)] text-white"
+                              className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--primary)] text-white"
                             >
                               {deskBoard === 'tomorrow' ? t('pick_card.desk_tomorrow') : t('pick_card.desk_today')}
                             </span>
@@ -1057,12 +1057,12 @@ export function PickCard({
                                   </span>
                                 )}
 {pickResult && (
-                                <span className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${resultChipClass(pickResult)}`}>
+                                <span className={`text-[11px] font-bold uppercase px-1.5 py-0.5 rounded ${resultChipClass(pickResult)}`}>
                                   {t(`status.${pickResult}`) || pickResult}
                                 </span>
                               )}
                                 {p.fixtureStatus && (
-                                  <span className="text-[9px] text-[var(--text-muted)] bg-[var(--border)]/30 px-1.5 py-0.5 rounded">
+                                  <span className="text-[11px] text-[var(--text-muted)] bg-[var(--border)]/30 px-1.5 py-0.5 rounded">
                                     {p.fixtureStatus}
                                   </span>
                                 )}

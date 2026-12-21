@@ -110,7 +110,7 @@ export function MobileBottomNav() {
     <nav
       role="navigation"
       aria-label={t('a11y.bottom_tab_bar')}
-      className="fixed inset-x-0 bottom-0 z-50 xl:hidden ios-chrome border-t shadow-[0_-1px_0_var(--separator)]"
+      className="fixed inset-x-0 bottom-0 z-50 lg:hidden ios-chrome border-t shadow-[0_-1px_0_var(--separator)]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       {/* Equal-width tabs — no horizontal scroll on phones. */}
