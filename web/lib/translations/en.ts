@@ -1640,6 +1640,8 @@ const en = {
   'wallet.add_payout_method': 'Add payout method',
   'wallet.replace': 'Replace →',
   'wallet.amount_min': 'Amount to withdraw (min GHS 5)',
+  'wallet.quick_amounts': 'Quick amounts',
+  'wallet.max_chip': 'Max',
   'wallet.max': 'Max {value}',
   'wallet.processing': 'Processing...',
   'wallet.withdrawal_pending': 'Withdrawal pending…',

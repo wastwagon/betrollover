@@ -1,4 +1,37 @@
-/* Service worker for Web Push */
+/* Service worker: Web Push + lean navigation-only offline fallback (never caches dynamic odds/API). */
+const OFFLINE_CACHE = 'br-offline-v1';
+const OFFLINE_URL = '/offline.html';
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(OFFLINE_CACHE).then(function (cache) {
+      return cache.add(new Request(OFFLINE_URL, { cache: 'reload' }));
+    }).catch(function () { /* ignore offline install failures */ })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys
+          .filter(function (key) { return key.startsWith('br-offline-') && key !== OFFLINE_CACHE; })
+          .map(function (key) { return caches.delete(key); })
+      );
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  if (event.request.mode !== 'navigate') return;
+  event.respondWith(
+    fetch(event.request).catch(function () {
+      return caches.match(OFFLINE_URL);
+    })
+  );
+});
+
 self.addEventListener('push', function (event) {
   let payload = { title: 'BetRollover', body: '', url: null };
   try {

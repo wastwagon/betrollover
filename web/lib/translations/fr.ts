@@ -1634,6 +1634,8 @@ const fr: Record<string, string> = {
   'wallet.add_payout_method': 'Ajouter un moyen de paiement',
   'wallet.replace': 'Remplacer →',
   'wallet.amount_min': 'Montant à retirer (min GHS 5)',
+  'wallet.quick_amounts': 'Montants rapides',
+  'wallet.max_chip': 'Max',
   'wallet.max': 'Max {value}',
   'wallet.processing': 'Traitement...',
   'wallet.withdrawal_pending': 'Retrait en attente…',

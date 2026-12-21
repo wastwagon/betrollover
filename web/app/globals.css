@@ -527,6 +527,12 @@ body {
   }
 }
 
+/* Uniform keyboard focus ring (does not show on mouse/touch taps) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary-bright);
+  outline-offset: 2px;
+}
+
 /* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
 

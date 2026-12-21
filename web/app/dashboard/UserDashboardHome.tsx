@@ -97,7 +97,7 @@ export function UserDashboardHome({
               tagline={surface === 'sell' ? t('dashboard.sell_tagline') : t('dashboard.buy_tagline')}
             />
 
-            <div className="mb-6">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <SegmentedControl
                 aria-label={t('nav.dashboard')}
                 options={[
@@ -107,6 +107,20 @@ export function UserDashboardHome({
                 value={surface}
                 onChange={(next) => router.push(next === 'sell' ? '/dashboard/sell' : '/dashboard')}
               />
+              {surface === 'buy' && walletBalance != null ? (
+                <Link
+                  href="/wallet"
+                  className="inline-flex min-h-[40px] items-center gap-2.5 rounded-full border border-[var(--separator)] bg-[var(--card)] pl-3.5 pr-1.5 py-1 text-sm shadow-card hover:border-[var(--primary)]/50 transition-colors"
+                >
+                  <span className="text-xs font-medium text-[var(--text-muted)]">{t('wallet.balance')}</span>
+                  <span className="font-semibold tabular-nums text-[var(--text)]">
+                    {formatPrimary(walletBalance)}
+                  </span>
+                  <span className="rounded-full bg-[var(--primary)] px-2.5 py-1 text-xs font-semibold text-white">
+                    {t('wallet.tab_add')}
+                  </span>
+                </Link>
+              ) : null}
             </div>
 
             {surface === 'sell' && dailyQuota ? (

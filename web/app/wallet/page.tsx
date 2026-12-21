@@ -63,6 +63,25 @@ interface Withdrawal {
 
 type DepositCallbackState = 'success' | 'failed' | 'cancelled' | 'incomplete';
 
+const LAST_MOMO_STORAGE_KEY = 'br-last-momo';
+const QUICK_WITHDRAW_AMOUNTS = [20, 50, 100, 200] as const;
+
+function readSavedMomo(): { name?: string; phone?: string; provider?: string } {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(LAST_MOMO_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as { name?: unknown; phone?: unknown; provider?: unknown };
+    return {
+      name: typeof parsed.name === 'string' ? parsed.name : undefined,
+      phone: typeof parsed.phone === 'string' ? parsed.phone : undefined,
+      provider: typeof parsed.provider === 'string' ? parsed.provider : undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
 function WalletContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -310,6 +329,20 @@ function WalletContent() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(getApiErrorMessage(data, t('wallet.failed_add_payout')));
+      if (payoutForm.type === 'mobile_money') {
+        try {
+          window.localStorage.setItem(
+            LAST_MOMO_STORAGE_KEY,
+            JSON.stringify({
+              name: payoutForm.name.trim(),
+              phone: payoutForm.phone.trim(),
+              provider: payoutForm.provider,
+            }),
+          );
+        } catch {
+          /* storage blocked in private mode */
+        }
+      }
       setShowPayoutForm(false);
       setPayoutForm(emptyPayoutForm);
       loadData();
@@ -648,7 +681,18 @@ function WalletContent() {
                   <div className="space-y-2">
                     <button
                       type="button"
-                      onClick={() => setShowPayoutForm(true)}
+                      onClick={() => {
+                        const saved = readSavedMomo();
+                        if (saved.phone || saved.name || saved.provider) {
+                          setPayoutForm((p) => ({
+                            ...p,
+                            name: p.name || saved.name || '',
+                            phone: p.phone || saved.phone || '',
+                            provider: saved.provider || p.provider,
+                          }));
+                        }
+                        setShowPayoutForm(true);
+                      }}
                       className="w-full sm:w-auto px-4 py-2 rounded-lg border border-[var(--separator)] text-[var(--text)] hover:bg-[var(--bg-muted)]"
                     >
                       {t('wallet.add_payout_method')}
@@ -675,7 +719,18 @@ function WalletContent() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => setShowPayoutForm(true)}
+                        onClick={() => {
+                          const saved = readSavedMomo();
+                          if (saved.phone || saved.name || saved.provider) {
+                            setPayoutForm((p) => ({
+                              ...p,
+                              name: p.name || saved.name || '',
+                              phone: p.phone || saved.phone || '',
+                              provider: saved.provider || p.provider,
+                            }));
+                          }
+                          setShowPayoutForm(true);
+                        }}
                         className="self-start sm:self-auto shrink-0 text-xs text-[var(--primary)] hover:underline whitespace-nowrap"
                       >
                         {t('wallet.replace')}
@@ -699,6 +754,41 @@ function WalletContent() {
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--text-muted)] pointer-events-none">
                           {t('wallet.max', { value: Number(balance.balance).toFixed(2) })}
                         </span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('wallet.quick_amounts')}>
+                      {QUICK_WITHDRAW_AMOUNTS.map((amt) => {
+                        const available = Number(balance?.balance ?? 0);
+                        const overBalance = balance != null && amt > available;
+                        const active = Number(withdrawAmount) === amt;
+                        return (
+                          <button
+                            key={amt}
+                            type="button"
+                            disabled={!!pendingWithdrawal || overBalance}
+                            onClick={() => setWithdrawAmount(String(amt))}
+                            className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold tabular-nums transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                              active
+                                ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
+                                : 'border-[var(--separator)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--primary)]/50'
+                            }`}
+                          >
+                            GHS {amt}
+                          </button>
+                        );
+                      })}
+                      {balance != null && Number(balance.balance) >= 5 && (
+                        <button
+                          type="button"
+                          disabled={!!pendingWithdrawal}
+                          onClick={() => {
+                            const capped = Math.min(5000, Math.floor(Number(balance.balance) * 100) / 100);
+                            setWithdrawAmount(capped.toFixed(2));
+                          }}
+                          className="min-h-[36px] rounded-full border border-[var(--separator)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--primary)] hover:border-[var(--primary)]/50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          {t('wallet.max_chip')}
+                        </button>
                       )}
                     </div>
                     {withdrawError && <p className="text-sm text-[var(--destructive)]">{withdrawError}</p>}
