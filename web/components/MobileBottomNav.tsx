@@ -7,15 +7,15 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { hapticLight } from '@/lib/haptic';
 import { localizeHref, stripLocalePrefix } from '@/lib/locale-path';
-import { useAccaGeneratorEnabled } from '@/hooks/useAccaGeneratorEnabled';
+import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 
-type NavItemId = 'home' | 'marketplace' | 'tipsters' | 'create' | 'acca';
+type NavItemId = 'home' | 'free_vip' | 'rollover' | 'marketplace' | 'tipsters' | 'create';
 
 interface NavItem {
   id: NavItemId;
   href: string;
   labelKey: string;
-  /** Center primary CTA style */
+  /** Highlighted buyer/primary tab style */
   primary?: boolean;
 }
 
@@ -48,34 +48,48 @@ function CreateIcon({ active }: { active?: boolean }) {
     </svg>
   );
 }
-function AccaIcon({ active }: { active?: boolean }) {
+function FreeVipIcon({ active }: { active?: boolean }) {
   return (
     <svg className="w-6 h-6 shrink-0" fill={active ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24" strokeWidth={active ? 0 : 1.8}>
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+        d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+      />
+    </svg>
+  );
+}
+function RolloverIcon({ active }: { active?: boolean }) {
+  return (
+    <svg className="w-6 h-6 shrink-0" fill={active ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24" strokeWidth={active ? 0 : 1.8}>
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
       />
     </svg>
   );
 }
 
-function buildNavItems(): NavItem[] {
+function buildNavItems(freeVipOn: boolean): NavItem[] {
   return [
     { id: 'home', href: '/', labelKey: 'header.home' },
+    freeVipOn
+      ? { id: 'free_vip', href: FREE_VIP_HREF, labelKey: 'free_vip.nav', primary: true }
+      : { id: 'rollover', href: '/rollover', labelKey: 'nav.rollover_short', primary: true },
     { id: 'marketplace', href: '/marketplace', labelKey: 'nav.bottom_picks' },
     { id: 'tipsters', href: '/tipsters', labelKey: 'nav.tipsters_short' },
-    { id: 'create', href: '/create-pick', labelKey: 'nav.pick_tab', primary: true },
-    { id: 'acca', href: '/acca-generator', labelKey: 'nav.acca_generator_short' },
+    { id: 'create', href: '/create-pick', labelKey: 'nav.pick_tab' },
   ];
 }
 
 const ICONS: Record<NavItemId, (p: { active?: boolean }) => JSX.Element> = {
   home: HomeIcon,
+  free_vip: FreeVipIcon,
+  rollover: RolloverIcon,
   marketplace: ShopIcon,
   tipsters: TipstersIcon,
   create: CreateIcon,
-  acca: AccaIcon,
 };
 
 /** Auth + admin — match UnifiedHeader isAuthPath so login/register/verify/forgot stay header-only. */
@@ -96,7 +110,6 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
-  const accaEnabled = useAccaGeneratorEnabled();
 
   useLayoutEffect(() => {
     setMounted(true);
@@ -104,7 +117,7 @@ export function MobileBottomNav() {
 
   if (!mounted || shouldHideNav(pathname)) return null;
 
-  const navItems = buildNavItems().filter((item) => item.id !== 'acca' || accaEnabled);
+  const navItems = buildNavItems(isFreeVipEnabled());
 
   const nav = (
     <nav

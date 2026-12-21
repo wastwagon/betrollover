@@ -465,9 +465,13 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
               {/* Home */}
               <NavBtn href="/" label={t('header.home')} />
 
-              <NavBtn href="/marketplace" label={t('nav.marketplace')} />
+              {isFreeVipEnabled() ? (
+                <NavBtn href={FREE_VIP_HREF} label={t('free_vip.nav')} />
+              ) : null}
 
               <NavBtn href="/rollover" label={t('nav.rollover')} />
+
+              <NavBtn href="/marketplace" label={t('nav.marketplace')} />
 
               {/* Tipsters ▾ */}
               <div className="relative">
@@ -489,7 +493,6 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     <div className="py-1 px-1">
                       <SectionLabel>{t('header.section_discover_tipsters')}</SectionLabel>
                       <CompactNavLink href="/tipsters" icon={<IconSearch />} label={t('nav.all_tipsters')} onClick={closeAll} />
-                      <CompactNavLink href="/leaderboard" icon={<IconTrophy />} label={t('nav.leaderboard')} onClick={closeAll} />
                     </div>
 
                     <div className="py-1 px-1 border-t border-[var(--separator)]">
@@ -542,20 +545,6 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                 >
                     <div className="py-1 px-1">
                       <SectionLabel>{t('header.section_picks')}</SectionLabel>
-                      <CompactNavLink
-                        href="/marketplace"
-                        icon={<IconCart />}
-                        label={t('nav.picks_marketplace')}
-                        onClick={closeAll}
-                      />
-                      {isFreeVipEnabled() ? (
-                        <CompactNavLink
-                          href={FREE_VIP_HREF}
-                          icon={<IconDiamond />}
-                          label={t('free_vip.nav')}
-                          onClick={closeAll}
-                        />
-                      ) : null}
                       {isSubscriptionsEnabled() ? (
                         <CompactNavLink
                           href="/subscriptions/marketplace"
