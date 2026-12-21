@@ -448,13 +448,13 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
         className={`z-50 w-full min-w-0 max-w-full ${
           hideTopBar
             ? 'sticky top-0'
-            : 'max-md:fixed max-md:left-0 max-md:right-0 max-md:top-0 max-md:pt-[env(safe-area-inset-top,0px)] max-md:bg-[var(--card)] md:sticky md:top-0'
+            : 'max-md:fixed max-md:left-0 max-md:right-0 max-md:top-0 max-md:pt-[env(safe-area-inset-top,0px)] max-md:bg-[#047857] md:sticky md:top-0'
         }`}
       >
         {!hideTopBar ? <TopBar /> : null}
       <header
         ref={headerRef}
-        className="w-full min-w-0 max-w-full ios-chrome border-b"
+        className="w-full min-w-0 max-w-full max-md:bg-[#047857] max-md:text-white max-md:border-b max-md:border-white/15 md:ios-chrome md:border-b"
       >
         <div className="w-full min-w-0 max-w-none px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="flex items-center h-[var(--br-header-h)] min-w-0 gap-3 lg:gap-6">
@@ -469,7 +469,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                 unoptimized
                 className="h-8 w-auto sm:h-9 rounded-lg object-contain shrink-0"
               />
-              <span className="hidden sm:block font-semibold text-[15px] tracking-tight text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
+              <span className="hidden sm:block font-semibold text-[15px] tracking-tight max-md:text-white md:text-[var(--text)] md:group-hover:text-[var(--primary)] transition-colors">
                 BetRollover
               </span>
             </Link>
@@ -632,20 +632,6 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
 
             {/* ── Right: actions, identity, locale ── */}
             <div className="ml-auto flex items-center justify-end gap-2 sm:gap-3 min-w-0 shrink-0">
-            {!isAuthPath ? (
-              <button
-                type="button"
-                onClick={() => {
-                  closeAll();
-                  setSearchOpen(true);
-                }}
-                aria-label={t('search.open')}
-                title={`${t('search.open')} (⌘K)`}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--separator)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--primary)]/50 hover:text-[var(--text)] transition-colors shrink-0"
-              >
-                <IconSearch className="w-4 h-4" />
-              </button>
-            ) : null}
             {!isAuthPath && !isSignedIn ? (
               <div className="hidden lg:flex items-center gap-1.5">
                 <Link href="/login" className="px-3 py-1.5 text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
@@ -797,14 +783,11 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
             )}
 
             {/* Locale stays in the main header on small screens; desktop uses TopBar. */}
-            <div className="flex md:hidden items-center gap-0.5">
-              <span className="hidden sm:inline text-[10px] font-medium tracking-wider text-[var(--text-tertiary)] px-1" title={t('topbar.disclaimer_5')}>
-                18+
-              </span>
-              <LocaleSwitchers tone="quiet" />
+            <div className="flex md:hidden items-center gap-1">
+              <LocaleSwitchers tone="onPrimary" />
             </div>
             {!isAuthPath ? (
-            <div className="lg:hidden flex items-center justify-end gap-1 min-w-0">
+            <div className="lg:hidden flex items-center justify-end gap-1.5 min-w-0">
               {isSignedIn ? (
                 <>
                   <button
@@ -813,7 +796,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     aria-expanded={mobileOpen}
                     aria-haspopup="true"
                     onClick={() => setMobileOpen(o => !o)}
-                    className="p-2 rounded-full text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-full max-md:text-white max-md:hover:bg-white/15 md:text-[var(--text-muted)] md:hover:bg-[var(--fill-secondary)] md:hover:text-[var(--text)] transition-colors"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -847,16 +830,20 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                   )}
                 </>
               ) : (
-                <div className="lg:hidden flex items-center gap-1">
+                <div className="lg:hidden flex items-center gap-1.5">
                   <Link
                     href="/login"
-                    className="shrink-0 whitespace-nowrap px-1.5 py-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                    className="shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium max-md:text-white/90 max-md:hover:text-white md:text-[var(--text-muted)] md:hover:text-[var(--text)] transition-colors"
                   >
                     {t('nav.login')}
                   </Link>
                   <Link
                     href="/register"
-                    className={buttonClassName({ size: 'sm', className: 'shrink-0 whitespace-nowrap h-9 rounded-full shadow-none' })}
+                    className={buttonClassName({
+                      size: 'sm',
+                      className:
+                        'shrink-0 whitespace-nowrap h-8 rounded-full px-3.5 text-xs font-semibold shadow-none max-md:bg-white max-md:text-[#047857] max-md:hover:bg-emerald-50',
+                    })}
                   >
                     <span className="sm:hidden">{t('nav.register_short')}</span>
                     <span className="hidden sm:inline">{t('nav.register')}</span>
