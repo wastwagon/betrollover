@@ -18,6 +18,10 @@ const SUPPORTED_LOCALES = ['en', 'fr'] as const;
 type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 const LOCALE_COOKIE = 'br_language';
+const FRANCOPHONE_COUNTRIES = new Set([
+  'CI', 'SN', 'CM', 'TG', 'BJ', 'BF', 'ML', 'NE', 'CD', 'CG', 'GA', 'GN',
+  'MG', 'TD', 'CF', 'DJ', 'KM', 'BI', 'RW', 'FR', 'BE', 'LU', 'MC', 'CH', 'HT',
+]);
 const CRAWLER_UA =
   /Googlebot|Google-InspectionTool|bingbot|BingPreview|DuckDuckBot|Baiduspider|Yandex(Bot|Images|Render)|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|WhatsApp|Applebot|SemrushBot|AhrefsBot|DotBot|MJ12bot|PetalBot/i;
 
@@ -111,6 +115,16 @@ export function middleware(req: NextRequest) {
   const reqHeaders = new Headers(req.headers);
   reqHeaders.set('x-locale', 'en');
   reqHeaders.set('x-pathname', pathname);
+  if (!cookieLocale && !isCrawler(req)) {
+    const country = (
+      req.headers.get('cf-ipcountry') ||
+      req.headers.get('x-vercel-ip-country') ||
+      ''
+    ).toUpperCase();
+    if (FRANCOPHONE_COUNTRIES.has(country)) {
+      reqHeaders.set('x-geo-fr', '1');
+    }
+  }
   const response = NextResponse.next({ request: { headers: reqHeaders } });
   applyMarketingHomeCache(response, req, pathname);
   return response;

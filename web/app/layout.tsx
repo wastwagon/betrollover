@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import localFont from 'next/font/local';
 import { QueryProvider } from '@/components/QueryProvider';
 import { SlipCartProvider } from '@/context/SlipCartContext';
@@ -7,6 +8,7 @@ import { LanguageProvider } from '@/context/LanguageContext';
 import { SkipToMainContent } from '@/components/SkipToMainContent';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { RateAppPrompt } from '@/components/RateAppPrompt';
+import { LocaleSuggestionBanner } from '@/components/LocaleSuggestionBanner';
 import { WebViewStatusBarSync } from '@/components/WebViewStatusBarSync';
 import { AppFeedbackProvider } from '@/components/feedback/AppFeedback';
 import { ThemeSync } from '@/components/theme/ThemeControls';
@@ -171,6 +173,13 @@ export default async function RootLayout({
   const locale = await getLocale();
   const initialMessages = getDictionary(locale);
   const offThirdParty = thirdPartyTagsDisabled();
+  let geoSuggestFr = false;
+  try {
+    const h = await headers();
+    geoSuggestFr = h.get('x-geo-fr') === '1';
+  } catch {
+    // static render outside request scope
+  }
 
   return (
     <html lang={locale} className={fontClassName}>
@@ -197,6 +206,7 @@ export default async function RootLayout({
                     {children}
                   </div>
                   <MobileBottomNav />
+                  <LocaleSuggestionBanner geoSuggestFr={geoSuggestFr} />
                   <RateAppPrompt />
                   <WebViewStatusBarSync />
                   <ThemeSync />
