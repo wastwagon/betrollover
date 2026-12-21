@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { AppFooter } from '@/components/AppFooter';
 import { FaqJsonLd } from '@/components/FaqJsonLd';
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd';
+import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { localizedUrl, seoAlternates } from '@/lib/site-config';
 import { getLocale, buildT } from '@/lib/i18n';
@@ -90,7 +92,8 @@ async function fetchLatestSettledPicks(limit = 10): Promise<PublicCouponMeta[]> 
 }
 
 export default async function FootballTipsGhanaPage() {
-  const t = buildT(await getLocale());
+  const locale = await getLocale();
+  const t = buildT(locale);
   const [settled, liveScores] = await Promise.all([
     fetchLatestSettledPicks(10),
     fetchLiveScoresHub(60),
@@ -116,9 +119,24 @@ export default async function FootballTipsGhanaPage() {
     { question: t('ghana_hub.faq_q5'), answer: t('ghana_hub.faq_a5') },
   ];
 
+  const freeVipOn = isFreeVipEnabled();
+  const updatedAt = new Date();
+  const updatedLabel = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(updatedAt);
+
   return (
     <div className="min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
       <FaqJsonLd faqs={faqs} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', url: localizedUrl('/', locale) },
+          { name: t('ghana_hub.title'), url: localizedUrl(PATH, locale) },
+        ]}
+      />
       <UnifiedHeader />
       <main className="section-ux-page-narrow w-full min-w-0">
         <header className="mb-6">
@@ -131,14 +149,26 @@ export default async function FootballTipsGhanaPage() {
           <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
             {t('ghana_hub.tagline')}
           </p>
+          <p className="mt-2 text-xs text-[var(--text-tertiary)]">
+            {locale === 'fr' ? 'Mis à jour :' : 'Updated:'}{' '}
+            <time dateTime={updatedAt.toISOString()}>{updatedLabel}</time>
+          </p>
         </header>
 
         <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 mb-8">
-          <Link href="/marketplace" className={buttonClassName({ className: 'min-h-[48px]' })}>
+          {freeVipOn ? (
+            <Link href={FREE_VIP_HREF} className={buttonClassName({ className: 'min-h-[48px]' })}>
+              {locale === 'fr' ? 'Pronostics VIP gratuits' : "Today's Free VIP tips"}
+            </Link>
+          ) : null}
+          <Link
+            href="/marketplace"
+            className={buttonClassName({ variant: freeVipOn ? 'secondary' : 'primary', className: 'min-h-[48px]' })}
+          >
             {t('ghana_hub.cta_marketplace')}
           </Link>
-          <Link href="/buy-football-tips" className={buttonClassName({ variant: 'secondary', className: 'min-h-[48px]' })}>
-            {t('ghana_hub.cta_buy')}
+          <Link href="/rollover" className={buttonClassName({ variant: 'secondary', className: 'min-h-[48px]' })}>
+            {t('nav.rollover')}
           </Link>
           <Link href="/tipsters" className={buttonClassName({ variant: 'secondary', className: 'min-h-[48px]' })}>
             {t('ghana_hub.cta_tipsters')}

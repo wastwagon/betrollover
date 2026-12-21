@@ -4,6 +4,7 @@ import { AppFooter } from '@/components/AppFooter';
 import { FaqJsonLd } from '@/components/FaqJsonLd';
 import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd';
 import { buttonClassName } from '@/components/ui/button-styles';
+import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { localizedUrl, type UrlLocale } from '@/lib/site-config';
 
 export type SeoHubFaq = { question: string; answer: string };
@@ -52,6 +53,14 @@ export function SeoHubLayout({
   disclaimer,
 }: SeoHubLayoutProps) {
   const pageUrl = localizedUrl(path, locale);
+  const freeVipOn = isFreeVipEnabled();
+  const updatedAt = new Date();
+  const updatedLabel = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(updatedAt);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
@@ -74,12 +83,24 @@ export function SeoHubLayout({
           <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
             {tagline}
           </p>
+          <p className="mt-2 text-xs text-[var(--text-tertiary)]">
+            {locale === 'fr' ? 'Mis à jour :' : 'Updated:'}{' '}
+            <time dateTime={updatedAt.toISOString()}>{updatedLabel}</time>
+          </p>
         </header>
 
-        {(ctaPrimary || ctaSecondary) && (
+        {(ctaPrimary || ctaSecondary || freeVipOn) && (
           <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 mb-8">
+            {freeVipOn ? (
+              <Link href={FREE_VIP_HREF} className={buttonClassName({ className: 'min-h-[48px]' })}>
+                {locale === 'fr' ? 'Voir les pronostics VIP gratuits' : "See today's Free VIP tips"}
+              </Link>
+            ) : null}
             {ctaPrimary ? (
-              <Link href={ctaPrimary.href} className={buttonClassName({ className: 'min-h-[48px]' })}>
+              <Link
+                href={ctaPrimary.href}
+                className={buttonClassName({ variant: freeVipOn ? 'secondary' : 'primary', className: 'min-h-[48px]' })}
+              >
                 {ctaPrimary.label}
               </Link>
             ) : null}
