@@ -87,8 +87,9 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
     setLang(code);
     trackEvent('language_change', { from: prev, to: code });
     const isFrPath = pathname.startsWith('/fr/') || pathname === '/fr';
-    if (code === 'fr' && !isFrPath) router.push('/fr' + (pathname === '/' ? '' : pathname));
-    else if (code === 'en' && isFrPath) router.push(pathname.slice(3) || '/');
+    const qs = typeof window !== 'undefined' ? window.location.search : '';
+    if (code === 'fr' && !isFrPath) router.push('/fr' + (pathname === '/' ? '' : pathname) + qs);
+    else if (code === 'en' && isFrPath) router.push((pathname.slice(3) || '/') + qs);
   };
 
   const btnCls =

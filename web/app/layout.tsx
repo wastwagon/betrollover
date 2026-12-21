@@ -16,8 +16,8 @@ import { GoogleTagManagerNoScript } from '@/components/GoogleTagManagerNoScript'
 import { ThirdPartyTags } from '@/components/ThirdPartyTags';
 import { JsonLdScript } from '@/components/JsonLdScript';
 import { PathBreadcrumbJsonLd } from '@/components/seo/PathBreadcrumbJsonLd';
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_DEFAULT_TITLE } from '@/lib/site-config';
-import { getLocale } from '@/lib/i18n';
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_DEFAULT_TITLE, localizedUrl } from '@/lib/site-config';
+import { getLocale, getDictionary, serverT } from '@/lib/i18n';
 import { isFreeVipEnabled } from '@/lib/free-vip';
 import './globals.css';
 
@@ -48,72 +48,101 @@ const fontClassName = [dmSans?.variable, displayFont?.variable].filter((v): v is
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_DEFAULT_TITLE,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  keywords: SITE_KEYWORDS,
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
-  publisher: SITE_NAME,
-  formatDetection: { email: false, address: false, telephone: false },
-  icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/BetRollover-logo.png', type: 'image/png', sizes: '512x512' },
-    ],
-    shortcut: '/favicon.svg',
-    apple: '/BetRollover-logo.png',
-  },
-  manifest: '/manifest.json',
-  /** Agent discovery: curated English map + full brief (not competitor copy). */
-  alternates: {
-    types: {
-      'application/rss+xml': [{ url: '/feed.xml', title: 'BetRollover Football News RSS' }],
-      'text/plain': [{ url: '/llms.txt', title: 'llms.txt' }],
-      'text/markdown': [{ url: '/agent-brief.md', title: 'BetRollover agent brief' }],
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const isFr = locale === 'fr';
+  const defaultTitle = isFr ? serverT('seo.home_title', 'fr') : SITE_DEFAULT_TITLE;
+  const defaultDescription = isFr
+    ? serverT(isFreeVipEnabled() ? 'seo.home_desc_free_vip' : 'seo.home_desc', 'fr')
+    : SITE_DESCRIPTION;
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: defaultTitle,
+      template: `%s | ${SITE_NAME}`,
     },
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en',
-    alternateLocale: ['en_GH', 'en_GB', 'en_US', 'en_NG', 'en_ZA', 'en_KE', 'fr'],
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title: SITE_DEFAULT_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [{ url: '/og-image.png', type: 'image/png', width: 1200, height: 630, alt: `${SITE_NAME} — verified football tipster marketplace` }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_DEFAULT_TITLE,
-    description: SITE_DESCRIPTION,
-    creator: '@betrollover',
-    images: [{ url: '/og-image.png', type: 'image/png', alt: `${SITE_NAME} — verified sports tips marketplace` }],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    description: defaultDescription,
+    keywords: SITE_KEYWORDS,
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
+    formatDetection: { email: false, address: false, telephone: false },
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/BetRollover-logo.png', type: 'image/png', sizes: '512x512' },
+      ],
+      shortcut: '/favicon.svg',
+      apple: '/BetRollover-logo.png',
+    },
+    manifest: '/manifest.json',
+    /** Agent discovery: curated English map + full brief (not competitor copy). */
+    alternates: {
+      types: {
+        'application/rss+xml': [{ url: '/feed.xml', title: 'BetRollover Football News RSS' }],
+        'text/plain': [{ url: '/llms.txt', title: 'llms.txt' }],
+        'text/markdown': [{ url: '/agent-brief.md', title: 'BetRollover agent brief' }],
+      },
+    },
+    openGraph: {
+      type: 'website',
+      locale: isFr ? 'fr_FR' : 'en',
+      alternateLocale: isFr
+        ? ['en', 'en_GH', 'en_GB', 'en_US', 'en_NG', 'en_ZA', 'en_KE']
+        : ['en_GH', 'en_GB', 'en_US', 'en_NG', 'en_ZA', 'en_KE', 'fr_FR'],
+      url: localizedUrl('/', locale),
+      siteName: SITE_NAME,
+      title: defaultTitle,
+      description: defaultDescription,
+      images: [
+        {
+          url: '/og-image.png',
+          type: 'image/png',
+          width: 1200,
+          height: 630,
+          alt: isFr
+            ? `${SITE_NAME} — pronostics football vérifiés avec remboursement garanti`
+            : `${SITE_NAME} — verified football tipster marketplace`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: defaultTitle,
+      description: defaultDescription,
+      creator: '@betrollover',
+      images: [
+        {
+          url: '/og-image.png',
+          type: 'image/png',
+          alt: isFr
+            ? `${SITE_NAME} — pronostics football vérifiés`
+            : `${SITE_NAME} — verified sports tips marketplace`,
+        },
+      ],
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-  },
-  category: 'sports',
-  appleWebApp: {
-    capable: true,
-    title: SITE_NAME,
-    /** Dark icons on a light bar so the clock/network sit on the same white as the header. */
-    statusBarStyle: 'default',
-  },
-  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
-};
+    category: 'sports',
+    appleWebApp: {
+      capable: true,
+      title: SITE_NAME,
+      /** Dark icons on a light bar so the clock/network sit on the same white as the header. */
+      statusBarStyle: 'default',
+    },
+    ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
+  };
+}
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -140,6 +169,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const locale = await getLocale();
+  const initialMessages = getDictionary(locale);
   const offThirdParty = thirdPartyTagsDisabled();
 
   return (
@@ -155,7 +185,7 @@ export default async function RootLayout({
         <AnalyticsBeacon />
         <QueryProvider>
           <AppFeedbackProvider>
-            <LanguageProvider initialLocale={locale}>
+            <LanguageProvider initialLocale={locale} initialMessages={initialMessages}>
               <CurrencyProvider>
                 <SlipCartProvider>
                   <SkipToMainContent />

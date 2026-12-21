@@ -2041,14 +2041,14 @@ const fr: Record<string, string> = {
   'resp.tip_5': 'La prédiction sportive est un divertissement, pas une source de revenus',
 
   // ── SEO metadata (titles & descriptions for layout files) ────────────────
-  'seo.home_title': 'Marketplace tipsters football — picks protégés — BetRollover',
+  'seo.home_title': 'Pronostics Football Vérifiés — Remboursement Garanti — BetRollover',
   'seo.home_desc':
-    'Marketplace tipsters au Ghana. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Relance 7 jours gratuite une fois connecté. Le VIP Match Winner Tips reste payant. Pas un bookmaker. 18+.',
+    'Pronostics football vérifiés au Ghana et en Afrique. Les pronostics payants sont remboursés automatiquement sur votre portefeuille s’ils perdent. Relance 7 jours gratuite. BetRollover n’est pas un bookmaker. 18+.',
   'seo.home_desc_free_vip':
-    'Tips VIP gratuits chaque jour par Match Winner Tips, et tipsters vérifiés au Ghana et en Afrique. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Pas un bookmaker. 18+.',
+    'Pronostics VIP gratuits chaque jour par Match Winner Tips et pronostiqueurs vérifiés au Ghana et en Afrique. Les pronostics payants sont remboursés automatiquement s’ils perdent. Pas un bookmaker. 18+.',
   'seo.marketplace_title': 'Pronostics Football du Jour — Site de Pronostic Foot Gagnant',
   'seo.marketplace_desc':
-    'Parcourez les pronostics football gratuits et payants de tipsters vérifiés. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Comparez taux de victoire et ROI. Pas un bookmaker. 18+.',
+    'Parcourez les pronostics football gratuits et payants de pronostiqueurs vérifiés. Les pronostics payants sont remboursés sur votre portefeuille s’ils perdent. Comparez taux de victoire et rendement. Pas un bookmaker. 18+.',
   'marketplace.seo_intro':
     'Le marketplace recense les pronostics football publiés par les tipsters. Chaque carte indique le tipster, le taux de réussite, le marché, la cote et l’heure du coup d’envoi. Les pronostics gratuits affichent la sélection ; les pronostics payants se débloquent après achat et sont remboursés au portefeuille s’ils perdent ou sont annulés après confirmation du résultat. BetRollover n’est pas un bookmaker. 18+.',
   'seo.marketplace_title_multisport': 'Marketplace pronostics sportifs — du jour',
