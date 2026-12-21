@@ -2036,6 +2036,8 @@ const en = {
   'seo.home_title': 'Football Predictions Marketplace Ghana | BetRollover',
   'seo.home_desc':
     'Buy football predictions from tipsters in Ghana and Africa. Purchase-protected paid picks refund to your wallet if they lose or are cancelled after the result is confirmed. Not a bookmaker. 18+.',
+  'seo.home_desc_free_vip':
+    'Free VIP football tips daily from Match Winner Tips, plus verified tipsters in Ghana and Africa. Purchase-protected paid picks refund to your wallet if they lose or are cancelled. Not a bookmaker. 18+.',
   'seo.marketplace_title': 'Football Predictions Marketplace — Today’s Picks',
   'seo.marketplace_desc':
     'Browse today’s free and paid football predictions from verified tipsters. Purchase-protected paid picks refund to your wallet if they lose or are cancelled after the result is confirmed. Compare win rate and profit per GHS 100 bet. Not a bookmaker. 18+.',

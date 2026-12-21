@@ -2026,6 +2026,8 @@ const fr: Record<string, string> = {
   'seo.home_title': 'Marketplace tipsters football — picks protégés — BetRollover',
   'seo.home_desc':
     'Marketplace tipsters au Ghana. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Relance 7 jours gratuite une fois connecté. Le VIP Match Winner Tips reste payant. Pas un bookmaker. 18+.',
+  'seo.home_desc_free_vip':
+    'Tips VIP gratuits chaque jour par Match Winner Tips, et tipsters vérifiés au Ghana et en Afrique. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Pas un bookmaker. 18+.',
   'seo.marketplace_title': 'Marketplace pronostics football — du jour',
   'seo.marketplace_desc':
     'Parcourez les pronostics football gratuits et payants de tipsters vérifiés. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Comparez taux de victoire et ROI. Pas un bookmaker. 18+.',

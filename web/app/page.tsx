@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = buildT(locale);
   const title = t('seo.home_title');
-  const description = t('seo.home_desc');
+  const description = t(isFreeVipEnabled() ? 'seo.home_desc_free_vip' : 'seo.home_desc');
   return {
     title: { absolute: title },
     description,
