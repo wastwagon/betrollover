@@ -874,6 +874,8 @@ export class AccaGeneratorService {
     excludeFixtureIds?: Iterable<number>;
     /** Restrict pool to one Acca Desk kick-off window. */
     slotKey?: AccaDeskSlotKey;
+    /** Optional floor: every leg must kick off at or after this instant (e.g. rollover gap). */
+    minKickoffAfter?: Date;
     /** Accra desk day YYYY-MM-DD (default: today). */
     deskDayStr?: string;
     oddMin?: number;
@@ -919,6 +921,16 @@ export class AccaGeneratorService {
 
     if (opts.slotKey) {
       candidates = candidates.filter((c) => slotForKickoff(c.matchDate, tz)?.key === opts.slotKey);
+    }
+
+    if (opts.minKickoffAfter) {
+      const floorMs = opts.minKickoffAfter.getTime();
+      if (Number.isFinite(floorMs)) {
+        candidates = candidates.filter((c) => {
+          const ko = new Date(c.matchDate).getTime();
+          return Number.isFinite(ko) && ko >= floorMs;
+        });
+      }
     }
 
     if (opts.requireHomeScoringForm) {

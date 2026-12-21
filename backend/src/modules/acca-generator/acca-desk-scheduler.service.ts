@@ -84,7 +84,7 @@ export class AccaDeskSchedulerService implements OnModuleInit {
   }
 
   /** Keep rollover settlement and pre-kickoff auto-attach fresh for the homepage + /rollover. */
-  @Cron('*/10 * * * *', { timeZone: PREDICTION_TIME_ZONE })
+  @Cron('*/2 * * * *', { timeZone: PREDICTION_TIME_ZONE })
   async handleRolloverSync(): Promise<void> {
     if (!isSchedulingEnabled()) return;
     await this.rollover.syncBoard();

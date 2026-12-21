@@ -43,6 +43,14 @@ export const ACCA_DESK_TIME_SLOTS: AccaDeskTimeSlot[] = [
 /** Max kick-off gap between the two legs in one coupon. */
 export const ACCA_DESK_MAX_KICKOFF_GAP_MS = 3 * 60 * 60 * 1000;
 
+/**
+ * Min kick-off gap between Coupon #1's latest leg and Coupon #2's earliest leg
+ * on the rollover owner (AccaSure1X2): 90m match + 15m HT + stoppage + settlement
+ * + pre-kickoff window (~2.5h) so Coupon #1 always settles (won or lost) before
+ * Coupon #2 kicks off and can auto-attach cleanly as Day N+1 or a fresh Day 1.
+ */
+export const ROLLOVER_MIN_COUPON_GAP_MS = 150 * 60 * 1000;
+
 /** Max published 2-folds per Acca Desk tipster per desk day (not per time slot). */
 export const ACCA_DESK_MAX_PER_DAY = 2;
 

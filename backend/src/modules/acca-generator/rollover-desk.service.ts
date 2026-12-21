@@ -555,7 +555,7 @@ export class RolloverDeskService {
     let run = await this.runRepo.findOne({ where: { status: 'active' }, order: { id: 'DESC' } });
 
     if (opts.asNextDay) {
-      return this.commitNextDaySameDate(ticket, run, ticketDate);
+      return this.commitNextDaySameDate(ticket, run, ticketDate, opts.strict);
     }
 
     const pending = run
@@ -700,6 +700,7 @@ export class RolloverDeskService {
     ticket: AccumulatorTicket,
     run: RolloverRun | null,
     date: string,
+    strict = true,
   ) {
     if (!run) run = await this.createRun();
     const last = await this.dayRepo.findOne({
@@ -707,22 +708,30 @@ export class RolloverDeskService {
       order: { dayNumber: 'DESC' },
     });
     if (!last) {
-      throw new BadRequestException('Attach Day 1 first, then use Attach as next day for a later slot.');
+      if (strict) throw new BadRequestException('Attach Day 1 first, then use Attach as next day for a later slot.');
+      return { attached: false, dayNumber: 1, ticketId: ticket.id, combinedOdds: Number(ticket.totalOdds), replaced: false };
     }
     if (last.dayNumber >= ROLLOVER_PLAN_DAYS) {
-      throw new BadRequestException(`This campaign already has all ${ROLLOVER_PLAN_DAYS} days.`);
+      if (strict) throw new BadRequestException(`This campaign already has all ${ROLLOVER_PLAN_DAYS} days.`);
+      return { attached: false, dayNumber: last.dayNumber, ticketId: ticket.id, combinedOdds: Number(ticket.totalOdds), replaced: false };
     }
     if (this.dateOnly(last.calendarDate) !== date) {
-      throw new BadRequestException(
-        'Attach as next day is only for a later VIP slot on the same calendar day (e.g. evening after afternoon).',
-      );
+      if (strict) {
+        throw new BadRequestException(
+          'Attach as next day is only for a later VIP slot on the same calendar day (e.g. evening after afternoon).',
+        );
+      }
+      return { attached: false, dayNumber: last.dayNumber, ticketId: ticket.id, combinedOdds: Number(ticket.totalOdds), replaced: false };
     }
     if (last.status !== 'won') {
-      throw new BadRequestException(
-        `Day ${last.dayNumber} is still ${last.status}. Settle that coupon before attaching the next rollover day.`,
-      );
+      if (strict) {
+        throw new BadRequestException(
+          `Day ${last.dayNumber} is still ${last.status}. Settle that coupon before attaching the next rollover day.`,
+        );
+      }
+      return { attached: false, dayNumber: last.dayNumber, ticketId: ticket.id, combinedOdds: Number(ticket.totalOdds), replaced: false };
     }
-    return this.insertPlanDay(run, last.dayNumber + 1, date, ticket, true);
+    return this.insertPlanDay(run, last.dayNumber + 1, date, ticket, strict);
   }
 
   private async insertPlanDay(

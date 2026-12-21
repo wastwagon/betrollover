@@ -1,3 +1,4 @@
+import { ROLLOVER_MIN_COUPON_GAP_MS } from '../../config/acca-desk-slots';
 import { ROLLOVER_SLOT_ORDER } from '../../config/rollover-desk.config';
 import {
   archiveMoneyForRun,
@@ -176,5 +177,17 @@ describe('rollover-desk.util', () => {
         { dayNumber: 2, status: 'won', ticketId: 21 },
       ]),
     ).toBe(21);
+  });
+
+  it('guarantees second coupon stays pre-kickoff after first coupon settles when ROLLOVER_MIN_COUPON_GAP_MS is respected', () => {
+    const coupon1Kickoff = new Date('2026-12-21T14:00:00.000Z');
+    const coupon1SettledAt = new Date('2026-12-21T15:57:07.000Z'); // ~117 min after kickoff
+    const coupon2EarliestAllowed = new Date(coupon1Kickoff.getTime() + ROLLOVER_MIN_COUPON_GAP_MS); // 16:30:00Z
+    const coupon2 = {
+      ...ticket(10486, 1.65, 'Afternoon'),
+      earliestKickoff: coupon2EarliestAllowed,
+    };
+    expect(isEligibleRolloverTicket(coupon2, coupon1SettledAt)).toBe(true);
+    expect(selectEligibleRolloverTicket([coupon2], new Set([10466]), { now: coupon1SettledAt })?.id).toBe(10486);
   });
 });

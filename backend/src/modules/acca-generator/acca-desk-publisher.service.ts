@@ -16,6 +16,7 @@ import {
   type AccaDeskTipsterConfig,
 } from '../../config/acca-desk-tipsters.config';
 import {
+  ROLLOVER_MIN_COUPON_GAP_MS,
   accraDateStr,
   addDateStrDays,
   deskDayFromTitle,
@@ -285,7 +286,7 @@ export class AccaDeskPublisherService {
       details: [],
     };
 
-    const postedByUser = new Map<number, { slots: Set<AccaDeskSlotKey>; count: number }>();
+    const postedByUser = new Map<number, { slots: Set<AccaDeskSlotKey>; count: number; latestKickoffMs: number | null }>();
     const shorts: AccaDeskShort[] = [];
     const restrictToSlotKeys = restrictSlotKeysForDeskDay({
       deskDayStr,
@@ -399,7 +400,7 @@ export class AccaDeskPublisherService {
     });
     const usedFixtureIds = new Set<number>();
     await this.seedUsedFixturesForDeskDay(usedFixtureIds, deskDayStr);
-    const postedByUser = new Map<number, { slots: Set<AccaDeskSlotKey>; count: number }>();
+    const postedByUser = new Map<number, { slots: Set<AccaDeskSlotKey>; count: number; latestKickoffMs: number | null }>();
     const result: AccaDeskRunResult = {
       enabled: true,
       deskDay: deskDayStr,
@@ -471,7 +472,7 @@ export class AccaDeskPublisherService {
     config: AccaDeskTipsterConfig,
     slot: AccaDeskTimeSlot,
     usedFixtureIds: Set<number>,
-    postedByUser: Map<number, { slots: Set<AccaDeskSlotKey>; count: number }>,
+    postedByUser: Map<number, { slots: Set<AccaDeskSlotKey>; count: number; latestKickoffMs: number | null }>,
     deskDayStr: string,
   ): Promise<{ detail: AccaDeskRunResult['details'][number]; short?: AccaDeskShort }> {
     const tipster = await this.tipsterRepo.findOne({
@@ -494,6 +495,13 @@ export class AccaDeskPublisherService {
       };
     }
 
+    const minKickoffAfter =
+      config.username === ROLLOVER_OWNER_USERNAME &&
+      posted.count > 0 &&
+      posted.latestKickoffMs != null
+        ? new Date(posted.latestKickoffMs + ROLLOVER_MIN_COUPON_GAP_MS)
+        : undefined;
+
     const generated = await this.accaGenerator.generateForDesk({
       userId: tipster.userId,
       markets: config.markets,
@@ -501,6 +509,7 @@ export class AccaDeskPublisherService {
       riskLevel: config.riskLevel,
       excludeFixtureIds: usedFixtureIds,
       slotKey: slot.key,
+      minKickoffAfter,
       deskDayStr,
       oddMin: config.oddMin,
       oddMax: config.oddMax,
@@ -575,6 +584,10 @@ export class AccaDeskPublisherService {
 
     for (const leg of generated.legs) {
       if (leg.fixtureId) usedFixtureIds.add(leg.fixtureId);
+      const koMs = new Date(leg.matchDate).getTime();
+      if (Number.isFinite(koMs) && (posted.latestKickoffMs == null || koMs > posted.latestKickoffMs)) {
+        posted.latestKickoffMs = koMs;
+      }
     }
     posted.slots.add(slot.key);
     posted.count += 1;
@@ -688,8 +701,8 @@ export class AccaDeskPublisherService {
   private async postedSlotsForDeskDay(
     userId: number,
     deskDayStr: string,
-    cache: Map<number, { slots: Set<AccaDeskSlotKey>; count: number }>,
-  ): Promise<{ slots: Set<AccaDeskSlotKey>; count: number }> {
+    cache: Map<number, { slots: Set<AccaDeskSlotKey>; count: number; latestKickoffMs: number | null }>,
+  ): Promise<{ slots: Set<AccaDeskSlotKey>; count: number; latestKickoffMs: number | null }> {
     const cacheKey = userId;
     const cached = cache.get(cacheKey);
     if (cached) return cached;
@@ -697,7 +710,7 @@ export class AccaDeskPublisherService {
     const tickets = await this.findDeskDayTickets([userId], deskDayStr);
     const slots = new Set<AccaDeskSlotKey>();
     if (!tickets.length) {
-      const empty = { slots, count: 0 };
+      const empty = { slots, count: 0, latestKickoffMs: null };
       cache.set(cacheKey, empty);
       return empty;
     }
@@ -707,10 +720,15 @@ export class AccaDeskPublisherService {
       select: ['accumulatorId', 'matchDate'],
     });
     const earliestByTicket = new Map<number, Date>();
+    let latestKickoffMs: number | null = null;
     for (const p of picks) {
       if (!p.matchDate) continue;
       const prev = earliestByTicket.get(p.accumulatorId);
       if (!prev || p.matchDate < prev) earliestByTicket.set(p.accumulatorId, p.matchDate);
+      const koMs = new Date(p.matchDate).getTime();
+      if (Number.isFinite(koMs) && (latestKickoffMs == null || koMs > latestKickoffMs)) {
+        latestKickoffMs = koMs;
+      }
     }
 
     const tz = this.predictionTimeZone();
@@ -722,7 +740,7 @@ export class AccaDeskPublisherService {
       if (key) slots.add(key);
     }
 
-    const posted = { slots, count: tickets.length };
+    const posted = { slots, count: tickets.length, latestKickoffMs };
     cache.set(cacheKey, posted);
     return posted;
   }
