@@ -8,6 +8,7 @@
     "build:docker": "npm run build --prefix ../packages/shared-types && NEXT_BUILD_LOW_MEMORY=1 next build --no-lint",
     "start": "next start",
     "lint": "next lint",
+    "check:quality": "node scripts/check-quality.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },

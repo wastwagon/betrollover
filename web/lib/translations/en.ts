@@ -837,6 +837,7 @@ const en = {
   'create_pick.landing_disclaimer':
     'Creating picks is for verified accounts. Paid marketplace picks are refunded if they lose or are cancelled after the result is confirmed.',
   'marketplace.filter_today': 'Today',
+  'marketplace.latest_pick_posted': 'Latest pick posted:',
   'marketplace.filter_tomorrow': 'Tomorrow',
   'marketplace.sort_by': 'Sort by',
   'marketplace.sort_newest_first': 'Newest first',
@@ -1447,7 +1448,7 @@ const en = {
     'When the house desk or a tipster publishes a plan, it will appear here.',
   'subscriptions.marketplace_load_error_title': 'Could not load VIP packages',
   'subscriptions.marketplace_load_error_desc':
-    'The shop is up, but this page could not reach the API. Refresh, or open the site as localhost instead of 127.0.0.1.',
+    'We could not load VIP packages right now. Please refresh the page and try again.',
   'subscriptions.performance_heading': 'Performance (settled picks)',
   'subscriptions.picks_record': 'Record',
   'subscriptions.picks_total': 'total',

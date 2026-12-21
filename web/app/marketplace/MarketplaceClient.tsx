@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -134,6 +134,7 @@ export default function MarketplacePage({
   const router = useRouter();
   const searchParams = useSearchParams();
   const t = useT();
+  const { lang } = useLanguage();
   const [picks, setPicks] = useState<Accumulator[]>(() => (initialPicks as Accumulator[]) ?? []);
   const [total, setTotal] = useState(initialTotal);
   const [hasMore, setHasMore] = useState(initialHasMore);
@@ -642,9 +643,9 @@ export default function MarketplacePage({
               />
               {latestPickIso ? (
                 <p className="mt-1 text-xs text-[var(--text-tertiary)]">
-                  Latest pick posted:{' '}
+                  {t('marketplace.latest_pick_posted')}{' '}
                   <time dateTime={latestPickIso}>
-                    {new Intl.DateTimeFormat('en-GB', {
+                    {new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {
                       day: 'numeric',
                       month: 'short',
                       hour: '2-digit',
