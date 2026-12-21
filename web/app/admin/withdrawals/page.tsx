@@ -193,7 +193,7 @@ function PayoutDetailModal({ w, onClose }: { w: Withdrawal; onClose: () => void 
             <DetailRow label="Status" value={w.status} />
             <DetailRow label="Reference" value={w.reference ?? undefined} mono copyLabel="Reference" />
             <DetailRow label="Paystack transfer" value={w.paystackTransferCode ?? undefined} mono copyLabel="Transfer code" />
-            <DetailRow label="On-chain / transfer id" value={w.externalTxHash ?? undefined} mono copyLabel="Transfer id" />
+            <DetailRow label="Transaction / transfer ID" value={w.externalTxHash ?? undefined} mono copyLabel="Transfer ID" />
             <DetailRow label="Failure reason" value={w.failureReason ?? undefined} />
           </section>
 

@@ -84,12 +84,20 @@ checkBannedCopy(frPath, 'lib/translations/fr.ts', [
 ]);
 
 checkBannedCopy(enPath, 'lib/translations/en.ts', [
+  { pattern: /\bon-chain\b/i, reason: 'Avoid developer jargon "on-chain" in user copy' },
+  { pattern: /\bops queue\b/i, reason: 'Avoid internal slang "ops queue" in UI copy' },
   { pattern: /localhost:|127\.0\.0\.1/i, reason: 'Never expose localhost/127.0.0.1 in user-facing copy' },
 ]);
 
-// 3. No native browser alert() / confirm() / prompt() calls
+// 3. No native browser alert() / confirm() / prompt() calls & no banned internal UI labels
 const SCAN_DIRS = ['app', 'components', 'lib'].map((d) => path.join(WEB_ROOT, d));
 const NATIVE_DIALOG_RE = /\b(?:window\.)?(?:alert|confirm|prompt)\s*\(/;
+const BANNED_UI_PATTERNS = [
+  { pattern: /\bops queue\b/i, reason: 'Use "Action required" instead of "Ops queue"' },
+  { pattern: /Content & Growth/i, reason: 'Use "Data, Content & System" to match the Admin sidebar' },
+  { pattern: /\bon-chain\b/i, reason: 'Avoid developer jargon "on-chain" in UI labels' },
+  { pattern: /\bcommand center\b/i, reason: 'Avoid awkward "Command center" wording in UI labels' },
+];
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -107,13 +115,20 @@ function walk(dir, out = []) {
 for (const dir of SCAN_DIRS) {
   for (const file of walk(dir)) {
     const rel = path.relative(WEB_ROOT, file);
-    if (rel === 'components/feedback/AppFeedback.tsx') continue;
     const lines = fs.readFileSync(file, 'utf8').split('\n');
     lines.forEach((line, idx) => {
       const trimmed = line.trim();
       if (trimmed.startsWith('//') || trimmed.startsWith('*')) return;
-      if (NATIVE_DIALOG_RE.test(line)) {
+      if (rel !== 'components/feedback/AppFeedback.tsx' && NATIVE_DIALOG_RE.test(line)) {
         fail(`${rel}:${idx + 1} — Use useAppFeedback() instead of native alert/confirm/prompt: ${trimmed}`);
+      }
+      for (const { pattern, reason } of BANNED_UI_PATTERNS) {
+        if (pattern.test(line)) {
+          fail(`${rel}:${idx + 1} — ${reason}: ${trimmed}`);
+        }
+      }
+      if (rel === 'lib/admin-nav.ts' && /'Command'/.test(line)) {
+        fail(`${rel}:${idx + 1} — Use 'Overview' instead of 'Command' in Admin sidebar groups: ${trimmed}`);
       }
     });
   }
