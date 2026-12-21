@@ -731,7 +731,7 @@ const en = {
   'acca.job_climb': '7-day rollover ladder',
   'acca.job_climb_short': 'Rollover',
   'acca.landing_how': 'How it works',
-  'acca.landing_step1': 'Choose Lowest, Low, Medium, or High Odds (per-leg odd band).',
+  'acca.landing_step1': 'Choose Lowest, Low, Medium, or High Odds (per-leg odds band).',
   'acca.landing_step2': 'Select markets that have odds in that band today.',
   'acca.landing_step3': 'Set how many fixtures — more legs means higher overall exposure.',
   'acca.landing_step4': 'Generate a pick, then use it your way or publish it free on BetRollover.',
@@ -740,7 +740,7 @@ const en = {
   'acca.landing_already': 'Already browsing picks?',
   'acca.landing_disclaimer_kicker': 'Educational & informational · 18+',
   'acca.landing_disclaimer':
-    'Risk levels are odd bands for building sample accumulators — not sure bets. Sign in to generate and optionally publish a free marketplace pick. Gamble responsibly.',
+    'Risk levels are odds bands for building sample accumulators — not sure bets. Sign in to generate and optionally publish a free marketplace pick. Gamble responsibly.',
   'acca.disabled_title': 'Accumulator Builder is paused',
   'acca.disabled_body':
     'This tool is temporarily off. Browse marketplace accumulator picks and rollover tickets in the meantime.',
@@ -751,13 +751,13 @@ const en = {
     'Same day only — today’s remaining kickoffs using our regularly updated odds.',
   'acca.disclaimer_aria': 'Responsible betting disclaimer',
   'acca.tool_disclaimer':
-    'Risk levels are only odd bands for building sample accumulators — they do not mean a safer or surest bet. No tip, generator output, or free pick is guaranteed. BetRollover does not place bets for you; use this tool for learning and entertainment, never as financial advice.',
+    'Risk levels are only odds bands for building sample accumulators — they do not mean a safer or surest bet. No tip, generator output, or free pick is guaranteed. BetRollover does not place bets for you; use this tool for learning and entertainment, never as financial advice.',
   'acca.gamble_afford': 'Gamble only with money you can afford to lose.',
   'acca.if_not_fun': 'If betting stops being fun, stop and seek help.',
   'acca.view_marketplace': 'View marketplace',
   'acca.risk_level': 'Risk level',
   'acca.risk_level_hint':
-    'Sets the per-leg odd band only. Overall pick risk also rises with how many fixtures you select in step 3.',
+    'Sets the per-leg odds band only. Overall pick risk also rises with how many fixtures you select in step 3.',
   'acca.risk_target': 'Target ~{odd} per leg · {label} band',
   'acca.fixtures_in_band': '{n} fixtures in band today',
   'acca.checking': 'checking…',
@@ -2051,12 +2051,12 @@ const en = {
   // ── SEO metadata (titles & descriptions for layout files) ────────────────
   'seo.home_title': 'Football Predictions Marketplace Ghana | BetRollover',
   'seo.home_desc':
-    'Buy football predictions from tipsters in Ghana and Africa. Refund-protected paid picks refund to your wallet if they lose or are cancelled after the result is confirmed. Not a bookmaker. 18+.',
+    'Buy football predictions from tipsters in Ghana and Africa. Paid picks are refunded to your wallet automatically if they lose or are cancelled after the result is confirmed. Not a bookmaker. 18+.',
   'seo.home_desc_free_vip':
-    'Sure 1X2 Free VIP football tips daily from Match Winner Tips, plus verified tipsters in Ghana and Africa. Refund-protected paid picks refund to your wallet if they lose or are cancelled. Not a bookmaker. 18+.',
+    'Free VIP football tips daily from Match Winner Tips (Sure 1X2), plus verified tipsters in Ghana and Africa. Paid picks are refunded automatically if they lose or are cancelled. Not a bookmaker. 18+.',
   'seo.marketplace_title': 'Football Predictions Marketplace — Today’s Picks',
   'seo.marketplace_desc':
-    'Browse today’s free and paid football predictions from verified tipsters. Refund-protected paid picks refund to your wallet if they lose or are cancelled after the result is confirmed. Compare win rate and profit on GHS 100. Not a bookmaker. 18+.',
+    'Browse today’s free and paid football predictions from verified tipsters. Paid picks are refunded to your wallet automatically if they lose or are cancelled after the result is confirmed. Compare win rate and profit on GHS 100. Not a bookmaker. 18+.',
   'marketplace.seo_intro':
     'The marketplace lists football predictions from tipsters. Each card shows tipster name, win rate, market, odds, and kickoff when available. Free tips show the selection. Paid tips show a public preview; the exact selection unlocks after purchase. If a paid pick loses or is cancelled after the result is confirmed, the purchase price returns to your wallet. You do not place bets here — BetRollover is not a bookmaker. Use filters to narrow by free or paid, day, or tipster. Filtered views without unique copy point back to this main marketplace page for search. 18+ only. Use tips responsibly.',
   'seo.marketplace_title_multisport': 'Sports Predictions Marketplace — Today’s Picks',
@@ -2068,7 +2068,7 @@ const en = {
   'seo.vip_title': 'VIP Football Tipster Subscriptions',
   'seo.vip_desc': 'Subscribe to Match Winner Tips VIP football tips or independent tipster plans, paid from your wallet. The fee is returned if no VIP picks are posted during your period. 18+.',
   'seo.leaderboard_title': 'Football Tipster Recent-Form Leaderboard',
-  'seo.leaderboard_desc': 'Active football tipsters ranked by form plus profit on GHS 100. Positive profit on GHS 100 lists above negative. Inactive accounts are not listed. Separate from the searchable directory.',
+  'seo.leaderboard_desc': 'Active football tipsters ranked by recent form and profit on GHS 100. Tipsters with positive profit rank above those with negative profit. Inactive accounts are not listed. Separate from the searchable directory.',
   'seo.marketplace_keywords':
     'football tips marketplace|football tips today|verified football tipsters|refund-protected picks|tipster profit on GHS 100 Ghana',
   'seo.marketplace_keywords_multisport':
@@ -2090,7 +2090,7 @@ const en = {
     'No. Sign in with a free account to generate and publish. A daily generation limit still applies.',
   'seo.acca_faq_3_q': 'Are Accumulator Builder picks guaranteed tips?',
   'seo.acca_faq_3_a':
-    'No. Risk levels are odd bands only. Outputs are educational and informational — not sure bets. Gamble responsibly. 18+ only.',
+    'No. Risk levels are odds bands only. Outputs are educational and informational, not sure bets. Gamble responsibly. 18+ only.',
   'seo.rollover_title': 'Rollover Betting Tips Today — Free 7-Day Rollover & Daily Picks',
   'seo.rollover_desc':
     'Sign in free to see today’s rollover betting tips (1.5–2 odds two-fold picks). Settled history is public so you can judge form first. Win Day 1, roll through Day 7, then restart. Not a bookmaker. 18+.',
@@ -2114,7 +2114,7 @@ const en = {
     'No. BetRollover is not a bookmaker. The pick is tipster information. Any wager you place with a third-party bookmaker is outside this app.',
   'seo.rollover_faq_4_q': 'What do the GHS figures mean?',
   'seo.rollover_faq_4_a':
-    'They are a worked example of compounding that campaign’s example money you bet (default GHS 100) at the board’s target multiplier across the seven plan days. Day 7 shows the harvest example if all picks hit, then the cycle restarts. They are not payouts.',
+    'They are a worked example of how the campaign’s example stake (default GHS 100) compounds at the board’s target odds across the seven plan days. Day 7 shows the harvest example if every pick wins, then the cycle restarts. They are not payouts.',
   'seo.subscriptions_account_desc':
     'Your active VIP subscription plans and included picks. Sign in required — not a public landing page.',
   'leaderboard.empty_logged_sub':

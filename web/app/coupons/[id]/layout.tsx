@@ -30,7 +30,7 @@ export async function generateMetadata({
   if (!coupon) {
     const alternates = seoAlternates(path, locale);
     return {
-      title: `Football pick #${id}`,
+      title: 'Pick unavailable',
       description:
         'View this football tipster pick on BetRollover. Public preview shows teams and odds; buy or sign in for full details.',
       alternates,
@@ -80,7 +80,7 @@ export default async function CouponDetailLayout({
   const pageUrl = localizedUrl(path, locale);
 
   const coupon = Number.isFinite(id) ? await fetchPublicCouponMeta(id, { revalidate: 120 }) : null;
-  const title = coupon ? couponDisplayTitle(coupon) : `Pick #${raw}`;
+  const title = coupon ? couponDisplayTitle(coupon) : 'Pick unavailable';
   const price = coupon?.price != null ? Number(coupon.price) : NaN;
   const paid = Number.isFinite(price) && price > 0;
   // Only emit Product/Offer while a paid pick is still live & unsettled; settled slips are records, not items for sale.

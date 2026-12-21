@@ -86,6 +86,9 @@ checkBannedCopy(frPath, 'lib/translations/fr.ts', [
 checkBannedCopy(enPath, 'lib/translations/en.ts', [
   { pattern: /\bon-chain\b/i, reason: 'Avoid developer jargon "on-chain" in user copy' },
   { pattern: /\bops queue\b/i, reason: 'Avoid internal slang "ops queue" in UI copy' },
+  { pattern: /\bodd bands?\b/i, reason: 'Use "odds bands" (plural) in English copy' },
+  { pattern: /refund-protected paid picks refund/i, reason: 'Avoid repeating "refund" in SEO copy' },
+  { pattern: /\b(the|a|an|is|to|of|for) \1\b/i, reason: 'Remove duplicated word' },
   { pattern: /localhost:|127\.0\.0\.1/i, reason: 'Never expose localhost/127.0.0.1 in user-facing copy' },
 ]);
 
