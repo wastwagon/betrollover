@@ -7,6 +7,7 @@ import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 function getToken() {
   if (typeof window === 'undefined') return null;
@@ -24,6 +25,7 @@ interface AdminPickComment {
 }
 
 export default function AdminPickCommentsPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const [items, setItems] = useState<AdminPickComment[]>([]);
   const [loading, setLoading] = useState(true);
   const [filterPickId, setFilterPickId] = useState('');
@@ -61,7 +63,7 @@ export default function AdminPickCommentsPage() {
   }, [load]);
 
   const handleDelete = async (comment: AdminPickComment) => {
-    if (!confirm('Delete this comment?')) return;
+    if (!(await askConfirm('Delete this comment?'))) return;
     const token = getToken();
     if (!token) return;
     try {

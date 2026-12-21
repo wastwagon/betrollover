@@ -11,6 +11,7 @@ import { getApiErrorMessage } from '@/lib/api-error-message';
 import { useT } from '@/context/LanguageContext';
 import { buttonClassName } from '@/components/ui/Button';
 import { Input, fieldControlClassName } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 type TabId = 'catalog' | 'purchases';
 
@@ -150,6 +151,7 @@ function AiHumanBadge({ isAi }: { isAi: boolean }) {
 }
 
 export default function AdminSubscriptionsPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const t = useT();
   const [tab, setTab] = useState<TabId>('catalog');
@@ -451,9 +453,7 @@ export default function AdminSubscriptionsPage() {
     const sub = row.subscriber.displayName;
     const kind = row.tipster?.isAi ? 'AI' : 'Human';
     if (
-      !confirm(
-        `Permanently delete this subscription?\n\n• Subscriber: ${sub}\n• Package: ${row.package.name}\n• Tipster (${kind}): ${tip}\n\nIf settlement is still pending, the subscriber will be refunded. If payout already went to the tipster, no refund is issued. This cannot be undone.`,
-      )
+      !(await askConfirm(`Permanently delete this subscription?\n\n• Subscriber: ${sub}\n• Package: ${row.package.name}\n• Tipster (${kind}): ${tip}\n\nIf settlement is still pending, the subscriber will be refunded. If payout already went to the tipster, no refund is issued. This cannot be undone.`))
     ) {
       return;
     }
@@ -467,13 +467,13 @@ export default function AdminSubscriptionsPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        alert(getApiErrorMessage(data, 'Subscription removed.'));
+        notify.success(getApiErrorMessage(data, 'Subscription removed.'));
         loadRows();
       } else {
-        alert(getApiErrorMessage(data, 'Delete failed'));
+        notify.error(getApiErrorMessage(data, 'Delete failed'));
       }
     } catch {
-      alert('Delete failed');
+      notify.error('Delete failed');
     } finally {
       setDeletingId(null);
     }
@@ -483,9 +483,7 @@ export default function AdminSubscriptionsPage() {
     const uid = parseInt(subscriberUserIdFilter.trim(), 10);
     if (!Number.isFinite(uid) || uid <= 0) return;
     if (
-      !confirm(
-        `Remove every VIP subscription for user #${uid}?\n\nPending settlement is refunded per subscription. If the tipster was already paid after period end, no extra refund is issued. This cannot be undone.`,
-      )
+      !(await askConfirm(`Remove every VIP subscription for user #${uid}?\n\nPending settlement is refunded per subscription. If the tipster was already paid after period end, no extra refund is issued. This cannot be undone.`))
     ) {
       return;
     }
@@ -502,17 +500,15 @@ export default function AdminSubscriptionsPage() {
       if (res.ok) {
         const removed = typeof data.removed === 'number' ? data.removed : 0;
         const total = typeof data.totalRefunded === 'number' ? data.totalRefunded : 0;
-        alert(
-          removed === 0
+        notify.success(removed === 0
             ? 'No subscription rows found for this user.'
-            : `Removed ${removed} subscription(s). Total refunded from pending settlement: GHS ${total.toFixed(2)}`,
-        );
+            : `Removed ${removed} subscription(s). Total refunded from pending settlement: GHS ${total.toFixed(2)}`);
         loadRows();
       } else {
-        alert(getApiErrorMessage(data, 'Revoke all failed'));
+        notify.error(getApiErrorMessage(data, 'Revoke all failed'));
       }
     } catch {
-      alert('Revoke all failed');
+      notify.error('Revoke all failed');
     } finally {
       setRevokingAllForSubscriber(false);
     }
@@ -524,9 +520,7 @@ export default function AdminSubscriptionsPage() {
     const kind = tip?.isAi ? 'AI' : 'Human';
     const tipLabel = tip?.displayName ?? 'Tipster';
     if (
-      !confirm(
-        `Remove this package from the VIP marketplace?\n\n• Package: ${pkg.name}\n• Tipster (${kind}): ${tipLabel}\n\nIt will be unpublished (no new subscribers). Existing subscribers keep access until their period ends. You can republish from the tipster dashboard or Admin → AI tipster packages.`,
-      )
+      !(await askConfirm(`Remove this package from the VIP marketplace?\n\n• Package: ${pkg.name}\n• Tipster (${kind}): ${tipLabel}\n\nIt will be unpublished (no new subscribers). Existing subscribers keep access until their period ends. You can republish from the tipster dashboard or Admin → AI tipster packages.`))
     ) {
       return;
     }
@@ -540,13 +534,13 @@ export default function AdminSubscriptionsPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        alert(getApiErrorMessage(data, 'Package removed from marketplace.'));
+        notify.success(getApiErrorMessage(data, 'Package removed from marketplace.'));
         loadCatalog();
       } else {
-        alert(getApiErrorMessage(data, 'Remove failed'));
+        notify.error(getApiErrorMessage(data, 'Remove failed'));
       }
     } catch {
-      alert('Remove failed');
+      notify.error('Remove failed');
     } finally {
       setDeletingPackageId(null);
     }

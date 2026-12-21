@@ -13,6 +13,7 @@ import { getPickCardSocialProps, mergeSocialCountsIntoList } from '@/lib/pick-ca
 import { PICK_CARDS_GRID } from '@/lib/pick-card-layout';
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { buttonClassName } from '@/components/ui/Button';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 interface Pick {
   id?: number;
@@ -62,6 +63,7 @@ interface MarketplaceTipster {
 type PriceFilter = 'all' | 'free' | 'paid' | 'sold';
 
 export default function AdminMarketplacePage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [picks, setPicks] = useState<Accumulator[]>([]);
   const [loading, setLoading] = useState(true);
@@ -138,7 +140,7 @@ export default function AdminMarketplacePage() {
   };
 
   const handleDeleteCoupon = async (id: number, title: string) => {
-    if (!confirm(`Permanently delete pick "${title}"?\n\nThis will:\n• Refund any pending purchases\n• Remove from tipster stats (ROI, win rate, streak)\n• Cannot be undone`)) return;
+    if (!(await askConfirm(`Permanently delete pick "${title}"?\n\nThis will:\n• Refund any pending purchases\n• Remove from tipster stats (ROI, win rate, streak)\n• Cannot be undone`))) return;
     const token = localStorage.getItem('token');
     if (!token) return;
     setDeletingId(id);
@@ -152,13 +154,13 @@ export default function AdminMarketplacePage() {
         const msg = data.refundedCount
           ? `Pick deleted. ${data.refundedCount} purchase(s) refunded. Tipster stats recalculated.`
           : 'Pick deleted. Tipster stats recalculated.';
-        alert(msg);
+        notify.success(msg);
         loadMarketplace();
       } else {
-        alert(getApiErrorMessage(data, 'Delete failed'));
+        notify.error(getApiErrorMessage(data, 'Delete failed'));
       }
     } catch {
-      alert('Delete failed');
+      notify.error('Delete failed');
     } finally {
       setDeletingId(null);
     }
@@ -180,9 +182,7 @@ export default function AdminMarketplacePage() {
     if (selectedIds.length === 0) return;
     const n = selectedIds.length;
     if (
-      !confirm(
-        `Permanently delete ${n} selected pick(s)?\n\nThis will:\n• Refund any pending purchases (per pick)\n• Remove from tipster stats (ROI, win rate, streak)\n• Cannot be undone\n\n(Max 50 per request.)`,
-      )
+      !(await askConfirm(`Permanently delete ${n} selected pick(s)?\n\nThis will:\n• Refund any pending purchases (per pick)\n• Remove from tipster stats (ROI, win rate, streak)\n• Cannot be undone\n\n(Max 50 per request.)`))
     )
       return;
     const token = localStorage.getItem('token');
@@ -207,14 +207,14 @@ export default function AdminMarketplacePage() {
         if (failed.length > 0) {
           msg += `\n\nFailed (${failed.length}): ${failed.map((f: { id: number; error: string }) => `#${f.id} ${f.error}`).join('; ')}`;
         }
-        alert(msg);
+        notify.success(msg);
         clearSelection();
         loadMarketplace();
       } else {
-        alert(getApiErrorMessage(data, 'Bulk delete failed'));
+        notify.error(getApiErrorMessage(data, 'Bulk delete failed'));
       }
     } catch {
-      alert('Bulk delete failed');
+      notify.error('Bulk delete failed');
     } finally {
       setBulkDeleting(false);
     }
@@ -231,13 +231,13 @@ export default function AdminMarketplacePage() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        alert(`Fixed: ${data.titlesUpdated ?? 0} titles updated, ${data.duplicatesDeactivated ?? 0} duplicates deactivated.`);
+        notify.success(`Fixed: ${data.titlesUpdated ?? 0} titles updated, ${data.duplicatesDeactivated ?? 0} duplicates deactivated.`);
         loadMarketplace();
       } else {
-        alert(getApiErrorMessage(data, 'Fix failed'));
+        notify.error(getApiErrorMessage(data, 'Fix failed'));
       }
     } catch {
-      alert('Fix failed');
+      notify.error('Fix failed');
     } finally {
       setFixing(false);
     }

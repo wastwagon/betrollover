@@ -9,6 +9,7 @@ import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 
 import { getApiUrl, TELEGRAM_ADS_URL } from '@/lib/site-config';
 import { buttonClassName } from '@/components/ui/Button';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 const BarChart = dynamic(() => import('recharts').then((m) => m.BarChart), { ssr: false });
 const Bar = dynamic(() => import('recharts').then((m) => m.Bar), { ssr: false });
@@ -50,6 +51,7 @@ interface AdCampaign {
 }
 
 export default function AdminAdsPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [zones, setZones] = useState<AdZone[]>([]);
   const [campaigns, setCampaigns] = useState<AdCampaign[]>([]);
@@ -91,7 +93,7 @@ export default function AdminAdsPage() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!confirm('Delete this campaign? This cannot be undone.')) return;
+    if (!(await askConfirm('Delete this campaign? This cannot be undone.'))) return;
     const token = localStorage.getItem('token');
     if (!token) return;
     setDeleting(id);
@@ -146,7 +148,7 @@ export default function AdminAdsPage() {
   };
 
   const bulkDelete = async () => {
-    if (selectedIds.size === 0 || !confirm(`Delete ${selectedIds.size} campaign(s)? This cannot be undone.`)) return;
+    if (selectedIds.size === 0 || !(await askConfirm(`Delete ${selectedIds.size} campaign(s)? This cannot be undone.`))) return;
     const token = localStorage.getItem('token');
     if (!token) return;
     setBulkActioning(true);

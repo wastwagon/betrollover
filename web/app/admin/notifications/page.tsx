@@ -6,6 +6,7 @@ import { AdminSidebar } from '@/components/AdminSidebar';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 import { Input, fieldControlClassName } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 interface Notification {
   id: number;
@@ -32,6 +33,7 @@ interface DeliverySummaryRow {
 }
 
 export default function AdminNotificationsPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
@@ -89,7 +91,7 @@ export default function AdminNotificationsPage() {
   }, [audienceFilter, deliveryModeFilter]);
 
   const deleteNotification = async (id: number) => {
-    if (!confirm('Delete this notification?')) return;
+    if (!(await askConfirm('Delete this notification?'))) return;
     const token = localStorage.getItem('token');
     if (!token) return;
     const res = await fetch(`${getApiUrl()}/admin/notifications/${id}`, {

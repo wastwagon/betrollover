@@ -9,6 +9,7 @@ import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHead
 import { getApiUrl } from '@/lib/site-config';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 interface Wallet {
   id: number;
@@ -30,6 +31,7 @@ interface Transaction {
 }
 
 export default function AdminWalletPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [wallets, setWallets] = useState<Wallet[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -66,7 +68,7 @@ export default function AdminWalletPage() {
 
   const adjustBalance = async (userId: number) => {
     if (!adjustAmount || !adjustReason) {
-      alert('Please enter amount and reason');
+      notify.error('Please enter amount and reason');
       return;
     }
     const token = localStorage.getItem('token');
@@ -77,7 +79,7 @@ export default function AdminWalletPage() {
       body: JSON.stringify({ amount: parseFloat(adjustAmount), reason: adjustReason }),
     });
     if (res.ok) {
-      alert('Balance adjusted successfully');
+      notify.success('Balance adjusted successfully');
       setAdjustingWallet(null);
       setAdjustAmount('');
       setAdjustReason('');
@@ -86,12 +88,12 @@ export default function AdminWalletPage() {
         .then((r) => (r.ok ? r.json() : []))
         .then((data) => setWallets(Array.isArray(data) ? data : []));
     } else {
-      alert('Failed to adjust balance');
+      notify.error('Failed to adjust balance');
     }
   };
 
   const freezeWallet = async (userId: number, freeze: boolean) => {
-    if (!confirm(`${freeze ? 'Freeze' : 'Unfreeze'} this wallet?`)) return;
+    if (!(await askConfirm(`${freeze ? 'Freeze' : 'Unfreeze'} this wallet?`))) return;
     const token = localStorage.getItem('token');
     if (!token) return;
     const res = await fetch(`${getApiUrl()}/admin/wallets/${userId}/freeze`, {
@@ -105,7 +107,7 @@ export default function AdminWalletPage() {
         .then((r) => (r.ok ? r.json() : []))
         .then((data) => setWallets(Array.isArray(data) ? data : []));
     } else {
-      alert('Failed to update wallet status');
+      notify.error('Failed to update wallet status');
     }
   };
 

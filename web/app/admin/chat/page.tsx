@@ -6,6 +6,7 @@ import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { getApiUrl } from '@/lib/site-config';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input, Field, fieldControlClassName } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 function api(path: string) {
   return `${getApiUrl()}/chat${path.startsWith('/') ? path : `/${path}`}`;
@@ -56,6 +57,7 @@ interface Room {
 }
 
 export default function AdminChatPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const [tab, setTab] = useState<Tab>('flagged');
   const [flagged, setFlagged] = useState<FlaggedMessage[]>([]);
   const [bans, setBans] = useState<Ban[]>([]);
@@ -122,7 +124,7 @@ export default function AdminChatPage() {
   };
 
   const deleteMessage = async (id: number) => {
-    if (!confirm('Delete this message?')) return;
+    if (!(await askConfirm('Delete this message?'))) return;
     await fetch(api(`/admin/messages/${id}`), {
       method: 'DELETE',
       headers: authHeaders(),
@@ -157,7 +159,7 @@ export default function AdminChatPage() {
   };
 
   const liftBan = async (userId: number, username: string) => {
-    if (!confirm(`Lift ban for ${username}?`)) return;
+    if (!(await askConfirm(`Lift ban for ${username}?`))) return;
     await fetch(api(`/admin/users/${userId}/ban`), {
       method: 'DELETE',
       headers: authHeaders(),

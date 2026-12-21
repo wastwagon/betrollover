@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { getApiUrl } from '@/lib/site-config';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 interface SwitchState {
   enabled: boolean;
@@ -15,6 +16,7 @@ interface SwitchState {
 
 /** Admin runtime switch: Free VIP (open house slips) vs paid VIP subscriptions. No redeploy needed. */
 export function AdminFreeVipSwitch() {
+  const { notify, askConfirm } = useAppFeedback();
   const [state, setState] = useState<SwitchState | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +42,7 @@ export function AdminFreeVipSwitch() {
     const question = next
       ? 'Turn Free VIP back on? House VIP slips become free for everyone and paid VIP checkout is hidden.'
       : 'Turn on paid VIP? AccaSure1X2 slips go behind the VIP subscription and subscription pages come back.';
-    if (!window.confirm(question)) return;
+    if (!(await askConfirm(question))) return;
     setSaving(true);
     setError(null);
     setNote(null);

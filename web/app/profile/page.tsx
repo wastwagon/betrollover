@@ -14,6 +14,7 @@ import { getApiErrorMessage } from '@/lib/api-error-message';
 import { emitAuthStorageSync } from '@/lib/auth-storage-sync';
 import { PullToRefresh } from '@/components/ios/PullToRefresh';
 import { NotificationPreferencesSection } from '@/components/notifications/NotificationPreferencesSection';
+import { ThemeToggle } from '@/components/theme/ThemeControls';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 
@@ -377,6 +378,11 @@ export default function ProfilePage() {
                 </div>
               </div>
             </form>
+
+            <section className="ios-grouped-section p-5 min-w-0">
+              <h2 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">{t('profile.appearance')}</h2>
+              <ThemeToggle />
+            </section>
 
             <NotificationPreferencesSection />
 

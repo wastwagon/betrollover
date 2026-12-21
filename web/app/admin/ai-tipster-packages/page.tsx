@@ -9,6 +9,7 @@ import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input, fieldControlClassName } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 type PackageStatus = 'active' | 'inactive';
 
@@ -33,6 +34,7 @@ interface AiPackageRow {
 }
 
 export default function AdminAiTipsterPackagesPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [rows, setRows] = useState<AiPackageRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -139,7 +141,7 @@ export default function AdminAiTipsterPackagesPage() {
     const token = localStorage.getItem('token');
     if (!token) return;
     const modeText = status === 'active' ? 'ON' : 'OFF';
-    if (!confirm(`Turn ${modeText} all AI tipster packages?`)) return;
+    if (!(await askConfirm(`Turn ${modeText} all AI tipster packages?`))) return;
     setBulkUpdating(true);
     setError(null);
     try {

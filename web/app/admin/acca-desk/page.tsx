@@ -16,6 +16,7 @@ import { AdminFreeVipMetricsPanel } from '@/components/admin/AdminFreeVipMetrics
 import { AdminFreeVipSwitch } from '@/components/admin/AdminFreeVipSwitch';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { isFreeVipEnabled } from '@/lib/free-vip';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 type RosterRow = {
   username: string;
@@ -171,6 +172,7 @@ function formatWhen(dateStr?: string | null): string {
 }
 
 export default function AdminAccaDeskPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [overview, setOverview] = useState<Overview | null>(null);
@@ -629,11 +631,9 @@ export default function AdminAccaDeskPage() {
                     variant="secondary"
                     disabled={!!rolloverBusy || !!overview.rollover.pendingLocked}
                     title={overview.rollover.pendingLocked ? 'Locked while a rollover coupon is in play' : undefined}
-                    onClick={() => {
+                    onClick={async () => {
                       if (
-                        !window.confirm(
-                          'Reset the public 7-day rollover table? This ends the current campaign at Day 1 of a new cycle. Records are kept.',
-                        )
+                        !(await askConfirm('Reset the public 7-day rollover table? This ends the current campaign at Day 1 of a new cycle. Records are kept.'))
                       ) {
                         return;
                       }
@@ -647,11 +647,9 @@ export default function AdminAccaDeskPage() {
                     size="sm"
                     variant="secondary"
                     disabled={!!rolloverBusy}
-                    onClick={() => {
+                    onClick={async () => {
                       if (
-                        !window.confirm(
-                          'Clear public cycle stats (finished, cut, reset, best streak)? The live 7-day table is not reset.',
-                        )
+                        !(await askConfirm('Clear public cycle stats (finished, cut, reset, best streak)? The live 7-day table is not reset.'))
                       ) {
                         return;
                       }

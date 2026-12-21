@@ -7,12 +7,12 @@ import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
+import { useAppFeedback, type AppFeedbackApi } from '@/components/feedback/AppFeedback';
 import {
   adminWithdrawalStatusBadgeClass,
   adminWithdrawalStatusLabel,
 } from '@/lib/withdrawal-status';
 import { Input, fieldControlClassName } from '@/components/ui/Input';
-
 interface PayoutMethod {
   type: string;
   displayName: string;
@@ -112,12 +112,13 @@ function humanizeKey(key: string): string {
     .trim();
 }
 
-async function copyText(label: string, text: string) {
+async function copyText(label: string, text: string, notify: AppFeedbackApi['notify']) {
   try {
     await navigator.clipboard.writeText(text);
-    alert(`${label} copied`);
+    notify.success(`${label} copied`);
   } catch {
-    alert(text);
+    // Clipboard blocked: show the value so the admin can copy it by hand.
+    notify.info(text);
   }
 }
 
@@ -132,6 +133,7 @@ function DetailRow({
   mono?: boolean;
   copyLabel?: string;
 }) {
+  const { notify } = useAppFeedback();
   if (value == null || value === '') return null;
   return (
     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 py-2 border-b border-gray-100 dark:border-gray-700/80 last:border-0">
@@ -143,7 +145,7 @@ function DetailRow({
         {copyLabel && (
           <button
             type="button"
-            onClick={() => void copyText(copyLabel, value)}
+            onClick={() => void copyText(copyLabel, value, notify)}
             className="shrink-0 text-xs text-red-600 dark:text-red-400 hover:underline font-medium"
           >
             Copy
@@ -291,6 +293,7 @@ function formatDate(s: string) {
 }
 
 export default function AdminWithdrawalsPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [withdrawals, setWithdrawals] = useState<Withdrawal[]>([]);
   const [loading, setLoading] = useState(true);
@@ -352,7 +355,7 @@ export default function AdminWithdrawalsPage() {
         fetchData(page);
       } else {
         const err = await res.json().catch(() => ({}));
-        alert(getApiErrorMessage(err, 'Failed to update status'));
+        notify.error(getApiErrorMessage(err, 'Failed to update status'));
       }
     } finally {
       setUpdatingId(null);
@@ -557,8 +560,8 @@ export default function AdminWithdrawalsPage() {
                                   <button
                                     type="button"
                                     title="Marks the request as Cancelled (not Rejected). Refunds the wallet — use for duplicates or if the user asked to stop, without implying a formal decline."
-                                    onClick={() => {
-                                      if (confirm('Cancel this withdrawal and refund the user? Status will be Cancelled (not Rejected).')) {
+                                    onClick={async () => {
+                                      if ((await askConfirm('Cancel this withdrawal and refund the user? Status will be Cancelled (not Rejected).'))) {
                                         void updateStatus(w.id, 'cancelled', 'Cancelled by admin');
                                       }
                                     }}

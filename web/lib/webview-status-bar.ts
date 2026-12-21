@@ -36,6 +36,9 @@ function prefersDark(): boolean {
   } catch {
     /* ignore */
   }
+  // The site's own theme choice (light / dark / system) wins over the OS setting.
+  const applied = document.documentElement.getAttribute('data-theme');
+  if (applied === 'dark' || applied === 'light') return applied === 'dark';
   try {
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   } catch {

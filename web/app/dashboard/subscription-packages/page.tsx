@@ -14,6 +14,7 @@ import { useT } from '@/context/LanguageContext';
 import { fetchSellingThresholds, SELLING_THRESHOLDS_FALLBACK, type SellingThresholds } from '@/lib/selling-thresholds';
 import { Button } from '@/components/ui/Button';
 import { Input, Field, fieldControlClassName } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 interface SubscriptionPackage {
   id: number;
@@ -25,6 +26,7 @@ interface SubscriptionPackage {
 }
 
 export default function SubscriptionPackagesPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const t = useT();
   const [packages, setPackages] = useState<SubscriptionPackage[]>([]);
@@ -93,7 +95,7 @@ export default function SubscriptionPackagesPage() {
         showSuccess('Subscription package created successfully!');
       } else {
         const err = await res.json().catch(() => ({}));
-        alert(getApiErrorMessage(err, 'Failed to create package'));
+        notify.error(getApiErrorMessage(err, 'Failed to create package'));
       }
     } finally {
       setSubmitting(false);

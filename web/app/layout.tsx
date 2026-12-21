@@ -8,6 +8,9 @@ import { SkipToMainContent } from '@/components/SkipToMainContent';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { RateAppPrompt } from '@/components/RateAppPrompt';
 import { WebViewStatusBarSync } from '@/components/WebViewStatusBarSync';
+import { AppFeedbackProvider } from '@/components/feedback/AppFeedback';
+import { ThemeSync } from '@/components/theme/ThemeControls';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { AnalyticsBeacon } from '@/components/AnalyticsBeacon';
 import { GoogleTagManagerNoScript } from '@/components/GoogleTagManagerNoScript';
 import { ThirdPartyTags } from '@/components/ThirdPartyTags';
@@ -141,6 +144,8 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={fontClassName}>
       <body className="min-h-[100dvh] min-h-screen bg-[var(--bg)] font-sans antialiased">
+        {/* Runs before first paint so the saved light/dark choice never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: `window.__BR_FREE_VIP__=${isFreeVipEnabled()};` }} />
         {!offThirdParty && <GoogleTagManagerNoScript />}
         <JsonLdScript />
@@ -148,23 +153,26 @@ export default async function RootLayout({
         <ThirdPartyTags disabled={offThirdParty} />
         <AnalyticsBeacon />
         <QueryProvider>
-          <LanguageProvider initialLocale={locale}>
-            <CurrencyProvider>
-              <SlipCartProvider>
-                <SkipToMainContent />
-                <div
-                  id="main-content"
-                  tabIndex={-1}
-                  className="min-h-[100dvh] min-h-screen min-w-0 max-w-full pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-0"
-                >
-                  {children}
-                </div>
-                <MobileBottomNav />
-                <RateAppPrompt />
-                <WebViewStatusBarSync />
-              </SlipCartProvider>
-            </CurrencyProvider>
-          </LanguageProvider>
+          <AppFeedbackProvider>
+            <LanguageProvider initialLocale={locale}>
+              <CurrencyProvider>
+                <SlipCartProvider>
+                  <SkipToMainContent />
+                  <div
+                    id="main-content"
+                    tabIndex={-1}
+                    className="min-h-[100dvh] min-h-screen min-w-0 max-w-full pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-0"
+                  >
+                    {children}
+                  </div>
+                  <MobileBottomNav />
+                  <RateAppPrompt />
+                  <WebViewStatusBarSync />
+                  <ThemeSync />
+                </SlipCartProvider>
+              </CurrencyProvider>
+            </LanguageProvider>
+          </AppFeedbackProvider>
         </QueryProvider>
       </body>
     </html>

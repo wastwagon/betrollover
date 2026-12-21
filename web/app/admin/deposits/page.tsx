@@ -7,6 +7,7 @@ import { AdminHubTabs } from '@/components/admin/AdminHubTabs';
 import { AdminPageHeader, AdminStatTile } from '@/components/admin/AdminPageHeader';
 import { getApiUrl } from '@/lib/site-config';
 import { Input, fieldControlClassName } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 interface Deposit {
   id: number;
@@ -23,6 +24,7 @@ interface Deposit {
 }
 
 export default function AdminDepositsPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [deposits, setDeposits] = useState<Deposit[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,7 +56,7 @@ export default function AdminDepositsPage() {
   }, [router, page, userIdFilter, statusFilter]);
 
   const updateStatus = async (id: number, status: string) => {
-    if (!confirm(`Change deposit status to "${status}"?`)) return;
+    if (!(await askConfirm(`Change deposit status to "${status}"?`))) return;
     const token = localStorage.getItem('token');
     if (!token) return;
     const res = await fetch(`${getApiUrl()}/admin/deposits/${id}/status`, {
@@ -65,7 +67,7 @@ export default function AdminDepositsPage() {
     if (res.ok) {
       setDeposits((d) => d.map((dep) => (dep.id === id ? { ...dep, status } : dep)));
     } else {
-      alert('Failed to update status');
+      notify.error('Failed to update status');
     }
   };
 

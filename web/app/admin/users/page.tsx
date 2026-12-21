@@ -11,6 +11,7 @@ import { getApiErrorMessage } from '@/lib/api-error-message';
 import { emitAuthStorageSync } from '@/lib/auth-storage-sync';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Input, fieldControlClassName } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 const API_URL = getApiUrl();
 
@@ -35,6 +36,7 @@ interface User {
 }
 
 export default function AdminUsersPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [users, setUsers] = useState<User[]>([]);
   const [total, setTotal] = useState(0);
@@ -142,7 +144,7 @@ export default function AdminUsersPage() {
   const deleteUser = async (id: number) => {
     const token = localStorage.getItem('token');
     if (!token) return;
-    if (!confirm('Permanently delete this user and all their data (picks, purchases, wallet, etc.)? This cannot be undone.')) return;
+    if (!(await askConfirm('Permanently delete this user and all their data (picks, purchases, wallet, etc.)? This cannot be undone.'))) return;
     setDeleteError(null);
     setUpdating(id);
     try {

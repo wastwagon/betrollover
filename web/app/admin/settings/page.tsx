@@ -10,6 +10,7 @@ import { getApiErrorMessage } from '@/lib/api-error-message';
 import { buttonClassName } from '@/components/ui/Button';
 import { Input, Field, fieldControlClassName } from '@/components/ui/Input';
 import { ACCA_GENERATOR_LEGS_MAX, ACCA_GENERATOR_LEGS_MIN } from '@betrollover/shared-types';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 interface Settings {
   apiSportsConfigured: boolean;
@@ -47,6 +48,7 @@ interface Settings {
 }
 
 export default function AdminSettingsPage() {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [loading, setLoading] = useState(true);
@@ -217,7 +219,7 @@ export default function AdminSettingsPage() {
   const markAllMigrationsApplied = async () => {
     const token = localStorage.getItem('token');
     if (!token) return;
-    if (!confirm('Mark all current migration files as applied without running them? Use this only when this database was already migrated manually (e.g. first deploy of this feature).')) return;
+    if (!(await askConfirm('Mark all current migration files as applied without running them? Use this only when this database was already migrated manually (e.g. first deploy of this feature).'))) return;
     setMarkAllAppliedLoading(true);
     setMigrationMessage(null);
     try {
@@ -910,7 +912,7 @@ export default function AdminSettingsPage() {
                           body: JSON.stringify({ minimumROI }),
                         });
                         if (res.ok) {
-                          alert('Minimum ROI updated successfully');
+                          notify.success('Minimum ROI updated successfully');
                           const settingsRes = await fetch(`${getApiUrl()}/admin/settings`, {
                             headers: { Authorization: `Bearer ${token}` },
                             cache: 'no-store',
@@ -924,10 +926,10 @@ export default function AdminSettingsPage() {
                           }
                         } else {
                           const error = await res.json();
-                          alert(getApiErrorMessage(error, 'Failed to update minimum ROI'));
+                          notify.error(getApiErrorMessage(error, 'Failed to update minimum ROI'));
                         }
                       } catch (e: any) {
-                        alert(e.message || 'Failed to update minimum ROI');
+                        notify.error(e.message || 'Failed to update minimum ROI');
                       } finally {
                         setSavingROI(false);
                       }
@@ -974,7 +976,7 @@ export default function AdminSettingsPage() {
                           body: JSON.stringify({ minimumWinRate }),
                         });
                         if (res.ok) {
-                          alert('Minimum win rate updated successfully');
+                          notify.success('Minimum win rate updated successfully');
                           const settingsRes = await fetch(`${getApiUrl()}/admin/settings`, {
                             headers: { Authorization: `Bearer ${token}` },
                             cache: 'no-store',
@@ -986,10 +988,10 @@ export default function AdminSettingsPage() {
                           }
                         } else {
                           const error = await res.json().catch(() => ({}));
-                          alert(getApiErrorMessage(error, 'Failed to update minimum win rate'));
+                          notify.error(getApiErrorMessage(error, 'Failed to update minimum win rate'));
                         }
                       } catch (e: unknown) {
-                        alert(e instanceof Error ? e.message : 'Failed to update minimum win rate');
+                        notify.error(e instanceof Error ? e.message : 'Failed to update minimum win rate');
                       } finally {
                         setSavingWinRate(false);
                       }
@@ -1039,7 +1041,7 @@ export default function AdminSettingsPage() {
                           body: JSON.stringify({ aiMarketplaceCouponPrice }),
                         });
                         if (res.ok) {
-                          alert('AI pick price updated successfully');
+                          notify.success('AI pick price updated successfully');
                           const settingsRes = await fetch(`${getApiUrl()}/admin/settings`, {
                             headers: { Authorization: `Bearer ${token}` },
                             cache: 'no-store',
@@ -1053,10 +1055,10 @@ export default function AdminSettingsPage() {
                           }
                         } else {
                           const error = await res.json().catch(() => ({}));
-                          alert(getApiErrorMessage(error, 'Failed to update AI pick price'));
+                          notify.error(getApiErrorMessage(error, 'Failed to update AI pick price'));
                         }
                       } catch (e: unknown) {
-                        alert(e instanceof Error ? e.message : 'Failed to update AI pick price');
+                        notify.error(e instanceof Error ? e.message : 'Failed to update AI pick price');
                       } finally {
                         setSavingAiCouponPrice(false);
                       }
@@ -1115,7 +1117,7 @@ export default function AdminSettingsPage() {
                           body: JSON.stringify({ aiMaxCouponsPerDay }),
                         });
                         if (res.ok) {
-                          alert('AI daily pick limit updated');
+                          notify.success('AI daily pick limit updated');
                           const settingsRes = await fetch(`${getApiUrl()}/admin/settings`, {
                             headers: { Authorization: `Bearer ${token}` },
                             cache: 'no-store',
@@ -1127,10 +1129,10 @@ export default function AdminSettingsPage() {
                           }
                         } else {
                           const error = await res.json().catch(() => ({}));
-                          alert(getApiErrorMessage(error, 'Failed to update AI limit'));
+                          notify.error(getApiErrorMessage(error, 'Failed to update AI limit'));
                         }
                       } catch (e: unknown) {
-                        alert(e instanceof Error ? e.message : 'Failed to update AI limit');
+                        notify.error(e instanceof Error ? e.message : 'Failed to update AI limit');
                       } finally {
                         setSavingAiMaxCoupons(false);
                       }
@@ -1176,7 +1178,7 @@ export default function AdminSettingsPage() {
                           body: JSON.stringify({ maxCouponsPerDay }),
                         });
                         if (res.ok) {
-                          alert('Daily pick limit updated successfully');
+                          notify.success('Daily pick limit updated successfully');
                           const settingsRes = await fetch(`${getApiUrl()}/admin/settings`, {
                             headers: { Authorization: `Bearer ${token}` },
                             cache: 'no-store',
@@ -1188,10 +1190,10 @@ export default function AdminSettingsPage() {
                           }
                         } else {
                           const error = await res.json().catch(() => ({}));
-                          alert(getApiErrorMessage(error, 'Failed to update daily limit'));
+                          notify.error(getApiErrorMessage(error, 'Failed to update daily limit'));
                         }
                       } catch (e: unknown) {
-                        alert(e instanceof Error ? e.message : 'Failed to update daily limit');
+                        notify.error(e instanceof Error ? e.message : 'Failed to update daily limit');
                       } finally {
                         setSavingCouponLimit(false);
                       }
@@ -1301,13 +1303,13 @@ export default function AdminSettingsPage() {
                           setAccaMaxLegs(data.maxLegs);
                           setAccaDailyGenerations(data.dailyGenerations);
                           if (typeof data.legsCeiling === 'number') setAccaLegsCeiling(data.legsCeiling);
-                          alert('Acca Generator settings updated');
+                          notify.success('Acca Generator settings updated');
                         } else {
                           const error = await res.json().catch(() => ({}));
-                          alert(getApiErrorMessage(error, 'Failed to update Acca Generator settings'));
+                          notify.error(getApiErrorMessage(error, 'Failed to update Acca Generator settings'));
                         }
                       } catch (e: unknown) {
-                        alert(e instanceof Error ? e.message : 'Failed to update Acca Generator settings');
+                        notify.error(e instanceof Error ? e.message : 'Failed to update Acca Generator settings');
                       } finally {
                         setSavingAccaGenerator(false);
                       }
@@ -1355,7 +1357,7 @@ export default function AdminSettingsPage() {
                           body: JSON.stringify({ platformCommissionRate: commissionRate }),
                         });
                         if (res.ok) {
-                          alert(`Commission rate updated to ${commissionRate}%`);
+                          notify.success(`Commission rate updated to ${commissionRate}%`);
                           const settingsRes = await fetch(`${getApiUrl()}/admin/settings`, {
                             headers: { Authorization: `Bearer ${token}` },
                             cache: 'no-store',
@@ -1367,10 +1369,10 @@ export default function AdminSettingsPage() {
                           }
                         } else {
                           const error = await res.json().catch(() => ({}));
-                          alert(getApiErrorMessage(error, 'Failed to update commission rate'));
+                          notify.error(getApiErrorMessage(error, 'Failed to update commission rate'));
                         }
                       } catch (e: any) {
-                        alert(e.message || 'Failed to update commission rate');
+                        notify.error(e.message || 'Failed to update commission rate');
                       } finally {
                         setSavingCommission(false);
                       }

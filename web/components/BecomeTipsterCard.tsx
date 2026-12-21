@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { Button } from '@/components/ui/Button';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 export function BecomeTipsterCard() {
+  const { notify, askConfirm } = useAppFeedback();
   const [status, setStatus] = useState<'idle' | 'pending' | 'rejected' | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -30,9 +32,9 @@ export function BecomeTipsterCard() {
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setStatus(data.status === 'already_tipster' ? 'idle' : 'pending');
-        alert(getApiErrorMessage(data, 'Request submitted.'));
+        notify.success(getApiErrorMessage(data, 'Request submitted.'));
       } else {
-        alert(getApiErrorMessage(data, 'Request failed.'));
+        notify.error(getApiErrorMessage(data, 'Request failed.'));
       }
     } finally {
       setLoading(false);

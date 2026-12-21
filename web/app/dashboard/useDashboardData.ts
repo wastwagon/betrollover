@@ -10,6 +10,7 @@ import { consumeOAuthSessionToken } from '@/lib/auth-token-storage';
 import { mergeSocialCountsIntoList } from '@/lib/pick-card-social';
 import type { PickSocialCounts } from '@/components/pick-social/PickSocialBar';
 import type { FeedPick, FollowedTipster, Purchase, PurchaseStats, Stats, TipsterStats, User } from './types';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 function purchaseStatsFromList(purchasesList: Purchase[]): PurchaseStats {
   const totalSpent = purchasesList.reduce(
@@ -28,6 +29,7 @@ function purchaseStatsFromList(purchasesList: Purchase[]): PurchaseStats {
 }
 
 export function useDashboardData(loginRedirect = '/dashboard') {
+  const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -64,8 +66,8 @@ export function useDashboardData(loginRedirect = '/dashboard') {
         if (eventsFt > 0) parts.push(`${eventsFt} event(s) marked FT`);
         if (picks > 0) parts.push(`${picks} picks updated`);
         if (tickets > 0) parts.push(`${tickets} tickets settled`);
-        alert(parts.length ? `Settlement: ${parts.join(', ')}` : 'Settlement run — no pending items to settle');
-      } else alert('Settlement failed');
+        notify.success(parts.length ? `Settlement: ${parts.join(', ')}` : 'Settlement run — no pending items to settle');
+      } else notify.error('Settlement failed');
     } finally {
       setSettling(false);
     }
