@@ -190,4 +190,26 @@ describe('rollover-desk.util', () => {
     expect(isEligibleRolloverTicket(coupon2, coupon1SettledAt)).toBe(true);
     expect(selectEligibleRolloverTicket([coupon2], new Set([10466]), { now: coupon1SettledAt })?.id).toBe(10486);
   });
+
+  it('orders SEO-titled coupons (without slot labels) by kickoff time, never letting a later coupon jump ahead on odds', () => {
+    const now = new Date('2026-12-18T21:00:00.000Z');
+    const earlySeo = {
+      id: 10389,
+      title: '2-match pick: Hapoel Tel Aviv vs Hapoel Haifa + Porthmadog vs Gresford, 19 Dec 2026 · 2026-12-19',
+      totalPicks: 2,
+      totalOdds: 1.918,
+      result: 'pending',
+      earliestKickoff: new Date('2026-12-19T13:00:00.000Z'),
+    };
+    const afternoonSeo = {
+      id: 10390,
+      title: '2-match pick: Limavady United vs Larne + Zulte-Waregem W vs OH Leuven W, 19 Dec 2026 · 2026-12-19',
+      totalPicks: 2,
+      totalOdds: 1.549, // closer to 1.60 than 1.918, but kicks off LATER
+      result: 'pending',
+      earliestKickoff: new Date('2026-12-19T15:00:00.000Z'),
+    };
+    expect(selectEligibleRolloverTicket([afternoonSeo, earlySeo], new Set(), { now })?.id).toBe(10389);
+    expect(selectEligibleRolloverTicket([afternoonSeo, earlySeo], new Set(), { now, preferLatestSlot: true })?.id).toBe(10390);
+  });
 });

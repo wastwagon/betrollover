@@ -1,4 +1,10 @@
-import { ACCA_DESK_TIME_SLOTS, accraDateStr, addDateStrDays, type AccaDeskSlotKey } from '../../config/acca-desk-slots';
+import {
+  ACCA_DESK_TIME_SLOTS,
+  accraDateStr,
+  addDateStrDays,
+  slotForKickoff,
+  type AccaDeskSlotKey,
+} from '../../config/acca-desk-slots';
 import {
   ROLLOVER_EXAMPLE_MAX_MONEY_DAY,
   ROLLOVER_EXAMPLE_STAKE_GHS,
@@ -52,8 +58,10 @@ export function isEligibleRolloverTicket(t: RolloverTicketLike, now = new Date()
   return true;
 }
 
-/** Earliest Acca Desk slot; ties break toward ROLLOVER_TARGET_ODDS (example money only).
- * `preferLatestSlot` picks later slots for admin same-day Day N+1. */
+/** Earliest Acca Desk slot (falling back to kickoff time when SEO titles omit slot labels);
+ * within the same slot, earlier kickoff wins first so Coupon #1 always finishes before Coupon #2.
+ * Ties break toward ROLLOVER_TARGET_ODDS (example money only).
+ * `preferLatestSlot` picks later slots/kickoffs for admin same-day Day N+1. */
 export function selectEligibleRolloverTicket<T extends RolloverTicketLike>(
   tickets: T[],
   excludeTicketIds: Set<number> = new Set(),
@@ -62,10 +70,31 @@ export function selectEligibleRolloverTicket<T extends RolloverTicketLike>(
   const now = opts?.now ?? new Date();
   const eligible = tickets.filter((t) => !excludeTicketIds.has(t.id) && isEligibleRolloverTicket(t, now));
 
+  const resolveSlotRank = (t: RolloverTicketLike): number => {
+    const fromTitle = slotKeyFromTitle(t.title);
+    if (fromTitle) return SLOT_RANK[fromTitle] ?? 9;
+    if (t.earliestKickoff != null) {
+      const fromKo = slotForKickoff(t.earliestKickoff, ROLLOVER_TIMEZONE)?.key;
+      if (fromKo) return SLOT_RANK[fromKo] ?? 9;
+    }
+    return SLOT_RANK.evening;
+  };
+
+  const kickoffMs = (t: RolloverTicketLike): number | null => {
+    if (t.earliestKickoff == null) return null;
+    const ms = new Date(t.earliestKickoff).getTime();
+    return Number.isFinite(ms) ? ms : null;
+  };
+
   eligible.sort((a, b) => {
-    const ra = SLOT_RANK[slotKeyFromTitle(a.title) ?? 'evening'] ?? 9;
-    const rb = SLOT_RANK[slotKeyFromTitle(b.title) ?? 'evening'] ?? 9;
+    const ra = resolveSlotRank(a);
+    const rb = resolveSlotRank(b);
     if (ra !== rb) return opts?.preferLatestSlot ? rb - ra : ra - rb;
+    const ka = kickoffMs(a);
+    const kb = kickoffMs(b);
+    if (ka != null && kb != null && ka !== kb) {
+      return opts?.preferLatestSlot ? kb - ka : ka - kb;
+    }
     const da = Math.abs(Number(a.totalOdds) - ROLLOVER_TARGET_ODDS);
     const db = Math.abs(Number(b.totalOdds) - ROLLOVER_TARGET_ODDS);
     return da - db;
