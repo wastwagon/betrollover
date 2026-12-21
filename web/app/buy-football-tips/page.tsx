@@ -9,7 +9,7 @@ import { localizedUrl, seoAlternates, SITE_URL } from '@/lib/site-config';
 import { getLocale, buildT } from '@/lib/i18n';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
-import { getServerBackendOrigin } from '@/lib/seo/server-backend';
+import { backendFetch, getServerBackendOrigin } from '@/lib/seo/server-backend';
 import { isAccaDeskTipsterType, isVipRosterUsername } from '@/lib/tipster-kind';
 
 const PATH = '/buy-football-tips';
@@ -50,10 +50,10 @@ function publicPlanName(row: VipMarketplaceRow): string {
 async function fetchVipPlans(): Promise<VipMarketplaceRow[]> {
   if (!isSubscriptionsEnabled()) return [];
   try {
-    const res = await fetch(`${getServerBackendOrigin()}/api/v1/subscriptions/marketplace?limit=50`, {
+    const res = await backendFetch(`${getServerBackendOrigin()}/api/v1/subscriptions/marketplace?limit=50`, {
       next: { revalidate: 120 },
     });
-    if (!res.ok) return [];
+    if (!res || !res.ok) return [];
     const data = await res.json();
     const items = Array.isArray(data?.items) ? data.items : [];
     return items as VipMarketplaceRow[];

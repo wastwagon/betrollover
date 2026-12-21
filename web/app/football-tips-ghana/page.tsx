@@ -10,7 +10,7 @@ import { localizedUrl, seoAlternates } from '@/lib/site-config';
 import { getLocale, buildT } from '@/lib/i18n';
 import { metaKeywordsFromTranslation } from '@/lib/seo/meta-keywords';
 import { couponDisplayTitle, type PublicCouponMeta } from '@/lib/seo/public-content';
-import { getServerBackendOrigin } from '@/lib/seo/server-backend';
+import { backendFetch, getServerBackendOrigin } from '@/lib/seo/server-backend';
 import { fetchLiveScoresHub } from '@/lib/seo/hub-public-data';
 
 const PATH = '/football-tips-ghana';
@@ -79,10 +79,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function fetchLatestSettledPicks(limit = 10): Promise<PublicCouponMeta[]> {
   try {
-    const res = await fetch(`${getServerBackendOrigin()}/api/v1/accumulators/archive?limit=${limit}`, {
+    const res = await backendFetch(`${getServerBackendOrigin()}/api/v1/accumulators/archive?limit=${limit}`, {
       next: { revalidate: 120 },
     });
-    if (!res.ok) return [];
+    if (!res || !res.ok) return [];
     const data = await res.json();
     const items = Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : [];
     return items.slice(0, limit) as PublicCouponMeta[];

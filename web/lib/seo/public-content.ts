@@ -1,9 +1,19 @@
 import { serverT, type SupportedLanguage } from '@/lib/i18n';
 import { SITE_URL, getAvatarUrl } from '@/lib/site-config';
-import { getServerBackendOrigin } from '@/lib/seo/server-backend';
+import { getServerBackendOrigin, shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
 import { displayPickTitle } from '@betrollover/shared-types';
 
 const API = () => `${getServerBackendOrigin()}/api/v1`;
+
+async function safeFetch(
+  input: string,
+  init?: RequestInit & { next?: { revalidate?: number | false; tags?: string[] } },
+): Promise<Response> {
+  if (shouldSkipBuildBackendFetch()) {
+    throw new Error('SKIP_BUILD_BACKEND_FETCH');
+  }
+  return fetch(input, init);
+}
 
 export type NewsArticlePublic = {
   id?: number;
@@ -38,7 +48,7 @@ export async function fetchNewsArticleBySlug(
 ): Promise<NewsArticlePublic | null> {
   if (!slug) return null;
   try {
-    const res = await fetch(`${API()}/news/${encodeURIComponent(slug)}?language=${language}`, {
+    const res = await safeFetch(`${API()}/news/${encodeURIComponent(slug)}?language=${language}`, {
       next: { revalidate: 120 },
     });
     if (!res.ok) return null;
@@ -58,7 +68,7 @@ export async function fetchRelatedNewsArticles(
   const qs = new URLSearchParams({ limit: '6', language });
   if (sport) qs.set('sport', sport);
   try {
-    const res = await fetch(`${API()}/news?${qs}`, { next: { revalidate: 120 } });
+    const res = await safeFetch(`${API()}/news?${qs}`, { next: { revalidate: 120 } });
     if (!res.ok) return [];
     const batch = (await res.json()) as NewsArticlePublic[];
     if (!Array.isArray(batch)) return [];
@@ -74,7 +84,7 @@ export async function fetchRecentNewsForFeed(
   limit = 50,
 ): Promise<NewsArticlePublic[]> {
   try {
-    const res = await fetch(`${API()}/news?language=${language}&limit=${limit}&offset=0`, {
+    const res = await safeFetch(`${API()}/news?language=${language}&limit=${limit}&offset=0`, {
       next: { revalidate: 300 },
     });
     if (!res.ok) return [];
@@ -98,7 +108,7 @@ export async function fetchAllNewsArticlesForSitemap(
   for (let page = 0; page < maxPages; page++) {
     if (out.length >= maxArticles) break;
     try {
-      const res = await fetch(
+      const res = await safeFetch(
         `${API()}/news?language=${language}&limit=${pageSize}&offset=${offset}`,
         { next: { revalidate: 3600 } },
       );
@@ -143,7 +153,7 @@ export async function fetchTipsterProfilePublic(
 ): Promise<Record<string, unknown> | null> {
   if (!username?.trim()) return null;
   try {
-    const res = await fetch(`${API()}/tipsters/${encodeURIComponent(username)}`, {
+    const res = await safeFetch(`${API()}/tipsters/${encodeURIComponent(username)}`, {
       next: { revalidate: options?.revalidate ?? 120 },
     });
     if (!res.ok) return null;
@@ -159,7 +169,7 @@ export async function fetchTipsterProfilePublic(
 export async function fetchTipsterProfileForSeo(username: string): Promise<TipsterProfileSeoFetch> {
   if (!username?.trim()) return { state: 'not_found' };
   try {
-    const res = await fetch(`${API()}/tipsters/${encodeURIComponent(username)}`, {
+    const res = await safeFetch(`${API()}/tipsters/${encodeURIComponent(username)}`, {
       next: { revalidate: 120 },
     });
     if (res.status === 404) return { state: 'not_found' };
@@ -174,7 +184,7 @@ export async function fetchTipsterProfileForSeo(username: string): Promise<Tipst
 
 export async function fetchTipsterUsernamesForSitemap(): Promise<string[]> {
   try {
-    const res = await fetch(`${API()}/tipsters/sitemap/usernames`, { next: { revalidate: 3600 } });
+    const res = await safeFetch(`${API()}/tipsters/sitemap/usernames`, { next: { revalidate: 3600 } });
     if (!res.ok) return [];
     const data = (await res.json()) as { usernames?: string[] };
     return Array.isArray(data.usernames) ? data.usernames : [];
@@ -207,7 +217,7 @@ export async function fetchResourceItemForSeo(
 ): Promise<ResourceItemPublic | null> {
   if (!categorySlug || !itemSlug) return null;
   try {
-    const res = await fetch(
+    const res = await safeFetch(
       `${API()}/resources/categories/${encodeURIComponent(categorySlug)}/items/${encodeURIComponent(itemSlug)}?language=${language}`,
       { next: { revalidate: 120 } },
     );
@@ -233,7 +243,7 @@ export async function fetchAllResourceItemsForSitemap(
   let offset = 0;
   for (let p = 0; p < 250; p++) {
     try {
-      const res = await fetch(
+      const res = await safeFetch(
         `${API()}/resources/items?language=${language}&limit=${pageSize}&offset=${offset}`,
         { next: { revalidate: 3600 } },
       );
@@ -290,7 +300,7 @@ export async function fetchPublicCouponMeta(
 ): Promise<PublicCouponMeta | null> {
   if (!Number.isFinite(id) || id < 1) return null;
   try {
-    const res = await fetch(`${API()}/accumulators/${id}/public`, {
+    const res = await safeFetch(`${API()}/accumulators/${id}/public`, {
       next: { revalidate: options?.revalidate ?? 120 },
     });
     if (!res.ok) return null;
@@ -384,7 +394,7 @@ export async function fetchCouponIdsForSitemap(max = 200): Promise<Array<{ id: n
   const pull = async (path: string, pageSize: number) => {
     for (let offset = 0; offset < max && byId.size < max; offset += pageSize) {
       try {
-        const res = await fetch(`${API()}${path}&limit=${pageSize}&offset=${offset}`, {
+        const res = await safeFetch(`${API()}${path}&limit=${pageSize}&offset=${offset}`, {
           next: { revalidate: 3600 },
         });
         if (!res.ok) break;
@@ -436,7 +446,7 @@ export async function fetchMatchIdsForSitemap(max = 48): Promise<Array<{ id: num
   };
 
   try {
-    const res = await fetch(`${API()}/fixtures/platform/live-scores?archiveHours=168`, {
+    const res = await safeFetch(`${API()}/fixtures/platform/live-scores?archiveHours=168`, {
       next: { revalidate: 900 },
     });
     if (res.ok) {

@@ -218,6 +218,8 @@ function hubLastModified(path: string, latest: DynamicSitemapResult): Date | und
   return undefined;
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE_URL.replace(/\/$/, '');
   const dynamic = await dynamicSitemapEntries(base);

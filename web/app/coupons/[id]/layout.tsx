@@ -42,7 +42,7 @@ export async function generateMetadata({
   const description = couponMetaDescription(coupon, locale);
 
   const alternates = seoAlternates(path, locale);
-  const ogImage = `${SITE_URL.replace(/\/$/, '')}/coupons/${id}/opengraph-image`;
+  const ogImage = localizedUrl(`/coupons/${id}/opengraph-image`, locale);
 
   return {
     title,

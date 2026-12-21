@@ -1,3 +1,4 @@
+import { shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
 import { getApiUrl } from '@/lib/site-config';
 import { hasPrimaryLeaderboardSample } from '@/lib/leaderboard-sample';
 import {
@@ -77,6 +78,8 @@ export async function fetchHomePublicData(options?: { revalidate?: number }): Pr
     freeTips: [],
     todayMatches: [],
   };
+
+  if (shouldSkipBuildBackendFetch()) return empty;
 
   try {
     const footballOnly = isFootballOnlyDiscovery();

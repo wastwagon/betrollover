@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 import { fetchRecentNewsForFeed } from '@/lib/seo/public-content';
 
-export const revalidate = 600;
+export const dynamic = 'force-dynamic';
 
 const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
 

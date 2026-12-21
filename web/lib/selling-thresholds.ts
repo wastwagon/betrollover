@@ -1,3 +1,4 @@
+import { shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
 import { getApiUrl } from '@/lib/site-config';
 
 export type SellingThresholds = { minimumROI: number; minimumWinRate: number };
@@ -26,6 +27,9 @@ export function parseSellingThresholds(data: unknown): SellingThresholds {
  * On the server, pass `revalidate` for cache-friendly marketing pages.
  */
 export async function fetchSellingThresholds(options?: { revalidate?: number }): Promise<SellingThresholds> {
+  if (typeof window === 'undefined' && shouldSkipBuildBackendFetch()) {
+    return SELLING_THRESHOLDS_FALLBACK;
+  }
   const url = `${getApiUrl()}/tipster/selling-thresholds`;
   const isServer = typeof window === 'undefined';
   try {

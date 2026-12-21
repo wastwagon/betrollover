@@ -1,3 +1,4 @@
+import { shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
 import { getApiUrl } from '@/lib/site-config';
 
 export interface MatchSpotlightPlayer {
@@ -129,6 +130,7 @@ export async function fetchPublicFixtureDetail(
   id: number,
   options?: { revalidate?: number },
 ): Promise<PublicFixtureDetail | null> {
+  if (shouldSkipBuildBackendFetch()) return null;
   const api = getApiUrl();
   const init: RequestInit =
     options?.revalidate != null ? { next: { revalidate: options.revalidate } } : { cache: 'no-store' };

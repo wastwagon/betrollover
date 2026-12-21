@@ -1,5 +1,5 @@
 import { couponDisplayTitle, type PublicCouponMeta } from '@/lib/seo/public-content';
-import { getServerBackendOrigin } from '@/lib/seo/server-backend';
+import { backendFetch, getServerBackendOrigin } from '@/lib/seo/server-backend';
 
 export type Phase3LiveItem = {
   href: string;
@@ -33,11 +33,11 @@ function toLiveItems(items: PublicCouponMeta[], limit: number): Phase3LiveItem[]
 }
 
 async function fetchJson(path: string): Promise<unknown | null> {
+  const res = await backendFetch(`${getServerBackendOrigin()}${path}`, {
+    next: { revalidate: 120 },
+  });
+  if (!res || !res.ok) return null;
   try {
-    const res = await fetch(`${getServerBackendOrigin()}${path}`, {
-      next: { revalidate: 120 },
-    });
-    if (!res.ok) return null;
     return await res.json();
   } catch {
     return null;

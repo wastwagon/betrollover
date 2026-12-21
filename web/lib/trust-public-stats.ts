@@ -1,3 +1,4 @@
+import { shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
 import { getApiUrl } from '@/lib/site-config';
 
 export type TrustPublicStats = {
@@ -14,6 +15,7 @@ export type TrustPublicStats = {
 };
 
 export async function fetchTrustPublicStats(options?: { revalidate?: number }): Promise<TrustPublicStats | null> {
+  if (shouldSkipBuildBackendFetch()) return null;
   const init: RequestInit =
     options?.revalidate != null ? { next: { revalidate: options.revalidate } } : { cache: 'no-store' };
   try {

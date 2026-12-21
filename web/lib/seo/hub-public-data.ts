@@ -1,5 +1,5 @@
 import { FOOTBALL_SPORT_KEY, isDiscoverySportAllowed, isFootballOnlyDiscovery } from '@/lib/football-only-discovery';
-import { getServerBackendOrigin } from '@/lib/seo/server-backend';
+import { backendFetch, getServerBackendOrigin } from '@/lib/seo/server-backend';
 import type { SupportedLanguage } from '@/lib/i18n';
 
 const API = () => `${getServerBackendOrigin()}/api/v1`;
@@ -14,9 +14,9 @@ export function firstSearchParam(
 }
 
 async function hubFetch(path: string, revalidate = 60): Promise<unknown> {
+  const res = await backendFetch(`${API()}${path}`, { next: { revalidate } });
+  if (!res || !res.ok) return null;
   try {
-    const res = await fetch(`${API()}${path}`, { next: { revalidate } });
-    if (!res.ok) return null;
     return await res.json();
   } catch {
     return null;

@@ -1,9 +1,11 @@
+import { shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
 import { getApiUrl } from '@/lib/site-config';
 
 const REFRESH_MS = 30_000;
 
 /** Re-read the admin Free VIP switch from the API into this server process. */
 export async function pullFreeVipStatus(): Promise<boolean | null> {
+  if (shouldSkipBuildBackendFetch()) return null;
   try {
     const res = await fetch(`${getApiUrl()}/free-vip/status`, {
       cache: 'no-store',
