@@ -21,6 +21,7 @@ import { useAccaGeneratorEnabled } from '@/hooks/useAccaGeneratorEnabled';
 import { buttonClassName } from '@/components/ui/Button';
 import { LocaleSwitchers, TopBar } from '@/components/TopBar';
 import { GlobalSearchModal } from '@/components/GlobalSearchModal';
+import { ThemeToggle } from '@/components/theme/ThemeControls';
 import {
   IconSearch,
   IconTrophy,
@@ -764,18 +765,20 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                             <MegaLink key={item.href} href={item.href} icon={item.icon} label={item.label} desc={item.desc} badge={item.badge} badgeColor={item.badgeColor} onClick={closeAll} />
                           ))}
                         </div>
-                        {/* Col 3 — Sign out panel */}
-                        <div className="w-44 bg-[var(--fill-secondary)] py-5 px-4 flex flex-col justify-between border-l border-[var(--separator)]">
+                        {/* Col 3 — Theme & Sign out panel */}
+                        <div className="w-52 bg-[var(--fill-secondary)] py-5 px-4 flex flex-col justify-between border-l border-[var(--separator)]">
                           <div>
                             {balance !== null && (
                               <div className="mb-3 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--separator)]">
-                                <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">{t('header.balance')}</p>
-                                <p className="text-sm font-bold text-[var(--text)]">{format(balance).primary}</p>
+                                <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">{t('header.balance')}</p>
+                                <p className="text-sm font-bold text-[var(--text)] tabular-nums">{format(balance).primary}</p>
                                 {currency.code !== 'GHS' && (
-                                  <p className="text-[10px] text-[var(--text-muted)] mt-0.5">GHS {Number(balance ?? 0).toFixed(2)}</p>
+                                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5 tabular-nums">GHS {Number(balance ?? 0).toFixed(2)}</p>
                                 )}
                               </div>
                             )}
+                            <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)] mb-1.5">{t('profile.appearance')}</p>
+                            <ThemeToggle compact className="mb-3" />
                             <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{t('profile.tagline')}</p>
                           </div>
                           <button

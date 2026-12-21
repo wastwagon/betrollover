@@ -56,8 +56,8 @@ export function ThemeSync() {
 
 const OPTION_VALUES: ThemePreference[] = ['system', 'light', 'dark'];
 
-/** Segmented System / Light / Dark control. Used on the profile page. */
-export function ThemeToggle({ className = '' }: { className?: string }) {
+/** Segmented System / Light / Dark control. Used on Profile and inside account menus. */
+export function ThemeToggle({ className = '', compact = false }: { className?: string; compact?: boolean }) {
   const t = useT();
   const [preference, setPreference] = useState<ThemePreference>('system');
   const labelFor: Record<ThemePreference, string> = {
@@ -82,7 +82,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     <div className={className}>
       <div
         role="radiogroup"
-        aria-label="Theme"
+        aria-label={t('profile.appearance')}
         className="grid grid-cols-3 gap-1 rounded-[var(--radius)] bg-[var(--fill-secondary)] p-1"
       >
         {OPTION_VALUES.map((value) => {
@@ -97,7 +97,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
                 applyThemePreference(value);
                 setPreference(value);
               }}
-              className={`min-h-[44px] rounded-[calc(var(--radius)-4px)] px-2 text-sm font-semibold transition-colors ${
+              className={`${compact ? 'min-h-[34px] text-xs px-1.5' : 'min-h-[44px] text-sm px-2'} rounded-[calc(var(--radius)-4px)] font-semibold transition-colors ${
                 active
                   ? 'bg-[var(--card)] text-[var(--text)] shadow-card'
                   : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -108,7 +108,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
           );
         })}
       </div>
-      <p className="mt-2 text-xs text-[var(--text-muted)]">{hintFor[preference]}</p>
+      {!compact ? <p className="mt-2 text-xs text-[var(--text-muted)]">{hintFor[preference]}</p> : null}
     </div>
   );
 }

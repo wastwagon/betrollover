@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { BottomSheet } from './BottomSheet';
+import { ThemeToggle } from '@/components/theme/ThemeControls';
 import { GroupedListSection, GroupedListButton } from './GroupedList';
 import {
   IconDashboard,
@@ -125,6 +126,9 @@ export function MobileAccountSheet({
             ) : null}
           </a>
         ))}
+        <div className="px-4 py-3 border-b border-[var(--separator)]">
+          <ThemeToggle compact />
+        </div>
         <GroupedListButton
           icon={<IconLogout />}
           label={logoutLabel}
