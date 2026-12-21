@@ -462,14 +462,25 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
             {/* ── Logo ── */}
             <Link href="/" className="flex items-center gap-2 min-w-0 shrink-0 group" aria-label="BetRollover home">
               <Image
+                src="/favicon.svg"
+                alt=""
+                width={32}
+                height={32}
+                unoptimized
+                className="md:hidden h-8 w-8 rounded-lg ring-1 ring-white/25 object-contain shrink-0"
+              />
+              <span className="md:hidden font-semibold text-[16px] tracking-tight text-white">
+                BetRollover
+              </span>
+              <Image
                 src="/brand-mark.webp"
                 alt="BetRollover"
                 width={172}
                 height={96}
                 unoptimized
-                className="h-8 w-auto sm:h-9 rounded-lg object-contain shrink-0"
+                className="hidden md:block h-9 w-auto rounded-lg object-contain shrink-0"
               />
-              <span className="hidden sm:block font-semibold text-[15px] tracking-tight max-md:text-white md:text-[var(--text)] md:group-hover:text-[var(--primary)] transition-colors">
+              <span className="hidden md:block font-semibold text-[15px] tracking-tight text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
                 BetRollover
               </span>
             </Link>
