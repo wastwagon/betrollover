@@ -367,7 +367,7 @@ export function PickCard({
                     {isAutomatedTipster ? <AiTipsterBadge className="shrink-0 scale-90 origin-left" tipsterType={tipsterType} /> : null}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 min-w-0">
-                    <span className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                    <span className="hidden sm:inline text-[11px] text-[var(--text-muted)] tabular-nums">
                       {picksCountLabel}
                     </span>
                     <span
@@ -400,7 +400,7 @@ export function PickCard({
                       tipster.wonPicks + tipster.lostPicks > 0 &&
                       tipster.wonPicks + tipster.lostPicks < LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING && (
                       <span
-                        className="text-[11px] font-medium text-[var(--text-muted)]"
+                        className="hidden sm:inline text-[11px] font-medium text-[var(--text-muted)]"
                         title={t('tipster.early_sample_hint', {
                           n: String(LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING),
                         })}

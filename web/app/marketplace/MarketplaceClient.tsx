@@ -655,12 +655,6 @@ export default function MarketplacePage({
           </div>
           <AccaFamilyNav current="buy" />
 
-          {introText ? (
-            <p className="mb-5 max-w-3xl text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
-              {introText}
-            </p>
-          ) : null}
-
           {!footballOnly && sportFilter ? (
             <div className="mb-4 rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-3.5">
               <p className="text-sm font-semibold text-[var(--text)]">
@@ -941,6 +935,11 @@ export default function MarketplacePage({
               </Link>
             ) : null}
           </div>
+          {introText ? (
+            <p className="mb-5 max-w-3xl text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+              {introText}
+            </p>
+          ) : null}
           <div className="relative mb-4 hidden sm:block rounded-2xl overflow-hidden border border-[var(--separator)] h-28 sm:h-36 md:h-40 bg-[var(--card)]">
             <Image
               src="/images/marketing/marketplace-strip.png"

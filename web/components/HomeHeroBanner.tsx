@@ -62,20 +62,20 @@ export async function HomeHeroBanner() {
         />
       </div>
 
-      <div className="relative mx-auto flex min-h-[min(68svh,480px)] w-full max-w-7xl flex-col justify-end px-4 pb-8 pt-14 sm:min-h-[400px] sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pb-12">
+      <div className="relative mx-auto flex min-h-[340px] w-full max-w-7xl flex-col justify-end px-4 pb-6 pt-10 sm:min-h-[400px] sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pb-12">
         <div className="max-w-xl">
-          <p className="mb-3 max-w-full rounded-2xl border border-white/40 bg-black/50 px-3 py-1.5 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-white sm:text-[11px]">
+          <p className="mb-2.5 max-w-full rounded-2xl border border-white/40 bg-black/50 px-3 py-1.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-white">
             {freeVip ? t('free_vip.hero_badge') : t('home.hero_badge')}
           </p>
           <h1
             id="home-hero-title"
-            className="max-w-lg text-[1.65rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl"
+            className="max-w-lg text-[1.5rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl"
             style={{ textShadow: '0 1px 3px rgba(0,0,0,0.65), 0 2px 18px rgba(0,0,0,0.4)' }}
           >
             {t('home.hero_title')}
           </h1>
           <p
-            className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/95 sm:text-[15px]"
+            className="mt-2 max-w-md text-sm font-medium leading-relaxed text-white/95 sm:mt-3 sm:text-[15px]"
             style={{ textShadow: '0 1px 3px rgba(0,0,0,0.65), 0 2px 18px rgba(0,0,0,0.4)' }}
           >
             {t('home.hero_subtitle')}
@@ -83,22 +83,22 @@ export async function HomeHeroBanner() {
           {/* Refund rule shown once in the badge above — avoid repeating hero_escrow_line here. */}
         </div>
 
-        <div className="mt-5 flex w-full max-w-md flex-col gap-2.5 sm:mt-7 sm:max-w-none sm:flex-row sm:flex-wrap">
+        <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-7 sm:flex sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-2.5">
           <Link
             href="/marketplace"
-            className={buttonClassName({ className: 'flex-1 sm:flex-none sm:min-w-[10.5rem] min-h-[48px]' })}
+            className={buttonClassName({ className: 'min-h-[46px] px-3 text-[13px] sm:min-h-[48px] sm:min-w-[10.5rem] sm:px-5 sm:text-sm' })}
           >
             {t('home.hero_cta_primary')}
           </Link>
           <Link
             href={freeVip ? FREE_VIP_HREF : '/buy-football-tips'}
-            className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl border border-white/45 bg-white/15 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/25 sm:flex-none sm:min-w-[10.5rem]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/45 bg-white/15 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/25 sm:min-h-[48px] sm:min-w-[10.5rem] sm:px-5 sm:py-3 sm:text-sm"
           >
             {freeVip ? t('free_vip.cta') : t('home.hero_cta_vip')}
           </Link>
           <Link
             href="/register"
-            className="inline-flex min-h-[48px] items-center justify-center px-2 py-3 text-sm font-semibold text-white underline-offset-4 hover:underline sm:px-4"
+            className="col-span-2 inline-flex min-h-[40px] items-center justify-center px-2 py-1.5 text-[13px] font-semibold text-white/95 underline-offset-4 hover:underline sm:col-span-1 sm:min-h-[48px] sm:px-4 sm:py-3 sm:text-sm"
           >
             {t('home.hero_cta_secondary')} →
           </Link>

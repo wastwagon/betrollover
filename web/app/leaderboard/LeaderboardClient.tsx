@@ -336,12 +336,16 @@ export default function LeaderboardPage({
         </div>
         ) : null}
 
-        <div
-          className="mb-6 rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary-light)]/70 px-4 py-3.5 text-[13px] sm:text-[14px] text-[var(--text-muted)] leading-relaxed max-w-4xl"
+        <details
+          className="group mb-5 rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary-light)]/70 px-4 py-3 text-[13px] sm:text-[14px] text-[var(--text-muted)] leading-relaxed max-w-4xl"
           role="note"
         >
-          <p className="font-semibold text-[var(--text)] mb-1.5 text-[13px]">{t('leaderboard.important_note_title')}</p>
-          <p className="m-0">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-[var(--text)] text-[13px] select-none [&::-webkit-details-marker]:hidden">
+            <span>{t('leaderboard.important_note_title')}</span>
+            <span className="text-xs font-medium text-[var(--primary)] group-open:hidden">Read rules ▾</span>
+            <span className="hidden text-xs font-medium text-[var(--primary)] group-open:inline">Hide ▴</span>
+          </summary>
+          <p className="mt-2 mb-0">
             {period === 'all_time'
               ? t('leaderboard.rank_notice_all_time', {
                   n: String(LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING),
@@ -359,7 +363,7 @@ export default function LeaderboardPage({
               {t('guides.board_card_title')}
             </Link>
           </p>
-        </div>
+        </details>
 
         {/* Table */}
         {loading ? (
