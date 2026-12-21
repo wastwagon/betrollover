@@ -1,11 +1,11 @@
 import { ImageResponse } from 'next/og';
+import { getLocale, serverT } from '@/lib/i18n';
 import { fetchTipsterProfileForSeo } from '@/lib/seo/public-content';
 
 export const runtime = 'nodejs';
 export const alt = 'BetRollover Verified Tipster Record';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const revalidate = 120;
 
 export default async function TipsterOpenGraphImage({
   params,
@@ -13,6 +13,7 @@ export default async function TipsterOpenGraphImage({
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
+  const locale = await getLocale();
   const result = await fetchTipsterProfileForSeo(username);
   const tip = result.state === 'found' ? result.data.tipster : null;
 
@@ -58,7 +59,9 @@ export default async function TipsterOpenGraphImage({
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.02em' }}>BetRollover</span>
-              <span style={{ fontSize: '15px', color: '#9ca3af' }}>Verified Tipster Track Record</span>
+              <span style={{ fontSize: '15px', color: '#9ca3af' }}>
+                {serverT('seo.og_tipster_brand_sub', locale)}
+              </span>
             </div>
           </div>
           <div
@@ -73,7 +76,7 @@ export default async function TipsterOpenGraphImage({
               fontWeight: 700,
             }}
           >
-            SETTLED RECORD
+            {serverT('seo.og_tipster_badge', locale)}
           </div>
         </div>
 
@@ -95,23 +98,31 @@ export default async function TipsterOpenGraphImage({
         >
           <div style={{ display: 'flex', gap: '48px' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '15px', color: '#9ca3af', textTransform: 'uppercase' }}>Win Rate</span>
+              <span style={{ fontSize: '15px', color: '#9ca3af', textTransform: 'uppercase' }}>
+                {serverT('seo.og_tipster_win_rate', locale)}
+              </span>
               <span style={{ fontSize: '36px', fontWeight: 800, color: '#ffffff' }}>{winRate}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '15px', color: '#9ca3af', textTransform: 'uppercase' }}>Profit on GHS 100</span>
+              <span style={{ fontSize: '15px', color: '#9ca3af', textTransform: 'uppercase' }}>
+                {serverT('seo.og_tipster_profit', locale)}
+              </span>
               <span style={{ fontSize: '36px', fontWeight: 800, color: roiNum >= 0 ? '#34d399' : '#f87171' }}>
                 {profitText}
               </span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '15px', color: '#9ca3af', textTransform: 'uppercase' }}>Settled Picks</span>
+              <span style={{ fontSize: '15px', color: '#9ca3af', textTransform: 'uppercase' }}>
+                {serverT('seo.og_tipster_settled', locale)}
+              </span>
               <span style={{ fontSize: '36px', fontWeight: 800, color: '#fbbf24' }}>{settledCount}</span>
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
             <span style={{ fontSize: '18px', fontWeight: 600, color: '#e5e7eb' }}>betrollover.com</span>
-            <span style={{ fontSize: '15px', color: '#9ca3af' }}>Every pick locked before kickoff · 18+</span>
+            <span style={{ fontSize: '15px', color: '#9ca3af' }}>
+              {serverT('seo.og_tipster_footer', locale)}
+            </span>
           </div>
         </div>
       </div>

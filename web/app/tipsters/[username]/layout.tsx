@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { PersonJsonLd } from '@/components/PersonJsonLd';
-import { localizedUrl, seoAlternates, SITE_URL } from '@/lib/site-config';
+import { localizedUrl, seoAlternates } from '@/lib/site-config';
 import { getLocale, serverT } from '@/lib/i18n';
 import {
   fetchTipsterProfileForSeo,
@@ -44,7 +44,7 @@ export async function generateMetadata({
     tip.bio?.trim() || `${statsLine} · ${tip.total_predictions} ${serverT('tipster.predictions', locale)}`,
   );
   const canonical = localizedUrl(`/tipsters/${encodeURIComponent(tip.username)}`, locale);
-  const ogImage = `${SITE_URL.replace(/\/$/, '')}/tipsters/${encodeURIComponent(tip.username)}/opengraph-image`;
+  const ogImage = localizedUrl(`/tipsters/${encodeURIComponent(tip.username)}/opengraph-image`, locale);
 
   return {
     title,

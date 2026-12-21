@@ -2164,6 +2164,12 @@ const fr: Record<string, string> = {
   'seo.og_pick_total_odds': 'Cote totale',
   'seo.og_pick_price': 'Prix',
   'seo.og_pick_footer': 'Pronostics payants perdants remboursés sur votre portefeuille · 18+',
+  'seo.og_tipster_brand_sub': 'Historique vérifié du pronostiqueur',
+  'seo.og_tipster_badge': 'BILAN RÉGLÉ',
+  'seo.og_tipster_win_rate': 'Taux de réussite',
+  'seo.og_tipster_profit': 'Profit sur 100 GHS',
+  'seo.og_tipster_settled': 'Pronostics réglés',
+  'seo.og_tipster_footer': 'Chaque pronostic verrouillé avant le coup d’envoi · 18+',
 
   // ── Archive pronostics (client ; route /coupons/archive) ─────────────────
   'picks.archive.period_label': 'Période',

@@ -2171,6 +2171,12 @@ const en = {
   'seo.og_pick_total_odds': 'Total Odds',
   'seo.og_pick_price': 'Price',
   'seo.og_pick_footer': 'Paid picks that lose are refunded to your wallet · 18+',
+  'seo.og_tipster_brand_sub': 'Verified Tipster Track Record',
+  'seo.og_tipster_badge': 'SETTLED RECORD',
+  'seo.og_tipster_win_rate': 'Win Rate',
+  'seo.og_tipster_profit': 'Profit on GHS 100',
+  'seo.og_tipster_settled': 'Settled Picks',
+  'seo.og_tipster_footer': 'Every pick locked before kickoff · 18+',
 
   // ── Picks archive page (client; route /coupons/archive) ───────────────────
   'picks.archive.period_label': 'Period',
