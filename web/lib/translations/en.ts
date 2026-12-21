@@ -974,6 +974,7 @@ const en = {
   'dashboard.no_picks': 'No picks published yet',
   'dashboard.no_picks_sub': 'Create your first pick to start earning',
   'dashboard.tip_performance': 'Your picks are performing well. Keep it up!',
+  'dashboard.buyer_label': 'Dashboard',
   'dashboard.tipster_label': 'Tipster Dashboard',
   'dashboard.tagline': 'Your performance, picks, and earnings at a glance.',
   'dashboard.buy_tagline': 'Your picks, followed tipsters, and purchases.',

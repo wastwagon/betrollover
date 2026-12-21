@@ -123,7 +123,7 @@ export default function AdminNewsPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <AdminPageHeader
-          label="Content & Growth"
+          label="Data, Content & System"
           title="News Articles"
           tagline="Manage news across sports. Auto-sync covers football transfers and football + NFL injuries."
         />

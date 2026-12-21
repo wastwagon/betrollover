@@ -11,7 +11,8 @@ import { PickCard } from '@/components/PickCard';
 import { PickQuotaBanner } from '@/components/PickQuotaBanner';
 import { PullToRefresh } from '@/components/ios/PullToRefresh';
 import { IconEarnings, IconTrending } from '@/components/ios/icons';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
+import { localizeHref } from '@/lib/locale-path';
 import { getAvatarUrl, shouldUnoptimizeGoogleAvatar } from '@/lib/site-config';
 import { getPickCardSocialProps } from '@/lib/pick-card-social';
 import { PICK_CARDS_GRID } from '@/lib/pick-card-layout';
@@ -75,6 +76,7 @@ export function UserDashboardHome({
   minimumWinRate: number | null;
 }) {
   const t = useT();
+  const { lang } = useLanguage();
   const router = useRouter();
   const loginPath = surface === 'sell' ? '/dashboard/sell' : '/dashboard';
   const atDailyLimit =
@@ -92,7 +94,7 @@ export function UserDashboardHome({
         <PullToRefresh onRefresh={onRefresh} disabled={loading}>
           <div className="section-ux-dashboard-shell-spacious">
             <PageHeader
-              label={t('dashboard.tipster_label')}
+              label={surface === 'sell' ? t('dashboard.tipster_label') : t('dashboard.buyer_label')}
               title={`${t('dashboard.welcome')}, ${user?.displayName || 'User'}`}
               tagline={surface === 'sell' ? t('dashboard.sell_tagline') : t('dashboard.buy_tagline')}
             />
@@ -105,11 +107,11 @@ export function UserDashboardHome({
                   { value: 'sell' as const, label: t('dashboard.section_sell') },
                 ]}
                 value={surface}
-                onChange={(next) => router.push(next === 'sell' ? '/dashboard/sell' : '/dashboard')}
+                onChange={(next) => router.push(localizeHref(next === 'sell' ? '/dashboard/sell' : '/dashboard', lang))}
               />
               {surface === 'buy' && walletBalance != null ? (
                 <Link
-                  href="/wallet"
+                  href={localizeHref('/wallet', lang)}
                   className="inline-flex min-h-[40px] items-center gap-2.5 rounded-full border border-[var(--separator)] bg-[var(--card)] pl-3.5 pr-1.5 py-1 text-sm shadow-card hover:border-[var(--primary)]/50 transition-colors"
                 >
                   <span className="text-xs font-medium text-[var(--text-muted)]">{t('wallet.balance')}</span>

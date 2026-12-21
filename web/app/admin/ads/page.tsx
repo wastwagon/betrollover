@@ -249,7 +249,7 @@ export default function AdminAdsPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <AdminPageHeader
-          label="Content & Growth"
+          label="Data, Content & System"
           title="Ads Manager"
           tagline="Manage sponsored ads and monetization."
         />

@@ -969,9 +969,10 @@ const fr: Record<string, string> = {
   'dashboard.no_picks': 'Aucun pronostic publié pour l\'instant',
   'dashboard.no_picks_sub': 'Créez votre premier pronostic pour commencer à gagner',
   'dashboard.tip_performance': 'Vos pronostics performent bien. Continuez ainsi !',
-  'dashboard.tipster_label': 'Tableau de Bord Tipster',
+  'dashboard.buyer_label': 'Tableau de bord',
+  'dashboard.tipster_label': 'Tableau de bord pronostiqueur',
   'dashboard.tagline': 'Vos performances, pronostics et revenus en un coup d\'œil.',
-  'dashboard.buy_tagline': 'Achats, personnes que vous suivez et pronostics du marché.',
+  'dashboard.buy_tagline': 'Vos pronostics, pronostiqueurs suivis et achats.',
   'dashboard.sell_tagline': 'Quota, résultats et paiements pour les pronostics que vous publiez.',
   'admin.stats_all_picks_title': 'Tous les pronostics (plateforme)',
   'admin.stats_all_picks_hint':

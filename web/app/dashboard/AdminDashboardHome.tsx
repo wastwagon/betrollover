@@ -60,9 +60,9 @@ export function AdminDashboardHome({
       <main className="admin-main-sibling section-ux-admin-shell min-w-0">
         <div className="px-4 pb-10 pt-4 md:px-6 md:pt-6 max-w-[1600px] mx-auto w-full min-w-0">
           <PageHeader
-            label="Admin"
+            label="Overview"
             title={`Welcome, ${user?.displayName || 'Administrator'}`}
-            tagline="Ops queue, settlement, and marketplace health at a glance."
+            tagline="Pending actions, settlement, and marketplace health at a glance."
             action={
               <button
                 type="button"
@@ -79,7 +79,7 @@ export function AdminDashboardHome({
           />
 
           <section className="mb-6 sm:mb-8">
-            <SectionLabel>Ops queue</SectionLabel>
+            <SectionLabel>Action required</SectionLabel>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
               <StatCard title="Pending Deposits" value={stats?.deposits?.pending ?? 0} link="/admin/deposits" variant="amber" glass />
               <StatCard

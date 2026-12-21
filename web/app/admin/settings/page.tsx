@@ -364,7 +364,7 @@ export default function AdminSettingsPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <AdminPageHeader
-          label="System"
+          label="Data, Content & System"
           title="Platform Settings"
           tagline="API keys, Paystack, migrations, and marketplace thresholds."
         />
