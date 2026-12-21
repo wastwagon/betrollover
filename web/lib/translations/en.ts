@@ -2051,7 +2051,7 @@ const en = {
   'seo.home_desc':
     'Buy football predictions from tipsters in Ghana and Africa. Refund-protected paid picks refund to your wallet if they lose or are cancelled after the result is confirmed. Not a bookmaker. 18+.',
   'seo.home_desc_free_vip':
-    'Free VIP football tips daily from Match Winner Tips, plus verified tipsters in Ghana and Africa. Refund-protected paid picks refund to your wallet if they lose or are cancelled. Not a bookmaker. 18+.',
+    'Sure 1X2 Free VIP football tips daily from Match Winner Tips, plus verified tipsters in Ghana and Africa. Refund-protected paid picks refund to your wallet if they lose or are cancelled. Not a bookmaker. 18+.',
   'seo.marketplace_title': 'Football Predictions Marketplace — Today’s Picks',
   'seo.marketplace_desc':
     'Browse today’s free and paid football predictions from verified tipsters. Refund-protected paid picks refund to your wallet if they lose or are cancelled after the result is confirmed. Compare win rate and profit on GHS 100. Not a bookmaker. 18+.',
@@ -2089,11 +2089,11 @@ const en = {
   'seo.acca_faq_3_q': 'Are Accumulator Builder picks guaranteed tips?',
   'seo.acca_faq_3_a':
     'No. Risk levels are odd bands only. Outputs are educational and informational — not sure bets. Gamble responsibly. 18+ only.',
-  'seo.rollover_title': 'Free Football Tips — 7-Day Rollover',
+  'seo.rollover_title': 'Rollover Betting Tips Today — Free 7-Day Rollover & Daily Picks',
   'seo.rollover_desc':
-    'Sign in free to see live two-fold rollover tips. Settled history is public so you can judge form first. Win Day 1, roll through Day 7, then the example restarts. Not a bookmaker payout. 18+.',
+    'Sign in free to see today’s rollover betting tips (1.5–2 odds two-fold picks). Settled history is public so you can judge form first. Win Day 1, roll through Day 7, then restart. Not a bookmaker. 18+.',
   'seo.rollover_keywords':
-    'free football tips|two fold football tips|7 day rollover tips|football rollover|low odds accumulator tips|Match Winner Tips',
+    'rollover betting tips today|best rollover prediction site|rollover of the day|daily rollover tips|7 day rollover tips|2 odds rollover|1.5 odds rollover|1.20 odds rollover|free football tips',
   'seo.rollover_faq_1_q': 'What is the 7-day rollover?',
   'seo.rollover_faq_1_a':
     'It is a public educational board of platform two-match picks. Win a day and the example money rolls to the next; win Day 7 and the cycle finishes (take-profit example) and a new board starts at Day 1. A loss cuts the run and starts Day 1. Live tips are free for signed-in users; settled tips are public. Match Winner Tips VIP (@AccaSure1X2) is a separate paid plan. We do not pay odds or credit wallets for this board.',
@@ -2101,12 +2101,12 @@ const en = {
   'seo.rollover_faq_2_a':
     'Yes. Sign in with a free account to unlock live rollover tips. VIP subscriptions are separate and stay paid. Settled won/lost picks are fully visible to everyone.',
   'seo.rollover_desc_free_vip':
-    'Free VIP: live two-fold rollover tips from Match Winner Tips, open to everyone. Settled history is public so you can judge form first. Win Day 1, roll through Day 7, then the example restarts. Not a bookmaker payout. 18+.',
+    'Free daily rollover betting tips (1.5–2 odds two-fold picks) from Match Winner Tips, open to everyone. Every pick locks before kickoff and settled history is public. Win Day 1, roll through Day 7. Not a bookmaker. 18+.',
   'seo.rollover_faq_1_a_free_vip':
     'It is a public educational board of two-match picks from Match Winner Tips (@AccaSure1X2), our Free VIP desk. Win a day and the example money rolls to the next; win Day 7 and the cycle finishes (take-profit example) and a new board starts at Day 1. A loss cuts the run and starts Day 1. Live and settled tips are free for everyone. We do not pay odds or credit wallets for this board.',
   'seo.rollover_faq_2_q_free_vip': 'Do I need to pay to see today’s tip?',
   'seo.rollover_faq_2_a_free_vip':
-    'No. The rollover coupon is part of Free VIP — open to everyone with no subscription and no payment. Settled won/lost picks stay fully visible too.',
+    'No. Today’s rollover pick is part of Free VIP — open to everyone with no subscription and no payment. Settled won/lost picks stay fully visible too.',
   'seo.rollover_faq_3_q': 'Is this betting on the odds?',
   'seo.rollover_faq_3_a':
     'No. BetRollover is not a bookmaker. The pick is tipster information. Any wager you place with a third-party bookmaker is outside this app.',
@@ -2706,7 +2706,7 @@ const en = {
   'rollover.odds': 'Odds',
   'rollover.stake': 'Stake',
   'rollover.win': 'After win',
-  'rollover.coupon': 'Coupon',
+  'rollover.coupon': 'Pick',
   'rollover.finish_label': 'If all {days} days hit',
   'rollover.status_pending': 'Live',
   'rollover.status_won': 'Won',

@@ -30,6 +30,17 @@ export default async function GuidesIndexPage() {
   const t = buildT(locale);
   const GUIDES = [
     {
+      href: '/guides/what-is-rollover-in-betting',
+      title:
+        locale === 'fr'
+          ? 'Qu’est-ce que le rollover dans les paris football ?'
+          : 'What Is Rollover in Betting? (1.20–2.00 Odds 7-Day Guide)',
+      summary:
+        locale === 'fr'
+          ? 'Comment fonctionne une relance sur 7 jours, quelles bandes de cotes choisir et comment gérer le risque.'
+          : 'How a 7-day rollover works across 1.10, 1.20, 1.50, and 2.00 odds, plus honest risk rules and today’s public board.',
+    },
+    {
       href: '/guides/purchase-protection',
       title: t('guides.escrow_card_title'),
       summary: t('guides.escrow_card_summary'),

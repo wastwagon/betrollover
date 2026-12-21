@@ -2045,7 +2045,7 @@ const fr: Record<string, string> = {
     'Marketplace tipsters au Ghana. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Relance 7 jours gratuite une fois connecté. Le VIP Match Winner Tips reste payant. Pas un bookmaker. 18+.',
   'seo.home_desc_free_vip':
     'Tips VIP gratuits chaque jour par Match Winner Tips, et tipsters vérifiés au Ghana et en Afrique. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Pas un bookmaker. 18+.',
-  'seo.marketplace_title': 'Marketplace pronostics football — du jour',
+  'seo.marketplace_title': 'Pronostics Football du Jour — Site de Pronostic Foot Gagnant',
   'seo.marketplace_desc':
     'Parcourez les pronostics football gratuits et payants de tipsters vérifiés. Les picks payants protégés sont remboursés au portefeuille s’ils perdent. Comparez taux de victoire et ROI. Pas un bookmaker. 18+.',
   'marketplace.seo_intro':
@@ -2053,7 +2053,7 @@ const fr: Record<string, string> = {
   'seo.marketplace_title_multisport': 'Marketplace pronostics sportifs — du jour',
   'seo.marketplace_desc_multisport':
     'Parcourez les pronostics de tipsters vérifiés — football et plus. Comparez taux de victoire et ROI. Pronostics gratuits et payants ; protection d’achat si un pick payant perd.',
-  'seo.tipsters_title': 'Tipsters football vérifiés — ROI et taux de réussite',
+  'seo.tipsters_title': 'Meilleur Pronostiqueur Foot Gratuit & Tipsters Vérifiés',
   'seo.tipsters_desc':
     'Comparez des tipsters football vérifiés par ROI et taux de réussite. Ouvrez un plan VIP ou parcourez le marketplace. Protection d’achat. Basé au Ghana.',
   'seo.vip_title': 'Abonnements tipsters football VIP',
@@ -2082,7 +2082,7 @@ const fr: Record<string, string> = {
   'seo.acca_faq_3_q': 'Les coupons Acca sont-ils des pronostics garantis ?',
   'seo.acca_faq_3_a':
     'Non. Les niveaux de risque ne sont que des bandes de cotes. Les résultats sont éducatifs et informatifs — pas des paris sûrs. Jouez responsablement. 18+ uniquement.',
-  'seo.rollover_title': 'Pronostics football gratuits — relance 7 jours à deux sélections',
+  'seo.rollover_title': 'Pronostics Rollover du Jour — Relance 7 Jours Gratuite',
   'seo.rollover_desc':
     'Connectez-vous gratuitement pour voir les tips live à deux sélections. L’historique réglé est public pour juger la forme. Gagnez un jour, enchaînez jusqu’au jour 7, puis l’exemple repart. Pas un paiement bookmaker. 18+.',
   'seo.rollover_keywords':
@@ -2708,7 +2708,7 @@ const fr: Record<string, string> = {
   'rollover.odds': 'Cote',
   'rollover.stake': 'Mise',
   'rollover.win': 'Après gain',
-  'rollover.coupon': 'Coupon',
+  'rollover.coupon': 'Ticket',
   'rollover.finish_label': 'Si les {days} jours passent',
   'rollover.status_pending': 'En cours',
   'rollover.status_won': 'Gagné',
