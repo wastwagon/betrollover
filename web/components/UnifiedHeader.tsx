@@ -477,7 +477,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
         className="br-mobile-header w-full min-w-0 max-w-full ios-chrome border-b"
       >
         <div className="w-full min-w-0 max-w-none px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex items-center h-[var(--br-header-h)] min-w-0 gap-3 lg:gap-6">
+          <div className="flex items-center h-[var(--br-header-h)] min-w-0 gap-2 xl:gap-4">
 
             {/* ── Logo ── */}
             <Link href="/" className="flex items-center gap-2 min-w-0 shrink-0 group" aria-label="BetRollover home">
@@ -503,7 +503,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                   unoptimized
                   className="h-8 w-auto sm:h-9 rounded-lg object-contain shrink-0"
                 />
-                <span className="hidden sm:block font-semibold text-[15px] tracking-tight text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
+                <span className="hidden sm:block lg:hidden xl:block font-semibold text-[15px] tracking-tight text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
                   BetRollover
                 </span>
               </span>
@@ -511,16 +511,18 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
 
             {/* ── Desktop nav (centered in remaining space) ── */}
             {!isAuthPath ? (
-            <nav className="hidden lg:flex flex-1 items-center justify-center gap-1 min-w-0" aria-label={t('ui.main_navigation')}>
+            <nav className="hidden lg:flex flex-1 items-center justify-center gap-0.5 xl:gap-1 min-w-0" aria-label={t('ui.main_navigation')}>
 
-              {/* Home */}
-              <NavBtn href="/" label={t('header.home')} />
+              {/* Home (logo already links to / on narrower desktop widths) */}
+              <span className="hidden 2xl:inline-flex">
+                <NavBtn href="/" label={t('header.home')} />
+              </span>
 
               {isFreeVipEnabled() ? (
                 <NavBtn href={FREE_VIP_HREF} label={t('free_vip.nav')} />
               ) : null}
 
-              <NavBtn href="/rollover" label={t('nav.rollover')} />
+              <NavBtn href="/rollover" label={t('nav.rollover_short')} />
 
               <NavBtn href="/marketplace" label={t('nav.marketplace')} />
 
@@ -575,7 +577,9 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                 </DesktopMenuPortal>
               </div>
 
-              <NavBtn href="/leaderboard" label={t('nav.leaderboard')} />
+              <span className="hidden xl:inline-flex">
+                <NavBtn href="/leaderboard" label={t('nav.leaderboard')} />
+              </span>
 
               {/* Browse ▾ */}
               <div className="relative">
@@ -696,7 +700,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     </svg>
                     {format(balance).primary}
                     {currency.code !== 'GHS' && (
-                      <span className="text-[10px] font-normal opacity-80">{formatGhs(Number(balance ?? 0))}</span>
+                      <span className="hidden 2xl:inline text-[10px] font-normal opacity-80">{formatGhs(Number(balance ?? 0))}</span>
                     )}
                   </Link>
                 )}
