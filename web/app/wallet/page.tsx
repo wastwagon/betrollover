@@ -88,7 +88,7 @@ function WalletContent() {
   const t = useT();
   const { lang } = useLanguage();
   const locale = lang === 'fr' ? 'fr-FR' : 'en-GB';
-  const { format, currency } = useCurrency();
+  const { format, formatGhs, currency } = useCurrency();
   const { showSuccess, clearSuccess, success: toastSuccess } = useToast();
   const [user, setUser] = useState<{ role: string; emailVerifiedAt?: string | null } | null>(null);
   const [balance, setBalance] = useState<BalanceResponse | null>(null);
@@ -432,7 +432,7 @@ function WalletContent() {
               </p>
               {currency.code !== 'GHS' && (
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  GHS {Number(balance?.balance ?? 0).toFixed(2)} · {t('wallet.for_reference_only')}
+                  {formatGhs(Number(balance?.balance ?? 0))} · {t('currency.note')}
                 </p>
               )}
               {canWithdraw ? (
@@ -904,7 +904,7 @@ function WalletContent() {
                             {isCommission ? '−' : isCredit ? '+' : '−'}{format(Math.abs(Number(tx.amount))).primary}
                           </span>
                           {currency.code !== 'GHS' && (
-                            <span className="text-[11px] text-[var(--text-muted)]">GHS {Math.abs(Number(tx.amount)).toFixed(2)}</span>
+                            <span className="text-[11px] text-[var(--text-muted)]">{formatGhs(Math.abs(Number(tx.amount)))}</span>
                           )}
                         </div>
                       </li>

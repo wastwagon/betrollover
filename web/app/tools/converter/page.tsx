@@ -3,25 +3,33 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useCurrency } from '@/context/CurrencyContext';
-import { CURRENCIES } from '@/lib/currency';
+import { BASE_CURRENCY, CURRENCIES, formatAmount } from '@/lib/currency';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
+import { localizeHref } from '@/lib/locale-path';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { PageHeader } from '@/components/PageHeader';
 import { AppFooter } from '@/components/AppFooter';
 import { AdSlot } from '@/components/AdSlot';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ConverterPage() {
-  const t = useT();
-  const { rates } = useCurrency();
+  const { t, lang } = useLanguage();
+  const { rates, currency: selected } = useCurrency();
   const [amount, setAmount] = useState('25');
 
   const ghs = parseFloat(amount) || 0;
+  const rateFormatter = new Intl.NumberFormat(intlLocaleForLanguage(lang), { maximumSignificantDigits: 4 });
+  const currencyNames =
+    typeof Intl.DisplayNames === 'function'
+      ? new Intl.DisplayNames([intlLocaleForLanguage(lang)], { type: 'currency' })
+      : null;
 
-  const rows = CURRENCIES.filter((c) => c.code !== 'GHS').map((c) => {
-    const rate = rates[c.code] ?? 0;
-    const converted = ghs * rate;
-    return { ...c, rate, converted };
-  });
+  const rows = CURRENCIES.filter((c) => c.code !== BASE_CURRENCY)
+    .map((c) => {
+      const rate = rates[c.code] ?? 0;
+      return { ...c, rate, converted: rate > 0 && ghs > 0 ? formatAmount(ghs, c.code, rates, { lang }).primary : '—' };
+    })
+    .sort((a, b) => Number(b.code === selected.code) - Number(a.code === selected.code));
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] w-full min-w-0 max-w-full overflow-x-hidden">
@@ -36,13 +44,13 @@ export default function ConverterPage() {
 
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-6">
           <Link
-            href="/"
+            href={localizeHref('/', lang)}
             className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl border border-[var(--separator)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
           >
             {t('nav.home')}
           </Link>
           <Link
-            href="/wallet"
+            href={localizeHref('/wallet', lang)}
             className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl border border-[var(--separator)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
           >
             {t('nav.wallet')}
@@ -56,7 +64,7 @@ export default function ConverterPage() {
         {/* Input */}
         <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-6 mb-6 shadow-sm">
           <label className="block text-sm font-semibold text-[var(--text-muted)] mb-2 uppercase tracking-wider">
-            Amount in GHS
+            {t('tools.converter_amount_label')}
           </label>
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
             <span className="text-3xl font-bold text-[var(--primary)] flex-shrink-0">GHS</span>
@@ -82,18 +90,14 @@ export default function ConverterPage() {
               <div className="flex items-center gap-3 min-w-0">
                 <span className="text-2xl">{c.flag}</span>
                 <div>
-                  <p className="font-semibold text-sm">{c.name}</p>
+                  <p className="font-semibold text-sm">{lang === 'fr' ? currencyNames?.of(c.code) ?? c.name : c.name}</p>
                   <p className="text-xs text-[var(--text-muted)]">
-                    1 GHS ≈ {c.rate > 0 ? c.rate.toFixed(4) : '—'} {c.code}
+                    {t('tools.converter_rate_line', { rate: c.rate > 0 ? rateFormatter.format(c.rate) : '—', code: c.code })}
                   </p>
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-xl font-bold text-[var(--primary)]">
-                  {c.rate > 0 && ghs > 0
-                    ? `${c.symbol}${c.converted >= 100 ? c.converted.toFixed(0) : c.converted.toFixed(2)}`
-                    : `${c.symbol}—`}
-                </p>
+                <p className="text-xl font-bold text-[var(--primary)] tabular-nums">{c.converted}</p>
                 <p className="text-xs text-[var(--text-muted)]">{c.code}</p>
               </div>
             </div>

@@ -12,6 +12,7 @@ import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { getApiUrl } from '@/lib/site-config';
 import { useLanguage, useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import { PullToRefresh } from '@/components/ios/PullToRefresh';
 import { buttonClassName } from '@/components/ui/Button';
 import { VipPackageCadenceNote, VipPackageChannelBadge } from '@/components/VipPackageChannelBadge';
@@ -72,6 +73,7 @@ interface FeedPick {
 function SubscriptionsContent() {
   const t = useT();
   const { lang } = useLanguage();
+  const { formatGhs } = useCurrency();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -214,7 +216,7 @@ function SubscriptionsContent() {
                       })}
                     </p>
                     <p className="text-sm font-medium text-[var(--primary)] mt-2">
-                      GHS {Number(s.amountPaid).toFixed(2)}/{s.package?.durationDays ?? 30}d
+                      {formatGhs(Number(s.amountPaid))}/{s.package?.durationDays ?? 30}d
                     </p>
                     <VipPackageCadenceNote
                       className="text-xs text-[var(--text-muted)] mt-2 leading-snug"

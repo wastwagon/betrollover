@@ -182,7 +182,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={locale} className={fontClassName}>
+    <html lang={locale} className={fontClassName} suppressHydrationWarning>
       <body className="min-h-[100dvh] min-h-screen bg-[var(--bg)] font-sans antialiased">
         {/* Runs before first paint so the saved light/dark choice never flashes. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

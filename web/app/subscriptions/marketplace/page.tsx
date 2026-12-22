@@ -13,6 +13,7 @@ import { getApiUrl, getAvatarUrl, shouldUnoptimizeGoogleAvatar } from '@/lib/sit
 import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 import { fetchSellingThresholds, type SellingThresholds, SELLING_THRESHOLDS_FALLBACK } from '@/lib/selling-thresholds';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import { PullToRefresh } from '@/components/ios/PullToRefresh';
 import { buttonClassName } from '@/components/ui/Button';
 import { VipPackageCadenceNote, VipPackageChannelBadge } from '@/components/VipPackageChannelBadge';
@@ -74,6 +75,7 @@ function activeTipsterUserIdsFromSubscriptions(subs: MySubscriptionRow[]): Set<n
 
 export default function SubscriptionMarketplacePage() {
   const t = useT();
+  const { format } = useCurrency();
   const [items, setItems] = useState<MarketplaceItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -260,7 +262,7 @@ export default function SubscriptionMarketplacePage() {
                         <VipPackageChannelBadge channel={pkg.channel} />
                       </div>
                       <p className="text-lg font-bold text-[var(--primary)]">
-                        GHS {Number(pkg.price).toFixed(2)}{' '}
+                        {format(Number(pkg.price)).primary}{' '}
                         <span className="text-sm font-normal text-[var(--text-muted)]">/ {pkg.durationDays}d</span>
                       </p>
                       <VipPackageCadenceNote

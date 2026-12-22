@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import { useLanguage, useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -133,6 +134,7 @@ export default function MarketplacePage({
   const searchParams = useSearchParams();
   const t = useT();
   const { lang } = useLanguage();
+  const { formatGhs } = useCurrency();
   const [picks, setPicks] = useState<Accumulator[]>(() => (initialPicks as Accumulator[]) ?? []);
   const [total, setTotal] = useState(initialTotal);
   const [hasMore, setHasMore] = useState(initialHasMore);
@@ -505,7 +507,7 @@ export default function MarketplacePage({
       const continuePath = `/marketplace?autoPurchase=${id}&autoAttemptId=${Date.now()}`;
       showError(
         new Error(
-          `${t('pick_card.top_up_wallet_to_purchase')}. ${t('wallet.balance')}: GHS ${walletBalance?.toFixed(2) || '0.00'}`,
+          `${t('pick_card.top_up_wallet_to_purchase')}. ${t('wallet.balance')}: ${formatGhs(walletBalance ?? 0)}`,
         ),
       );
       router.push(`/wallet?continue=${encodeURIComponent(continuePath)}`);
@@ -564,7 +566,7 @@ export default function MarketplacePage({
     } finally {
       setPurchasing(null);
     }
-  }, [picks, router, showError, showSuccess, t, walletBalance]);
+  }, [picks, router, showError, showSuccess, t, walletBalance, formatGhs]);
 
   useEffect(() => {
     if (autoPurchaseHandled) return;

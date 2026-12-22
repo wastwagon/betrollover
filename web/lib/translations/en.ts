@@ -1994,6 +1994,8 @@ const en = {
   'currency.display': 'Display Currency',
   'currency.note': 'For reference only. All transactions are in GHS.',
   'currency.selector_title': 'Change display currency',
+  'currency.auto_detected': 'Set from your location',
+  'currency.charged_in_ghs': 'Charged as {amount}',
 
   // ── Contact page ─────────────────────────────────────────────────────────
   'contact.badge': 'Contact',
@@ -2032,6 +2034,8 @@ const en = {
   'tools.converter_title': 'GHS Currency Converter',
   'tools.converter_tagline':
     'Convert Ghana Cedi to major currencies. For reference only — all platform transactions are in GHS.',
+  'tools.converter_amount_label': 'Amount in GHS',
+  'tools.converter_rate_line': '1 GHS ≈ {rate} {code}',
   'tools.converter_reference_title': 'Reference only',
   'tools.converter_reference_body':
     'Exchange rates are sourced from open.er-api.com and cached hourly. All payments and withdrawals on BetRollover are processed in Ghana Cedi (GHS).',

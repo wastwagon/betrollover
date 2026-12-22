@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import type { TranslationKey } from '@/lib/translations/en';
-import { localeFromPathname } from '@/lib/locale-path';
+import { localeFromPathname, localizeHref } from '@/lib/locale-path';
 
 export type SupportedLanguage = 'en' | 'fr';
 
@@ -55,6 +55,15 @@ const LanguageContext = createContext<LanguageContextValue>({
   t: (key) => String(key),
 });
 
+function readLangCookie(): string | null {
+  try {
+    const match = document.cookie.split(';').map((c) => c.trim()).find((c) => c.startsWith(`${LANG_COOKIE}=`));
+    return match ? match.slice(LANG_COOKIE.length + 1) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Write the br_language cookie so the value is visible to middleware on next request. */
 function writeLangCookie(code: SupportedLanguage) {
   try {
@@ -75,7 +84,18 @@ export function LanguageProvider({
   initialMessages?: Record<string, string>;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const resolvedInitial: SupportedLanguage = initialLocale ?? 'en';
+
+  // Direct entries (typed URL, app launch, edge-cached `/`) bypass the middleware's
+  // same-origin redirect, so honour a saved French choice once on first load.
+  useEffect(() => {
+    const { pathname: path, search, hash } = window.location;
+    if (localeFromPathname(path) !== 'en' || path.startsWith('/admin')) return;
+    if (readLangCookie() !== 'fr') return;
+    router.replace(localizeHref(`${path}${search}${hash}`, 'fr'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Seed module cache synchronously before first render so SSR and client hydration match 1:1.
   if (initialMessages && !loadedMessages[resolvedInitial]) {
@@ -118,6 +138,11 @@ export function LanguageProvider({
       }
     }
   }, [pathname, lang]);
+
+  // The root layout persists across client navigations, so keep <html lang> in sync here.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const setLang = useCallback((code: SupportedLanguage) => {
     writeLangCookie(code);

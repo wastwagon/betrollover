@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { trackEvent } from '@/lib/analytics';
+import { isFrancophoneCountry } from '@/lib/geo';
+import { browserPrefersFrench, fetchGeoCountry } from '@/lib/geo-client';
 
 const DISMISSED_KEY = 'br_lang_banner_dismissed';
 const LANG_COOKIE = 'br_language';
@@ -11,14 +13,6 @@ const LANG_COOKIE = 'br_language';
 function hasLangCookie(): boolean {
   if (typeof document === 'undefined') return false;
   return document.cookie.split(';').some((c) => c.trim().startsWith(`${LANG_COOKIE}=`));
-}
-
-function browserPrefersFrench(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  const langs = Array.isArray(navigator.languages) && navigator.languages.length > 0
-    ? navigator.languages
-    : [navigator.language];
-  return langs.some((l) => typeof l === 'string' && l.toLowerCase().startsWith('fr'));
 }
 
 /**
@@ -47,7 +41,13 @@ export function LocaleSuggestionBanner({ geoSuggestFr = false }: { geoSuggestFr?
     }
     if (geoSuggestFr || browserPrefersFrench()) {
       setVisible(true);
+      return;
     }
+    let cancelled = false;
+    void fetchGeoCountry().then((country) => {
+      if (!cancelled && isFrancophoneCountry(country) && !hasLangCookie()) setVisible(true);
+    });
+    return () => { cancelled = true; };
   }, [lang, pathname, geoSuggestFr]);
 
   if (!visible) return null;

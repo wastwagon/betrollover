@@ -8,6 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useCurrency } from '@/context/CurrencyContext';
 import { trackEvent } from '@/lib/analytics';
 import { localizeHref, stripLocalePrefix } from '@/lib/locale-path';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 import { TELEGRAM_ADS_URL } from '@/lib/site-config';
 
 function Dropdown({
@@ -75,12 +76,20 @@ function Dropdown({
 export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | 'onSurface' | 'quiet' | 'icon' }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { language, languages, setLang } = useLanguage();
-  const { currency, currencies, setCurrencyCode } = useCurrency();
+  const { language, languages, setLang, t } = useLanguage();
+  const { currency, currencies, setCurrencyCode, source: currencySource } = useCurrency();
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const currencyBtnRef = useRef<HTMLButtonElement>(null);
   const languageBtnRef = useRef<HTMLButtonElement>(null);
+
+  const currencyDisplayName = (code: string, fallback: string) => {
+    try {
+      return new Intl.DisplayNames([intlLocaleForLanguage(language.code)], { type: 'currency' }).of(code) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
 
   const switchLanguage = (code: import('@/context/LanguageContext').SupportedLanguage) => {
     const prev = language.code;
@@ -111,7 +120,7 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
           ref={currencyBtnRef}
           onClick={() => { setLanguageOpen(false); setCurrencyOpen((v) => !v); }}
           className={tone === 'icon' ? `${iconBtnCls} px-2.5` : btnCls}
-          aria-label={`Change currency (currently ${currency.code})`}
+          aria-label={`${t('currency.selector_title')} (${currency.code})`}
           aria-haspopup="listbox"
           aria-expanded={currencyOpen}
         >
@@ -130,7 +139,7 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
             </>
           )}
         </button>
-        <Dropdown open={currencyOpen} onClose={() => setCurrencyOpen(false)} triggerRef={currencyBtnRef}>
+        <Dropdown open={currencyOpen} onClose={() => setCurrencyOpen(false)} triggerRef={currencyBtnRef} minWidth={248}>
           {currencies.map((c) => (
             <button
               type="button"
@@ -151,9 +160,13 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
             >
               <span className="text-base">{c.flag}</span>
               <span>{c.code}</span>
+              <span className="ml-auto pl-2 text-[11px] text-[var(--text-tertiary)] truncate">{currencyDisplayName(c.code, c.name)}</span>
             </button>
           ))}
-          <p className="px-3 py-2 mt-1 border-t border-[var(--separator)] text-[10px] text-[var(--text-tertiary)]">For reference only. All transactions in GHS.</p>
+          <p className="px-3 py-2 mt-1 border-t border-[var(--separator)] text-[10px] text-[var(--text-tertiary)]">
+            {currencySource === 'geo' ? `${t('currency.auto_detected')} · ` : null}
+            {t('currency.note')}
+          </p>
         </Dropdown>
       </div>
 

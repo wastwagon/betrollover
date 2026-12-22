@@ -232,7 +232,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
   const accaEnabled = useAccaGeneratorEnabled();
   const router   = useRouter();
   const { t } = useLanguage();
-  const { format, currency } = useCurrency();
+  const { format, formatGhs, currency } = useCurrency();
 
   const [isSignedIn,       setIsSignedIn]       = useState(false);
   const [searchOpen,       setSearchOpen]       = useState(false);
@@ -696,7 +696,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     </svg>
                     {format(balance).primary}
                     {currency.code !== 'GHS' && (
-                      <span className="text-[10px] font-normal opacity-80">GHS {Number(balance ?? 0).toFixed(2)}</span>
+                      <span className="text-[10px] font-normal opacity-80">{formatGhs(Number(balance ?? 0))}</span>
                     )}
                   </Link>
                 )}
@@ -794,7 +794,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                                 <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">{t('header.balance')}</p>
                                 <p className="text-sm font-bold text-[var(--text)] tabular-nums">{format(balance).primary}</p>
                                 {currency.code !== 'GHS' && (
-                                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5 tabular-nums">GHS {Number(balance ?? 0).toFixed(2)}</p>
+                                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5 tabular-nums">{formatGhs(Number(balance ?? 0))}</p>
                                 )}
                               </div>
                             )}

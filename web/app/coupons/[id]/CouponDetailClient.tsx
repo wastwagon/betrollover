@@ -15,6 +15,7 @@ import { formatLiveFixturePeriod } from '@/lib/live-fixture-display';
 import { FixtureLiveChip } from '@/components/FixtureLiveChip';
 import { useLanguage, useT, type SupportedLanguage } from '@/context/LanguageContext';
 import { formatDateTimeShort } from '@/lib/intl-locale';
+import { useCurrency } from '@/context/CurrencyContext';
 import { formatTipsterRankHash } from '@/lib/tipster-rank-ui';
 import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 import { KickoffUrgencyLine } from '@/components/KickoffUrgencyLine';
@@ -315,6 +316,7 @@ export default function CouponDetailPage({
   const router = useRouter();
   const t = useT();
   const { lang } = useLanguage();
+  const { format, formatGhs } = useCurrency();
   const id = Number(params?.id);
 
   const [coupon, setCoupon] = useState<Coupon | null>(() => (initialCoupon as Coupon | null) ?? null);
@@ -880,19 +882,24 @@ export default function CouponDetailPage({
               {/* Purchase / receipt card first — decision moment stays above ads */}
               <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] overflow-hidden">
                 <div className="p-5">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3 mb-4 min-w-0">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3 mb-4 min-w-0">
                     <span className="text-[22px] font-semibold tracking-tight text-[var(--text)] tabular-nums shrink-0">
                       {coupon.requiresSubscription
                         ? t('pick_card.vip_included')
                         : isOpenFree
                           ? t('common.free')
-                          : `GHS ${Number(coupon.price).toFixed(2)}`}
+                          : format(Number(coupon.price)).primary}
                     </span>
                     {coupon.price > 0 && walletBalance !== null && (
                       <span className="text-xs text-[var(--text-muted)] tabular-nums min-w-0 sm:text-right">
                         {t('pick_detail.wallet_balance', { amount: walletBalance.toFixed(2) })}
                       </span>
                     )}
+                    {!coupon.requiresSubscription && !isOpenFree && format(Number(coupon.price), { showOriginal: true }).original ? (
+                      <span className="text-[11px] text-[var(--text-muted)] tabular-nums sm:basis-full">
+                        {t('currency.charged_in_ghs', { amount: formatGhs(Number(coupon.price)) })}
+                      </span>
+                    ) : null}
                   </div>
 
                   {!isAuthed && (isSettled || (picksHidden && !subscriptionLocked)) ? (
@@ -1006,7 +1013,7 @@ export default function CouponDetailPage({
                           ? t('pick_card.processing')
                           : isOpenFree
                             ? t('pick_detail.get_free_pick')
-                            : t('marketplace.purchase_btn', { price: `GHS ${Number(coupon.price).toFixed(2)}` })}
+                            : t('marketplace.purchase_btn', { price: formatGhs(Number(coupon.price)) })}
                       </Button>
                       )}
                       {Number(coupon.price) > 0 ? (
@@ -1195,7 +1202,7 @@ export default function CouponDetailPage({
                   ? t('pick_card.vip_included')
                   : isOpenFree
                     ? t('common.free')
-                    : `GHS ${Number(coupon.price).toFixed(2)}`}
+                    : format(Number(coupon.price)).primary}
               </p>
               {Number(coupon.price) > 0 ? (
                 <p className="text-[10px] text-[var(--text-muted)] truncate">{t('pick_detail.fee_refund_line')}</p>

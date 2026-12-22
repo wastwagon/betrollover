@@ -10,6 +10,7 @@ import { EscrowTrustCallout } from '@/components/EscrowTrustCallout';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import { hapticSuccess } from '@/lib/haptic';
 import { Button } from '@/components/ui/Button';
 import { VipPackageCadenceNote, VipPackageChannelBadge } from '@/components/VipPackageChannelBadge';
@@ -39,6 +40,7 @@ function CheckoutContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const t = useT();
+  const { format, formatGhs } = useCurrency();
   const rawId = searchParams.get('packageId');
   const packageId = rawId ? parseInt(rawId, 10) : NaN;
   const fromTipster = searchParams.get('fromTipster');
@@ -177,8 +179,13 @@ function CheckoutContent() {
               <VipPackageChannelBadge channel={pkg.channel} />
             </div>
             <p className="text-2xl font-bold text-[var(--primary)] mt-2 tabular-nums">
-              GHS {price.toFixed(2)} / {t('subscriptions.checkout_days', { n: String(pkg.durationDays) })}
+              {format(price).primary} / {t('subscriptions.checkout_days', { n: String(pkg.durationDays) })}
             </p>
+            {format(price, { showOriginal: true }).original ? (
+              <p className="text-xs text-[var(--text-muted)] mt-1 tabular-nums">
+                {t('currency.charged_in_ghs', { amount: formatGhs(price) })}
+              </p>
+            ) : null}
             <VipPackageCadenceNote
               className="text-xs text-[var(--text-muted)] mt-2 leading-snug"
               channel={pkg.channel}
@@ -197,7 +204,7 @@ function CheckoutContent() {
           <div className="text-sm text-[var(--text-muted)]">
             {t('subscriptions.checkout_wallet_balance')}{' '}
             <span className="font-medium text-[var(--text)] tabular-nums">
-              {balance !== null ? `GHS ${balance.toFixed(2)}` : '—'}
+              {balance !== null ? formatGhs(balance) : '—'}
             </span>
           </div>
           {balance !== null && balance < price && price > 0 && (

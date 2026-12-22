@@ -1987,6 +1987,8 @@ const fr: Record<string, string> = {
   'currency.display': 'Devise d\'Affichage',
   'currency.note': 'À titre indicatif. Toutes les transactions sont en GHS.',
   'currency.selector_title': 'Changer la devise d\'affichage',
+  'currency.auto_detected': 'Définie selon votre position',
+  'currency.charged_in_ghs': 'Débité : {amount}',
 
   // ── Contact page ─────────────────────────────────────────────────────────
   'contact.badge': 'Contact',
@@ -2025,6 +2027,8 @@ const fr: Record<string, string> = {
   'tools.converter_title': 'Convertisseur GHS',
   'tools.converter_tagline':
     'Convertissez le cedi ghanéen en grandes devises. À titre indicatif uniquement — toutes les transactions sont en GHS.',
+  'tools.converter_amount_label': 'Montant en GHS',
+  'tools.converter_rate_line': '1 GHS ≈ {rate} {code}',
   'tools.converter_reference_title': 'À titre indicatif',
   'tools.converter_reference_body':
     'Les taux viennent de open.er-api.com et sont mis en cache toutes les heures. Tous les paiements et retraits sur BetRollover sont traités en cedi ghanéen (GHS).',

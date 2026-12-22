@@ -13,15 +13,12 @@
  */
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { countryFromHeaders, isFrancophoneCountry } from '@/lib/geo';
 
 const SUPPORTED_LOCALES = ['en', 'fr'] as const;
 type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 const LOCALE_COOKIE = 'br_language';
-const FRANCOPHONE_COUNTRIES = new Set([
-  'CI', 'SN', 'CM', 'TG', 'BJ', 'BF', 'ML', 'NE', 'CD', 'CG', 'GA', 'GN',
-  'MG', 'TD', 'CF', 'DJ', 'KM', 'BI', 'RW', 'FR', 'BE', 'LU', 'MC', 'CH', 'HT',
-]);
 const CRAWLER_UA =
   /Googlebot|Google-InspectionTool|bingbot|BingPreview|DuckDuckBot|Baiduspider|Yandex(Bot|Images|Render)|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|WhatsApp|Applebot|SemrushBot|AhrefsBot|DotBot|MJ12bot|PetalBot/i;
 
@@ -117,14 +114,9 @@ export function middleware(req: NextRequest) {
   reqHeaders.set('x-pathname', pathname);
   // Skip setting x-geo-fr on edge-cached marketing home (`/`) so Cloudflare never
   // bakes a Francophone visitor's geo prop into shared HTML; client-side
-  // `navigator.languages` still triggers the banner on `/`.
+  // the banner falls back to `/api/geo` (uncached) and `navigator.languages` there.
   if (pathname !== '/' && !cookieLocale && !isCrawler(req)) {
-    const country = (
-      req.headers.get('cf-ipcountry') ||
-      req.headers.get('x-vercel-ip-country') ||
-      ''
-    ).toUpperCase();
-    if (FRANCOPHONE_COUNTRIES.has(country)) {
+    if (isFrancophoneCountry(countryFromHeaders(req.headers))) {
       reqHeaders.set('x-geo-fr', '1');
     }
   }

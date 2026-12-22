@@ -231,11 +231,14 @@ export function PickCard({
   const t = useT();
   const { lang } = useLanguage();
   const clientNow = useClientNow(30_000);
-  const { format } = useCurrency();
+  const { format, formatGhs } = useCurrency();
   const loginRedirectPath = loginRedirectPathProp ?? loginRedirectUrl('/marketplace');
 
   /** Price display: primary in selected currency, secondary shows GHS if different */
   const priceDisplay = price > 0 ? format(price, { showOriginal: true }) : null;
+  const priceLabel = priceDisplay?.primary ?? formatGhs(price);
+  /** Payment CTAs always state the real charge (GHS), not the reference conversion. */
+  const chargeLabel = formatGhs(price);
 
   // Update unveil modal when prop changes
   useEffect(() => {
@@ -834,7 +837,7 @@ export function PickCard({
               </p>
             ) : (
               <p className="text-[11px] text-[var(--text-muted)] mt-1.5 tabular-nums">
-                {priceDisplay?.primary ?? `GHS ${Number(price).toFixed(2)}`}
+                {priceLabel}
               </p>
             )}
           </div>
@@ -849,7 +852,7 @@ export function PickCard({
             {purchasing
               ? t('pick_card.processing')
               : t('pick_card.confirm_purchase_cta', {
-                  price: priceDisplay?.primary ?? `GHS ${Number(price).toFixed(2)}`,
+                  price: chargeLabel,
                 })}
           </Button>
         </div>
@@ -921,7 +924,7 @@ export function PickCard({
                       ? t('pick_card.vip_included')
                       : price === 0
                         ? t('status.free')
-                        : (priceDisplay?.primary ?? `GHS ${Number(price).toFixed(2)}`)}
+                        : priceLabel}
                   </span>
                 </div>
                 {bookmakerKey && bookingCode ? (
@@ -1005,7 +1008,7 @@ export function PickCard({
                       disabled={purchasing}
                       className="px-6 py-3"
                     >
-                      {purchasing ? t('pick_card.processing') : t('pick_card.purchase_for', { price: priceDisplay?.primary ?? `GHS ${Number(price).toFixed(2)}` })}
+                      {purchasing ? t('pick_card.processing') : t('pick_card.purchase_for', { price: chargeLabel })}
                     </Button>
                   ) : (
                     <Link
@@ -1081,7 +1084,7 @@ export function PickCard({
                       ? t('pick_card.vip_included')
                       : price === 0
                         ? t('status.free')
-                        : (priceDisplay?.primary ?? `GHS ${Number(price).toFixed(2)}`)}
+                        : priceLabel}
                   </span>
                 </div>
 

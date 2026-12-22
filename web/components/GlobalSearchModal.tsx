@@ -7,6 +7,7 @@ import { getApiUrl } from '@/lib/site-config';
 import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { localizeHref } from '@/lib/locale-path';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import { displayPickHeading } from '@betrollover/shared-types';
 
 interface SearchTipster {
@@ -117,6 +118,7 @@ export function GlobalSearchModal({
   onClose: () => void;
 }) {
   const t = useT();
+  const { format } = useCurrency();
   const pathname = usePathname() || '/';
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
@@ -295,7 +297,7 @@ export function GlobalSearchModal({
                             <span className="text-[var(--primary)]">{pick.totalOdds.toFixed(2)}x</span>
                           ) : null}
                           <span className="rounded-full bg-[var(--fill-secondary)] px-2 py-0.5 text-[var(--text)]">
-                            {!pick.price || pick.price <= 0 ? 'Free' : `GHS ${pick.price.toFixed(0)}`}
+                            {!pick.price || pick.price <= 0 ? t('common.free') : format(pick.price).primary}
                           </span>
                         </div>
                       </Link>
