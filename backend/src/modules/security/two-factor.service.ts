@@ -3,21 +3,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as crypto from 'crypto';
 import { User } from '../users/entities/user.entity';
-import { EmailService } from '../email/email.service';
-import { SecurityActionCode } from './entities/security-action-code.entity';
 import { generateTotpSecret, totpAuthUrl, verifyTotp } from '../../common/totp.util';
 
 const ISSUER = 'BetRollover';
 const BACKUP_CODE_COUNT = 8;
-const ACTION_CODE_TTL_MS = 10 * 60_000;
-const ACTION_CODE_RESEND_MS = 60_000;
-const ACTION_CODE_MAX_ATTEMPTS = 5;
-
-export type SecurityActionPurpose = 'withdrawal';
-
-const ACTION_LABELS: Record<SecurityActionPurpose, string> = {
-  withdrawal: 'withdrawal',
-};
 
 function sha256(value: string): string {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -34,9 +23,6 @@ export class TwoFactorService {
   constructor(
     @InjectRepository(User)
     private readonly userRepo: Repository<User>,
-    @InjectRepository(SecurityActionCode)
-    private readonly codeRepo: Repository<SecurityActionCode>,
-    private readonly emailService: EmailService,
   ) {}
 
   /** Separate key so rotating JWT_SECRET does not lock users out of 2FA. */
@@ -137,54 +123,12 @@ export class TwoFactorService {
     return true;
   }
 
-  /** Email a one-time code for users without 2FA. Returns how the user should confirm. */
-  async requestActionCode(user: { id: number; email: string }, purpose: SecurityActionPurpose) {
-    if (await this.isEnabled(user.id)) return { method: 'authenticator' as const };
-    const existing = await this.codeRepo.findOne({ where: { userId: user.id, purpose } });
-    if (existing && Date.now() - existing.createdAt.getTime() < ACTION_CODE_RESEND_MS) {
-      return { method: 'email' as const, resent: false };
+  /** Withdrawals only need a code for users who turned 2FA on themselves; everyone else is unaffected. */
+  async confirmWithdrawal(userId: number, code: string | undefined): Promise<void> {
+    if (!(await this.isEnabled(userId))) return;
+    if (!(code || '').trim()) {
+      throw new ForbiddenException('Enter the code from your authenticator app to confirm this withdrawal.');
     }
-    const code = crypto.randomInt(100000, 1000000).toString();
-    await this.codeRepo.delete({ userId: user.id, purpose });
-    await this.codeRepo.save(
-      this.codeRepo.create({
-        userId: user.id,
-        purpose,
-        codeHash: sha256(code),
-        expiresAt: new Date(Date.now() + ACTION_CODE_TTL_MS),
-      }),
-    );
-    await this.emailService.sendSecurityActionCode(user.email, code, ACTION_LABELS[purpose]);
-    return { method: 'email' as const, resent: true };
-  }
-
-  /** Throws unless the code confirms the action (authenticator/backup code if 2FA is on, else the emailed code). */
-  async confirmAction(userId: number, purpose: SecurityActionPurpose, code: string | undefined): Promise<void> {
-    const submitted = (code || '').trim();
-    const twoFactor = await this.isEnabled(userId);
-    if (!submitted) {
-      throw new ForbiddenException(
-        twoFactor
-          ? `Enter the code from your authenticator app to confirm this ${ACTION_LABELS[purpose]}.`
-          : `Enter the code we emailed you to confirm this ${ACTION_LABELS[purpose]}.`,
-      );
-    }
-    if (twoFactor) {
-      if (!(await this.verifyUserCode(userId, submitted))) throw new ForbiddenException('That code is not valid.');
-      return;
-    }
-    const row = await this.codeRepo.findOne({ where: { userId, purpose } });
-    if (!row || row.expiresAt.getTime() < Date.now()) {
-      throw new ForbiddenException('This code has expired. Request a new one.');
-    }
-    if (row.attempts >= ACTION_CODE_MAX_ATTEMPTS) {
-      throw new ForbiddenException('Too many wrong attempts. Request a new code.');
-    }
-    const ok = crypto.timingSafeEqual(Buffer.from(sha256(submitted)), Buffer.from(row.codeHash));
-    if (!ok) {
-      await this.codeRepo.update(row.id, { attempts: row.attempts + 1 });
-      throw new ForbiddenException('That code is not valid.');
-    }
-    await this.codeRepo.delete({ id: row.id });
+    if (!(await this.verifyUserCode(userId, code as string))) throw new ForbiddenException('That code is not valid.');
   }
 }

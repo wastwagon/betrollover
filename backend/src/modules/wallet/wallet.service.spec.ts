@@ -74,7 +74,7 @@ describe('WalletService', () => {
         { provide: NotificationsService, useValue: { create: jest.fn().mockResolvedValue({}) } },
         { provide: EmailService, useValue: { sendAdminNotification: jest.fn().mockResolvedValue({}) } },
         { provide: ConfigService, useValue: { get: jest.fn() } },
-        { provide: TwoFactorService, useValue: { confirmAction: jest.fn().mockResolvedValue(undefined) } },
+        { provide: TwoFactorService, useValue: { confirmWithdrawal: jest.fn().mockResolvedValue(undefined) } },
         { provide: ResponsibleGamblingService, useValue: { assertCanSpend: jest.fn().mockResolvedValue(undefined) } },
       ],
     }).compile();

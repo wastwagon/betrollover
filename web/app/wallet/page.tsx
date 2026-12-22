@@ -101,7 +101,7 @@ function WalletContent() {
   const [withdrawAmount, setWithdrawAmount] = useState('');
   const [withdrawLoading, setWithdrawLoading] = useState(false);
   const [withdrawError, setWithdrawError] = useState<string | null>(null);
-  const [withdrawConfirmMethod, setWithdrawConfirmMethod] = useState<'email' | 'authenticator' | null>(null);
+  const [withdrawNeedsCode, setWithdrawNeedsCode] = useState(false);
   const [withdrawCode, setWithdrawCode] = useState('');
   const [showPayoutForm, setShowPayoutForm] = useState(false);
   const [payoutForm, setPayoutForm] = useState({
@@ -226,21 +226,14 @@ function WalletContent() {
     }
   }, [searchParams, loadData, t, handledDepositRef]);
 
-  const requestWithdrawCode = async (): Promise<boolean> => {
+  useEffect(() => {
     const token = localStorage.getItem('token');
-    if (!token) return false;
-    const res = await fetch(`${getApiUrl()}/wallet/withdraw/code`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      setWithdrawError(getApiErrorMessage(data, t('wallet.withdrawal_failed')));
-      return false;
-    }
-    setWithdrawConfirmMethod(data.method === 'authenticator' ? 'authenticator' : 'email');
-    return true;
-  };
+    if (!token) return;
+    fetch(`${getApiUrl()}/auth/2fa/status`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setWithdrawNeedsCode(!!d?.enabled))
+      .catch(() => {});
+  }, []);
 
   const handleWithdraw = async () => {
     const amount = parseFloat(withdrawAmount);
@@ -253,20 +246,15 @@ function WalletContent() {
     const token = localStorage.getItem('token');
     if (!token) return;
     try {
-      if (!withdrawConfirmMethod) {
-        await requestWithdrawCode();
-        return;
-      }
       const res = await fetch(`${getApiUrl()}/wallet/withdraw`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ amount, code: withdrawCode.trim() }),
+        body: JSON.stringify({ amount, ...(withdrawNeedsCode ? { code: withdrawCode.trim() } : {}) }),
       });
       const data = await res.json();
       if (!res.ok) {
         throw new Error(getApiErrorMessage(data, 'Withdrawal failed'));
       }
-      setWithdrawConfirmMethod(null);
       setWithdrawCode('');
       setWithdrawAmount('');
       const okMsg = getApiErrorMessage(data, t('wallet.withdrawal_request_success'));
@@ -816,10 +804,10 @@ function WalletContent() {
                         </button>
                       )}
                     </div>
-                    {withdrawConfirmMethod && (
+                    {withdrawNeedsCode && (
                       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
                         <p className="text-sm text-[var(--text-muted)]">
-                          {withdrawConfirmMethod === 'email' ? t('wallet.withdraw_code_email') : t('wallet.withdraw_code_app')}
+                          {t('wallet.withdraw_code_app')}
                         </p>
                         <Input
                           id="wallet-withdraw-code"
@@ -828,18 +816,8 @@ function WalletContent() {
                           onChange={(e) => setWithdrawCode(e.target.value)}
                           autoComplete="one-time-code"
                           maxLength={16}
-                          autoFocus
                           placeholder="123456"
                         />
-                        {withdrawConfirmMethod === 'email' && (
-                          <button
-                            type="button"
-                            onClick={() => { setWithdrawError(null); void requestWithdrawCode(); }}
-                            className="text-xs font-medium text-[var(--primary)] hover:underline"
-                          >
-                            {t('wallet.withdraw_code_resend')}
-                          </button>
-                        )}
                       </div>
                     )}
                     {withdrawError && <p className="text-sm text-[var(--destructive)]">{withdrawError}</p>}
@@ -847,13 +825,13 @@ function WalletContent() {
                       type="button"
                       fullWidth
                       onClick={handleWithdraw}
-                      disabled={withdrawLoading || !!pendingWithdrawal || (!!withdrawConfirmMethod && withdrawCode.trim().length < 6)}
+                      disabled={withdrawLoading || !!pendingWithdrawal || (withdrawNeedsCode && withdrawCode.trim().length < 6)}
                     >
                       {withdrawLoading
-                        ? withdrawConfirmMethod ? t('wallet.processing') : t('wallet.withdraw_sending_code')
+                        ? t('wallet.processing')
                         : pendingWithdrawal
                           ? t('wallet.withdrawal_pending')
-                          : withdrawConfirmMethod ? t('wallet.withdraw_confirm') : t('wallet.request_withdrawal')}
+                          : t('wallet.request_withdrawal')}
                     </Button>
                   </div>
                 )}

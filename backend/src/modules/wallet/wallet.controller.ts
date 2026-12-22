@@ -8,8 +8,6 @@ import { PaystackService } from './paystack.service';
 import { InitializeDepositDto } from './dto/initialize-deposit.dto';
 import { AddPayoutMethodDto } from './dto/add-payout-method.dto';
 import { RequestWithdrawalDto } from './dto/request-withdrawal.dto';
-import { TwoFactorService } from '../security/two-factor.service';
-
 /** Paystack webhook request with raw body preserved for signature verification */
 interface PaystackWebhookRequest {
   rawBody?: string;
@@ -23,7 +21,6 @@ export class WalletController {
   constructor(
     private readonly walletService: WalletService,
     private readonly paystackService: PaystackService,
-    private readonly twoFactorService: TwoFactorService,
   ) {}
 
   @Get('balance')
@@ -69,13 +66,6 @@ export class WalletController {
     @Body() dto: AddPayoutMethodDto,
   ) {
     return this.walletService.addPayoutMethod(user, dto);
-  }
-
-  @Post('withdraw/code')
-  @UseGuards(JwtAuthGuard)
-  @Throttle({ default: { limit: 5, ttl: 600000 } })
-  async requestWithdrawalCode(@CurrentUser() user: User) {
-    return this.twoFactorService.requestActionCode(user, 'withdrawal');
   }
 
   @Post('withdraw')

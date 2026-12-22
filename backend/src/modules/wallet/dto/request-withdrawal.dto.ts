@@ -5,7 +5,7 @@ export class RequestWithdrawalDto {
   @Min(1, { message: 'Amount must be at least 1' })
   amount: number;
 
-  /** Authenticator/backup code when 2FA is on, otherwise the code from POST /wallet/withdraw/code. */
+  /** Authenticator or backup code; required only when the user has turned on 2FA. */
   @IsOptional()
   @IsString()
   @MaxLength(32)

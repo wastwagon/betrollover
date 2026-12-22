@@ -729,7 +729,7 @@ export class WalletService {
       throw new BadRequestException('Add a payout method first (Settings or Wallet)');
     }
 
-    await this.twoFactorService.confirmAction(user.id, 'withdrawal', code);
+    await this.twoFactorService.confirmWithdrawal(user.id, code);
 
     const reference = this.paystackService.generateTransferReference();
     const currency = payout.currency || 'GHS';
