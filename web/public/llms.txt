@@ -12,6 +12,9 @@ BetRollover provides tipster information — not bets. Any stake at SportyBet, B
 - [Buy football tips](https://betrollover.com/buy-football-tips): Purchase-protected marketplace picks and independent tipster plans — prices in GHS, plan length, refund rule, countries listed clearly
 - [7-Day Rollover](https://betrollover.com/rollover): Free platform two-fold board for signed-in users
 - [Accumulator Builder](https://betrollover.com/acca-generator): Free signed-in Accumulator Builder
+- [Community Chat](https://betrollover.com/community): Live football chat rooms (Announcements, General, Football) with online member and tipster presence
+- [Live Scores](https://betrollover.com/live-scores): Live football scores and match pages
+- [Football News](https://betrollover.com/news): Daily injury alerts, transfer news, and match updates
 - [Leaderboard](https://betrollover.com/leaderboard): Tipsters ranked by form and profit on GHS 100
 - [Marketplace](https://betrollover.com/marketplace): Browse free and paid football picks
 - [Tipsters](https://betrollover.com/tipsters): Tipster directory with public settled records
@@ -34,8 +37,11 @@ BetRollover provides tipster information — not bets. Any stake at SportyBet, B
 - Paid marketplace picks: tip price refunded to wallet if the pick loses or is cancelled after the result is confirmed
 - Refund destination: BetRollover wallet only — never bookmaker stakes
 - Free VIP: Match Winner Tips (@AccaSure1X2) and Sure · Two-Fold slips are free for everyone — no subscription or payment
-- Independent tipster plan fee: refunded only if zero plan slips were posted in the plan period
+- Paid tipster subscriptions: currently paused/hidden while Free VIP is active; when enabled, plan fees are refunded only if zero plan slips were posted in the plan period
+- Selling paid picks: requires meeting admin-configured minimum settled ROI and win rate; platform retains 30% on winning paid picks (70% to tipster, 0% fee on refunded losses)
 - 7-Day Rollover live tips: free after sign-in
+- Responsible gambling & security: self-exclusion, daily/weekly/monthly spend limits, and optional 2FA
+- Languages: English and French (EN/FR)
 - Support / disputes: support@betrollover.com · https://betrollover.com/support · https://betrollover.com/how-it-works#refund-rule
 - Currency: prices shown in GHS; wallet may display other currencies
 - Countries / audience: Ghana-based; used across Nigeria, Kenya, South Africa, Francophone Africa, and a wider football audience
