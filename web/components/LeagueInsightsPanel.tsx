@@ -213,7 +213,7 @@ export function LeagueInsightsPanel({
               disabled={loading}
               className={`ml-auto font-medium text-[var(--primary)] hover:underline disabled:opacity-50 touch-manipulation ${
                 isFull
-                  ? 'min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-xl border border-[var(--primary)]/30 text-sm'
+                  ? 'min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-[var(--radius-sm)] border border-[var(--primary)]/30 text-sm'
                   : 'text-xs'
               }`}
             >

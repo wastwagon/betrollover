@@ -809,7 +809,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                           <button
                             type="button"
                             onClick={() => { signOut(); closeAll(); }}
-                            className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-[var(--destructive)] bg-[var(--destructive-light)] hover:opacity-90 border border-[var(--destructive)]/25 transition-colors"
+                            className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-[var(--radius-sm)] text-sm font-semibold text-[var(--destructive)] bg-[var(--destructive-light)] hover:opacity-90 border border-[var(--destructive)]/25 transition-colors"
                             aria-label={t('ui.sign_out_account')}
                           >
                             {t('auth.logout')}

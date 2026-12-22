@@ -170,7 +170,7 @@ export function CommentMentionTextarea({
         rows={rows}
         maxLength={maxLength}
         disabled={disabled}
-        className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--fill-secondary)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30 disabled:opacity-50"
+        className="w-full resize-none rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--fill-secondary)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30 disabled:opacity-50"
         aria-autocomplete="list"
         aria-expanded={open}
       />

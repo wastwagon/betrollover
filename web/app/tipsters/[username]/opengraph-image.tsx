@@ -69,7 +69,7 @@ export default async function TipsterOpenGraphImage({
             style={{
               display: 'flex',
               padding: '10px 20px',
-              borderRadius: '999px',
+              borderRadius: '8px',
               background: 'rgba(16, 185, 129, 0.18)',
               border: '1px solid rgba(52, 211, 153, 0.4)',
               color: '#34d399',

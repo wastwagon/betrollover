@@ -195,14 +195,14 @@ export default function AdminDepositsPage() {
                                 <button
                                   type="button"
                                   onClick={() => updateStatus(d.id, 'completed')}
-                                  className="px-3 py-1.5 rounded-xl bg-[var(--primary)] hover:opacity-90 text-white text-sm font-semibold transition-opacity"
+                                  className="px-3 py-1.5 rounded-[var(--radius-sm)] bg-[var(--primary)] hover:opacity-90 text-white text-sm font-semibold transition-opacity"
                                 >
                                   Approve
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => updateStatus(d.id, 'failed')}
-                                  className="px-3 py-1.5 rounded-xl bg-[var(--destructive)] hover:opacity-90 text-white text-sm font-semibold transition-opacity"
+                                  className="px-3 py-1.5 rounded-[var(--radius-sm)] bg-[var(--destructive)] hover:opacity-90 text-white text-sm font-semibold transition-opacity"
                                 >
                                   Reject
                                 </button>

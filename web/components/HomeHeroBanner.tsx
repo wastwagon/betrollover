@@ -64,7 +64,7 @@ export async function HomeHeroBanner() {
 
       <div className="relative mx-auto flex min-h-[340px] w-full max-w-7xl flex-col justify-end px-4 pb-6 pt-10 sm:min-h-[400px] sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pb-12">
         <div className="max-w-xl">
-          <p className="mb-2.5 max-w-full rounded-2xl border border-white/40 bg-black/50 px-3 py-1.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-white">
+          <p className="mb-2.5 max-w-full rounded-[var(--radius-xs)] border border-white/40 bg-black/50 px-3 py-1.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-white">
             {freeVip ? t('free_vip.hero_badge') : t('home.hero_badge')}
           </p>
           <h1
@@ -92,7 +92,7 @@ export async function HomeHeroBanner() {
           </Link>
           <Link
             href={freeVip ? FREE_VIP_HREF : '/buy-football-tips'}
-            className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/45 bg-white/15 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/25 sm:min-h-[48px] sm:min-w-[10.5rem] sm:px-5 sm:py-3 sm:text-sm"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-sm)] border border-white/45 bg-white/15 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/25 sm:min-h-[48px] sm:min-w-[10.5rem] sm:px-5 sm:py-3 sm:text-sm"
           >
             {freeVip ? t('free_vip.cta') : t('home.hero_cta_vip')}
           </Link>

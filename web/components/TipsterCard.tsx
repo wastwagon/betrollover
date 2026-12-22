@@ -302,7 +302,7 @@ export function TipsterCard({
           {isSubscriptionsEnabled() && tipster.vip_package_id != null && tipster.vip_package_id > 0 && (
             <Link
               href={`/subscriptions/checkout?packageId=${tipster.vip_package_id}`}
-              className="touch-target w-full text-center px-3 py-2.5 rounded-xl font-semibold text-sm bg-[var(--accent-light)] text-[var(--text)] border border-[var(--separator)] hover:opacity-90 transition-opacity"
+              className="touch-target w-full text-center px-3 py-2.5 rounded-[var(--radius-sm)] font-semibold text-sm bg-[var(--accent-light)] text-[var(--text)] border border-[var(--separator)] hover:opacity-90 transition-opacity"
             >
               {t('tipster.join_vip')}
             </Link>

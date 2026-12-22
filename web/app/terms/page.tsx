@@ -71,10 +71,10 @@ export default async function TermsPage() {
                 {t('terms.tipster_fee_content')}
               </p>
               <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-3">
-                <span className="inline-flex items-center justify-center rounded-xl bg-[var(--success-light)] border border-[var(--success)]/25 px-3 py-2.5 sm:py-2 text-xs sm:text-sm font-semibold text-[var(--success)] min-h-[44px] sm:min-h-0">
+                <span className="inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--success-light)] border border-[var(--success)]/25 px-3 py-2.5 sm:py-2 text-xs sm:text-sm font-semibold text-[var(--success)] min-h-[44px] sm:min-h-0">
                   {t('terms.fee_split_tipster')}
                 </span>
-                <span className="inline-flex items-center justify-center rounded-xl bg-[var(--fill-secondary)] border border-[var(--border)] px-3 py-2.5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--text-muted)] min-h-[44px] sm:min-h-0">
+                <span className="inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--fill-secondary)] border border-[var(--border)] px-3 py-2.5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--text-muted)] min-h-[44px] sm:min-h-0">
                   {t('terms.fee_split_platform')}
                 </span>
               </div>

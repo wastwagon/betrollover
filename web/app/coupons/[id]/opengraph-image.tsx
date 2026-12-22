@@ -96,7 +96,7 @@ export default async function CouponOpenGraphImage({
             style={{
               display: 'flex',
               padding: '10px 20px',
-              borderRadius: '999px',
+              borderRadius: '8px',
               background: statusBg,
               color: '#ffffff',
               fontSize: '17px',

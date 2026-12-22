@@ -209,7 +209,7 @@ export function GlobalSearchModal({
             type="button"
             onClick={onClose}
             aria-label={t('search.close')}
-            className="min-h-[36px] rounded-lg px-2.5 text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)]"
+            className="min-h-[36px] rounded-[var(--radius-sm)] px-2.5 text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)]"
           >
             Esc
           </button>

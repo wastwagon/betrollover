@@ -282,7 +282,7 @@ export default function SubscriptionMarketplacePage() {
                       ) : alreadySubscribed ? (
                         <div className="mt-3 space-y-2">
                           <div
-                            className="w-full inline-flex items-center justify-center py-2.5 rounded-xl font-semibold text-sm bg-[var(--text-muted)]/15 text-[var(--text-muted)] border border-[var(--separator)] cursor-default select-none"
+                            className="w-full inline-flex items-center justify-center py-2.5 rounded-[var(--radius-sm)] font-semibold text-sm bg-[var(--text-muted)]/15 text-[var(--text-muted)] border border-[var(--separator)] cursor-default select-none"
                             role="status"
                             aria-label={t('tipster.subscribed')}
                           >

@@ -460,7 +460,7 @@ export default function EarningsPage() {
               </Link>
               <Link
                 href="/wallet"
-                className="w-full sm:flex-1 text-center py-2 rounded-xl border border-[var(--separator)] text-sm font-semibold text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+                className="w-full sm:flex-1 text-center py-2 rounded-[var(--radius-sm)] border border-[var(--separator)] text-sm font-semibold text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
               >
                 {t('earnings.withdraw')}
               </Link>

@@ -110,7 +110,7 @@ export function HomeNativeMatchRail({
         <p className="text-sm text-[var(--text-muted)]">{t('home.today_matches_sub')}</p>
         <Link
           href="/live-scores"
-          className="mt-3 inline-flex min-h-[44px] items-center rounded-xl px-1 text-sm font-semibold text-[var(--primary)]"
+          className="mt-3 inline-flex min-h-[44px] items-center rounded-[var(--radius-sm)] px-1 text-sm font-semibold text-[var(--primary)]"
         >
           {t('home.today_matches_see_all')} →
         </Link>
@@ -168,7 +168,7 @@ export function HomeNativeMatchRail({
               </div>
 
               {m.spotlightPlayer ? (
-                <div className="mx-2.5 mb-1.5 flex items-center gap-1.5 rounded-lg bg-[var(--fill-secondary)] px-2 py-1">
+                <div className="mx-2.5 mb-1.5 flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--fill-secondary)] px-2 py-1">
                   {m.spotlightPlayer.playerPhoto ? (
                     <Image
                       src={m.spotlightPlayer.playerPhoto}

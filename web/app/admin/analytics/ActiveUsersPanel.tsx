@@ -160,7 +160,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                 setWindowKey(e.target.value as ActiveWindow);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
+              className="px-3 py-2 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
               aria-label="Time window"
             >
               {WINDOWS.map((w) => (
@@ -172,7 +172,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search username or email"
-              className="w-full sm:w-56 px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
+              className="w-full sm:w-56 px-3 py-2 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
             />
             <label className="inline-flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
               <input
@@ -314,7 +314,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 disabled:opacity-40"
+                className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 disabled:opacity-40"
               >
                 Previous
               </button>
@@ -322,7 +322,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 disabled:opacity-40"
+                className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 disabled:opacity-40"
               >
                 Next
               </button>

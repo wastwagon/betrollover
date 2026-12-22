@@ -833,7 +833,7 @@ export default function AdminSubscriptionsPage() {
                   toggleReviewed(row.id);
                   window.setTimeout(() => jumpToNextUnresolvedAfter(row.id), 0);
                 }}
-                className="mt-2 w-full text-center py-2 rounded-lg text-sm font-semibold border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                className="mt-2 w-full text-center py-2 rounded-[var(--radius-sm)] text-sm font-semibold border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-900/20"
               >
                 Mark reviewed + next
               </button>
@@ -1138,33 +1138,33 @@ export default function AdminSubscriptionsPage() {
             )}
             {!loading && rows.length > 0 && (
               <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-2">
-                <div className="rounded-lg border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Rows</p>
                   <p className="text-sm font-semibold text-[var(--text)]">{totals.count}</p>
                 </div>
-                <div className="rounded-lg border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Gross</p>
                   <p className="text-sm font-semibold text-[var(--text)]">{formatMoney(totals.gross)}</p>
                 </div>
-                <div className="rounded-lg border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Released tipster net</p>
                   <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                     {formatMoney(totals.releasedNet)}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Released platform fee</p>
                   <p className="text-sm font-semibold text-amber-700 dark:text-amber-300">
                     {formatMoney(totals.platformFee)}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Settlement statuses</p>
                   <p className="text-xs font-medium text-[var(--text)]">
                     held {totals.heldCount} · released {totals.releasedCount} · refunded {totals.refundedCount}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Unreleased gross</p>
                   <p
                     className={`text-sm font-semibold ${

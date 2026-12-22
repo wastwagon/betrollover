@@ -168,15 +168,15 @@ function DiscoverContent() {
           <div className="mt-6 pt-6 border-t border-[var(--separator)]">
             <h3 className="text-sm font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">{t('discover.more')}</h3>
             <div className="flex flex-wrap gap-2">
-              <Link href="/community" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--bg)]/50 border border-[var(--separator)] text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors">
+              <Link href="/community" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--bg)]/50 border border-[var(--separator)] text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors">
                 <IconChat className="w-4 h-4" />
                 {t('nav.community')}
               </Link>
-              <Link href="/about" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--bg)]/50 border border-[var(--separator)] text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors">
+              <Link href="/about" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--bg)]/50 border border-[var(--separator)] text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors">
                 <IconUsers className="w-4 h-4" />
                 {t('nav.about')}
               </Link>
-              <Link href="/responsible-gambling" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--bg)]/50 border border-[var(--separator)] text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors">
+              <Link href="/responsible-gambling" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--bg)]/50 border border-[var(--separator)] text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors">
                 <IconShield className="w-4 h-4" />
                 {t('resp.headline')}
               </Link>

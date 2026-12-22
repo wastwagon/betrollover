@@ -442,13 +442,13 @@ export default function AdminChatPage() {
             <div className="flex gap-3">
               <button type="button"
                 onClick={submitBan}
-                className="flex-1 bg-[var(--destructive)] hover:opacity-90 text-white py-2 rounded-lg font-medium text-sm"
+                className="flex-1 bg-[var(--destructive)] hover:opacity-90 text-white py-2 rounded-[var(--radius-sm)] font-medium text-sm"
               >
                 Confirm {banType === 'mute' ? 'Mute' : 'Ban'}
               </button>
               <button type="button"
                 onClick={() => setBanModal(null)}
-                className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg font-medium text-sm"
+                className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-[var(--radius-sm)] font-medium text-sm"
               >
                 Cancel
               </button>
@@ -504,7 +504,7 @@ export default function AdminChatPage() {
               </button>
               <button type="button"
                 onClick={() => setEditRoom(null)}
-                className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg font-medium text-sm"
+                className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-[var(--radius-sm)] font-medium text-sm"
               >
                 Cancel
               </button>

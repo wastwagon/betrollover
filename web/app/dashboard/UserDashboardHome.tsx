@@ -269,7 +269,7 @@ export function UserDashboardHome({
                         <Link
                           key={person.id}
                           href={`/tipsters/${person.username}`}
-                          className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--fill-secondary)]/60 hover:bg-[var(--fill-secondary)] transition-colors"
+                          className="inline-flex items-center gap-2 px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--fill-secondary)]/60 hover:bg-[var(--fill-secondary)] transition-colors"
                         >
                           {person.avatarUrl ? (
                             <Image

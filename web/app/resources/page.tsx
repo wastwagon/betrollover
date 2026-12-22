@@ -131,37 +131,37 @@ export default function ResourcesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
               href="/guides/purchase-protection"
-              className="rounded-xl border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+              className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
             >
               {t('resources.escrow_link')}
             </Link>
             <Link
               href="/guides/evaluate-tipsters"
-              className="rounded-xl border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+              className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
             >
               {t('resources.eval_link')}
             </Link>
             <Link
               href="/guides/read-tipster-stats"
-              className="rounded-xl border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+              className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
             >
               {t('resources.stats_link')}
             </Link>
             <Link
               href="/guides/how-accumulators-settle"
-              className="rounded-xl border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+              className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
             >
               {t('resources.acca_link')}
             </Link>
             <Link
               href="/guides/free-and-paid-picks"
-              className="rounded-xl border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+              className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
             >
               {t('resources.free_link')}
             </Link>
             <Link
               href="/guides/leaderboard-ranking"
-              className="rounded-xl border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+              className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] px-3 py-3 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
             >
               {t('resources.board_link')}
             </Link>
