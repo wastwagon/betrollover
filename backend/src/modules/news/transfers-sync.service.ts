@@ -17,6 +17,7 @@ interface TransferPlayer {
 interface TransferTeam {
   id: number;
   name: string;
+  logo?: string | null;
 }
 
 interface Transfer {
@@ -33,6 +34,14 @@ interface Transfer {
 interface TransfersResponse {
   response?: { player: TransferPlayer; update?: string; transfers: Transfer[] }[];
   errors?: Record<string, string>;
+}
+
+function transferImageUrl(sport: SportType, t: Transfer): string | null {
+  if (sport === 'football' && t.player.id > 0) {
+    return `https://media.api-sports.io/football/players/${t.player.id}.png`;
+  }
+  const logo = t.teams.in.logo?.trim();
+  return logo && /^https:\/\//i.test(logo) && logo.length <= 500 ? logo : null;
 }
 
 @Injectable()
@@ -91,11 +100,11 @@ export class TransfersSyncService {
   }
 
   /** Sync real transfers from API-Sports into news_articles (per sport config). */
-  async sync(): Promise<{ added: number; skipped: number; errors: string[]; bySport: Record<string, number> }> {
+  async sync(): Promise<{ added: number; skipped: number; imagesBackfilled: number; errors: string[]; bySport: Record<string, number> }> {
     const key = await this.getKey();
     if (!key) {
       this.logger.warn('API_SPORTS_KEY not set. Configure in Admin → Settings or .env');
-      return { added: 0, skipped: 0, errors: ['API key not configured'], bySport: {} };
+      return { added: 0, skipped: 0, imagesBackfilled: 0, errors: ['API key not configured'], bySport: {} };
     }
 
     const headers = { 'x-apisports-key': key };
@@ -104,6 +113,7 @@ export class TransfersSyncService {
 
     const seen = new Set<string>();
     let added = 0;
+    let imagesBackfilled = 0;
     const errors: string[] = [];
     const bySport: Record<string, number> = {};
 
@@ -134,8 +144,15 @@ export class TransfersSyncService {
             const dateStr = t.date;
 
             const slug = this.slugify(`${player}-${toTeam}-${dateStr}`);
+            const imageUrl = transferImageUrl(cfg.sport, t);
             const existing = await this.newsRepo.findOne({ where: { slug, language: 'en' } });
-            if (existing) continue;
+            if (existing) {
+              if (!existing.imageUrl && imageUrl) {
+                await this.newsRepo.update(existing.id, { imageUrl });
+                imagesBackfilled++;
+              }
+              continue;
+            }
 
             const title = `${player} completes move from ${fromTeam} to ${toTeam}`;
             const excerpt =
@@ -157,6 +174,7 @@ export class TransfersSyncService {
                 sport: cfg.sport,
                 featured: false,
                 metaDescription: title,
+                imageUrl,
                 publishedAt,
               }),
             );
@@ -172,8 +190,8 @@ export class TransfersSyncService {
       }
     }
 
-    this.logger.log(`Transfers sync complete: ${added} new articles added`);
-    return { added, skipped: seen.size - added, errors, bySport };
+    this.logger.log(`Transfers sync complete: ${added} new articles added, ${imagesBackfilled} images backfilled`);
+    return { added, skipped: seen.size - added, imagesBackfilled, errors, bySport };
   }
 
   /** Runs daily at 12:55 AM - syncs real transfers from API-Football */

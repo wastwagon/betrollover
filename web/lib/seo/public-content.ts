@@ -1,4 +1,5 @@
 import { serverT, type SupportedLanguage } from '@/lib/i18n';
+import { isApiSportsThumbnail } from '@/lib/news-image';
 import { SITE_URL, getAvatarUrl } from '@/lib/site-config';
 import { getServerBackendOrigin, shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
 import { displayPickHeading, displayPickTitle } from '@betrollover/shared-types';
@@ -37,6 +38,7 @@ export function truncateMetaDescription(text: string, max = 158): string {
 }
 
 export function newsOgImageUrl(imageUrl: string | null | undefined): string {
+  if (isApiSportsThumbnail(imageUrl)) return `${SITE_URL}/og-image.png`;
   if (imageUrl?.startsWith('http')) return imageUrl;
   if (imageUrl) return `${SITE_URL}${imageUrl.startsWith('/') ? imageUrl : `/${imageUrl}`}`;
   return `${SITE_URL}/og-image.png`;

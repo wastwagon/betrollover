@@ -7,6 +7,7 @@ export interface NormalizedInjury {
   teamName: string;
   type: string;
   reason: string;
+  imageUrl: string | null;
   publishedAt: Date;
 }
 
@@ -24,6 +25,14 @@ function readId(value: unknown): number {
   if (!value || typeof value !== 'object') return 0;
   const id = (value as Record<string, unknown>).id;
   return typeof id === 'number' ? id : Number(id) || 0;
+}
+
+function readUrl(value: unknown, key: string): string | null {
+  if (!value || typeof value !== 'object') return null;
+  const raw = (value as Record<string, unknown>)[key];
+  if (typeof raw !== 'string') return null;
+  const url = raw.trim();
+  return /^https:\/\//i.test(url) && url.length <= 500 ? url : null;
 }
 
 function readDate(value: unknown): Date {
@@ -68,6 +77,7 @@ export function normalizeInjuryRow(
     teamName,
     type,
     reason,
+    imageUrl: readUrl(player, 'photo') ?? readUrl(team, 'logo'),
     publishedAt: readDate(fixture),
   };
 }

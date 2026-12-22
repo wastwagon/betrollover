@@ -22,6 +22,27 @@ describe('news-injury-normalizer', () => {
       reason: 'Knee Injury',
     });
     expect(row?.publishedAt.toISOString()).toContain('2026-03-15');
+    expect(row?.imageUrl).toBeNull();
+  });
+
+  it('uses the player photo, falling back to the team logo', () => {
+    const withPhoto = normalizeInjuryRow(
+      {
+        player: { id: 10, name: 'John Doe', photo: 'https://media.api-sports.io/football/players/10.png' },
+        team: { id: 33, name: 'Manchester United', logo: 'https://media.api-sports.io/football/teams/33.png' },
+      },
+      'football',
+    );
+    expect(withPhoto?.imageUrl).toBe('https://media.api-sports.io/football/players/10.png');
+
+    const logoOnly = normalizeInjuryRow(
+      {
+        player: { id: 10, name: 'John Doe', photo: '' },
+        team: { id: 33, name: 'Manchester United', logo: 'https://media.api-sports.io/football/teams/33.png' },
+      },
+      'football',
+    );
+    expect(logoOnly?.imageUrl).toBe('https://media.api-sports.io/football/teams/33.png');
   });
 
   it('normalizes american football injury rows with game date', () => {

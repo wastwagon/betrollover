@@ -1,5 +1,6 @@
 'use client';
 
+import { isApiSportsThumbnail } from '@/lib/news-image';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -201,7 +202,7 @@ function NewsContent({
                           <Image
                             src={article.imageUrl} alt={article.title}
                             width={176} height={120}
-                            className="w-full h-full object-cover"
+                            className={isApiSportsThumbnail(article.imageUrl) ? 'w-full h-full object-contain p-3' : 'w-full h-full object-cover'}
                             unoptimized
                           />
                         </div>

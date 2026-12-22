@@ -67,16 +67,17 @@ export class InjuriesSyncService {
   }
 
   /** Sync real injuries from API-Sports into news_articles (per sport config). */
-  async sync(): Promise<{ added: number; skipped: number; errors: string[]; bySport: Record<string, number> }> {
+  async sync(): Promise<{ added: number; skipped: number; imagesBackfilled: number; errors: string[]; bySport: Record<string, number> }> {
     const key = await this.getKey();
     if (!key) {
       this.logger.warn('API_SPORTS_KEY not set.');
-      return { added: 0, skipped: 0, errors: ['API key not configured'], bySport: {} };
+      return { added: 0, skipped: 0, imagesBackfilled: 0, errors: ['API key not configured'], bySport: {} };
     }
 
     const headers = { 'x-apisports-key': key };
     let added = 0;
     let skipped = 0;
+    let imagesBackfilled = 0;
     const errors: string[] = [];
     const bySport: Record<string, number> = {};
 
@@ -102,6 +103,10 @@ export class InjuriesSyncService {
 
             const existing = await this.newsRepo.findOne({ where: { slug, language: 'en' } });
             if (existing) {
+              if (!existing.imageUrl && injury.imageUrl) {
+                await this.newsRepo.update(existing.id, { imageUrl: injury.imageUrl });
+                imagesBackfilled++;
+              }
               skipped++;
               continue;
             }
@@ -118,6 +123,7 @@ export class InjuriesSyncService {
                 sport: cfg.sport,
                 featured: false,
                 metaDescription: title,
+                imageUrl: injury.imageUrl,
                 publishedAt,
               }),
             );
@@ -133,8 +139,10 @@ export class InjuriesSyncService {
       }
     }
 
-    this.logger.log(`Injuries sync complete: ${added} new articles added, ${skipped} skipped`);
-    return { added, skipped, errors, bySport };
+    this.logger.log(
+      `Injuries sync complete: ${added} new articles added, ${skipped} skipped, ${imagesBackfilled} images backfilled`,
+    );
+    return { added, skipped, imagesBackfilled, errors, bySport };
   }
 
   @Cron('5 1 * * *')

@@ -9,6 +9,7 @@ import { DiscoverFamilyNav } from '@/components/DiscoverFamilyNav';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { getLocale, buildT, type SupportedLanguage } from '@/lib/i18n';
 import { intlLocaleForLanguage } from '@/lib/intl-locale';
+import { isApiSportsThumbnail } from '@/lib/news-image';
 import {
   fetchNewsArticleBySlug,
   fetchRelatedNewsArticles,
@@ -109,7 +110,19 @@ export default async function NewsArticlePage({
 
         <div className="flex flex-col lg:flex-row gap-8 min-w-0">
           <article className="flex-1 min-w-0">
-            {article.imageUrl && (
+            {article.imageUrl && (isApiSportsThumbnail(article.imageUrl) ? (
+              <div className="flex items-center justify-center w-full h-44 sm:h-52 mb-8 rounded-2xl bg-gradient-to-br from-[var(--primary-light)] to-[var(--card)] border border-[var(--border)]">
+                <Image
+                  src={article.imageUrl}
+                  alt={article.title}
+                  width={150}
+                  height={150}
+                  className="h-32 w-32 sm:h-36 sm:w-36 rounded-full object-contain bg-white shadow-sm ring-4 ring-white/70"
+                  unoptimized
+                  priority
+                />
+              </div>
+            ) : (
               <div className="relative w-full h-64 sm:h-80 mb-8 rounded-2xl overflow-hidden bg-[var(--card)]">
                 <Image
                   src={article.imageUrl}
@@ -121,7 +134,7 @@ export default async function NewsArticlePage({
                   priority
                 />
               </div>
-            )}
+            ))}
 
             <div className="prose prose-slate max-w-none min-w-0 text-[var(--text)] text-[15px] leading-relaxed
               [&>p]:mb-5 [&>p]:text-[var(--text)] [&>h2]:text-xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-3
