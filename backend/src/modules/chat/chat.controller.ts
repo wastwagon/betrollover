@@ -2,6 +2,7 @@ import {
   Controller, Get, Post, Patch, Delete, Param, Body, Query,
   UseGuards, Request, HttpCode, HttpStatus, ForbiddenException,
 } from '@nestjs/common';
+import { Audited } from '../audit/audited.decorator';
 import { ChatService } from './chat.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { Throttle } from '@nestjs/throttler';
@@ -87,6 +88,7 @@ export class ChatController {
 
   // ─── Admin ───────────────────────────────────────────────────────────────
 
+  @Audited('chat_message_deleted', 'chat_message')
   @Delete('admin/messages/:id')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -99,6 +101,7 @@ export class ChatController {
     return this.chatService.adminDeleteMessage(req.user.id, parseInt(id), reason);
   }
 
+  @Audited('chat_message_pinned', 'chat_room')
   @Post('admin/rooms/:slug/pin/:messageId')
   @UseGuards(JwtAuthGuard)
   pinMessage(
@@ -110,6 +113,7 @@ export class ChatController {
     return this.chatService.pinMessageChecked(slug, parseInt(messageId));
   }
 
+  @Audited('chat_message_unpinned', 'chat_room')
   @Delete('admin/rooms/:slug/pin')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -118,6 +122,7 @@ export class ChatController {
     return this.chatService.unpinMessage(req.user.id, slug);
   }
 
+  @Audited('chat_user_restricted', 'user')
   @Post('admin/users/:userId/ban')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -132,6 +137,7 @@ export class ChatController {
       .then(() => undefined);
   }
 
+  @Audited('chat_restriction_lifted', 'user')
   @Delete('admin/users/:userId/ban')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -158,6 +164,7 @@ export class ChatController {
     return this.chatService.getAdminRoomMessages(slug, beforeId ? parseInt(beforeId) : undefined);
   }
 
+  @Audited('chat_flag_dismissed', 'chat_message')
   @Post('admin/messages/:id/dismiss')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -166,6 +173,7 @@ export class ChatController {
     return this.chatService.dismissFlag(req.user.id, parseInt(id));
   }
 
+  @Audited('chat_user_restricted', 'user')
   @Post('admin/bans')
   @UseGuards(JwtAuthGuard)
   issueBanByIdentifier(
@@ -176,6 +184,7 @@ export class ChatController {
     return this.chatService.adminIssueBan(body.user, body.type, body.duration ?? null, body.reason || '', req.user.id);
   }
 
+  @Audited('chat_warnings_reset', 'user')
   @Post('admin/users/:userId/reset-warnings')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -205,6 +214,7 @@ export class ChatController {
     return this.chatService.getAdminBans(page ? parseInt(page) : 1);
   }
 
+  @Audited('chat_room_update', 'chat_room')
   @Patch('admin/rooms/:id')
   @UseGuards(JwtAuthGuard)
   updateRoom(

@@ -33,7 +33,7 @@ import { PredictionFixture } from '../predictions/entities/prediction-fixture.en
 import { TipstersApiService } from '../predictions/tipsters-api.service';
 import { ResultTrackerService } from '../predictions/result-tracker.service';
 import { SyncStatus } from '../fixtures/entities/sync-status.entity';
-import { AuditService } from '../audit/audit.service';
+import { AuditService, type AuditFilters } from '../audit/audit.service';
 import { clampPlatformCommissionPercent, splitGrossForTipsterPayout } from '../../common/platform-commission';
 import { SubscriptionEscrow } from '../subscriptions/entities/subscription-escrow.entity';
 import { AccumulatorsService } from '../accumulators/accumulators.service';
@@ -1447,7 +1447,7 @@ export class AdminService {
     return this.contentService.getAll();
   }
 
-  async getAuditLog(limit = 100, filters?: { adminId?: number; action?: string }) {
+  async getAuditLog(limit = 100, filters?: AuditFilters) {
     return this.auditService.getRecent(limit, filters);
   }
 

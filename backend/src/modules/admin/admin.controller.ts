@@ -6,6 +6,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { AuthService } from '../auth/auth.service';
+import { Audited } from '../audit/audited.decorator';
 import { AdminService } from './admin.service';
 import { AnalyticsService } from './analytics.service';
 import { MigrationRunnerService } from './migration-runner.service';
@@ -146,6 +147,7 @@ export class AdminController {
     });
   }
 
+  @Audited('comment_deleted', 'pick_comment')
   @Delete('pick-comments/:commentId')
   async deletePickComment(
     @CurrentUser() user: User,
@@ -195,6 +197,7 @@ export class AdminController {
   }
 
   /** Remove a package from the public VIP catalog (sets status inactive). Must be registered before DELETE subscriptions/:id. */
+  @Audited('subscription_package_deactivated', 'subscription_package')
   @Delete('subscriptions/packages/:packageId')
   async adminDeactivateSubscriptionPackage(
     @CurrentUser() user: User,
@@ -205,6 +208,7 @@ export class AdminController {
   }
 
   /** Remove all VIP subscription rows for one user (refunds held escrow per row). */
+  @Audited('subscriptions_revoked_all', 'user')
   @Post('subscriptions/revoke-all-for-subscriber')
   async adminRevokeAllSubscriptionsForSubscriber(
     @CurrentUser() user: User,
@@ -218,6 +222,7 @@ export class AdminController {
     return this.subscriptionsService.adminRevokeAllSubscriptionsForSubscriber(Number(raw));
   }
 
+  @Audited('subscription_deleted', 'subscription')
   @Delete('subscriptions/:id')
   async adminDeleteSubscription(@CurrentUser() user: User, @Param('id', ParseIntPipe) id: number) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -406,6 +411,7 @@ export class AdminController {
   }
 
   /** Publish AccaSure1X2, the rollover owner. Body `{ slotKey?: 'early' | 'afternoon' | 'evening' | 'midnight', deskDay?: string }`. */
+  @Audited('rollover_published', 'rollover')
   @Post('rollover/publish')
   async publishRolloverOwner(
     @CurrentUser() user: User,
@@ -433,6 +439,7 @@ export class AdminController {
   /** Attach a specific AccaSure1X2 `{ ticketId }`, or earliest eligible pending 2-fold.
    * `{ asNextDay: true }` attaches a later slot as the next plan day on the same calendar date.
    * VIP publish also auto-attaches; this is the manual override. */
+  @Audited('rollover_ticket_attached', 'rollover')
   @Post('rollover/attach')
   async attachRolloverAdmin(
     @CurrentUser() user: User,
@@ -446,6 +453,7 @@ export class AdminController {
     return this.rolloverDesk.adminAttach({ ticketId, asNextDay: !!body?.asNextDay });
   }
 
+  @Audited('rollover_settings_update', 'settings')
   @Post('rollover/settings')
   async updateRolloverSettings(
     @CurrentUser() user: User,
@@ -459,12 +467,14 @@ export class AdminController {
     return this.rolloverDesk.updateCampaignStake(campaignStakeGhs);
   }
 
+  @Audited('rollover_reset', 'rollover')
   @Post('rollover/reset')
   async resetRolloverAdmin(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
     return this.rolloverDesk.resetCampaign();
   }
 
+  @Audited('rollover_stats_cleared', 'rollover')
   @Post('rollover/clear-stats')
   async clearRolloverStatsAdmin(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -477,6 +487,7 @@ export class AdminController {
     return this.subscriptionsService.getAdminAiPackages();
   }
 
+  @Audited('ai_package_update', 'subscription_package')
   @Patch('ai-tipsters/subscription-packages/:id')
   async updateAiTipsterPackage(
     @CurrentUser() user: User,
@@ -513,6 +524,7 @@ export class AdminController {
     });
   }
 
+  @Audited('ai_package_bulk_status', 'subscription_package')
   @Patch('ai-tipsters/subscription-packages/bulk/status')
   async bulkSetAiTipsterPackageStatus(
     @CurrentUser() user: User,
@@ -551,6 +563,7 @@ export class AdminController {
   }
 
   /** Batch FT scores by apiId/fixtureId, then run settlement once (API-Sports lag). */
+  @Audited('settlement_apply_scores', 'settlement')
   @Post('settlement/apply-scores')
   async applyFixtureScoresAndSettle(
     @CurrentUser() user: User,
@@ -570,6 +583,7 @@ export class AdminController {
     return this.adminService.applyFixtureScoresAndSettle(body?.fixtures ?? []);
   }
 
+  @Audited('settlement_run', 'settlement')
   @Post('settlement/run')
   async runSettlement(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -577,6 +591,7 @@ export class AdminController {
   }
 
   /** Re-grade already-settled picks vs current DB scores; adjusts wallets when coupon outcome flips (wrong score / API issues). */
+  @Audited('settlement_reconcile', 'settlement')
   @Post('settlement/reconcile')
   async runSettlementReconcile(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -584,6 +599,7 @@ export class AdminController {
   }
 
   /** Manually settle a sport event (e.g. when Odds API doesn't return it — matches >3 days old) */
+  @Audited('sport_event_manual_settle', 'sport_event')
   @Post('sport-events/:id/settle')
   async manuallySettleEvent(
     @CurrentUser() user: User,
@@ -600,6 +616,7 @@ export class AdminController {
   }
 
   /** Settle by API-Sports fixture id when the match is not on the upcoming fixtures list. */
+  @Audited('fixture_manual_settle', 'fixture')
   @Post('fixtures/by-api/:apiId/settle')
   async manuallySettleFixtureByApiId(
     @CurrentUser() user: User,
@@ -636,6 +653,7 @@ export class AdminController {
    * Manually settle a football fixture when API-Sports lags (still NS / null goals after FT).
    * Body: { homeScore, awayScore, htHomeScore?, htAwayScore? }
    */
+  @Audited('fixture_manual_settle', 'fixture')
   @Post('fixtures/:id/settle')
   async manuallySettleFixture(
     @CurrentUser() user: User,
@@ -886,6 +904,7 @@ export class AdminController {
     }
   }
 
+  @Audited('prediction_price_change', 'prediction')
   @Patch('predictions/:id/price')
   async setPredictionPrice(
     @CurrentUser() user: User,
@@ -967,24 +986,28 @@ export class AdminController {
     return this.adminService.getTipsterRequests();
   }
 
+  @Audited('tipster_approved', 'user')
   @Post('users/:id/approve-tipster')
   async approveTipster(@CurrentUser() admin: User, @Param('id', ParseIntPipe) id: number) {
     if (admin.role !== 'admin') throw new ForbiddenException('Admin access required');
     return this.adminService.approveTipsterRequest(id, admin.id);
   }
 
+  @Audited('tipster_rejected', 'user')
   @Post('users/:id/reject-tipster')
   async rejectTipster(@CurrentUser() admin: User, @Param('id', ParseIntPipe) id: number) {
     if (admin.role !== 'admin') throw new ForbiddenException('Admin access required');
     return this.adminService.rejectTipsterRequest(id, admin.id);
   }
 
+  @Audited('user_logout_all', 'user')
   @Post('users/:id/logout-all')
   async logoutUserAllDevices(@CurrentUser() admin: User, @Param('id', ParseIntPipe) id: number) {
     if (admin.role !== 'admin') throw new ForbiddenException('Admin access required');
     return this.authService.logoutAllForUser(id);
   }
 
+  @Audited('user_impersonated', 'user')
   @Post('users/:id/impersonate')
   async impersonateUser(@CurrentUser() admin: User, @Param('id', ParseIntPipe) userId: number) {
     if (admin.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -1024,12 +1047,14 @@ export class AdminController {
     return this.migrationRunner.getStatus();
   }
 
+  @Audited('migrations_mark_applied', 'system')
   @Post('migrations/mark-all-applied')
   async markMigrationsApplied(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
     return this.migrationRunner.markAllAsApplied();
   }
 
+  @Audited('migrations_run', 'system')
   @Post('migrations/run')
   async runMigrations(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -1053,6 +1078,7 @@ export class AdminController {
     return this.adminService.getSettings();
   }
 
+  @Audited('settings_api_sports_key', 'settings')
   @Patch('settings/api-sports')
   async updateApiSportsKey(
     @CurrentUser() user: User,
@@ -1084,6 +1110,7 @@ export class AdminController {
     return this.adminService.getApiSportsUsage();
   }
 
+  @Audited('settings_minimum_roi', 'settings')
   @Patch('settings/minimum-roi')
   async updateMinimumROI(
     @CurrentUser() user: User,
@@ -1096,6 +1123,7 @@ export class AdminController {
     return this.adminService.updateMinimumROI(body.minimumROI);
   }
 
+  @Audited('settings_minimum_win_rate', 'settings')
   @Patch('settings/minimum-win-rate')
   async updateMinimumWinRate(
     @CurrentUser() user: User,
@@ -1108,6 +1136,7 @@ export class AdminController {
     return this.adminService.updateMinimumWinRate(body.minimumWinRate);
   }
 
+  @Audited('settings_max_coupons_per_day', 'settings')
   @Patch('settings/max-coupons-per-day')
   async updateMaxCouponsPerDay(
     @CurrentUser() user: User,
@@ -1120,6 +1149,7 @@ export class AdminController {
     return this.adminService.updateMaxCouponsPerDay(body.maxCouponsPerDay);
   }
 
+  @Audited('settings_ai_max_coupons_per_day', 'settings')
   @Patch('settings/ai-max-coupons-per-day')
   async updateAiMaxCouponsPerDay(
     @Body() body: { aiMaxCouponsPerDay: number },
@@ -1135,6 +1165,7 @@ export class AdminController {
     return this.adminService.updateAiMaxCouponsPerDay(body.aiMaxCouponsPerDay);
   }
 
+  @Audited('settings_acca_generator', 'settings')
   @Patch('settings/acca-generator')
   async updateAccaGeneratorSettings(
     @CurrentUser() user: User,
@@ -1153,6 +1184,7 @@ export class AdminController {
     return this.adminService.updateAccaGeneratorSettings(body);
   }
 
+  @Audited('settings_ai_coupon_price', 'settings')
   @Patch('settings/ai-marketplace-coupon-price')
   async updateAiMarketplaceCouponPrice(
     @CurrentUser() user: User,
@@ -1170,6 +1202,7 @@ export class AdminController {
     return this.adminService.updateAiMarketplaceCouponPrice(body.aiMarketplaceCouponPrice);
   }
 
+  @Audited('settings_commission_rate', 'settings')
   @Patch('settings/commission-rate')
   async updateCommissionRate(
     @CurrentUser() user: User,
@@ -1183,6 +1216,7 @@ export class AdminController {
   }
 
   /** Persist live-scores SSE alert thresholds (shared across admins). */
+  @Audited('settings_stream_alerts', 'settings')
   @Patch('settings/stream-alert-thresholds')
   async updateStreamAlertThresholds(
     @CurrentUser() user: User,
@@ -1231,13 +1265,21 @@ export class AdminController {
     @Query('limit') limit?: string,
     @Query('adminId') adminId?: string,
     @Query('action') action?: string,
+    @Query('category') category?: string,
+    @Query('targetType') targetType?: string,
+    @Query('targetId') targetId?: string,
+    @Query('beforeId') beforeId?: string,
   ) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
     const limitNum = limit ? Math.min(200, parseInt(limit, 10) || 100) : 100;
-    const filters: { adminId?: number; action?: string } = {};
-    if (adminId) filters.adminId = parseInt(adminId, 10);
-    if (action) filters.action = action;
-    return this.adminService.getAuditLog(limitNum, Object.keys(filters).length ? filters : undefined);
+    return this.adminService.getAuditLog(limitNum, {
+      adminId: adminId ? parseInt(adminId, 10) || undefined : undefined,
+      action: action || undefined,
+      category: category || undefined,
+      targetType: targetType || undefined,
+      targetId: targetId?.trim() || undefined,
+      beforeId: beforeId ? parseInt(beforeId, 10) || undefined : undefined,
+    });
   }
 
   @Get('smtp-settings')
@@ -1246,6 +1288,7 @@ export class AdminController {
     return this.adminService.getSmtpSettings();
   }
 
+  @Audited('settings_smtp', 'settings')
   @Patch('smtp-settings')
   async updateSmtpSettings(
     @CurrentUser() user: User,
@@ -1255,12 +1298,14 @@ export class AdminController {
     return this.adminService.updateSmtpSettings(body);
   }
 
+  @Audited('marketing_welcome_run', 'marketing')
   @Post('marketing/run-welcome')
   async runWelcomeSeries(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
     return this.marketingCampaigns.runWelcomeSeries();
   }
 
+  @Audited('marketing_daily_run', 'marketing')
   @Post('marketing/run-daily')
   async runDailyPromos(@CurrentUser() user: User) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -1273,6 +1318,7 @@ export class AdminController {
     return this.adminService.getPaystackSettings();
   }
 
+  @Audited('settings_paystack', 'settings')
   @Patch('settings/paystack')
   async updatePaystackSettings(
     @CurrentUser() user: User,
@@ -1468,6 +1514,7 @@ export class AdminController {
     return this.newsService.update(id, update);
   }
 
+  @Audited('news_deleted', 'news_article')
   @Delete('news/:id')
   async deleteNewsArticle(@CurrentUser() user: User, @Param('id', ParseIntPipe) id: number) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -1594,6 +1641,7 @@ export class AdminController {
     });
   }
 
+  @Audited('ad_campaign_update', 'ad_campaign')
   @Patch('ads/campaigns/:id')
   async updateAdCampaign(
     @CurrentUser() user: User,
@@ -1607,6 +1655,7 @@ export class AdminController {
     return this.adsService.adminUpdateCampaign(id, data);
   }
 
+  @Audited('ad_campaign_deleted', 'ad_campaign')
   @Delete('ads/campaigns/:id')
   async deleteAdCampaign(@CurrentUser() user: User, @Param('id', ParseIntPipe) id: number) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -1710,6 +1759,7 @@ export class AdminController {
     });
   }
 
+  @Audited('deposit_status_change', 'deposit')
   @Patch('deposits/:id/status')
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async updateDepositStatus(
@@ -1773,6 +1823,7 @@ export class AdminController {
   }
 
   // Pick Management
+  @Audited('pick_status_change', 'pick')
   @Patch('picks/:id/status')
   async updatePickStatus(
     @CurrentUser() user: User,
@@ -1783,6 +1834,7 @@ export class AdminController {
     return this.adminService.updatePickStatus(id, body.status);
   }
 
+  @Audited('picks_bulk_deleted', 'pick')
   @Post('picks/bulk-delete')
   async bulkDeletePicks(@CurrentUser() user: User, @Body() body: { ids?: number[] }) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -1790,6 +1842,7 @@ export class AdminController {
     return this.adminService.bulkDeletePicks(ids);
   }
 
+  @Audited('pick_deleted', 'pick')
   @Delete('picks/:id')
   async deletePick(@CurrentUser() user: User, @Param('id', ParseIntPipe) id: number) {
     if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
@@ -1797,6 +1850,7 @@ export class AdminController {
   }
 
   // Marketplace Management
+  @Audited('marketplace_listing_update', 'accumulator')
   @Patch('marketplace/:accumulatorId')
   async updateMarketplaceListing(
     @CurrentUser() user: User,
@@ -1807,6 +1861,7 @@ export class AdminController {
     return this.adminService.updateMarketplaceListing(accumulatorId, body);
   }
 
+  @Audited('marketplace_listing_removed', 'accumulator')
   @Post('marketplace/:accumulatorId/remove')
   async removeMarketplaceListing(
     @CurrentUser() user: User,
@@ -1817,6 +1872,7 @@ export class AdminController {
   }
 
   // Escrow Management
+  @Audited('escrow_status_change', 'escrow')
   @Patch('escrow/:id/status')
   async updateEscrowStatus(
     @CurrentUser() user: User,
@@ -1828,6 +1884,7 @@ export class AdminController {
   }
 
   // Wallet Management
+  @Audited('wallet_adjusted', 'user')
   @Post('wallets/:userId/adjust')
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async adjustWalletBalance(
@@ -1839,6 +1896,7 @@ export class AdminController {
     return this.adminService.adjustWalletBalance(userId, body.amount, body.reason);
   }
 
+  @Audited('wallet_freeze_change', 'user')
   @Patch('wallets/:userId/freeze')
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async freezeWallet(

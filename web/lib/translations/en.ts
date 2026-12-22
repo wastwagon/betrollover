@@ -213,7 +213,7 @@ const en = {
   'home.faq_q3': 'How is VIP different?',
   'home.faq_a3': 'VIP is a tipster subscription for a set number of days. Losing VIP picks are not refunded like marketplace picks. The plan fee is returned only if zero VIP picks were posted in your period.',
   'home.faq_q4': 'Does BetRollover give booking codes?',
-  'home.faq_a4': 'No. BetRollover sells football predictions only. We do not share booking codes and we do not place bets for you.',
+  'home.faq_a4': 'Some picks include one. A tipster can add an optional bookmaker booking code to a pick — on paid picks it unlocks after purchase. BetRollover itself is not a bookmaker: we sell football predictions and never place bets for you.',
   'home.seo_notice':
     '18+ only. Predictions are for information. BetRollover is not a bookmaker. Use tips responsibly.',
   'home.app_today_title': 'Today',
@@ -3021,7 +3021,7 @@ const en = {
     'When you buy a paid pick on the marketplace and it finishes as a loss, the price is refunded to your BetRollover wallet automatically. Free picks are not refunded because you did not pay a fee.',
   'ghana_hub.faq_q3': 'Does BetRollover give booking codes?',
   'ghana_hub.faq_a3':
-    'No. BetRollover sells football predictions only. We do not share booking codes and we do not place bets for you. If you bet with a bookmaker, that is your own choice.',
+    'Some picks include one. A tipster can add an optional bookmaker booking code to a pick — on paid picks it unlocks after purchase. BetRollover is not a bookmaker and never places bets for you. If you bet with a bookmaker, that is your own choice.',
   'ghana_hub.faq_q4': 'Are tips guaranteed to win?',
   'ghana_hub.faq_a4':
     'No. All tips are for information only. Purchase protection means you get the pick price back when a paid marketplace pick loses — not a promise of profit.',

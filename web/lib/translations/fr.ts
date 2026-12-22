@@ -202,7 +202,7 @@ const fr: Record<string, string> = {
   'home.faq_q3': 'En quoi le VIP est-il différent ?',
   'home.faq_a3': 'Le VIP est un abonnement tipster pour un nombre de jours fixé. Les picks VIP perdants ne sont pas remboursés comme les picks marketplace. Les frais du plan ne sont rendus que si zéro pick VIP a été publié pendant votre période.',
   'home.faq_q4': 'BetRollover donne-t-il des codes booking ?',
-  'home.faq_a4': 'Non. BetRollover vend uniquement des pronostics football. Nous ne partageons pas de codes booking et nous ne plaçons pas de paris pour vous.',
+  'home.faq_a4': 'Certains pronos en ont un. Un tipster peut ajouter un code booking bookmaker optionnel — sur les pronos payants, il se débloque après l\'achat. BetRollover n\'est pas un bookmaker : nous vendons des pronostics football et ne plaçons jamais de paris pour vous.',
   'home.seo_notice':
     '18+ uniquement. Les pronostics sont informatifs. BetRollover n\'est pas un bookmaker. Utilisez les tips de façon responsable.',
   'home.hero_image_alt': 'Lumières d\'un stade de football la nuit — marketplace de pronostics BetRollover',
@@ -3021,7 +3021,7 @@ const fr: Record<string, string> = {
     'Si vous achetez un pick payant sur le marketplace et qu\'il est réglé comme perdant, le prix est remboursé automatiquement sur votre portefeuille BetRollover. Les picks gratuits ne sont pas remboursés car aucun frais n\'a été prélevé.',
   'ghana_hub.faq_q3': 'BetRollover donne-t-il des codes de réservation ?',
   'ghana_hub.faq_a3':
-    'Non. BetRollover vend uniquement des pronostics football. Nous ne partageons pas de codes de réservation et nous ne plaçons pas de paris pour vous. Si vous pariez chez un bookmaker, c\'est votre choix.',
+    'Certains pronos en ont un. Un tipster peut ajouter un code de réservation bookmaker optionnel — sur les pronos payants, il se débloque après l\'achat. BetRollover n\'est pas un bookmaker et ne place jamais de paris pour vous. Si vous pariez chez un bookmaker, c\'est votre choix.',
   'ghana_hub.faq_q4': 'Les pronos sont-ils garantis gagnants ?',
   'ghana_hub.faq_a4':
     'Non. Tous les pronos sont informatifs. La protection d\'achat signifie un remboursement sur les pertes marketplace payantes éligibles — pas une promesse de profit.',
