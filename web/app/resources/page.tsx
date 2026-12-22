@@ -307,12 +307,12 @@ export default function ResourcesPage() {
             <div className="lg:sticky lg:top-24 space-y-4">
               <AdSlot zoneSlug="guides-sidebar" />
               <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--separator)]">
-                <h3 className="text-sm font-bold text-[var(--text)] mb-3">Sports News</h3>
+                <h3 className="text-sm font-bold text-[var(--text)] mb-3">{t('discover.news')}</h3>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-3">
-                  Stay up to date with transfers, injury reports, and team news across all sports.
+                  {t('resources.news_sidebar_body')}
                 </p>
                 <Link href="/news" className={buttonClassName({ variant: 'secondary', size: 'sm', fullWidth: true })}>
-                  Read News →
+                  {t('resources.read_news')}
                 </Link>
               </div>
               <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--separator)]">

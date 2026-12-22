@@ -5,8 +5,10 @@ import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { Button } from '@/components/ui/Button';
 import { useAppFeedback } from '@/components/feedback/AppFeedback';
+import { useT } from '@/context/LanguageContext';
 
 export function BecomeTipsterCard() {
+  const t = useT();
   const { notify, askConfirm } = useAppFeedback();
   const [status, setStatus] = useState<'idle' | 'pending' | 'rejected' | null>(null);
   const [loading, setLoading] = useState(false);
@@ -32,9 +34,9 @@ export function BecomeTipsterCard() {
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setStatus(data.status === 'already_tipster' ? 'idle' : 'pending');
-        notify.success(getApiErrorMessage(data, 'Request submitted.'));
+        notify.success(getApiErrorMessage(data, t('become_tipster.submitted')));
       } else {
-        notify.error(getApiErrorMessage(data, 'Request failed.'));
+        notify.error(getApiErrorMessage(data, t('become_tipster.failed')));
       }
     } finally {
       setLoading(false);
@@ -43,11 +45,11 @@ export function BecomeTipsterCard() {
 
   return (
     <div className="flex flex-col items-center justify-center p-6 rounded-card bg-[var(--card)] border border-[var(--border)] w-full min-w-0 max-w-full">
-      <span className="font-display font-semibold text-[var(--text)] text-center min-w-0 px-1">Become a Tipster</span>
+      <span className="font-display font-semibold text-[var(--text)] text-center min-w-0 px-1">{t('become_tipster.title')}</span>
       <span className="text-sm text-[var(--text-muted)] mt-1 text-center min-w-0 max-w-full px-1">
-        {status === 'pending' && 'Request pending. Admin will review.'}
-        {status === 'rejected' && 'Request was rejected. You can try again.'}
-        {(status === 'idle' || status === null) && 'Create and sell picks. Request tipster access.'}
+        {status === 'pending' && t('become_tipster.pending')}
+        {status === 'rejected' && t('become_tipster.rejected')}
+        {(status === 'idle' || status === null) && t('become_tipster.idle')}
       </span>
       {(status === 'idle' || status === 'rejected' || status === null) && (
         <Button
@@ -57,7 +59,7 @@ export function BecomeTipsterCard() {
           size="sm"
           className="mt-4 w-full max-w-xs sm:w-auto shrink-0"
         >
-          {loading ? 'Submitting...' : 'Request Tipster Access'}
+          {loading ? t('become_tipster.submitting') : t('become_tipster.cta')}
         </Button>
       )}
     </div>

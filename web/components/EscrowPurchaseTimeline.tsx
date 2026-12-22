@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 
 export type EscrowPhase = 'purchased' | 'held' | 'settling' | 'released' | 'refunded';
 
@@ -84,6 +85,7 @@ export function EscrowPurchaseTimeline({
   compact = false,
 }: EscrowPurchaseTimelineProps) {
   const t = useT();
+  const { lang } = useLanguage();
   const phase = resolveEscrowPhase({ result, escrowStatus, isPaid });
   const steps = stepsForOutcome(phase, isPaid);
   const activeIdx = phaseIndex(phase, steps);
@@ -117,7 +119,7 @@ export function EscrowPurchaseTimeline({
         </p>
         {purchasedAt ? (
           <time className="text-[10px] text-[var(--text-muted)] tabular-nums shrink-0">
-            {new Date(purchasedAt).toLocaleDateString()}
+            {new Date(purchasedAt).toLocaleDateString(intlLocaleForLanguage(lang), { day: 'numeric', month: 'short', year: 'numeric' })}
           </time>
         ) : null}
       </div>

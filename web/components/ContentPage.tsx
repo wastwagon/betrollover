@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { AppFooter } from '@/components/AppFooter';
+import { useT } from '@/context/LanguageContext';
 
 import { getApiUrl } from '@/lib/site-config';
 
@@ -15,6 +16,7 @@ interface PageData {
 }
 
 export function ContentPage({ slug, fallbackTitle }: { slug: string; fallbackTitle: string }) {
+  const t = useT();
   const [page, setPage] = useState<PageData | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -42,9 +44,9 @@ export function ContentPage({ slug, fallbackTitle }: { slug: string; fallbackTit
       <div className="min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
         <UnifiedHeader />
         <div className="flex flex-col items-center justify-center py-24 px-6 w-full min-w-0">
-          <h1 className="text-lg font-semibold text-[var(--text)]">Page not found</h1>
+          <h1 className="text-lg font-semibold text-[var(--text)]">{t('ui.page_not_found')}</h1>
           <Link href="/" className="mt-4 text-[var(--primary)] hover:underline">
-            Go home
+            {t('ui.go_home')}
           </Link>
         </div>
       </div>

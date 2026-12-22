@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
+import { formatDateTimeShort } from '@/lib/intl-locale';
 import { useCurrency } from '@/context/CurrencyContext';
 import { IconShield } from '@/components/ios/icons';
 import { resolveEscrowPhase } from '@/components/EscrowPurchaseTimeline';
@@ -25,6 +26,7 @@ export function EscrowRefundReceipt({
   className = '',
 }: EscrowRefundReceiptProps) {
   const t = useT();
+  const { lang } = useLanguage();
   const { format } = useCurrency();
   const phase = resolveEscrowPhase({ result, escrowStatus, isPaid });
   if (!isPaid || phase !== 'refunded') return null;
@@ -51,7 +53,7 @@ export function EscrowRefundReceipt({
           </p>
           {settledAt ? (
             <p className="mt-0.5 text-[11px] text-[var(--text-muted)] tabular-nums">
-              {t('escrow_receipt.settled')} {new Date(settledAt).toLocaleString()}
+              {t('escrow_receipt.settled')} {formatDateTimeShort(settledAt, lang)}
             </p>
           ) : null}
           <p className="mt-1 text-xs text-[var(--text-muted)] leading-snug">

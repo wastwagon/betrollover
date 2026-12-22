@@ -1,17 +1,20 @@
 'use client';
 
+import { useT } from '@/context/LanguageContext';
+
 export function CreatePickStepsNav() {
+  const t = useT();
   return (
     <nav
       className="sticky z-20 mb-5 rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] p-1"
       style={{ top: 'var(--br-chrome-below-header)' }}
-      aria-label="Create pick steps"
+      aria-label={t('create_pick.steps_aria')}
     >
       <ol className="grid grid-cols-3 gap-1">
         {[
-          { href: '#create-pick-sport', label: '1 · Sport' },
-          { href: '#create-pick-select', label: '2 · Select' },
-          { href: '#create-pick-publish', label: '3 · Publish' },
+          { href: '#create-pick-sport', label: t('create_pick.step_sport') },
+          { href: '#create-pick-select', label: t('create_pick.step_select') },
+          { href: '#create-pick-publish', label: t('create_pick.step_publish') },
         ].map((step) => (
           <li key={step.href}>
             <a

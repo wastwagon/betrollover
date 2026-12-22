@@ -9,6 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type MouseEvent as ReactMouseEvent,
 } from 'react';
+import { useT } from '@/context/LanguageContext';
 import { createPortal } from 'react-dom';
 import { hapticLight } from '@/lib/haptic';
 
@@ -36,6 +37,7 @@ export function BottomSheet({
   maxHeightClass = 'max-h-[min(92dvh,720px)]',
   doneLabel = 'Done',
 }: BottomSheetProps) {
+  const t = useT();
   const panelRef = useRef<HTMLDivElement>(null);
   const dragY = useRef(0);
   const dragStartY = useRef(0);
@@ -160,7 +162,7 @@ export function BottomSheet({
           onPointerMove={onHandlePointerMove}
           onPointerUp={onHandlePointerUp}
           onPointerCancel={onHandlePointerUp}
-          aria-label="Drag to dismiss"
+          aria-label={t('ui.drag_to_dismiss')}
         >
           <div className="ios-sheet-grabber" aria-hidden />
         </div>

@@ -125,6 +125,10 @@ export function AppFeedbackProvider({ children }: { children: ReactNode }) {
 }
 
 function ToastStack({ toasts, onDismiss }: { toasts: ToastItem[]; onDismiss: (id: number) => void }) {
+  const dismissLabel =
+    typeof document !== 'undefined' && document.documentElement.lang === 'fr'
+      ? 'Fermer la notification'
+      : 'Dismiss notification';
   return (
     <div
       className="pointer-events-none fixed inset-x-0 z-[120] flex flex-col items-center gap-2 px-4"
@@ -155,7 +159,7 @@ function ToastStack({ toasts, onDismiss }: { toasts: ToastItem[]; onDismiss: (id
           <button
             type="button"
             onClick={() => onDismiss(toast.id)}
-            aria-label="Dismiss notification"
+            aria-label={dismissLabel}
             className="-my-1 -mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--fill-secondary)]"
           >
             <span aria-hidden className="text-lg leading-none">×</span>

@@ -337,7 +337,7 @@ export default function EarningsPage() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
-                <YAxis tick={{ fontSize: 11, fill: 'var(--text-muted)' }} tickFormatter={(v: number) => Math.round(v * chartRate).toLocaleString()} />
+                <YAxis tick={{ fontSize: 11, fill: 'var(--text-muted)' }} tickFormatter={(v: number) => Math.round(v * chartRate).toLocaleString(intlLocaleForLanguage(lang))} />
                 <Tooltip
                   formatter={((v: any) => [money(Number(v ?? 0)), t('earnings.earned')]) as any}
                   contentStyle={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8 }}

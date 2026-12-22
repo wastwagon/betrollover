@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 
 import { getApiUrl } from '@/lib/site-config';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
+import { formatInteger } from '@/lib/intl-locale';
 
 interface PublicStats {
   verifiedTipsters: number;
@@ -27,14 +28,10 @@ const defaultStats: PublicStats = {
   totalPaidOut: 0,
 };
 
-/** Show real counts (no + or rounding). */
-function formatNumber(n: number): string {
-  if (n <= 0) return '0';
-  return n.toLocaleString();
-}
-
 export function HomeStats() {
   const t = useT();
+  const { lang } = useLanguage();
+  const formatNumber = (n: number) => formatInteger(n, lang);
   const [stats, setStats] = useState<PublicStats | null>(null);
 
   useEffect(() => {

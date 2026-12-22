@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useT } from '@/context/LanguageContext';
 
 interface Props {
   children: React.ReactNode;
@@ -10,6 +11,22 @@ interface Props {
 interface State {
   hasError: boolean;
   error: Error | null;
+}
+
+function SectionErrorFallback({ onRetry }: { onRetry: () => void }) {
+  const t = useT();
+  return (
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-warm)] p-6 text-center">
+      <p className="text-sm font-medium text-[var(--text)]">{t('ui.section_failed')}</p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="mt-3 text-sm text-[var(--primary)] hover:underline"
+      >
+        {t('ui.try_again')}
+      </button>
+    </div>
+  );
 }
 
 /**
@@ -35,16 +52,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback;
       return (
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-warm)] p-6 text-center">
-          <p className="text-sm font-medium text-[var(--text)]">This section couldn’t be loaded.</p>
-          <button
-            type="button"
-            onClick={() => this.setState({ hasError: false, error: null })}
-            className="mt-3 text-sm text-[var(--primary)] hover:underline"
-          >
-            Try again
-          </button>
-        </div>
+        <SectionErrorFallback onRetry={() => this.setState({ hasError: false, error: null })} />
       );
     }
     return this.props.children;

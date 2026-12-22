@@ -807,7 +807,7 @@ export default function CreatePickPage() {
                 variant="secondary"
                 onClick={() => setSlipSheetOpen(true)}
                 className="lg:hidden"
-                aria-label="View slip"
+                aria-label={t('create_pick.view_slip_aria')}
               >
                 <span>{selections.length} {selections.length !== 1 ? t('create_pick.selections') : t('create_pick.selection')}</span>
                 <span className="text-[var(--primary)] font-bold ml-0.5">@ {totalOdds.toFixed(2)}</span>
@@ -897,7 +897,7 @@ export default function CreatePickPage() {
             className={`pointer-events-auto w-full min-w-0 max-w-full justify-between ${
               createPickDisabled && selections.length > 0 ? 'opacity-85' : ''
             }`}
-            aria-label="Open pick slip to review and create"
+            aria-label={t('create_pick.open_slip_aria')}
           >
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               <span className="w-10 h-10 rounded-[var(--radius-sm)] bg-white/20 flex items-center justify-center text-sm font-bold tabular-nums shrink-0" aria-hidden>

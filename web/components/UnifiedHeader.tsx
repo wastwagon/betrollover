@@ -511,7 +511,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
 
             {/* ── Desktop nav (centered in remaining space) ── */}
             {!isAuthPath ? (
-            <nav className="hidden lg:flex flex-1 items-center justify-center gap-1 min-w-0" aria-label="Main navigation">
+            <nav className="hidden lg:flex flex-1 items-center justify-center gap-1 min-w-0" aria-label={t('ui.main_navigation')}>
 
               {/* Home */}
               <NavBtn href="/" label={t('header.home')} />
@@ -713,7 +713,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     aria-expanded={openMenu === 'account'}
                     aria-haspopup="true"
                     aria-controls="main-nav-account-panel"
-                    aria-label="My account"
+                    aria-label={t('ui.my_account')}
                     className={`flex items-center gap-1 h-9 pl-1.5 pr-2 rounded-full text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 focus-visible:ring-offset-2 ${
                       openMenu === 'account'
                         ? 'bg-[var(--fill-secondary)] text-[var(--text)]'
@@ -806,7 +806,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                             type="button"
                             onClick={() => { signOut(); closeAll(); }}
                             className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-[var(--destructive)] bg-[var(--destructive-light)] hover:opacity-90 border border-[var(--destructive)]/25 transition-colors"
-                            aria-label="Sign out of your account"
+                            aria-label={t('ui.sign_out_account')}
                           >
                             {t('auth.logout')}
                           </button>

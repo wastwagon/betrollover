@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState, Suspense } from 'react';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -243,6 +244,7 @@ function DiscoverContent() {
 
 function NewsTab({ sport }: { sport: ContentSport }) {
   const t = useT();
+  const { lang } = useLanguage();
   const [articles, setArticles] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState<NewsCategory | 'all'>('all');
@@ -359,7 +361,7 @@ function NewsTab({ sport }: { sport: ContentSport }) {
                     {a.excerpt && <p className="text-[var(--text-muted)] mt-2 line-clamp-2">{a.excerpt}</p>}
                     {a.publishedAt && (
                       <p className="text-sm text-[var(--text-muted)] mt-2">
-                        {new Date(a.publishedAt).toLocaleDateString()}
+                        {new Date(a.publishedAt).toLocaleDateString(intlLocaleForLanguage(lang), { day: 'numeric', month: 'short', year: 'numeric' })}
                       </p>
                     )}
                   </div>

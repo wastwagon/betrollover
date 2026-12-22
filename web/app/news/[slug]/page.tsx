@@ -7,7 +7,8 @@ import { AppFooter } from '@/components/AppFooter';
 import { AdSlot } from '@/components/AdSlot';
 import { DiscoverFamilyNav } from '@/components/DiscoverFamilyNav';
 import { buttonClassName } from '@/components/ui/button-styles';
-import { getLocale, buildT } from '@/lib/i18n';
+import { getLocale, buildT, type SupportedLanguage } from '@/lib/i18n';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 import {
   fetchNewsArticleBySlug,
   fetchRelatedNewsArticles,
@@ -44,9 +45,9 @@ function getSportLabel(t: (k: string) => string, sport: string): string {
   return label === key ? sport.replace(/_/g, ' ') : label;
 }
 
-function formatDate(s: string | null) {
+function formatDate(s: string | null, locale: SupportedLanguage) {
   if (!s) return '';
-  return new Date(s).toLocaleDateString('en-GB', {
+  return new Date(s).toLocaleDateString(intlLocaleForLanguage(locale), {
     day: 'numeric', month: 'long', year: 'numeric',
   });
 }
@@ -81,7 +82,7 @@ export default async function NewsArticlePage({
           title={article.title}
           tagline={
             article.excerpt?.trim() ||
-            [article.sport ? `${SPORT_ICONS[article.sport]} ${sportLabel}` : '', article.publishedAt ? formatDate(article.publishedAt) : '']
+            [article.sport ? `${SPORT_ICONS[article.sport]} ${sportLabel}` : '', article.publishedAt ? formatDate(article.publishedAt, locale) : '']
               .filter(Boolean)
               .join(' · ') ||
             undefined
@@ -172,7 +173,7 @@ export default async function NewsArticlePage({
                   </div>
                   <ul className="divide-y divide-[var(--border)]">
                     {related.map((rel) => (
-                      <RelatedRow key={rel.slug} rel={rel} t={t} fallbackSport={article.sport} />
+                      <RelatedRow key={rel.slug} rel={rel} t={t} locale={locale} fallbackSport={article.sport} />
                     ))}
                   </ul>
                   <div className="px-4 py-3 border-t border-[var(--border)]">
@@ -223,10 +224,12 @@ export default async function NewsArticlePage({
 function RelatedRow({
   rel,
   t,
+  locale,
   fallbackSport,
 }: {
   rel: NewsArticlePublic;
   t: (k: string, vars?: Record<string, string>) => string;
+  locale: SupportedLanguage;
   fallbackSport?: string;
 }) {
   return (
@@ -257,7 +260,7 @@ function RelatedRow({
             {rel.title}
           </p>
           {rel.publishedAt && (
-            <p className="text-[10px] text-[var(--text-muted)] mt-1">{formatDate(rel.publishedAt)}</p>
+            <p className="text-[10px] text-[var(--text-muted)] mt-1">{formatDate(rel.publishedAt, locale)}</p>
           )}
         </div>
       </Link>

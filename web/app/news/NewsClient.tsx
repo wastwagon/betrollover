@@ -5,7 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Suspense } from 'react';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage, type SupportedLanguage } from '@/context/LanguageContext';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { AppFooter } from '@/components/AppFooter';
 import { PageHeader } from '@/components/PageHeader';
@@ -46,9 +47,9 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const CATEGORY_KEYS: NewsCategory[] = ['all', 'news', 'transfer_rumour', 'confirmed_transfer', 'injury', 'gossip'];
 
-function formatDate(s: string | null) {
+function formatDate(s: string | null, lang: SupportedLanguage) {
   if (!s) return '';
-  return new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(s).toLocaleDateString(intlLocaleForLanguage(lang), { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 function getCategoryLabel(t: (k: string) => string, key: NewsCategory): string {
@@ -216,7 +217,7 @@ function NewsContent({
                             </span>
                           )}
                           {article.publishedAt && (
-                            <span className="text-xs text-[var(--text-muted)]">{formatDate(article.publishedAt)}</span>
+                            <span className="text-xs text-[var(--text-muted)]">{formatDate(article.publishedAt, lang)}</span>
                           )}
                         </div>
                         <h2 className="text-base font-semibold text-[var(--text)] group-hover:text-[var(--primary)] transition-colors leading-snug mb-2">

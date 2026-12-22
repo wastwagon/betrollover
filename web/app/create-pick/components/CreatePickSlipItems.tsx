@@ -2,6 +2,7 @@
 
 import { formatFootballOutcomeLabel } from '@betrollover/shared-types';
 import type { SlipSelection } from '@/context/SlipCartContext';
+import { useT } from '@/context/LanguageContext';
 
 export function CreatePickSlipItems({
   selections,
@@ -12,6 +13,7 @@ export function CreatePickSlipItems({
   onRemove: (idx: number) => void;
   variant?: 'desktop' | 'sheet';
 }) {
+  const t = useT();
   const sheet = variant === 'sheet';
   return (
     <div className={sheet ? 'space-y-2 max-h-[180px] overflow-y-auto' : 'space-y-2 max-h-[300px] overflow-y-auto pr-2'}>
@@ -45,7 +47,7 @@ export function CreatePickSlipItems({
                   : 'shrink-0 text-[var(--destructive)] hover:opacity-80 transition-colors p-1'
               }
               title="Remove"
-              aria-label="Remove selection"
+              aria-label={t('create_pick.remove_selection_aria')}
             >
               {sheet ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>

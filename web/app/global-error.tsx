@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 /**
@@ -14,17 +14,21 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const [fr, setFr] = useState(false);
+  useEffect(() => {
+    setFr(window.location.pathname === '/fr' || window.location.pathname.startsWith('/fr/'));
+  }, []);
   useEffect(() => {
     console.error('Global error:', error?.message || error);
   }, [error]);
 
   return (
-    <html lang="en">
+    <html lang={fr ? 'fr' : 'en'}>
       <body style={{ margin: 0, fontFamily: 'system-ui, sans-serif', background: '#f8fafc', color: '#1e293b' }}>
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <h1 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: 8 }}>Something went wrong</h1>
+          <h1 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: 8 }}>{fr ? 'Une erreur est survenue' : 'Something went wrong'}</h1>
           <p style={{ fontSize: 14, color: '#64748b', marginBottom: 24, textAlign: 'center' }}>
-            The app encountered an error. Try refreshing the page.
+            {fr ? 'L’application a rencontré une erreur. Essayez d’actualiser la page.' : 'The app encountered an error. Try refreshing the page.'}
           </p>
           <button
             type="button"
@@ -39,13 +43,13 @@ export default function GlobalError({
               cursor: 'pointer',
             }}
           >
-            Try again
+            {fr ? 'Réessayer' : 'Try again'}
           </button>
           <Link
-            href="/"
+            href={fr ? '/fr' : '/'}
             style={{ marginTop: 12, fontSize: 14, color: '#10b981', textDecoration: 'underline' }}
           >
-            Go home
+            {fr ? 'Retour à l’accueil' : 'Go home'}
           </Link>
         </div>
       </body>

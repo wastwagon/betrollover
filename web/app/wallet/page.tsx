@@ -605,12 +605,12 @@ function WalletContent() {
                         {payoutForm.type === 'bank' && (
                           <>
                             <Input
-                              placeholder="Bank name"
+                              placeholder={t('wallet.bank_name_placeholder')}
                               value={payoutForm.bankName}
                               onChange={(e) => setPayoutForm((p) => ({ ...p, bankName: e.target.value }))}
                             />
                             <Input
-                              placeholder="Account number"
+                              placeholder={t('wallet.account_number_placeholder')}
                               value={payoutForm.accountNumber}
                               onChange={(e) => setPayoutForm((p) => ({ ...p, accountNumber: e.target.value }))}
                               inputMode="numeric"

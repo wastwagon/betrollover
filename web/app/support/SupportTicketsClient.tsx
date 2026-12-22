@@ -3,7 +3,8 @@
 import { useEffect, useState, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
@@ -33,6 +34,7 @@ const CATEGORY_KEYS = ['general', 'dispute', 'settlement', 'billing', 'other'] a
 function SupportTicketsInner() {
   const searchParams = useSearchParams();
   const t = useT();
+  const { lang } = useLanguage();
 
   const [authed, setAuthed] = useState(false);
   const [tickets, setTickets] = useState<Ticket[]>([]);
@@ -232,7 +234,7 @@ function SupportTicketsInner() {
                       </>
                     ) : null}
                     ·{' '}
-                    {new Date(ticket.createdAt).toLocaleDateString('en-GB', {
+                    {new Date(ticket.createdAt).toLocaleDateString(intlLocaleForLanguage(lang), {
                       day: 'numeric',
                       month: 'short',
                       year: '2-digit',
