@@ -150,7 +150,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active users</h3>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-              Signed-in members and guest devices seen in the selected window. A guest who signs in is counted once, as the member.
+              Signed-in members and guest devices seen in the selected window. A guest who signs in is counted once, as the member. Admin accounts (including yours) are hidden unless you tick Include admins; search-engine crawlers are excluded.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

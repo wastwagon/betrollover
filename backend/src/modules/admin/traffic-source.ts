@@ -28,7 +28,7 @@ const SOCIAL_HOSTS = [
 
 /** Link-preview crawlers and SEO bots — not real visitors. */
 const BOT_UA =
-  /googlebot|bingbot|yandexbot|baiduspider|duckduckbot|slurp|facebookexternalhit|twitterbot|slackbot|telegrambot|linkedinbot|pinterestbot|applebot|semrush|ahrefs|mj12bot|dotbot|bytespider|gptbot|claudebot|ccbot|petalbot/i;
+  /googlebot|bingbot|yandexbot|baiduspider|duckduckbot|slurp|facebookexternalhit|twitterbot|slackbot|telegrambot|linkedinbot|pinterestbot|applebot|semrush|ahrefs|mj12bot|dotbot|bytespider|gptbot|claudebot|ccbot|petalbot|adsbot|google-inspectiontool|headlesschrome|lighthouse/i;
 
 export function isBotUserAgent(ua?: string | null): boolean {
   if (!ua) return false;

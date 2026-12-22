@@ -64,10 +64,12 @@ export class AnalyticsTrackingController {
   ) {
     const sessionId = body?.sessionId || (req.headers['x-session-id'] as string) || `anon-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const userId = (req as any).user?.id;
+    const userAgent = req.headers['user-agent'];
 
     const result = await this.tracking.trackEvent({
       sessionId: String(sessionId).slice(0, 64),
       userId,
+      userAgent: typeof userAgent === 'string' ? userAgent : undefined,
       eventType: body.eventType,
       page: body?.page?.slice(0, 255),
       metadata: body?.metadata,

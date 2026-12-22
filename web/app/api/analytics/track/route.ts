@@ -20,11 +20,13 @@ export async function POST(request: NextRequest) {
     const clientIp = getClientIp(request);
     const payload = { ...body, ...(clientIp && { clientIp }) };
     const authorization = request.headers.get('authorization');
+    const userAgent = request.headers.get('user-agent');
     const res = await fetch(`${BACKEND_URL}/api/v1/analytics/track`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         ...(authorization ? { Authorization: authorization } : {}),
+        ...(userAgent ? { 'User-Agent': userAgent } : {}),
       },
       body: JSON.stringify(payload),
     });

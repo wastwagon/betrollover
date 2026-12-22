@@ -141,11 +141,15 @@ export function getSessionAttribution(): AnalyticsAttribution {
   return merged;
 }
 
+/** Search/SEO renderers execute JS and would otherwise show up as guests. */
+const CRAWLER_UA =
+  /\bbot\b|bot\/|crawler|spider|slurp|lighthouse|headlesschrome|google-inspectiontool|mediapartners-google|adsbot|facebookexternalhit|bytespider/i;
+
 export function shouldSkipAnalyticsBeacon(): boolean {
   if (typeof navigator === 'undefined') return true;
   const nav = navigator as Navigator & { webdriver?: boolean };
   if (nav.webdriver) return true;
-  return false;
+  return CRAWLER_UA.test(navigator.userAgent || '');
 }
 
 export function buildPageViewPayload(page: string): Record<string, string | null> {

@@ -126,7 +126,9 @@ export class AnalyticsTrackingService {
     eventType: string;
     page?: string;
     metadata?: Record<string, unknown>;
+    userAgent?: string;
   }) {
+    if (isBotUserAgent(data.userAgent)) return { ok: true, skipped: 'bot' };
     const allowed = ANALYTICS_EVENT_TYPES.includes(data.eventType as (typeof ANALYTICS_EVENT_TYPES)[number]);
     if (!allowed) return { ok: false, error: 'Invalid event type' };
 

@@ -11,6 +11,8 @@ export async function POST(request: NextRequest) {
     const auth = request.headers.get('authorization');
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (auth) headers['Authorization'] = auth;
+    const userAgent = request.headers.get('user-agent');
+    if (userAgent) headers['User-Agent'] = userAgent;
     const res = await fetch(`${BACKEND_URL}/api/v1/analytics/track-event`, {
       method: 'POST',
       headers,
