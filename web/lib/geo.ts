@@ -54,9 +54,14 @@ export function isFrancophoneCountry(country: string | null | undefined): boolea
   return !!country && FRANCOPHONE_COUNTRIES.has(country);
 }
 
-/** Display currency for a country, or null when we have no dedicated mapping. */
+/**
+ * Display currency for a known country.
+ * Countries without a dedicated mapping default to USD (widely understood),
+ * while an unknown/missing country returns null so the app stays on GHS.
+ */
 export function currencyForCountry(country: string | null | undefined): string | null {
-  return country ? COUNTRY_CURRENCY[country] ?? null : null;
+  if (!country) return null;
+  return COUNTRY_CURRENCY[country] ?? 'USD';
 }
 
 /** Region subtag from a BCP-47 tag, e.g. `fr-CI` → `CI`. */
