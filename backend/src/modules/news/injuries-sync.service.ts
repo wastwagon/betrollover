@@ -2,8 +2,9 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { NewsArticle } from './entities/news-article.entity';
+import { Fixture } from '../fixtures/entities/fixture.entity';
 import { ApiSettings } from '../admin/entities/api-settings.entity';
 import { getSportApiBaseUrl, isSportEnabled, type SportType } from '../../config/sports.config';
 import { API_CALL_DELAY_MS } from '../../config/api-limits.config';
@@ -11,6 +12,7 @@ import { NEWS_INJURIES_SYNC, resolveNewsSyncSeason } from '../../config/news-syn
 import {
   injuryArticleCopy,
   injuryArticleSlug,
+  isLegacyInjuryContent,
   normalizeInjuryRow,
 } from './news-injury-normalizer';
 
@@ -28,6 +30,8 @@ export class InjuriesSyncService {
     private newsRepo: Repository<NewsArticle>,
     @InjectRepository(ApiSettings)
     private apiSettingsRepo: Repository<ApiSettings>,
+    @InjectRepository(Fixture)
+    private fixtureRepo: Repository<Fixture>,
     private configService: ConfigService,
   ) {}
 
@@ -67,17 +71,18 @@ export class InjuriesSyncService {
   }
 
   /** Sync real injuries from API-Sports into news_articles (per sport config). */
-  async sync(): Promise<{ added: number; skipped: number; imagesBackfilled: number; errors: string[]; bySport: Record<string, number> }> {
+  async sync(): Promise<{ added: number; skipped: number; imagesBackfilled: number; articlesRefreshed: number; errors: string[]; bySport: Record<string, number> }> {
     const key = await this.getKey();
     if (!key) {
       this.logger.warn('API_SPORTS_KEY not set.');
-      return { added: 0, skipped: 0, imagesBackfilled: 0, errors: ['API key not configured'], bySport: {} };
+      return { added: 0, skipped: 0, imagesBackfilled: 0, articlesRefreshed: 0, errors: ['API key not configured'], bySport: {} };
     }
 
     const headers = { 'x-apisports-key': key };
     let added = 0;
     let skipped = 0;
     let imagesBackfilled = 0;
+    let articlesRefreshed = 0;
     const errors: string[] = [];
     const bySport: Record<string, number> = {};
 
@@ -91,9 +96,20 @@ export class InjuriesSyncService {
       for (const leagueId of cfg.leagueIds) {
         try {
           const rows = await this.fetchInjuriesForLeague(cfg.sport, leagueId, season, headers);
-          for (const row of rows) {
-            const injury = normalizeInjuryRow(row, cfg.sport);
-            if (!injury) continue;
+          const injuries = rows
+            .map((row) => normalizeInjuryRow(row, cfg.sport))
+            .filter((i): i is NonNullable<typeof i> => i !== null);
+
+          const absentees = new Map<string, string[]>();
+          for (const i of injuries) {
+            const k = `${i.fixtureApiId}:${i.teamId}`;
+            const list = absentees.get(k) ?? [];
+            if (!list.includes(i.playerName)) list.push(i.playerName);
+            absentees.set(k, list);
+          }
+          const fixtures = cfg.sport === 'football' ? await this.loadFixtures(injuries.map((i) => i.fixtureApiId)) : new Map<number, Fixture>();
+
+          for (const injury of injuries) {
 
             const publishedAt = injury.publishedAt;
             const dateStr = publishedAt.toISOString().split('T')[0];
@@ -101,17 +117,30 @@ export class InjuriesSyncService {
               injuryArticleSlug(cfg.sport, injury.playerId, injury.teamId, dateStr),
             );
 
+            const fixture = fixtures.get(injury.fixtureApiId);
+            const isHome = fixture?.homeTeamName === injury.teamName;
+            const isAway = fixture?.awayTeamName === injury.teamName;
+            const { title, excerpt, content } = injuryArticleCopy(injury, dateStr, {
+              opponentName: isHome ? fixture?.awayTeamName : isAway ? fixture?.homeTeamName : null,
+              isHome: isHome ? true : isAway ? false : null,
+              teammatesOut: absentees.get(`${injury.fixtureApiId}:${injury.teamId}`),
+            });
+
             const existing = await this.newsRepo.findOne({ where: { slug, language: 'en' } });
             if (existing) {
+              const patch: Partial<NewsArticle> = {};
               if (!existing.imageUrl && injury.imageUrl) {
-                await this.newsRepo.update(existing.id, { imageUrl: injury.imageUrl });
+                patch.imageUrl = injury.imageUrl;
                 imagesBackfilled++;
               }
+              if (isLegacyInjuryContent(existing.content) && existing.content !== content) {
+                patch.content = content;
+                articlesRefreshed++;
+              }
+              if (Object.keys(patch).length > 0) await this.newsRepo.update(existing.id, patch);
               skipped++;
               continue;
             }
-
-            const { title, excerpt, content } = injuryArticleCopy(injury, dateStr);
 
             await this.newsRepo.save(
               this.newsRepo.create({
@@ -140,9 +169,19 @@ export class InjuriesSyncService {
     }
 
     this.logger.log(
-      `Injuries sync complete: ${added} new articles added, ${skipped} skipped, ${imagesBackfilled} images backfilled`,
+      `Injuries sync complete: ${added} new articles added, ${skipped} skipped, ${imagesBackfilled} images backfilled, ${articlesRefreshed} articles refreshed`,
     );
-    return { added, skipped, imagesBackfilled, errors, bySport };
+    return { added, skipped, imagesBackfilled, articlesRefreshed, errors, bySport };
+  }
+
+  private async loadFixtures(apiIds: number[]): Promise<Map<number, Fixture>> {
+    const ids = [...new Set(apiIds.filter((id) => id > 0))];
+    if (ids.length === 0) return new Map();
+    const rows = await this.fixtureRepo.find({
+      where: { apiId: In(ids) },
+      select: ['id', 'apiId', 'homeTeamName', 'awayTeamName'],
+    });
+    return new Map(rows.map((f) => [f.apiId, f]));
   }
 
   @Cron('5 1 * * *')

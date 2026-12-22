@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import NewsImage from '@/components/NewsImage';
 import { notFound } from 'next/navigation';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { PageHeader } from '@/components/PageHeader';
@@ -112,7 +112,7 @@ export default async function NewsArticlePage({
           <article className="flex-1 min-w-0">
             {article.imageUrl && (isApiSportsThumbnail(article.imageUrl) ? (
               <div className="flex items-center justify-center w-full h-44 sm:h-52 mb-8 rounded-2xl bg-gradient-to-br from-[var(--primary-light)] to-[var(--card)] border border-[var(--border)]">
-                <Image
+                <NewsImage
                   src={article.imageUrl}
                   alt={article.title}
                   width={150}
@@ -124,7 +124,7 @@ export default async function NewsArticlePage({
               </div>
             ) : (
               <div className="relative w-full h-64 sm:h-80 mb-8 rounded-2xl overflow-hidden bg-[var(--card)]">
-                <Image
+                <NewsImage
                   src={article.imageUrl}
                   alt={article.title}
                   fill
@@ -253,10 +253,10 @@ function RelatedRow({
       >
         {rel.imageUrl ? (
           <div className="w-14 h-14 flex-shrink-0 rounded-lg overflow-hidden bg-[var(--fill-secondary)]">
-            <Image
+            <NewsImage
               src={rel.imageUrl} alt={rel.title}
               width={56} height={56}
-              className="w-full h-full object-cover"
+              className={isApiSportsThumbnail(rel.imageUrl) ? 'w-full h-full object-contain p-1' : 'w-full h-full object-cover'}
               unoptimized
             />
           </div>

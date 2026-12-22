@@ -31,7 +31,7 @@ export default function AdminNewsPage() {
   const [syncingInjuries, setSyncingInjuries] = useState(false);
   const [probing, setProbing] = useState(false);
   const [syncResult, setSyncResult] = useState<{ added: number; imagesBackfilled?: number; errors: string[]; bySport?: Record<string, number> } | null>(null);
-  const [injurySyncResult, setInjurySyncResult] = useState<{ added: number; imagesBackfilled?: number; errors: string[]; bySport?: Record<string, number> } | null>(null);
+  const [injurySyncResult, setInjurySyncResult] = useState<{ added: number; imagesBackfilled?: number; articlesRefreshed?: number; errors: string[]; bySport?: Record<string, number> } | null>(null);
   const [probeResult, setProbeResult] = useState<{
     configured: boolean;
     results: Array<{
@@ -77,10 +77,11 @@ export default function AdminNewsPage() {
         setInjurySyncResult({
           added: data.added ?? 0,
           imagesBackfilled: data.imagesBackfilled ?? 0,
+          articlesRefreshed: data.articlesRefreshed ?? 0,
           errors: data.errors ?? [],
           bySport: data.bySport,
         });
-        if (data.added > 0 || data.imagesBackfilled > 0) load();
+        if (data.added > 0 || data.imagesBackfilled > 0 || data.articlesRefreshed > 0) load();
       })
       .catch(() => setInjurySyncResult({ added: 0, errors: ['Request failed'] }))
       .finally(() => setSyncingInjuries(false));
@@ -186,7 +187,7 @@ export default function AdminNewsPage() {
         )}
 
         {injurySyncResult && (
-          <div className={`mb-6 p-4 rounded-xl ${injurySyncResult.added > 0 || (injurySyncResult.imagesBackfilled ?? 0) > 0 ? 'bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-200' : 'bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-200'}`}>
+          <div className={`mb-6 p-4 rounded-xl ${injurySyncResult.added > 0 || (injurySyncResult.imagesBackfilled ?? 0) > 0 || (injurySyncResult.articlesRefreshed ?? 0) > 0 ? 'bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-200' : 'bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-200'}`}>
             {injurySyncResult.added > 0 ? (
               <p>
                 Added {injurySyncResult.added} new injury article(s) from API-Sports
@@ -203,6 +204,9 @@ export default function AdminNewsPage() {
             )}
             {(injurySyncResult.imagesBackfilled ?? 0) > 0 && (
               <p className="mt-1 text-sm">Added player photos to {injurySyncResult.imagesBackfilled} existing injury article(s).</p>
+            )}
+            {(injurySyncResult.articlesRefreshed ?? 0) > 0 && (
+              <p className="mt-1 text-sm">Expanded {injurySyncResult.articlesRefreshed} older injury article(s) with match and squad details.</p>
             )}
           </div>
         )}

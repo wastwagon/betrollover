@@ -1,9 +1,41 @@
 import {
+  injuryArticleCopy,
   injuryArticleSlug,
+  isLegacyInjuryContent,
   normalizeInjuryRow,
 } from './news-injury-normalizer';
 
 describe('news-injury-normalizer', () => {
+  it('builds a multi-paragraph article with opponent, league and teammates', () => {
+    const injury = normalizeInjuryRow(
+      {
+        player: { id: 10, name: 'A. Vergara', type: 'Missing Fixture', reason: 'Injury' },
+        team: { id: 492, name: 'Napoli' },
+        fixture: { id: 1550239, date: '2026-12-20T19:45:00+00:00' },
+        league: { id: 135, name: 'Serie A' },
+      },
+      'football',
+    )!;
+    expect(injury.fixtureApiId).toBe(1550239);
+    expect(injury.leagueName).toBe('Serie A');
+
+    const { content } = injuryArticleCopy(injury, '2026-12-20', {
+      opponentName: 'Inter',
+      isHome: false,
+      teammatesOut: ['A. Vergara', 'A. Meret', 'A. Rrahmani'],
+    });
+    expect(content).toContain("Napoli's trip to Inter (Serie A) on 2026-12-20");
+    expect(content).toContain('also without A. Meret and A. Rrahmani');
+    expect(content).not.toContain('without A. Vergara');
+    expect(content.split('\n\n').length).toBeGreaterThanOrEqual(3);
+    expect(isLegacyInjuryContent(content)).toBe(false);
+  });
+
+  it('detects the old single-paragraph template', () => {
+    expect(isLegacyInjuryContent("Team news update: X will be unavailable for Y's upcoming game.")).toBe(true);
+    expect(isLegacyInjuryContent('Hand-written article')).toBe(false);
+  });
+
   it('normalizes football injury rows with fixture date', () => {
     const row = normalizeInjuryRow(
       {

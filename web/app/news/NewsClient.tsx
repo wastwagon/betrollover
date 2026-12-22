@@ -3,7 +3,7 @@
 import { isApiSportsThumbnail } from '@/lib/news-image';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import NewsImage from '@/components/NewsImage';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Suspense } from 'react';
 import { useLanguage, type SupportedLanguage } from '@/context/LanguageContext';
@@ -199,7 +199,7 @@ function NewsContent({
                     >
                       {article.imageUrl && (
                         <div className="sm:w-44 h-32 sm:h-auto flex-shrink-0 rounded-xl overflow-hidden bg-[var(--fill-secondary)]">
-                          <Image
+                          <NewsImage
                             src={article.imageUrl} alt={article.title}
                             width={176} height={120}
                             className={isApiSportsThumbnail(article.imageUrl) ? 'w-full h-full object-contain p-3' : 'w-full h-full object-cover'}

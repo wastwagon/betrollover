@@ -8,7 +8,15 @@ export interface NormalizedInjury {
   type: string;
   reason: string;
   imageUrl: string | null;
+  fixtureApiId: number;
+  leagueName: string;
   publishedAt: Date;
+}
+
+export interface InjuryArticleContext {
+  opponentName?: string | null;
+  isHome?: boolean | null;
+  teammatesOut?: string[];
 }
 
 function readName(value: unknown): string {
@@ -54,6 +62,7 @@ export function normalizeInjuryRow(
   const player = row.player as Record<string, unknown> | undefined;
   const team = row.team as Record<string, unknown> | undefined;
   const fixture = (row.fixture ?? row.game) as Record<string, unknown> | undefined;
+  const league = row.league as Record<string, unknown> | undefined;
 
   const playerName = readName(player);
   const teamName = readName(team);
@@ -78,6 +87,8 @@ export function normalizeInjuryRow(
     type,
     reason,
     imageUrl: readUrl(player, 'photo') ?? readUrl(team, 'logo'),
+    fixtureApiId: readId(fixture),
+    leagueName: readName(league),
     publishedAt: readDate(fixture),
   };
 }
@@ -92,13 +103,51 @@ export function injuryArticleSlug(
   return sport === 'football' ? base : `${sport}-${base}`;
 }
 
-export function injuryArticleCopy(injury: NormalizedInjury, dateStr: string): {
+/** Single-paragraph body written by the original injury template. */
+export function isLegacyInjuryContent(content: string | null | undefined): boolean {
+  return !!content && content.startsWith('Team news update:') && !content.includes('\n\n');
+}
+
+function formatList(names: string[]): string {
+  if (names.length <= 1) return names.join('');
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+export function injuryArticleCopy(
+  injury: NormalizedInjury,
+  dateStr: string,
+  ctx: InjuryArticleContext = {},
+): {
   title: string;
   excerpt: string;
   content: string;
 } {
   const title = `${injury.playerName} sidelined for ${injury.teamName}`;
   const excerpt = `${injury.playerName} is listed as ${injury.type.toLowerCase()} due to ${injury.reason.toLowerCase()}.`;
-  const content = `Team news update: ${injury.playerName} will be unavailable for ${injury.teamName}'s upcoming game. The player is currently classified as "${injury.type}" due to ${injury.reason.toLowerCase()}. This status was confirmed ahead of the game on ${dateStr}.`;
-  return { title, excerpt, content };
+
+  const opponent = ctx.opponentName?.trim();
+  const match = opponent
+    ? `${injury.teamName}'s ${ctx.isHome === false ? 'trip to' : 'game against'} ${opponent}`
+    : `${injury.teamName}'s upcoming game`;
+  const competition = injury.leagueName ? ` (${injury.leagueName})` : '';
+
+  const paragraphs = [
+    `Team news update: ${injury.playerName} will be unavailable for ${match}${competition} on ${dateStr}.`,
+    `The player is currently classified as "${injury.type}" due to ${injury.reason.toLowerCase()}.`,
+  ];
+
+  const others = (ctx.teammatesOut ?? []).filter((n) => n && n !== injury.playerName);
+  if (others.length > 0) {
+    const shown = others.slice(0, 8);
+    const extra = others.length - shown.length;
+    paragraphs.push(
+      `${injury.teamName} are also without ${formatList(shown)}${extra > 0 ? ` and ${extra} other player${extra === 1 ? '' : 's'}` : ''} for this fixture.`,
+    );
+  }
+
+  paragraphs.push(
+    'Absences like this can shift team strength and market prices, so check the latest team news before placing or following a pick on this match.',
+  );
+
+  return { title, excerpt, content: paragraphs.join('\n\n') };
 }
