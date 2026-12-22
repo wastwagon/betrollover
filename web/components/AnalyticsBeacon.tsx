@@ -4,17 +4,37 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   buildPageViewPayload,
+  getOrCreateSessionId,
   shouldSkipAnalyticsBeacon,
 } from '@/lib/analytics-client';
 
+const HEARTBEAT_MS = 2 * 60 * 1000;
+
+function readToken(): string | null {
+  try {
+    return localStorage.getItem('token');
+  } catch {
+    return null;
+  }
+}
+
+function heartbeat(page: string) {
+  if (shouldSkipAnalyticsBeacon()) return;
+  const token = readToken();
+  fetch('/api/analytics/track-event', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({ sessionId: getOrCreateSessionId(), eventType: 'heartbeat', page }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 function track(page: string) {
   if (shouldSkipAnalyticsBeacon()) return;
-  let token: string | null = null;
-  try {
-    token = localStorage.getItem('token');
-  } catch {
-    token = null;
-  }
+  const token = readToken();
   fetch('/api/analytics/track', {
     method: 'POST',
     headers: {
@@ -28,6 +48,14 @@ function track(page: string) {
 
 export function AnalyticsBeacon() {
   const pathname = usePathname();
+
+  useEffect(() => {
+    const page = pathname || '/';
+    const id = setInterval(() => {
+      if (document.visibilityState === 'visible') heartbeat(page);
+    }, HEARTBEAT_MS);
+    return () => clearInterval(id);
+  }, [pathname]);
 
   useEffect(() => {
     const page = pathname || '/';

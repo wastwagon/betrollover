@@ -1888,30 +1888,6 @@ export class AdminController {
     return this.analyticsService.getRevenueAnalytics(start, end);
   }
 
-  @Get('analytics/pick-performance')
-  async getPickPerformance(@CurrentUser() user: User) {
-    if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
-    return this.analyticsService.getPickPerformanceAnalytics();
-  }
-
-  @Get('analytics/engagement')
-  async getEngagement(@CurrentUser() user: User) {
-    if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
-    return this.analyticsService.getEngagementMetrics();
-  }
-
-  @Get('analytics/real-time')
-  async getRealTimeStats(@CurrentUser() user: User) {
-    if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
-    return this.analyticsService.getRealTimeStats();
-  }
-
-  @Get('analytics/ai-dashboard')
-  async getAiDashboardMetrics(@CurrentUser() user: User) {
-    if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
-    return this.analyticsService.getAiDashboardMetrics();
-  }
-
   @Get('analytics/cohorts')
   async getUserCohorts(
     @CurrentUser() user: User,

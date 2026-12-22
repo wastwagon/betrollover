@@ -792,7 +792,7 @@ export class AdminService {
     allTime: number;
     last30d: number;
     last7d: number;
-    recentTransactions: Array<{ id: number; amount: number; reference: string | null; description: string | null; createdAt: Date; userId: number }>;
+    recentTransactions: Array<{ id: number; amount: number; reference: string | null; description: string | null; createdAt: Date; userId: number; username: string | null; displayName: string | null }>;
   }> {
     const now = new Date();
     const d30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -825,11 +825,21 @@ export class AdminService {
       }),
     ]);
 
+    const tipsterIds = [...new Set(recentTransactions.map((t) => t.userId))];
+    const tipsters = tipsterIds.length
+      ? await this.usersRepo.find({ where: { id: In(tipsterIds) }, select: ['id', 'username', 'displayName'] })
+      : [];
+    const byId = new Map(tipsters.map((u) => [u.id, u]));
+
     return {
       allTime:  Number(allTime?.total  ?? 0),
       last30d:  Number(last30d?.total  ?? 0),
       last7d:   Number(last7d?.total   ?? 0),
-      recentTransactions,
+      recentTransactions: recentTransactions.map((t) => ({
+        ...t,
+        username: byId.get(t.userId)?.username ?? null,
+        displayName: byId.get(t.userId)?.displayName ?? null,
+      })),
     };
   }
 

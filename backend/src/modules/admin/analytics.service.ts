@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Between, LessThanOrEqual, MoreThanOrEqual } from 'typeorm';
+import { Repository, In, MoreThanOrEqual } from 'typeorm';
 import { User, UserRole } from '../users/entities/user.entity';
 import { AccumulatorTicket } from '../accumulators/entities/accumulator-ticket.entity';
 import { UserPurchasedPick } from '../accumulators/entities/user-purchased-pick.entity';
@@ -242,6 +242,16 @@ export class AnalyticsService {
     };
   }
 
+  private async userNames(ids: Array<number | string | null | undefined>) {
+    const unique = [...new Set(ids.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0))];
+    if (unique.length === 0) return new Map<number, { username: string; displayName: string }>();
+    const users = await this.usersRepo.find({
+      where: { id: In(unique) },
+      select: ['id', 'username', 'displayName'],
+    });
+    return new Map(users.map((u) => [u.id, { username: u.username, displayName: u.displayName }]));
+  }
+
   // User behavior analytics
   async getUserBehaviorAnalytics() {
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
@@ -309,6 +319,7 @@ export class AnalyticsService {
         .limit(10)
         .getRawMany(),
     ]);
+    const buyerNames = await this.userNames(topUsers.map((u) => u.userId));
 
     return {
       activeUsers,
@@ -320,8 +331,11 @@ export class AnalyticsService {
         const spentOnWinningCoupons = parseFloat(
           u.spentOnWinningCoupons ?? (u as Record<string, string>).spentonwinningcoupons ?? '0',
         );
+        const names = buyerNames.get(Number(u.userId));
         return {
           userId: u.userId,
+          username: names?.username ?? null,
+          displayName: names?.displayName ?? null,
           purchaseCount: parseInt(u.purchaseCount ?? (u as Record<string, string>).purchasecount ?? '0', 10),
           grossPurchaseTotal: parseFloat(
             u.grossPurchaseTotal ?? (u as Record<string, string>).grosspurchasetotal ?? '0',
@@ -389,17 +403,29 @@ export class AnalyticsService {
         .limit(30)
         .getRawMany(),
     ]);
+    const [tipsterNames, pickTitles] = await Promise.all([
+      this.userNames(revenueByTipster.map((r) => r.tipsterId)),
+      (async () => {
+        const ids = topSellingPicks.map((p) => Number(p.pickId)).filter((id) => Number.isFinite(id) && id > 0);
+        if (ids.length === 0) return new Map<number, string>();
+        const tickets = await this.ticketsRepo.find({ where: { id: In(ids) }, select: ['id', 'title'] });
+        return new Map(tickets.map((t) => [t.id, t.title]));
+      })(),
+    ]);
 
     return {
       totalRevenue,
       avgOrderValue,
       topSellingPicks: topSellingPicks.map((p) => ({
         pickId: p.pickId,
+        title: pickTitles.get(Number(p.pickId)) ?? null,
         sales: parseInt(p.sales, 10),
         revenue: parseFloat(p.revenue || '0'),
       })),
       revenueByTipster: revenueByTipster.map((r) => ({
         tipsterId: r.tipsterId,
+        username: tipsterNames.get(Number(r.tipsterId))?.username ?? null,
+        displayName: tipsterNames.get(Number(r.tipsterId))?.displayName ?? null,
         revenue: parseFloat(r.revenue || '0'),
         sales: parseInt(r.sales, 10),
       })),
@@ -408,165 +434,6 @@ export class AnalyticsService {
         revenue: parseFloat(r.revenue || '0'),
         count: parseInt(r.count, 10),
       })),
-    };
-  }
-
-  // Pick performance analytics - uses accumulator_tickets + predictions (AI picks)
-  async getPickPerformanceAnalytics() {
-    const [
-      ticketTotal,
-      ticketWon,
-      ticketLost,
-      ticketPending,
-      ticketAvgOdds,
-      ticketTop,
-      predTotal,
-      predWon,
-      predLost,
-      predPending,
-      predAvgOdds,
-      predTop,
-    ] = await Promise.all([
-      this.ticketsRepo.count(),
-      this.ticketsRepo.count({ where: { result: 'won' } }),
-      this.ticketsRepo.count({ where: { result: 'lost' } }),
-      this.ticketsRepo.count({ where: { result: 'pending' } }),
-      this.ticketsRepo.createQueryBuilder('t').select('AVG(t.totalOdds)', 'avg').getRawOne().then((r) => parseFloat(r?.avg || '0')),
-      this.ticketsRepo
-        .createQueryBuilder('t')
-        .innerJoin('tipsters', 'ts', 'ts.user_id = t.user_id')
-        .select('ts.id', 'tipsterId')
-        .addSelect('COUNT(*)', 'totalPicks')
-        .addSelect('SUM(CASE WHEN t.result = \'won\' THEN 1 ELSE 0 END)', 'wonPicks')
-        .addSelect('SUM(CASE WHEN t.result = \'lost\' THEN 1 ELSE 0 END)', 'lostPicks')
-        .groupBy('ts.id')
-        .orderBy('SUM(CASE WHEN t.result = \'won\' THEN 1 ELSE 0 END)', 'DESC')
-        .limit(10)
-        .getRawMany(),
-      this.predictionRepo.count(),
-      this.predictionRepo.count({ where: { status: 'won' } }),
-      this.predictionRepo.count({ where: { status: 'lost' } }),
-      this.predictionRepo.count({ where: { status: 'pending' } }),
-      this.predictionRepo.createQueryBuilder('p').select('AVG(p.combinedOdds)', 'avg').getRawOne().then((r) => parseFloat(r?.avg || '0')),
-      this.predictionRepo
-        .createQueryBuilder('p')
-        .select('p.tipsterId', 'tipsterId')
-        .addSelect('COUNT(*)', 'totalPicks')
-        .addSelect('SUM(CASE WHEN p.status = \'won\' THEN 1 ELSE 0 END)', 'wonPicks')
-        .addSelect('SUM(CASE WHEN p.status = \'lost\' THEN 1 ELSE 0 END)', 'lostPicks')
-        .groupBy('p.tipsterId')
-        .orderBy('SUM(CASE WHEN p.status = \'won\' THEN 1 ELSE 0 END)', 'DESC')
-        .limit(10)
-        .getRawMany(),
-    ]);
-
-    const totalPicks = ticketTotal + predTotal;
-    const wonPicks = ticketWon + predWon;
-    const lostPicks = ticketLost + predLost;
-    const pendingPicks = ticketPending + predPending;
-    const totalSettled = wonPicks + lostPicks;
-    const avgOdds =
-      totalPicks > 0
-        ? (ticketAvgOdds * ticketTotal + predAvgOdds * predTotal) / totalPicks
-        : 0;
-
-    const performerMap = new Map<number, { totalPicks: number; wonPicks: number; lostPicks: number }>();
-    for (const p of ticketTop) {
-      performerMap.set(p.tipsterId, {
-        totalPicks: parseInt(p.totalPicks, 10),
-        wonPicks: parseInt(p.wonPicks, 10),
-        lostPicks: parseInt(p.lostPicks, 10),
-      });
-    }
-    for (const p of predTop) {
-      const curr = { totalPicks: parseInt(p.totalPicks, 10), wonPicks: parseInt(p.wonPicks, 10), lostPicks: parseInt(p.lostPicks, 10) };
-      const existing = performerMap.get(p.tipsterId);
-      if (existing) {
-        existing.totalPicks += curr.totalPicks;
-        existing.wonPicks += curr.wonPicks;
-        existing.lostPicks += curr.lostPicks;
-      } else {
-        performerMap.set(p.tipsterId, curr);
-      }
-    }
-    const topPerformers = Array.from(performerMap.entries())
-      .map(([tipsterId, s]) => ({
-        tipsterId,
-        totalPicks: s.totalPicks,
-        wonPicks: s.wonPicks,
-        lostPicks: s.lostPicks,
-        winRate: s.wonPicks + s.lostPicks > 0 ? (s.wonPicks / (s.wonPicks + s.lostPicks)) * 100 : 0,
-      }))
-      .sort((a, b) => b.winRate - a.winRate)
-      .slice(0, 10);
-
-    return {
-      totalPicks,
-      wonPicks,
-      lostPicks,
-      pendingPicks,
-      avgOdds,
-      winRate: totalSettled > 0 ? (wonPicks / totalSettled) * 100 : 0,
-      topPerformers,
-    };
-  }
-
-  // Engagement metrics
-  async getEngagementMetrics() {
-    const [
-      totalNotifications,
-      readNotifications,
-      avgNotificationsPerUser,
-      activeTipsters,
-      avgPicksPerTipster,
-      totalReactions,
-      totalViews,
-    ] = await Promise.all([
-      this.notificationsRepo.count(),
-      this.notificationsRepo.count({ where: { isRead: true } }),
-      
-      this.notificationsRepo
-        .createQueryBuilder('n')
-        .select('AVG(notif_count)', 'avg')
-        .from((qb) => {
-          return qb
-            .select('user_id', 'user_id')
-            .addSelect('COUNT(*)', 'notif_count')
-            .from('notifications', 'n2')
-            .groupBy('user_id');
-        }, 'sub')
-        .getRawOne()
-        .then((r) => parseFloat(r?.avg || '0')),
-      
-      this.tipsterRepo.count({ where: { isActive: true } }),
-      
-      (async () => {
-        const [ticketCount, predCount, tipsterCount] = await Promise.all([
-          this.ticketsRepo.count(),
-          this.predictionRepo.count(),
-          this.tipsterRepo.count({ where: { isActive: true } }),
-        ]);
-        const totalPicks = ticketCount + predCount;
-        return tipsterCount > 0 ? totalPicks / tipsterCount : 0;
-      })(),
-      this.reactionRepo.count(),
-      this.marketplaceRepo
-        .createQueryBuilder('m')
-        .select('COALESCE(SUM(m.viewCount), 0)', 'total')
-        .getRawOne()
-        .then((r) => parseInt(r?.total || '0', 10)),
-    ]);
-
-    return {
-      totalNotifications,
-      readNotifications,
-      unreadNotifications: totalNotifications - readNotifications,
-      readRate: totalNotifications > 0 ? (readNotifications / totalNotifications) * 100 : 0,
-      avgNotificationsPerUser,
-      activeTipsters,
-      avgPicksPerTipster,
-      totalReactions,
-      totalViews,
     };
   }
 
@@ -592,99 +459,6 @@ export class AnalyticsService {
       )
       .getRawOne();
     return parseFloat(String((r as { total?: string })?.total ?? '0'));
-  }
-
-  // Real-time stats
-  async getRealTimeStats() {
-    const now = new Date();
-    const last24Hours = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-    const last7Days = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    const last30Days = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-
-    const memberRoles = [UserRole.USER, UserRole.TIPSTER];
-    const countNewMembersSince = (since: Date) =>
-      this.usersRepo
-        .createQueryBuilder('u')
-        .where('u.createdAt >= :since', { since })
-        .andWhere('u.role IN (:...roles)', { roles: memberRoles })
-        .getCount();
-
-    const [
-      users24h,
-      users7d,
-      users30d,
-      picksResult,
-      purchases24h,
-      purchases7d,
-      purchases30d,
-      revenue24h,
-      revenue7d,
-      revenue30d,
-      mpPurchases24h,
-      mpPurchases7d,
-      mpPurchases30d,
-      mpRevenue24h,
-      mpRevenue7d,
-      mpRevenue30d,
-    ] = await Promise.all([
-      countNewMembersSince(last24Hours),
-      countNewMembersSince(last7Days),
-      countNewMembersSince(last30Days),
-      (async () => {
-        const [t24, t7, t30, p24, p7, p30] = await Promise.all([
-          this.ticketsRepo.count({ where: { createdAt: MoreThanOrEqual(last24Hours) } }),
-          this.ticketsRepo.count({ where: { createdAt: MoreThanOrEqual(last7Days) } }),
-          this.ticketsRepo.count({ where: { createdAt: MoreThanOrEqual(last30Days) } }),
-          this.predictionRepo.count({ where: { createdAt: MoreThanOrEqual(last24Hours) } }),
-          this.predictionRepo.count({ where: { createdAt: MoreThanOrEqual(last7Days) } }),
-          this.predictionRepo.count({ where: { createdAt: MoreThanOrEqual(last30Days) } }),
-        ]);
-        return { last24h: t24 + p24, last7d: t7 + p7, last30d: t30 + p30 };
-      })(),
-      
-      this.purchasesRepo.count({ where: { purchasedAt: MoreThanOrEqual(last24Hours) } }),
-      this.purchasesRepo.count({ where: { purchasedAt: MoreThanOrEqual(last7Days) } }),
-      this.purchasesRepo.count({ where: { purchasedAt: MoreThanOrEqual(last30Days) } }),
-      
-      this.purchasesRepo
-        .createQueryBuilder('p')
-        .select('SUM(p.purchasePrice)', 'total')
-        .where('p.purchasedAt >= :date', { date: last24Hours })
-        .getRawOne()
-        .then((r) => parseFloat(r?.total || '0')),
-      
-      this.purchasesRepo
-        .createQueryBuilder('p')
-        .select('SUM(p.purchasePrice)', 'total')
-        .where('p.purchasedAt >= :date', { date: last7Days })
-        .getRawOne()
-        .then((r) => parseFloat(r?.total || '0')),
-      
-      this.purchasesRepo
-        .createQueryBuilder('p')
-        .select('SUM(p.purchasePrice)', 'total')
-        .where('p.purchasedAt >= :date', { date: last30Days })
-        .getRawOne()
-        .then((r) => parseFloat(r?.total || '0')),
-
-      this.mpPurchasesSince(last24Hours),
-      this.mpPurchasesSince(last7Days),
-      this.mpPurchasesSince(last30Days),
-      this.mpRevenueSince(last24Hours),
-      this.mpRevenueSince(last7Days),
-      this.mpRevenueSince(last30Days),
-    ]);
-
-    return {
-      users: { last24h: users24h, last7d: users7d, last30d: users30d },
-      picks: { last24h: picksResult.last24h, last7d: picksResult.last7d, last30d: picksResult.last30d },
-      purchases: { last24h: purchases24h, last7d: purchases7d, last30d: purchases30d },
-      revenue: { last24h: revenue24h, last7d: revenue7d, last30d: revenue30d },
-      marketplace: {
-        purchases: { last24h: mpPurchases24h, last7d: mpPurchases7d, last30d: mpPurchases30d },
-        revenue: { last24h: mpRevenue24h, last7d: mpRevenue7d, last30d: mpRevenue30d },
-      },
-    };
   }
 
   /**
@@ -782,9 +556,18 @@ export class AnalyticsService {
 
     const baseCte = `
       WITH w AS (
-        SELECT user_id, ${UNIQUE_DEVICE_SQL} AS dev, session_id, page, country, device_type, traffic_source, created_at
+        SELECT user_id, ${UNIQUE_DEVICE_SQL} AS dev, session_id, page, country, device_type, traffic_source, created_at, true AS is_view
         FROM visitor_sessions
         WHERE created_at >= $1
+        UNION ALL
+        SELECT e.user_id, COALESCE(sd.dev, e.session_id) AS dev, e.session_id, e.page,
+               sd.country, sd.device_type, NULL::varchar, e.created_at, false AS is_view
+        FROM analytics_events e
+        LEFT JOIN LATERAL (
+          SELECT ${UNIQUE_DEVICE_SQL} AS dev, v.country, v.device_type FROM visitor_sessions v
+          WHERE v.session_id = e.session_id ORDER BY v.created_at DESC LIMIT 1
+        ) sd ON true
+        WHERE e.event_type = 'heartbeat' AND e.created_at >= $1
       ),
       dm AS (
         SELECT dev, MAX(user_id) AS uid FROM w WHERE user_id IS NOT NULL GROUP BY dev
@@ -795,12 +578,12 @@ export class AnalyticsService {
           CASE WHEN COALESCE(w.user_id, dm.uid) IS NULL THEN w.dev END AS guest_dev,
           MAX(w.created_at) AS last_seen,
           MIN(w.created_at) AS first_seen,
-          COUNT(*)::int AS page_views,
+          (COUNT(*) FILTER (WHERE w.is_view))::int AS page_views,
           COUNT(DISTINCT w.session_id)::int AS sessions,
-          (ARRAY_AGG(w.page ORDER BY w.created_at DESC))[1] AS last_page,
-          (ARRAY_AGG(w.country ORDER BY w.created_at DESC))[1] AS country,
-          (ARRAY_AGG(w.device_type ORDER BY w.created_at DESC))[1] AS device_type,
-          (ARRAY_AGG(w.traffic_source ORDER BY w.created_at ASC))[1] AS source
+          (ARRAY_AGG(w.page ORDER BY w.created_at DESC) FILTER (WHERE w.page IS NOT NULL))[1] AS last_page,
+          (ARRAY_AGG(w.country ORDER BY w.created_at DESC) FILTER (WHERE w.country IS NOT NULL))[1] AS country,
+          (ARRAY_AGG(w.device_type ORDER BY w.created_at DESC) FILTER (WHERE w.device_type IS NOT NULL))[1] AS device_type,
+          (ARRAY_AGG(w.traffic_source ORDER BY w.created_at ASC) FILTER (WHERE w.is_view))[1] AS source
         FROM w LEFT JOIN dm ON dm.dev = w.dev
         GROUP BY 1, 2
       ),
@@ -899,7 +682,7 @@ export class AnalyticsService {
         country: r.country,
         deviceType: r.device_type,
         source: r.source,
-        trackedActivity: (Number(r.page_views) || 0) > 0,
+        trackedActivity: (Number(r.sessions) || 0) > 0,
       })),
     };
   }
@@ -1081,90 +864,6 @@ export class AnalyticsService {
       sessions: counts[source] || 0,
       percent: total > 0 ? Math.round(((counts[source] || 0) / total) * 1000) / 10 : 0,
     }));
-  }
-
-  /**
-   * AI Dashboard metrics (system health, tipster performance, platform engagement)
-   */
-  async getAiDashboardMetrics() {
-    const today = new Date().toISOString().slice(0, 10);
-    const todayStart = new Date(today + 'T00:00:00Z');
-    const todayEnd = new Date(today + 'T23:59:59.999Z');
-
-    const [
-      predictionsGeneratedToday,
-      tipsterStats,
-      activeUsersToday,
-      predictionsViewedToday,
-      predictionsFollowedToday,
-      newFollowersToday,
-      errorsTodayRow,
-    ] = await Promise.all([
-      this.predictionRepo
-        .createQueryBuilder('p')
-        .where('p.predictionDate = :date', { date: today })
-        .getCount(),
-      this.tipsterRepo
-        .createQueryBuilder('t')
-        .select('AVG(t.roi)', 'avgRoi')
-        .addSelect('MAX(t.roi)', 'bestRoi')
-        .addSelect('MIN(t.roi)', 'worstRoi')
-        .addSelect('COALESCE(SUM(t.totalProfit), 0)', 'totalProfit')
-        .where('t.isActive = :active', { active: true })
-        .getRawOne(),
-      this.usersRepo.count({
-        where: {
-          role: UserRole.USER,
-          lastLogin: Between(todayStart, todayEnd),
-        },
-      }),
-      this.predictionRepo
-        .createQueryBuilder('p')
-        .select('COALESCE(SUM(p.views), 0)', 'total')
-        .where('p.predictionDate = :date', { date: today })
-        .getRawOne()
-        .then((r) => parseFloat(r?.total || '0')),
-      this.predictionRepo
-        .createQueryBuilder('p')
-        .select('COALESCE(SUM(p.followersWhoPlaced), 0)', 'total')
-        .where('p.predictionDate = :date', { date: today })
-        .getRawOne()
-        .then((r) => parseFloat(r?.total || '0')),
-      this.tipsterRepo.manager.query(
-        `SELECT COUNT(*)::int as count FROM tipster_follows WHERE followed_at >= $1 AND followed_at <= $2`,
-        [todayStart, todayEnd],
-      ).then((r: { count?: string }[]) => parseInt(r?.[0]?.count || '0', 10)),
-      this.analyticsDailyRepo.findOne({ where: { date: today }, select: ['errorsCount'] }),
-    ]);
-
-    const tipster = tipsterStats as any;
-    const avgRoi = parseFloat(tipster?.avgroi || '0') || 0;
-    const bestRoi = parseFloat(tipster?.bestroi || '0') || 0;
-    const worstRoi = parseFloat(tipster?.worstroi || '0') || 0;
-    const totalProfit = parseFloat(tipster?.totalprofit || '0') || 0;
-
-    const errorsToday = errorsTodayRow?.errorsCount ?? 0;
-
-    return {
-      system_health: {
-        predictions_generated_today: predictionsGeneratedToday,
-        api_uptime: null as number | null, // Requires APM (e.g. Sentry, Datadog)
-        average_response_time: null as number | null, // Requires APM
-        errors_today: errorsToday,
-      },
-      tipster_performance: {
-        avg_roi_all_tipsters: Math.round(avgRoi * 100) / 100,
-        best_tipster_roi: Math.round(bestRoi * 100) / 100,
-        worst_tipster_roi: Math.round(worstRoi * 100) / 100,
-        total_profit_all_tipsters: Math.round(totalProfit * 100) / 100,
-      },
-      platform_engagement: {
-        active_users_today: activeUsersToday,
-        predictions_viewed_today: Math.round(predictionsViewedToday),
-        predictions_followed_today: Math.round(predictionsFollowedToday),
-        new_followers_today: newFollowersToday,
-      },
-    };
   }
 
   /**

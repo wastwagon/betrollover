@@ -46,6 +46,8 @@ interface UserBehavior {
   avgPurchasesPerUser: number;
   topUsers: {
     userId: number;
+    username?: string | null;
+    displayName?: string | null;
     purchaseCount: number;
     /** Sum of all purchase rows (same as historical “gross”). */
     grossPurchaseTotal: number;
@@ -59,8 +61,8 @@ interface UserBehavior {
 interface RevenueAnalytics {
   totalRevenue: number;
   avgOrderValue: number;
-  topSellingPicks: { pickId: number; sales: number; revenue: number }[];
-  revenueByTipster: { tipsterId: number; revenue: number; sales: number }[];
+  topSellingPicks: { pickId: number; title?: string | null; sales: number; revenue: number }[];
+  revenueByTipster: { tipsterId: number; username?: string | null; displayName?: string | null; revenue: number; sales: number }[];
   revenueTrend: { date: string; revenue: number; count: number }[];
 }
 
@@ -105,6 +107,8 @@ interface CommissionRevenue {
     description: string | null;
     createdAt: string;
     userId: number;
+    username?: string | null;
+    displayName?: string | null;
   }>;
 }
 
@@ -822,7 +826,7 @@ export default function AdminAnalyticsPage() {
                         <tr className="bg-amber-50 dark:bg-amber-900/20 text-left">
                           <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
                           <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Pick Ref</th>
-                          <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Tipster ID</th>
+                          <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Tipster</th>
                           <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Commission</th>
                         </tr>
                       </thead>
@@ -836,7 +840,7 @@ export default function AdminAnalyticsPage() {
                               {tx.reference ?? '—'}
                             </td>
                             <td className="px-4 py-2.5 text-gray-600 dark:text-gray-400">
-                              #{tx.userId}
+                              {tx.displayName || tx.username || `#${tx.userId}`}
                             </td>
                             <td className="px-4 py-2.5 text-right font-bold text-amber-600 whitespace-nowrap">
                               GHS {Number(tx.amount).toFixed(2)}
@@ -883,7 +887,7 @@ export default function AdminAnalyticsPage() {
                       {revenue.topSellingPicks.slice(0, 5).map((pick, i) => (
                         <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
                           <div className="min-w-0">
-                            <p className="font-medium text-gray-900 dark:text-white">Pick #{pick.pickId}</p>
+                            <p className="font-medium text-gray-900 dark:text-white truncate">{pick.title || `Pick #${pick.pickId}`}</p>
                             <p className="text-sm text-gray-600 dark:text-gray-400">{pick.sales} sales</p>
                           </div>
                           <p className="font-semibold text-green-600 dark:text-green-400 shrink-0">GHS {pick.revenue.toFixed(2)}</p>
@@ -898,7 +902,10 @@ export default function AdminAnalyticsPage() {
                       {revenue.revenueByTipster.slice(0, 5).map((tipster, i) => (
                         <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
                           <div className="min-w-0">
-                            <p className="font-medium text-gray-900 dark:text-white">Tipster #{tipster.tipsterId}</p>
+                            <p className="font-medium text-gray-900 dark:text-white truncate">
+                              {tipster.displayName || tipster.username || `Tipster #${tipster.tipsterId}`}
+                              {tipster.username && <span className="ml-1.5 text-xs font-normal text-gray-500">@{tipster.username}</span>}
+                            </p>
                             <p className="text-sm text-gray-600 dark:text-gray-400">{tipster.sales} sales</p>
                           </div>
                           <p className="font-semibold text-green-600 dark:text-green-400 shrink-0">GHS {tipster.revenue.toFixed(2)}</p>
@@ -920,7 +927,10 @@ export default function AdminAnalyticsPage() {
                     {userBehavior.topUsers.map((user, i) => (
                       <div key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">User #{user.userId}</p>
+                          <p className="font-medium text-gray-900 dark:text-white">
+                            {user.displayName || user.username || `User #${user.userId}`}
+                            {user.username && <span className="ml-1.5 text-xs font-normal text-gray-500">@{user.username}</span>}
+                          </p>
                           <p className="text-sm text-gray-600 dark:text-gray-400">{user.purchaseCount} purchases</p>
                         </div>
                         <div className="text-left sm:text-right text-sm shrink-0">

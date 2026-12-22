@@ -12,6 +12,7 @@ import { classifyTrafficSource, isBotUserAgent } from './traffic-source';
 
 /** Allowed custom event types - prevents arbitrary strings */
 export const ANALYTICS_EVENT_TYPES = [
+  'heartbeat',
   'purchase_completed',
   'followed_tipster',
   'unfollowed_tipster',
