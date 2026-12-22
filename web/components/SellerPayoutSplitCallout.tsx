@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useT } from '@/context/LanguageContext';
+import { Money } from '@/components/Money';
 
 /** Tipster net share after platform fee on winning paid picks (matches Terms). */
 export const TIPSTER_PAYOUT_SHARE = 0.7;
@@ -44,15 +45,15 @@ export function SellerPayoutSplitCallout({
       <dl className="mt-2 grid grid-cols-3 gap-1.5 text-center">
         <div className="rounded-lg bg-[var(--card)]/80 border border-[var(--separator)] px-1.5 py-1.5">
           <dt className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">{t('seller_payout.buyer_pays')}</dt>
-          <dd className="text-xs font-bold text-[var(--text)] tabular-nums">GHS {price.toFixed(2)}</dd>
+          <dd className="text-xs font-bold text-[var(--text)] tabular-nums"><Money ghs={price} originalClassName="block text-[10px] font-normal text-[var(--text-muted)]" /></dd>
         </div>
         <div className="rounded-lg bg-[var(--card)]/80 border border-[var(--primary)]/25 px-1.5 py-1.5">
           <dt className="text-[11px] uppercase tracking-wide text-[var(--primary)]">{t('seller_payout.you_get')}</dt>
-          <dd className="text-xs font-bold text-[var(--primary)] tabular-nums">GHS {tipsterNet.toFixed(2)}</dd>
+          <dd className="text-xs font-bold text-[var(--primary)] tabular-nums"><Money ghs={tipsterNet} originalClassName="block text-[10px] font-normal text-[var(--text-muted)]" /></dd>
         </div>
         <div className="rounded-lg bg-[var(--card)]/80 border border-[var(--accent)]/40 px-1.5 py-1.5">
           <dt className="text-[11px] uppercase tracking-wide text-[var(--accent)]">{t('seller_payout.platform')}</dt>
-          <dd className="text-xs font-bold text-[var(--text)] tabular-nums">GHS {platformFee.toFixed(2)}</dd>
+          <dd className="text-xs font-bold text-[var(--text)] tabular-nums"><Money ghs={platformFee} originalClassName="block text-[10px] font-normal text-[var(--text-muted)]" /></dd>
         </div>
       </dl>
       <p className="mt-1.5 text-[10px] text-[var(--text-muted)] leading-snug">

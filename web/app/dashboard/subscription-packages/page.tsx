@@ -11,6 +11,8 @@ import { useToast } from '@/hooks/useToast';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
+import { Money } from '@/components/Money';
 import { fetchSellingThresholds, SELLING_THRESHOLDS_FALLBACK, type SellingThresholds } from '@/lib/selling-thresholds';
 import { Button } from '@/components/ui/Button';
 import { Input, Field, fieldControlClassName } from '@/components/ui/Input';
@@ -29,6 +31,7 @@ export default function SubscriptionPackagesPage() {
   const { notify, askConfirm } = useAppFeedback();
   const router = useRouter();
   const t = useT();
+  const { format, currency } = useCurrency();
   const [packages, setPackages] = useState<SubscriptionPackage[]>([]);
   const [thresholds, setThresholds] = useState<SellingThresholds>(SELLING_THRESHOLDS_FALLBACK);
   const [loading, setLoading] = useState(true);
@@ -159,7 +162,12 @@ export default function SubscriptionPackagesPage() {
             />
             <Input
               id="vip-package-price"
-              label="Price (GHS)"
+              label={t('create_pick.price_label')}
+              hint={
+                currency.code !== 'GHS' && Number(form.price) > 0
+                  ? t('currency.approx_hint', { amount: format(Number(form.price)).primary, code: currency.code })
+                  : undefined
+              }
               type="number"
               step="0.01"
               min="0"
@@ -203,7 +211,7 @@ export default function SubscriptionPackagesPage() {
                   className="rounded-xl p-4 border border-[var(--border)] bg-[var(--card)]"
                 >
                   <h4 className="font-semibold text-[var(--text)]">{pkg.name}</h4>
-                  <p className="text-lg font-bold text-[var(--primary)]">GHS {Number(pkg.price).toFixed(2)}/{pkg.durationDays}d</p>
+                  <p className="text-lg font-bold text-[var(--primary)]"><Money ghs={pkg.price} />/{pkg.durationDays}d</p>
                   <p className="text-xs text-[var(--text-muted)] mt-1">
                     {t('subscriptions.cadence_tipster', {
                       n: String(pkg.includedSlipsPerPeriod ?? 2),

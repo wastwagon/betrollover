@@ -25,6 +25,7 @@ import { IconShield } from '@/components/ios/icons';
 import { isFootballOnlyDiscovery } from '@/lib/football-only-discovery';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { SegmentedControl } from '@/components/ios/SegmentedControl';
+import { Money } from '@/components/Money';
 
 /* ─── Types ─────────────────────────────────────────────────── */
 interface PickItem {
@@ -262,7 +263,7 @@ export default function MyPurchasesPage() {
                       {s.amountPaid != null ? (
                         <>
                           {' '}
-                          · GHS {Number(s.amountPaid).toFixed(2)}
+                          · <Money ghs={s.amountPaid} />
                         </>
                       ) : null}
                     </span>

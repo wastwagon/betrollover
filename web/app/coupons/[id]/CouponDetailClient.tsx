@@ -892,7 +892,7 @@ export default function CouponDetailPage({
                     </span>
                     {coupon.price > 0 && walletBalance !== null && (
                       <span className="text-xs text-[var(--text-muted)] tabular-nums min-w-0 sm:text-right">
-                        {t('pick_detail.wallet_balance', { amount: walletBalance.toFixed(2) })}
+                        {t('pick_detail.wallet_balance', { amount: format(walletBalance).primary })}
                       </span>
                     )}
                     {!coupon.requiresSubscription && !isOpenFree && format(Number(coupon.price), { showOriginal: true }).original ? (

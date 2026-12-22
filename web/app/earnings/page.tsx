@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
+import { Money } from '@/components/Money';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { PageHeader } from '@/components/PageHeader';
 import { AdSlot } from '@/components/AdSlot';
@@ -94,6 +96,9 @@ function formatMonth(s: string) {
 export default function EarningsPage() {
   const router = useRouter();
   const t = useT();
+  const { format, currency, rates } = useCurrency();
+  const money = (ghs: number) => format(ghs).primary;
+  const chartRate = currency.code === 'GHS' ? 1 : rates[currency.code] ?? 1;
 
   const [balance, setBalance] = useState<number | null>(null);
   const [transactions, setTransactions] = useState<WalletTransaction[]>([]);
@@ -246,32 +251,32 @@ export default function EarningsPage() {
           <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-5 min-w-0">
             <p className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-1">{t('earnings.wallet_balance')}</p>
             <p className="text-lg font-semibold text-[var(--primary)] tabular-nums">
-              GHS {balance !== null ? balance.toFixed(2) : '—'}
+              {balance !== null ? <Money ghs={balance} /> : '—'}
             </p>
             <Link href="/wallet" className="text-xs text-[var(--primary)] hover:underline mt-1 inline-block">{t('earnings.manage_wallet')}</Link>
           </div>
 
           <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-5 min-w-0">
             <p className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-1">{t('earnings.net_earned')}</p>
-            <p className="text-lg font-semibold text-[var(--success)]">GHS {totalEarned.toFixed(2)}</p>
+            <p className="text-lg font-semibold text-[var(--success)] tabular-nums"><Money ghs={totalEarned} /></p>
             <p className="text-xs text-[var(--text-muted)] mt-1">{t('earnings.from_payouts', { n: String(transactions.filter(tx => tx.type === 'payout').length) })}</p>
           </div>
 
           <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-5 min-w-0">
             <p className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-1">{t('earnings.platform_fee')}</p>
-            <p className="text-lg font-semibold text-[var(--accent)]">GHS {totalCommissionDeducted.toFixed(2)}</p>
+            <p className="text-lg font-semibold text-[var(--accent)] tabular-nums"><Money ghs={totalCommissionDeducted} /></p>
             <p className="text-xs text-[var(--text-muted)] mt-1">
               {totalGross > 0
-                ? t('earnings.gross_pct', { pct: ((totalCommissionDeducted / totalGross) * 100).toFixed(1), gross: totalGross.toFixed(2) })
+                ? t('earnings.gross_pct', { pct: ((totalCommissionDeducted / totalGross) * 100).toFixed(1), gross: money(totalGross) })
                 : t('earnings.deducted_before')}
             </p>
           </div>
 
           <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-5 min-w-0">
             <p className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-1">{t('earnings.withdrawn')}</p>
-            <p className="text-lg font-semibold text-[var(--text)]">GHS {totalWithdrawn.toFixed(2)}</p>
+            <p className="text-lg font-semibold text-[var(--text)] tabular-nums"><Money ghs={totalWithdrawn} /></p>
             {pendingWithdrawal > 0 && (
-              <p className="text-xs text-[var(--accent)] mt-1">GHS {pendingWithdrawal.toFixed(2)} {t('earnings.pending')}</p>
+              <p className="text-xs text-[var(--accent)] mt-1">{money(pendingWithdrawal)} {t('earnings.pending')}</p>
             )}
           </div>
         </div>
@@ -281,11 +286,11 @@ export default function EarningsPage() {
           <div className="rounded-2xl border border-[var(--accent)]/30 bg-[var(--accent-light)] px-5 py-3.5 mb-8 flex flex-wrap items-center gap-4 text-sm min-w-0">
             <IconShield className="w-5 h-5 text-[var(--accent)] shrink-0" />
             <div className="flex-1 min-w-0">
-              <span className="font-semibold text-[var(--text)]">{t('earnings.gross_revenue')}: GHS {totalGross.toFixed(2)}</span>
+              <span className="font-semibold text-[var(--text)]">{t('earnings.gross_revenue')}: {money(totalGross)}</span>
               <span className="text-[var(--text-muted)] mx-2">−</span>
-              <span className="text-[var(--text)]">{t('earnings.platform_fee_label')} GHS {totalCommissionDeducted.toFixed(2)}</span>
+              <span className="text-[var(--text)]">{t('earnings.platform_fee_label')} {money(totalCommissionDeducted)}</span>
               <span className="text-[var(--text-muted)] mx-2">=</span>
-              <span className="font-semibold text-[var(--success)]">{t('earnings.net_payout')} GHS {totalEarned.toFixed(2)}</span>
+              <span className="font-semibold text-[var(--success)]">{t('earnings.net_payout')} {money(totalEarned)}</span>
             </div>
             <button
               type="button"
@@ -310,7 +315,7 @@ export default function EarningsPage() {
         {/* ── Earnings chart ── */}
         {chartData.length > 0 && (
           <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-5 mb-6 min-w-0">
-            <h2 className="text-sm font-semibold text-[var(--text)] mb-4">{t('earnings.monthly_earnings')}</h2>
+            <h2 className="text-sm font-semibold text-[var(--text)] mb-4">{t('earnings.monthly_earnings', { currency: currency.code })}</h2>
             <ResponsiveContainer width="100%" height={180}>
               <AreaChart data={chartData} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
                 <defs>
@@ -321,9 +326,9 @@ export default function EarningsPage() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
-                <YAxis tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
+                <YAxis tick={{ fontSize: 11, fill: 'var(--text-muted)' }} tickFormatter={(v: number) => Math.round(v * chartRate).toLocaleString()} />
                 <Tooltip
-                  formatter={((v: any) => [`GHS ${Number(v ?? 0).toFixed(2)}`, t('earnings.earned')]) as any}
+                  formatter={((v: any) => [money(Number(v ?? 0)), t('earnings.earned')]) as any}
                   contentStyle={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8 }}
                   labelStyle={{ color: 'var(--text)' }}
                 />
@@ -358,11 +363,11 @@ export default function EarningsPage() {
                         </span>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs text-[var(--text-muted)] break-words">
-                            {c.purchaseCount} {c.purchaseCount !== 1 ? t('earnings.purchases') : t('earnings.purchase')} × GHS {Number(c.price).toFixed(2)}
+                            {c.purchaseCount} {c.purchaseCount !== 1 ? t('earnings.purchases') : t('earnings.purchase')} × {money(Number(c.price))}
                           </p>
                         </div>
                         <div className="text-right shrink-0 tabular-nums">
-                          <p className="text-sm font-bold text-[var(--success)]">GHS {revenue.toFixed(2)}</p>
+                          <p className="text-sm font-bold text-[var(--success)]"><Money ghs={revenue} /></p>
                           <span className={`text-xs px-1.5 py-0.5 rounded font-semibold ${RESULT_STYLE[c.result ?? 'pending']}`}>
                             {c.result ? t(`earnings.result_${c.result}` as 'earnings.result_won') : t('earnings.result_pending')}
                           </span>
@@ -513,7 +518,7 @@ export default function EarningsPage() {
                       {/* Gross/fee/net breakdown for payout rows */}
                       {gross !== null && matchedCommission !== null && (
                         <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-                          {t('earnings.gross_minus_fee', { gross: gross.toFixed(2), fee: matchedCommission.toFixed(2), net: Number(tx.amount).toFixed(2) })}
+                          {t('earnings.gross_minus_fee', { gross: money(gross), fee: money(matchedCommission), net: money(Number(tx.amount)) })}
                         </p>
                       )}
                       {tx.description && !gross && (
@@ -522,7 +527,7 @@ export default function EarningsPage() {
                     </div>
                     <div className="text-right shrink-0 tabular-nums">
                       <p className={`text-sm font-bold tabular-nums ${isCredit ? OUTCOME_TEXT.positive : isPlatformFee ? 'text-[var(--accent)]' : colorClass}`}>
-                        {amtSign}GHS {amtMag.toFixed(2)}
+                        <Money ghs={amtMag} negative={amtSign === '−'} signed={amtSign === '+'} />
                       </p>
                       <p className={`text-[11px] capitalize mt-0.5 ${
                         tx.status === 'completed' ? (isPlatformFee ? 'text-[var(--accent)]' : OUTCOME_TEXT.positive)

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import { IconShield } from '@/components/ios/icons';
 import { resolveEscrowPhase } from '@/components/EscrowPurchaseTimeline';
 
@@ -24,9 +25,12 @@ export function EscrowRefundReceipt({
   className = '',
 }: EscrowRefundReceiptProps) {
   const t = useT();
+  const { format } = useCurrency();
   const phase = resolveEscrowPhase({ result, escrowStatus, isPaid });
   if (!isPaid || phase !== 'refunded') return null;
 
+  const withOriginal = (f: { primary: string; original?: string }) =>
+    f.original ? `${f.primary} (${f.original})` : f.primary;
   const amt = amount != null && Number.isFinite(Number(amount)) ? Number(amount) : null;
 
   return (
@@ -42,7 +46,7 @@ export function EscrowRefundReceipt({
           </p>
           <p className="mt-1 text-sm font-semibold text-[var(--text)] tabular-nums">
             {amt != null
-              ? t('escrow_receipt.credited', { amount: amt.toFixed(2) })
+              ? t('escrow_receipt.credited', { amount: withOriginal(format(amt, { showOriginal: true })) })
               : t('escrow_receipt.credited_generic')}
           </p>
           {settledAt ? (

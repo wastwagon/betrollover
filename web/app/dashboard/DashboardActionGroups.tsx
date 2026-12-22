@@ -1,6 +1,8 @@
 'use client';
 
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
+import { REFERRAL_REWARD_GHS } from '@/lib/referral';
 import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { isHumanVipPackagesEnabled, isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import {
@@ -47,6 +49,7 @@ export function DashboardActionGroups({
   unreadNotifications: number;
 }) {
   const t = useT();
+  const { format } = useCurrency();
   const vip = isSubscriptionsEnabled();
   const humanVip = isHumanVipPackagesEnabled();
   const freeVipOn = isFreeVipEnabled();
@@ -158,7 +161,7 @@ export function DashboardActionGroups({
               title={t('dashboard.card_my_profile')}
               desc={t('dashboard.card_my_profile_desc')}
             />
-            <DashAction href="/invite" icon={<IconStar className="w-5 h-5" />} title={t('dashboard.invite')} desc={t('dashboard.card_invite_desc')} />
+            <DashAction href="/invite" icon={<IconStar className="w-5 h-5" />} title={t('dashboard.invite')} desc={t('dashboard.card_invite_desc', { amount: format(REFERRAL_REWARD_GHS).primary })} />
             <DashAction
               href="/notifications"
               icon={<IconBell className="w-5 h-5" />}

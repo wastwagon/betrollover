@@ -1,5 +1,6 @@
 'use client';
 
+import { formatRoiPercent } from '@/lib/tipster-profit';
 import Link from 'next/link';
 import Image from 'next/image';
 import { DashboardShell } from '@/components/DashboardShell';
@@ -139,7 +140,7 @@ export function UserDashboardHome({
                   <StatCard
                     title={t('dashboard.roi')}
                     value={tipsterStats.roi}
-                    displayValue={`${tipsterStats.roi > 0 ? '+' : tipsterStats.roi < 0 ? '-' : ''}GHS ${Math.abs(tipsterStats.roi).toFixed(1)}`}
+                    displayValue={formatRoiPercent(tipsterStats.roi)}
                     variant="teal"
                     glass
                     index={0}

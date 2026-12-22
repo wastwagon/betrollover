@@ -6,7 +6,11 @@ import Link from 'next/link';
 import { DashboardShell } from '@/components/DashboardShell';
 import { PageHeader } from '@/components/PageHeader';
 import { AdSlot } from '@/components/AdSlot';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
+import { Money } from '@/components/Money';
+import { REFERRAL_REWARD_GHS } from '@/lib/referral';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 import { getApiUrl } from '@/lib/site-config';
 import { PullToRefresh } from '@/components/ios/PullToRefresh';
 import { Button, buttonClassName } from '@/components/ui/Button';
@@ -50,6 +54,8 @@ function CopyButton({ text }: { text: string }) {
 export default function InvitePage() {
   const router = useRouter();
   const t = useT();
+  const { lang } = useLanguage();
+  const { format } = useCurrency();
   const [stats, setStats] = useState<ReferralStats | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -88,7 +94,7 @@ export default function InvitePage() {
           <PageHeader
             label={t('invite.grow_together')}
             title={t('invite.invite_earn')}
-            tagline={t('invite.invite_desc', { amount: stats?.rewardPerReferral?.toFixed(2) ?? '5.00' })}
+            tagline={t('invite.invite_desc', { amount: format(stats?.rewardPerReferral ?? REFERRAL_REWARD_GHS).primary })}
           />
 
         <div className="mb-6">
@@ -109,8 +115,8 @@ export default function InvitePage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
               {[
                 { label: t('invite.invites_sent'), value: stats.totalReferrals },
-                { label: t('invite.reward_invite'), value: `GHS ${Number(stats.rewardPerReferral).toFixed(2)}` },
-                { label: t('invite.total_credited'), value: `GHS ${Number(stats.totalCredited).toFixed(2)}` },
+                { label: t('invite.reward_invite'), value: <Money ghs={stats.rewardPerReferral} /> },
+                { label: t('invite.total_credited'), value: <Money ghs={stats.totalCredited} /> },
               ].map((c) => (
                 <div key={c.label} className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] p-4 text-center">
                   <p className="text-[17px] font-semibold tracking-tight text-[var(--text)] tabular-nums">{c.value}</p>
@@ -207,12 +213,12 @@ export default function InvitePage() {
                           {c.referredUser?.displayName ?? t('invite.user')}
                         </p>
                         <p className="text-xs text-[var(--text-muted)]">
-                          {t('invite.joined')} {new Date(c.joinedAt).toLocaleDateString('en-GB', { day:'numeric', month:'short' })}
-                          {c.firstPurchaseAt && ` · ${t('invite.purchased')} ${new Date(c.firstPurchaseAt).toLocaleDateString('en-GB', { day:'numeric', month:'short' })}`}
+                          {t('invite.joined')} {new Date(c.joinedAt).toLocaleDateString(intlLocaleForLanguage(lang), { day:'numeric', month:'short' })}
+                          {c.firstPurchaseAt && ` · ${t('invite.purchased')} ${new Date(c.firstPurchaseAt).toLocaleDateString(intlLocaleForLanguage(lang), { day:'numeric', month:'short' })}`}
                         </p>
                       </div>
                       <span className={`text-sm font-semibold ${c.rewardCredited ? OUTCOME_TEXT.positive : 'text-[var(--text-muted)]'}`}>
-                        {c.rewardCredited ? `+GHS ${Number(c.rewardAmount).toFixed(2)}` : t('invite.pending')}
+                        {c.rewardCredited ? <Money ghs={c.rewardAmount} signed /> : t('invite.pending')}
                       </span>
                     </div>
                   ))}

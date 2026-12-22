@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { getApiUrl } from '@/lib/site-config';
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 
 const PRICES = [20, 50, 100] as const;
 
 /** "Would you pay for VIP later?" — trust-phase signal for when to switch Free VIP to paid. */
 export function FreeVipWaitlist({ source = 'home', className = 'mt-6 max-w-4xl' }: { source?: string; className?: string }) {
   const t = useT();
+  const { format } = useCurrency();
   const [token, setToken] = useState<string | null>(null);
   const [joined, setJoined] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -70,7 +72,7 @@ export function FreeVipWaitlist({ source = 'home', className = 'mt-6 max-w-4xl' 
                   onClick={() => join(p)}
                   className="rounded-full border border-[var(--separator)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-60"
                 >
-                  {t('free_vip.waitlist_price', { price: String(p) })}
+                  {t('free_vip.waitlist_price', { price: format(p).primary })}
                 </button>
               ))}
             </div>

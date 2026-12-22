@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import {
-  CURRENCIES, Currency, getCurrencyByCode, formatAmount, formatGhs, isSupportedCurrency,
+  CURRENCIES, Currency, getCurrencyByCode, formatAmount, formatGhs, formatWhole, isSupportedCurrency,
   sanitizeRates, FALLBACK_RATES, RATES_CACHE_KEY, RATES_CACHE_TIME_KEY,
   RATES_CACHE_TTL, PREFERRED_CURRENCY_KEY, AUTO_CURRENCY_KEY, BASE_CURRENCY,
 } from '@/lib/currency';
@@ -28,6 +28,8 @@ interface CurrencyContextValue {
   format: (ghs: number, opts?: { showOriginal?: boolean }) => { primary: string; original?: string };
   /** Format an amount in GHS (actual charge / credit), localized for the active language */
   formatGhs: (ghs: number) => string;
+  /** Whole-number display in the selected currency (illustrative figures) */
+  formatWhole: (ghs: number) => string;
   /** True while fetching rates for the first time */
   loading: boolean;
 }
@@ -40,6 +42,7 @@ const CurrencyContext = createContext<CurrencyContextValue>({
   rates: FALLBACK_RATES,
   format: (ghs) => ({ primary: formatGhs(ghs) }),
   formatGhs: (ghs) => formatGhs(ghs),
+  formatWhole: (ghs) => formatWhole(ghs, BASE_CURRENCY, FALLBACK_RATES),
   loading: false,
 });
 
@@ -134,6 +137,10 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   );
 
   const formatGhsLocalized = useCallback((ghs: number) => formatGhs(ghs, lang), [lang]);
+  const formatWholeLocalized = useCallback(
+    (ghs: number) => formatWhole(ghs, currencyCode, rates, lang),
+    [currencyCode, rates, lang],
+  );
 
   const value: CurrencyContextValue = {
     currency: getCurrencyByCode(currencyCode),
@@ -143,6 +150,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     rates,
     format,
     formatGhs: formatGhsLocalized,
+    formatWhole: formatWholeLocalized,
     loading,
   };
 

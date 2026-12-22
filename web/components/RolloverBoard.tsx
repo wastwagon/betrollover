@@ -7,6 +7,7 @@ import { getPickCardSocialProps, mergeSocialCountsIntoList } from '@/lib/pick-ca
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { getApiUrl } from '@/lib/site-config';
 import { useLanguage, useT, type SupportedLanguage } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import type { PickSocialCounts } from '@/components/pick-social/PickSocialBar';
 import { Badge } from '@/components/ui/Badge';
 import { Surface } from '@/components/ui/Surface';
@@ -160,10 +161,6 @@ function displayOdds(day: DaySlot, targetOdds: number): { label: string; live: b
   return { label: Number(targetOdds).toFixed(2), live: false };
 }
 
-function formatAmount(n: number): string {
-  return Math.round(n).toLocaleString('en-US');
-}
-
 const DATE_LOCALE: Record<SupportedLanguage, string> = { en: 'en-GB', fr: 'fr-FR' };
 
 /** YYYY-MM-DD (Accra desk day) → "Wed 2 Sep" without timezone shift. */
@@ -207,10 +204,11 @@ function MoneyCell({
   projected?: boolean;
   tone?: 'in' | 'out';
 }) {
+  const { formatWhole } = useCurrency();
   if (amount == null) {
     return <span className="text-[var(--text-tertiary)]">·</span>;
   }
-  const formatted = formatAmount(amount);
+  const formatted = formatWhole(amount);
   if (projected) {
     return (
       <span className={`tabular-nums font-medium ${tone === 'out' ? 'text-[var(--primary)]/70' : 'text-[var(--text-muted)]'}`}>
@@ -224,6 +222,7 @@ function MoneyCell({
 export function RolloverBoard() {
   const t = useT();
   const { lang } = useLanguage();
+  const { formatWhole } = useCurrency();
   const [board, setBoard] = useState<Board | null>(null);
   const [error, setError] = useState(false);
 
@@ -317,7 +316,7 @@ export function RolloverBoard() {
           ? t('rollover.last_finished', { total: String(board.planDays) })
           : null;
 
-  const startStake = formatAmount(board.exampleStakeStartGhs);
+  const startStake = formatWhole(board.exampleStakeStartGhs);
   const pickIsFutureDate =
     !!board.today.calendarDate && board.today.calendarDate > board.calendarDate;
   const completedCount = archive?.campaignsCompleted ?? 0;
@@ -415,7 +414,7 @@ export function RolloverBoard() {
             </p>
             <div>
               {finishTotal != null ? (
-                <AmountFigure amount={formatAmount(finishTotal)} tone="out" size="lg" />
+                <AmountFigure amount={formatWhole(finishTotal)} tone="out" size="lg" />
               ) : (
                 <span className="text-[1.65rem] font-bold text-[var(--text-tertiary)]">—</span>
               )}

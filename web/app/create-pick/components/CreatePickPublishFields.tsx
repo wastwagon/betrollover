@@ -9,6 +9,7 @@ import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { isHumanVipPackagesEnabled, isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import type { SellingThresholds } from '@/lib/selling-thresholds';
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 
 type Placement = 'marketplace' | 'subscription';
 
@@ -62,6 +63,7 @@ export function CreatePickPublishFields({
   onSubmit: () => void;
 }) {
   const t = useT();
+  const { format, currency } = useCurrency();
   const dense = variant === 'desktop';
   const rulesText = dense ? 'text-[10px]' : 'text-xs';
   const rulesPad = dense ? 'rounded-lg px-3 py-2' : 'rounded-xl px-3 py-2.5';
@@ -151,6 +153,11 @@ export function CreatePickPublishFields({
             onClearError();
           }}
           placeholder="0"
+          hint={
+            currency.code !== 'GHS' && Number(price) > 0
+              ? t('currency.approx_hint', { amount: format(Number(price)).primary, code: currency.code })
+              : undefined
+          }
         />
       )}
       {placement === 'marketplace' && Number(price) > 0 && sellTh && myTipStats && !paidSaleAllowed && (

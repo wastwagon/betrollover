@@ -1,6 +1,7 @@
 'use client';
 
 import { useT } from '@/context/LanguageContext';
+import { useCurrency } from '@/context/CurrencyContext';
 import { formatFootballOutcomeLabel } from '@betrollover/shared-types';
 
 export type ListingPreviewSelection = {
@@ -30,6 +31,7 @@ export function CreatePickListingPreview({
   className = '',
 }: CreatePickListingPreviewProps) {
   const t = useT();
+  const { format } = useCurrency();
   if (selections.length === 0) return null;
 
   const displayTitle = title.trim() || t('create_pick.preview_untitled');
@@ -59,7 +61,7 @@ export function CreatePickListingPreview({
             isFree ? 'text-[var(--accent)]' : 'text-[var(--primary)]'
           }`}
         >
-          {isFree ? t('marketplace.filter_free_only') : `GHS ${Number(price).toFixed(2)}`}
+          {isFree ? t('marketplace.filter_free_only') : format(Number(price)).primary}
         </span>
       </div>
       <ul className="mt-2 space-y-1">

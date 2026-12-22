@@ -18,6 +18,7 @@ import {
 } from '@/lib/withdrawal-status';
 import type { BalanceResponse } from '@betrollover/shared-types';
 import { useCurrency } from '@/context/CurrencyContext';
+import { Money } from '@/components/Money';
 import { useToast } from '@/hooks/useToast';
 import { PENDING_WITHDRAWALS_INVALIDATE } from '@/hooks/usePendingWithdrawalCount';
 import { SuccessToast } from '@/components/SuccessToast';
@@ -539,7 +540,7 @@ function WalletContent() {
                     <div className="space-y-1">
                       <p>
                         <span className="font-semibold">{t('wallet.withdrawal_in_progress')}</span>
-                        {(pendingWithdrawal.currency ?? 'GHS')} {Number(pendingWithdrawal.amount).toFixed(2)}
+                        <Money ghs={pendingWithdrawal.amount} />
                         {' — '}
                         <span className="font-medium">{t(withdrawalStatusLabelKey(pendingWithdrawal.status))}</span>
                         . {t('wallet.withdrawal_notify_hint')}
@@ -752,7 +753,7 @@ function WalletContent() {
                       />
                       {balance && (
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--text-muted)] pointer-events-none">
-                          {t('wallet.max', { value: Number(balance.balance).toFixed(2) })}
+                          {t('wallet.max', { value: formatGhs(Number(balance.balance)) })}
                         </span>
                       )}
                     </div>
@@ -773,7 +774,7 @@ function WalletContent() {
                                 : 'border-[var(--separator)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--primary)]/50'
                             }`}
                           >
-                            GHS {amt}
+                            {formatGhs(amt)}
                           </button>
                         );
                       })}
@@ -827,7 +828,7 @@ function WalletContent() {
                         <div className="flex items-start justify-between gap-3 min-w-0">
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-[var(--text)] tabular-nums">
-                              {w.currency ?? 'GHS'} {Number(w.amount).toFixed(2)}
+                              <Money ghs={w.amount} />
                             </p>
                             <p className="text-xs text-[var(--text-muted)]">
                               {formatDate(w.createdAt)}

@@ -8,6 +8,7 @@ import { getLocale, buildT } from '@/lib/i18n';
 import { metaKeywordsFromTranslation } from '@/lib/seo/meta-keywords';
 import { fetchTrustPublicStats } from '@/lib/trust-public-stats';
 import { formatInteger } from '@/lib/intl-locale';
+import { Money } from '@/components/Money';
 
 const PATH = '/track-record';
 
@@ -32,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function StatCard({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
   return (
     <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] p-4 sm:p-5">
       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">{label}</p>
@@ -56,12 +57,7 @@ export default async function TrackRecordPage() {
     timeZone: 'UTC',
   }).format(updatedAt);
 
-  const refundsGhs =
-    stats && stats.purchaseProtectionRefundsGhs > 0
-      ? `GHS ${formatInteger(stats.purchaseProtectionRefundsGhs, locale)}`
-      : stats
-        ? 'GHS 0'
-        : '—';
+  const refundsGhs = stats ? <Money ghs={stats.purchaseProtectionRefundsGhs} /> : '—';
 
   return (
     <div className="min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">

@@ -98,6 +98,20 @@ export function formatGhs(ghs: number, lang: SupportedLanguage = 'en'): string {
   return formatMoney(Number(ghs), getCurrencyByCode(BASE_CURRENCY), lang, 2);
 }
 
+/** Whole-number display (e.g. illustrative stake ladders) in the target currency. */
+export function formatWhole(
+  ghs: number,
+  targetCode: string,
+  rates: Record<string, number>,
+  lang: SupportedLanguage = 'en',
+): string {
+  const n = Number(ghs);
+  const val = Number.isFinite(n) ? n : 0;
+  const rate = targetCode === BASE_CURRENCY ? 1 : rates[targetCode];
+  if (!(rate > 0)) return formatMoney(val, getCurrencyByCode(BASE_CURRENCY), lang, 0);
+  return formatMoney(val * rate, getCurrencyByCode(targetCode), lang, 0);
+}
+
 export function formatAmount(
   ghs: number,
   targetCode: string,

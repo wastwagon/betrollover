@@ -1144,7 +1144,7 @@ export function PickCard({
                     <div>
                       <p className="font-semibold text-[var(--text)] mb-1">{t('pick_card.funds_in_escrow')}</p>
                       <p className="text-sm text-[var(--text-muted)]">
-                        {t('pick_card.funds_escrow_desc', { amount: Number(price).toFixed(2) })}
+                        {t('pick_card.funds_escrow_desc', { amount: priceDisplay?.original ? `${priceDisplay.primary} (${priceDisplay.original})` : priceLabel })}
                       </p>
                     </div>
                   </div>

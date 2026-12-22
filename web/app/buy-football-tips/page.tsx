@@ -5,6 +5,7 @@ import { AppFooter } from '@/components/AppFooter';
 import { FaqJsonLd } from '@/components/FaqJsonLd';
 import { ProductOfferJsonLd } from '@/components/seo/ProductOfferJsonLd';
 import { buttonClassName } from '@/components/ui/button-styles';
+import { Money } from '@/components/Money';
 import { localizedUrl, seoAlternates, SITE_URL } from '@/lib/site-config';
 import { getLocale, buildT } from '@/lib/i18n';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
@@ -237,7 +238,7 @@ export default async function BuyFootballTipsPage() {
                         </span>
                       </div>
                       <p className="mt-4 text-[28px] font-semibold tracking-tight tabular-nums text-[var(--text)]">
-                        GHS {price.toFixed(2)}
+                        <Money ghs={price} />
                       </p>
                       <p className="mt-1 text-[13px] text-[var(--text-muted)]">
                         {t('buy.length_label')}: {t('buy.days_unit', { days: String(days) })}
