@@ -24,10 +24,13 @@ const CATEGORY_COLORS: Record<string, string> = {
   gossip:              'bg-[var(--accent-light)] text-[var(--accent)]',
 };
 
-const SPORT_ICONS: Record<string, string> = {
-  football: '⚽', basketball: '🏀', rugby: '🏉', mma: '🥊',
-  volleyball: '🏐', hockey: '🏒', american_football: '🏈', tennis: '🎾',
-};
+function NewsFallbackIcon() {
+  return (
+    <svg className="h-6 w-6 text-[var(--primary)]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5M8 17h3" />
+    </svg>
+  );
+}
 
 function getCategoryLabel(t: (k: string) => string, cat: string): string {
   const map: Record<string, string> = {
@@ -83,7 +86,7 @@ export default async function NewsArticlePage({
           title={article.title}
           tagline={
             article.excerpt?.trim() ||
-            [article.sport ? `${SPORT_ICONS[article.sport]} ${sportLabel}` : '', article.publishedAt ? formatDate(article.publishedAt, locale) : '']
+            [article.sport ? sportLabel : '', article.publishedAt ? formatDate(article.publishedAt, locale) : '']
               .filter(Boolean)
               .join(' · ') ||
             undefined
@@ -94,16 +97,16 @@ export default async function NewsArticlePage({
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-6">
           <Link
             href="/news"
-            className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
+            className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
           >
             ← {t('nav.news')}
           </Link>
           {article.sport ? (
             <Link
               href={`/news?sport=${article.sport}`}
-              className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
+              className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
             >
-              {SPORT_ICONS[article.sport]} {sportLabel}
+              {sportLabel}
             </Link>
           ) : null}
         </div>
@@ -186,7 +189,7 @@ export default async function NewsArticlePage({
                   </div>
                   <ul className="divide-y divide-[var(--border)]">
                     {related.map((rel) => (
-                      <RelatedRow key={rel.slug} rel={rel} t={t} locale={locale} fallbackSport={article.sport} />
+                      <RelatedRow key={rel.slug} rel={rel} t={t} locale={locale} />
                     ))}
                   </ul>
                   <div className="px-4 py-3 border-t border-[var(--border)]">
@@ -238,12 +241,10 @@ function RelatedRow({
   rel,
   t,
   locale,
-  fallbackSport,
 }: {
   rel: NewsArticlePublic;
   t: (k: string, vars?: Record<string, string>) => string;
   locale: SupportedLanguage;
-  fallbackSport?: string;
 }) {
   return (
     <li>
@@ -262,7 +263,7 @@ function RelatedRow({
           </div>
         ) : (
           <div className="w-14 h-14 flex-shrink-0 rounded-lg bg-[var(--primary-light)] flex items-center justify-center text-xl">
-            {fallbackSport ? SPORT_ICONS[fallbackSport] : '📰'}
+            <NewsFallbackIcon />
           </div>
         )}
         <div className="min-w-0">

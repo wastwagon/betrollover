@@ -47,7 +47,7 @@ export function NewsWidget() {
             <Link
               key={a.id}
               href={`/news/${a.slug}`}
-              className="block p-4 rounded-xl bg-white border border-[var(--border)] hover:border-[var(--primary)]/30 hover:shadow-md transition-all"
+              className="block p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/30 hover:shadow-md transition-all"
             >
               <span className="text-[10px] font-medium text-[var(--primary)] uppercase">{a.category.replace('_', ' ')}</span>
               <h3 className="font-semibold text-sm text-[var(--text)] mt-1.5 line-clamp-2">{a.title}</h3>

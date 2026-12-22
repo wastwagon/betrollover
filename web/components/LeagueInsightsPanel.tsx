@@ -144,7 +144,7 @@ export function LeagueInsightsPanel({
         >
           <span className="flex flex-col items-start gap-0.5 min-w-0">
             <span className="flex items-center gap-2 min-w-0 w-full">
-              <span className="text-base shrink-0" aria-hidden>📊</span>
+              <svg className="h-4 w-4 shrink-0 text-[var(--primary)]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg>
               <span className="truncate text-left">
                 {collapsedLeagueHint ? (
                   <>
@@ -163,14 +163,14 @@ export function LeagueInsightsPanel({
               </span>
             )}
           </span>
-          <span className="text-[var(--text-muted)] text-xs shrink-0 self-center">{expanded ? '▲' : '▼'}</span>
+          <svg className={`h-4 w-4 shrink-0 self-center text-[var(--text-muted)] transition-transform ${expanded ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" /></svg>
         </button>
       )}
 
       {isFull && (
         <div className="px-3 sm:px-4 py-3 border-b border-[var(--border)] bg-[var(--card)]/40 flex flex-wrap items-center justify-between gap-2 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-lg" aria-hidden>📊</span>
+            <svg className="h-5 w-5 shrink-0 text-[var(--primary)]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg>
             <div className="min-w-0">
               <h2 className="text-base sm:text-sm font-bold text-[var(--text)] truncate">{headline}</h2>
               {data?.season != null && (

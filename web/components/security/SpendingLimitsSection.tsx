@@ -7,6 +7,7 @@ import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 
 type Period = 'daily' | 'weekly' | 'monthly';
 type Limits = Record<Period, number | null>;
@@ -28,6 +29,7 @@ function authHeaders(): Record<string, string> {
 export function SpendingLimitsSection() {
   const t = useT();
   const { lang } = useLanguage();
+  const { askConfirm } = useAppFeedback();
   const { formatGhs } = useCurrency();
   const [state, setState] = useState<RgState | null>(null);
   const [draft, setDraft] = useState<Record<Period, string>>({ daily: '', weekly: '', monthly: '' });
@@ -76,9 +78,9 @@ export function SpendingLimitsSection() {
     void send('limits', 'PUT', body, t('rg.limits_saved'));
   };
 
-  const takeBreak = () => {
+  const takeBreak = async () => {
     if (!breakDays) return;
-    if (!window.confirm(t('rg.break_confirm', { days: String(breakDays) }))) return;
+    if (!(await askConfirm({ message: t('rg.break_confirm', { days: String(breakDays) }), tone: 'danger' }))) return;
     void send('self-exclude', 'POST', { days: breakDays }, t('rg.break_started'));
   };
 
