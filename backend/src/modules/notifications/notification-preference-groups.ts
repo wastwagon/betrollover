@@ -19,6 +19,7 @@ const MARKETPLACE_TYPES = new Set([
   'new_pick_from_followed',
   'subscription',
   'leaderboard_rank_up',
+  'injury_alert',
 ]);
 
 const WALLET_TYPES = new Set([

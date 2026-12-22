@@ -31,7 +31,7 @@ export default function AdminNewsPage() {
   const [syncingInjuries, setSyncingInjuries] = useState(false);
   const [probing, setProbing] = useState(false);
   const [syncResult, setSyncResult] = useState<{ added: number; imagesBackfilled?: number; errors: string[]; bySport?: Record<string, number> } | null>(null);
-  const [injurySyncResult, setInjurySyncResult] = useState<{ added: number; imagesBackfilled?: number; articlesRefreshed?: number; errors: string[]; bySport?: Record<string, number> } | null>(null);
+  const [injurySyncResult, setInjurySyncResult] = useState<{ added: number; imagesBackfilled?: number; articlesRefreshed?: number; tipsterAlerts?: number; errors: string[]; bySport?: Record<string, number> } | null>(null);
   const [probeResult, setProbeResult] = useState<{
     configured: boolean;
     results: Array<{
@@ -78,6 +78,7 @@ export default function AdminNewsPage() {
           added: data.added ?? 0,
           imagesBackfilled: data.imagesBackfilled ?? 0,
           articlesRefreshed: data.articlesRefreshed ?? 0,
+          tipsterAlerts: data.tipsterAlerts ?? 0,
           errors: data.errors ?? [],
           bySport: data.bySport,
         });
@@ -207,6 +208,9 @@ export default function AdminNewsPage() {
             )}
             {(injurySyncResult.articlesRefreshed ?? 0) > 0 && (
               <p className="mt-1 text-sm">Expanded {injurySyncResult.articlesRefreshed} older injury article(s) with match and squad details.</p>
+            )}
+            {(injurySyncResult.tipsterAlerts ?? 0) > 0 && (
+              <p className="mt-1 text-sm">Alerted {injurySyncResult.tipsterAlerts} tipster(s) with open picks on affected matches.</p>
             )}
           </div>
         )}

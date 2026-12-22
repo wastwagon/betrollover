@@ -15,6 +15,7 @@ import {
   isLegacyInjuryContent,
   normalizeInjuryRow,
 } from './news-injury-normalizer';
+import { InjuryAlertsService, type NewInjuryForAlert } from './injury-alerts.service';
 
 interface InjuriesResponse {
   response?: Record<string, unknown>[];
@@ -33,6 +34,7 @@ export class InjuriesSyncService {
     @InjectRepository(Fixture)
     private fixtureRepo: Repository<Fixture>,
     private configService: ConfigService,
+    private injuryAlerts: InjuryAlertsService,
   ) {}
 
   private async getKey(): Promise<string> {
@@ -71,12 +73,13 @@ export class InjuriesSyncService {
   }
 
   /** Sync real injuries from API-Sports into news_articles (per sport config). */
-  async sync(): Promise<{ added: number; skipped: number; imagesBackfilled: number; articlesRefreshed: number; errors: string[]; bySport: Record<string, number> }> {
+  async sync(): Promise<{ added: number; skipped: number; imagesBackfilled: number; articlesRefreshed: number; tipsterAlerts: number; errors: string[]; bySport: Record<string, number> }> {
     const key = await this.getKey();
     if (!key) {
       this.logger.warn('API_SPORTS_KEY not set.');
-      return { added: 0, skipped: 0, imagesBackfilled: 0, articlesRefreshed: 0, errors: ['API key not configured'], bySport: {} };
+      return { added: 0, skipped: 0, imagesBackfilled: 0, articlesRefreshed: 0, tipsterAlerts: 0, errors: ['API key not configured'], bySport: {} };
     }
+    const newInjuries: NewInjuryForAlert[] = [];
 
     const headers = { 'x-apisports-key': key };
     let added = 0;
@@ -158,6 +161,15 @@ export class InjuriesSyncService {
             );
             added++;
             bySport[cfg.sport]++;
+            if (fixture?.matchDate && (isHome || isAway)) {
+              newInjuries.push({
+                fixtureId: fixture.id,
+                matchLabel: `${fixture.homeTeamName} vs ${fixture.awayTeamName}`,
+                matchDate: new Date(fixture.matchDate),
+                teamName: injury.teamName,
+                playerName: injury.playerName,
+              });
+            }
           }
         } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : String(err);
@@ -168,10 +180,19 @@ export class InjuriesSyncService {
       }
     }
 
+    let tipsterAlerts = 0;
+    try {
+      tipsterAlerts = await this.injuryAlerts.notifyTipsters(newInjuries);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      errors.push(`tipster alerts: ${msg}`);
+      this.logger.warn(`Injury tipster alerts failed: ${msg}`);
+    }
+
     this.logger.log(
-      `Injuries sync complete: ${added} new articles added, ${skipped} skipped, ${imagesBackfilled} images backfilled, ${articlesRefreshed} articles refreshed`,
+      `Injuries sync complete: ${added} new articles added, ${skipped} skipped, ${imagesBackfilled} images backfilled, ${articlesRefreshed} articles refreshed, ${tipsterAlerts} tipster alerts`,
     );
-    return { added, skipped, imagesBackfilled, articlesRefreshed, errors, bySport };
+    return { added, skipped, imagesBackfilled, articlesRefreshed, tipsterAlerts, errors, bySport };
   }
 
   private async loadFixtures(apiIds: number[]): Promise<Map<number, Fixture>> {
@@ -179,7 +200,7 @@ export class InjuriesSyncService {
     if (ids.length === 0) return new Map();
     const rows = await this.fixtureRepo.find({
       where: { apiId: In(ids) },
-      select: ['id', 'apiId', 'homeTeamName', 'awayTeamName'],
+      select: ['id', 'apiId', 'homeTeamName', 'awayTeamName', 'matchDate'],
     });
     return new Map(rows.map((f) => [f.apiId, f]));
   }
