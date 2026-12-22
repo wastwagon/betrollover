@@ -57,6 +57,7 @@ AuthKey_*.p8
 
 # DB dumps (for VPS transfer)
 database/dump/
+database/backups/
 
 # Mobile deep-link verification (fill from Play Console / Apple; inject via CI or `git add -f` if private repo)
 web/public/.well-known/assetlinks.json
