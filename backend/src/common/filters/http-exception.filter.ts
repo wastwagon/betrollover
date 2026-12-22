@@ -10,6 +10,7 @@ import {
 import { Request, Response } from 'express';
 import { AnalyticsService } from '../../modules/admin/analytics.service';
 import { applyCorsHeaders, buildAllowedOrigins } from '../../config/cors.config';
+import { Sentry, sentryEnabled } from '../../instrument';
 
 /** RFC 7807–style problem detail for API error responses */
 export interface ProblemDetail {
@@ -61,6 +62,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
     // Track 5xx errors for admin analytics (fire-and-forget)
     if (status >= 500) {
       this.analyticsService.incrementErrorsToday();
+      if (sentryEnabled) {
+        Sentry.captureException(exception, { tags: { path: req.path, method: req.method } });
+      }
     }
 
     const body: ProblemDetail = {

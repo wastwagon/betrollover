@@ -1,4 +1,6 @@
+import { sentryEnabled } from './instrument';
 import { NestFactory } from '@nestjs/core';
+import { SentryConsoleLogger } from './common/sentry-logger';
 import { ValidationPipe, Logger, RequestMethod } from '@nestjs/common';
 import { json } from 'express';
 import * as path from 'path';
@@ -86,7 +88,10 @@ async function bootstrap() {
 
   validateConfig(logger);
 
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    bodyParser: false,
+    ...(sentryEnabled ? { logger: new SentryConsoleLogger() } : {}),
+  });
 
   const allowedOrigins = buildAllowedOrigins(isProduction);
 
