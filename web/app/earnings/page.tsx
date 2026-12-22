@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { useT } from '@/context/LanguageContext';
+import { useLanguage, useT, type SupportedLanguage } from '@/context/LanguageContext';
+import { intlLocaleForLanguage } from '@/lib/intl-locale';
 import { useCurrency } from '@/context/CurrencyContext';
 import { Money } from '@/components/Money';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
@@ -85,17 +86,27 @@ function sportInitial(sport?: string) {
   return (sport?.trim().charAt(0) || 'P').toUpperCase();
 }
 
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+function formatDate(s: string, lang: SupportedLanguage) {
+  return new Date(s).toLocaleDateString(intlLocaleForLanguage(lang), { day: 'numeric', month: 'short', year: 'numeric' });
 }
-function formatMonth(s: string) {
-  return new Date(s).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
+function formatMonth(s: string, lang: SupportedLanguage) {
+  return new Date(s).toLocaleDateString(intlLocaleForLanguage(lang), { month: 'short', year: '2-digit' });
 }
+
+const TX_STATUS_KEYS: Record<string, string> = {
+  pending: 'wallet.status_pending',
+  processing: 'wallet.status_processing',
+  completed: 'wallet.status_completed',
+  failed: 'wallet.status_failed',
+  rejected: 'wallet.status_rejected',
+  cancelled: 'wallet.status_cancelled',
+};
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
 export default function EarningsPage() {
   const router = useRouter();
   const t = useT();
+  const { lang } = useLanguage();
   const { format, currency, rates } = useCurrency();
   const money = (ghs: number) => format(ghs).primary;
   const chartRate = currency.code === 'GHS' ? 1 : rates[currency.code] ?? 1;
@@ -186,13 +197,13 @@ export default function EarningsPage() {
     transactions
       .filter(t => t.type === 'payout')
       .forEach(t => {
-        const key = formatMonth(t.createdAt);
+        const key = formatMonth(t.createdAt, lang);
         monthMap.set(key, (monthMap.get(key) ?? 0) + Number(t.amount));
       });
     return Array.from(monthMap.entries())
       .slice(-6)
       .map(([month, earned]) => ({ month, earned: Number(earned.toFixed(2)) }));
-  }, [transactions]);
+  }, [transactions, lang]);
 
   // Pick revenue breakdown
   const topRevenuePicks = useMemo(() =>
@@ -305,9 +316,9 @@ export default function EarningsPage() {
         {/* ── Compact collapsible payout split reference ── */}
         <details className="group ios-grouped-section px-4 py-3 mb-6 min-w-0">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[var(--text)] select-none [&::-webkit-details-marker]:hidden">
-            <span>{t('earnings.fee_how_title')} · 70% tipster / 30% platform</span>
-            <span className="text-[var(--primary)] group-open:hidden">Details ▾</span>
-            <span className="hidden text-[var(--primary)] group-open:inline">Hide ▴</span>
+            <span>{t('earnings.fee_how_title')} · {t('earnings.split_short')}</span>
+            <span className="text-[var(--primary)] group-open:hidden">{t('earnings.details_toggle')} ▾</span>
+            <span className="hidden text-[var(--primary)] group-open:inline">{t('earnings.hide_toggle')} ▴</span>
           </summary>
           <p className="text-xs text-[var(--text-muted)] mt-2 leading-relaxed">{t('earnings.fee_how_body')}</p>
         </details>
@@ -512,7 +523,7 @@ export default function EarningsPage() {
                         {TX_TYPE_KEYS[displayType] ? t(TX_TYPE_KEYS[displayType]) : displayType}
                       </p>
                       <p className="text-xs text-[var(--text-muted)]">
-                        {formatDate(tx.createdAt)}
+                        {formatDate(tx.createdAt, lang)}
                         {tx.reference && <span className="ml-2 font-mono opacity-60">· {tx.reference.slice(0, 16)}</span>}
                       </p>
                       {/* Gross/fee/net breakdown for payout rows */}
@@ -535,7 +546,7 @@ export default function EarningsPage() {
                           : tx.status === 'failed' ? OUTCOME_TEXT.negative
                           : 'text-[var(--text-muted)]'
                       }`}>
-                        {isPlatformFee ? t('earnings.deducted') : tx.status}
+                        {isPlatformFee ? t('earnings.deducted') : TX_STATUS_KEYS[tx.status] ? t(TX_STATUS_KEYS[tx.status]) : tx.status}
                       </p>
                     </div>
                   </li>
