@@ -3,7 +3,7 @@ import { Cron } from '@nestjs/schedule';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-/* eslint-disable @typescript-eslint/no-require-imports */
+/* eslint-disable @typescript-eslint/no-var-requires */
 const geoip = require('geoip-lite') as { lookup: (ip: string) => { country: string } | null };
 const UAParser = require('ua-parser-js') as new (ua?: string) => { getResult: () => { device?: { type?: string } } };
 import { VisitorSession } from './entities/visitor-session.entity';

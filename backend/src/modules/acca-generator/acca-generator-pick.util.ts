@@ -18,7 +18,7 @@ export function rotateAwayFromRecentRuns<T extends { fixtureId: number }>(
 ): T[] {
   if (all.length < legs || recentStacksNewestFirst.length === 0) return all;
   const stacks = recentStacksNewestFirst.map((stack) => [...stack]);
-  while (true) {
+  for (;;) {
     const exclude = new Set(stacks.flat());
     const filtered = exclude.size ? all.filter((c) => !exclude.has(c.fixtureId)) : all;
     if (filtered.length >= legs) return filtered;

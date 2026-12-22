@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (types, lint, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            packages/shared-types/package-lock.json
+            backend/package-lock.json
+      - name: Build shared types
+        working-directory: packages/shared-types
+        run: npm ci && npm run build
+      - name: Install
+        working-directory: backend
+        run: npm ci
+      - name: Type-check
+        working-directory: backend
+        run: npx tsc --noEmit -p tsconfig.json
+      - name: Lint
+        working-directory: backend
+        run: npx eslint "src/**/*.ts" --quiet
+      - name: Unit tests
+        working-directory: backend
+        run: npx jest --ci
+
+  web:
+    name: Web (types, lint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_APP_URL: https://betrollover.com
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            packages/shared-types/package-lock.json
+            web/package-lock.json
+      - name: Build shared types
+        working-directory: packages/shared-types
+        run: npm ci && npm run build
+      - name: Install
+        working-directory: web
+        run: npm ci
+      - name: Type-check
+        working-directory: web
+        run: npx tsc --noEmit -p .
+      - name: Lint
+        working-directory: web
+        run: npx next lint --quiet

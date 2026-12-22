@@ -363,7 +363,7 @@ export function determinePickResult(
       if (x === '2' || x === 'away' || x === 'a') return 'A';
       return null;
     };
-    const parts = value.split(/[\/\-]/).map((p) => p.trim()).filter(Boolean);
+    const parts = value.split(/[/-]/).map((p) => p.trim()).filter(Boolean);
     if (parts.length >= 2) {
       const htWant = mapTok(parts[0]);
       const ftWant = mapTok(parts[1]);

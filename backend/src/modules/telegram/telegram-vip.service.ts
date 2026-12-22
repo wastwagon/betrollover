@@ -381,7 +381,7 @@ export class TelegramVipService {
     const username = from.username || null;
     const token = parseVipStartPayload(text);
 
-    let membership = token
+    const membership = token
       ? await this.membershipRepo.findOne({ where: { linkToken: token } })
       : await this.membershipRepo.findOne({ where: { telegramUserId: tgId } });
 

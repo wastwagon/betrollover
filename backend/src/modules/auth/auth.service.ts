@@ -7,6 +7,7 @@ import { JwtService } from '@nestjs/jwt';
 import { OAuth2Client } from 'google-auth-library';
 import * as jwt from 'jsonwebtoken';
 // jwks-rsa default export can fail at runtime when compiled to CJS; use require so the client factory is called correctly
+// eslint-disable-next-line @typescript-eslint/no-var-requires
 const jwksRsa = require('jwks-rsa');
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
@@ -125,7 +126,7 @@ export class AuthService {
     const sub = payload.sub;
     if (!sub) throw new UnauthorizedException('Invalid Google token: missing subject.');
 
-    let user: User | null = await this.usersService.findByProviderGoogleId(sub);
+    const user: User | null = await this.usersService.findByProviderGoogleId(sub);
     if (user) {
       await this.usersService.updateLastLogin(user.id);
       return this.login(user);
@@ -202,7 +203,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid Apple sign-in token. Please try again.');
     }
 
-    let user: User | null = await this.usersService.findByProviderAppleId(sub);
+    const user: User | null = await this.usersService.findByProviderAppleId(sub);
     if (user) {
       await this.usersService.updateLastLogin(user.id);
       return this.login(user);
