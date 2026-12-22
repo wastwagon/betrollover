@@ -186,8 +186,8 @@ export default function AdminEmailPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1">Email & Campaigns</h1>
-          <p className="text-gray-600 dark:text-gray-400">Configure Resend SMTP, admin alerts, test emails, and campaign triggers.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-1">Email & Campaigns</h1>
+          <p className="text-[var(--text-muted)]">Configure Resend SMTP, admin alerts, test emails, and campaign triggers.</p>
         </div>
         <AdminHubTabs hub="settings" />
 
@@ -195,20 +195,20 @@ export default function AdminEmailPage() {
           <div className="flex items-center justify-center py-12">
             <div className="flex flex-col items-center gap-3">
               <div className="w-12 h-12 rounded-full border-4 border-red-200 border-t-red-600 animate-spin" />
-              <p className="text-gray-600 dark:text-gray-400 font-medium">Loading SMTP settings...</p>
+              <p className="text-[var(--text-muted)] font-medium">Loading SMTP settings...</p>
             </div>
           </div>
         )}
         {!loading && (
           <div className="max-w-3xl space-y-6">
             <div className="bg-[var(--card)] border-l-4 border-[var(--primary)] rounded-2xl p-6 shadow-sm border border-[var(--border)]">
-              <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+              <h3 className="font-bold text-lg text-[var(--text)] mb-4 flex items-center gap-2">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 Resend SMTP
               </h3>
-              <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+              <ul className="text-sm text-[var(--text-muted)] space-y-2 mb-4">
                 <li className="flex items-start gap-2">
                   <span className="font-semibold">SMTP Host:</span>
                   <span>smtp.resend.com</span>
@@ -226,9 +226,9 @@ export default function AdminEmailPage() {
                   <span>Your Resend API key (starts with re_)</span>
                 </li>
               </ul>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                Production: set <code className="text-[11px] bg-gray-100 dark:bg-gray-700 px-1 rounded">RESEND_API_KEY</code> and{' '}
-                <code className="text-[11px] bg-gray-100 dark:bg-gray-700 px-1 rounded">SMTP_FROM</code> on the API service in Coolify.
+              <p className="text-sm text-[var(--text-muted)] mb-3">
+                Production: set <code className="text-[11px] bg-[var(--fill-secondary)] px-1 rounded">RESEND_API_KEY</code> and{' '}
+                <code className="text-[11px] bg-[var(--fill-secondary)] px-1 rounded">SMTP_FROM</code> on the API service in Coolify.
                 SMTP fields below are only needed if you send via SMTP instead of the Resend API.
               </p>
               <a href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors">
@@ -236,8 +236,8 @@ export default function AdminEmailPage() {
               </a>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-8">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">SMTP Settings</h3>
+            <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-4 sm:p-8">
+              <h3 className="text-xl font-bold text-[var(--text)] mb-6">SMTP Settings</h3>
               <div className="space-y-5">
                 <Input
                   id="admin-smtp-host"
@@ -302,9 +302,9 @@ export default function AdminEmailPage() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border-l-4 border-l-emerald-500 border border-gray-200 dark:border-gray-700 p-4 sm:p-8">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Test Email Configuration</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">Send a test email to verify your SMTP configuration.</p>
+            <div className="bg-[var(--card)] rounded-2xl shadow-sm border-l-4 border-l-emerald-500 border border-[var(--separator)] p-4 sm:p-8">
+              <h3 className="text-xl font-bold text-[var(--text)] mb-3">Test Email Configuration</h3>
+              <p className="text-sm text-[var(--text-muted)] mb-6">Send a test email to verify your SMTP configuration.</p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-end">
                 <div className="w-full min-w-0 sm:flex-1 sm:min-w-[200px]">
                   <Input
@@ -326,9 +326,9 @@ export default function AdminEmailPage() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-8">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Daily marketing (welcome, recap, digest, quiet)</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+            <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-4 sm:p-8">
+              <h3 className="text-xl font-bold text-[var(--text)] mb-3">Daily marketing (welcome, recap, digest, quiet)</h3>
+              <p className="text-sm text-[var(--text-muted)] mb-4">
                 Automated. Opt-in users only (Profile). One email per Accra day. 09:00 Africa/Accra plus 09:20 / 12:00 / 18:00
                 catch-ups if the API was restarting. Welcome D0 also sends as soon as someone opts in.
                 Order: welcome D0/D1/D3, Monday recap, Free Tip digest (active in last 7 days), then quiet 7/14d.

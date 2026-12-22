@@ -76,13 +76,13 @@ export function AdminFreeVipSwitch() {
   if (!state) return null;
 
   return (
-    <section className="mb-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+    <section className="mb-6 rounded-xl border border-[var(--separator)] bg-[var(--card)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-gray-900 dark:text-white">
+          <h2 className="text-base font-semibold text-[var(--text)]">
             VIP mode: {state.enabled ? 'Free VIP' : 'Paid VIP'}
           </h2>
-          <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+          <p className="mt-0.5 text-xs text-[var(--text-tertiary)]">
             {state.enabled
               ? 'AccaSure1X2 slips are free for everyone, pinned in Tips of the Day and posted to the free Telegram channel.'
               : 'AccaSure1X2 slips are behind the VIP subscription; subscription pages are visible.'}{' '}
@@ -97,7 +97,7 @@ export function AdminFreeVipSwitch() {
           aria-checked={state.enabled}
           onClick={flip}
           disabled={saving}
-          className="rounded-sm border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50"
+          className="rounded-sm border border-[var(--border)] px-3 py-1.5 text-sm font-medium text-[var(--text)] hover:bg-[var(--fill-secondary)] disabled:opacity-50"
         >
           {saving ? 'Saving…' : state.enabled ? 'Switch to paid VIP' : 'Switch to Free VIP'}
         </button>

@@ -128,7 +128,7 @@ export default function AdminAdsEditPage() {
       <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
         <AdminSidebar />
         <main className="admin-main-sibling section-ux-admin-main min-w-0">
-          <div className="py-12 text-center text-gray-600">Loading...</div>
+          <div className="py-12 text-center text-[var(--text-muted)]">Loading...</div>
         </main>
       </div>
     );
@@ -141,7 +141,7 @@ export default function AdminAdsEditPage() {
         <Link href="/admin/ads" className="text-sm text-[var(--primary)] hover:underline mb-6 inline-block">
           ← Back to Ads
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6">Edit Campaign: {campaign.advertiserName}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-6">Edit Campaign: {campaign.advertiserName}</h1>
         <form onSubmit={submit} className="max-w-2xl space-y-4">
           <Input
             id="ad-advertiser"
@@ -161,16 +161,16 @@ export default function AdminAdsEditPage() {
             required
           />
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-              <label className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 text-sm w-full sm:w-auto">
+              <label className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--card)] cursor-pointer hover:bg-[var(--fill-secondary)] text-sm w-full sm:w-auto">
                 <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" onChange={handleImageUpload} disabled={uploading} />
                 {uploading ? 'Uploading...' : 'Or upload image'}
               </label>
-              <span className="text-xs text-gray-500">JPEG, PNG, WebP, GIF (max 5MB)</span>
+              <span className="text-xs text-[var(--text-tertiary)]">JPEG, PNG, WebP, GIF (max 5MB)</span>
             </div>
             {form.imageUrl && (
-              <div className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Preview:</p>
-                <div className="relative w-full max-w-[300px] aspect-[300/250] bg-gray-200 dark:bg-gray-800 rounded overflow-hidden">
+              <div className="p-2 rounded-lg border border-[var(--separator)] bg-[var(--bg)]">
+                <p className="text-xs text-[var(--text-tertiary)] mb-1">Preview:</p>
+                <div className="relative w-full max-w-[300px] aspect-[300/250] bg-[var(--fill-secondary)] rounded overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={form.imageUrl.startsWith('http') ? form.imageUrl : getAdImageUrl(form.imageUrl) || form.imageUrl}
@@ -250,7 +250,7 @@ export default function AdminAdsEditPage() {
             >
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
-            <Link href="/admin/ads" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300">
+            <Link href="/admin/ads" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-muted)]">
               Cancel
             </Link>
           </div>

@@ -28,7 +28,7 @@ const STATUS_STYLE: Record<string, string> = {
   open:        'bg-blue-100 text-blue-700',
   in_progress: 'bg-amber-100 text-amber-700',
   resolved:    'bg-emerald-100 text-emerald-700',
-  closed:      'bg-gray-100 text-gray-500',
+  closed:      'bg-[var(--fill-secondary)] text-[var(--text-tertiary)]',
 };
 const CATEGORIES: Record<string, string> = {
   general:'General', dispute:'Dispute', settlement:'Settlement', billing:'Billing', other:'Other',
@@ -110,7 +110,7 @@ export default function AdminSupportPage() {
         <div className="flex gap-2 mb-5 flex-wrap">
           {['open','in_progress','resolved','closed'].map((s) => (
             <button type="button" key={s} onClick={() => setStatusFilter(s)}
-              className={`px-4 py-1.5 rounded-sm text-xs font-semibold transition-colors capitalize ${statusFilter === s ? 'bg-[var(--primary)] text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-[var(--primary)]'}`}>
+              className={`px-4 py-1.5 rounded-sm text-xs font-semibold transition-colors capitalize ${statusFilter === s ? 'bg-[var(--primary)] text-white' : 'bg-[var(--card)] text-[var(--text-muted)] border border-[var(--separator)] hover:border-[var(--primary)]'}`}>
               {s.replace('_',' ')} {stats && s in stats ? `(${stats[s as keyof Stats]})` : ''}
             </button>
           ))}
@@ -120,42 +120,42 @@ export default function AdminSupportPage() {
           {/* Ticket list */}
           <div className="space-y-3">
             {loading ? (
-              [1,2,3].map((i) => <div key={i} className="h-24 rounded-2xl bg-gray-200 dark:bg-gray-700 animate-pulse" />)
+              [1,2,3].map((i) => <div key={i} className="h-24 rounded-2xl bg-[var(--fill-secondary)] animate-pulse" />)
             ) : tickets.length === 0 ? (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 sm:p-8 text-center">
-                <p className="text-gray-500">No {statusFilter.replace('_',' ')} tickets</p>
+              <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4 sm:p-8 text-center">
+                <p className="text-[var(--text-tertiary)]">No {statusFilter.replace('_',' ')} tickets</p>
               </div>
             ) : tickets.map((t) => (
               <button type="button" key={t.id} onClick={() => { setSelected(t); setResponse(t.adminResponse ?? ''); setNewStatus(t.status === 'open' ? 'resolved' : t.status); }}
-                className={`w-full text-left bg-white dark:bg-gray-800 rounded-2xl border p-4 shadow-sm hover:border-red-400 transition-colors ${selected?.id === t.id ? 'border-red-500' : 'border-gray-200 dark:border-gray-700'}`}>
+                className={`w-full text-left bg-[var(--card)] rounded-2xl border p-4 shadow-sm hover:border-red-400 transition-colors ${selected?.id === t.id ? 'border-red-500' : 'border-[var(--separator)]'}`}>
                 <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2 mb-1">
-                  <p className="font-semibold text-gray-900 dark:text-white text-sm min-w-0">{t.subject}</p>
+                  <p className="font-semibold text-[var(--text)] text-sm min-w-0">{t.subject}</p>
                   <span className={`self-start flex-shrink-0 text-[11px] px-2 py-0.5 rounded-[var(--radius-xs)] font-semibold capitalize ${STATUS_STYLE[t.status]}`}>
                     {t.status.replace('_',' ')}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500">{t.user?.displayName} · {CATEGORIES[t.category] ?? t.category} · {new Date(t.createdAt).toLocaleDateString()}</p>
-                <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">{t.message}</p>
+                <p className="text-xs text-[var(--text-tertiary)]">{t.user?.displayName} · {CATEGORIES[t.category] ?? t.category} · {new Date(t.createdAt).toLocaleDateString()}</p>
+                <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-2">{t.message}</p>
               </button>
             ))}
           </div>
 
           {/* Response panel */}
           {selected ? (
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm space-y-4 self-start">
+            <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-6 shadow-sm space-y-4 self-start">
               <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">From</p>
-                <p className="font-semibold text-gray-900 dark:text-white">{selected.user?.displayName ?? 'User'}</p>
-                <p className="text-xs text-gray-500">{selected.user?.email}</p>
+                <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider mb-1">From</p>
+                <p className="font-semibold text-[var(--text)]">{selected.user?.displayName ?? 'User'}</p>
+                <p className="text-xs text-[var(--text-tertiary)]">{selected.user?.email}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Subject</p>
-                <p className="font-medium text-gray-900 dark:text-white">{selected.subject}</p>
+                <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider mb-1">Subject</p>
+                <p className="font-medium text-[var(--text)]">{selected.subject}</p>
                 {selected.relatedCouponId && <p className="text-xs text-blue-500 mt-0.5">Pick #{selected.relatedCouponId}</p>}
               </div>
               <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Message</p>
-                <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap bg-gray-50 dark:bg-gray-700 rounded-lg p-3">{selected.message}</p>
+                <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider mb-1">Message</p>
+                <p className="text-sm text-[var(--text-muted)] whitespace-pre-wrap bg-[var(--bg)] rounded-lg p-3">{selected.message}</p>
               </div>
               <div>
                 <Textarea
@@ -187,8 +187,8 @@ export default function AdminSupportPage() {
               </div>
             </div>
           ) : (
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-dashed border-gray-300 dark:border-gray-600 p-10 text-center self-start">
-              <p className="text-gray-400 text-sm">Select a ticket to respond</p>
+            <div className="bg-[var(--card)] rounded-2xl border border-dashed border-[var(--border)] p-10 text-center self-start">
+              <p className="text-[var(--text-tertiary)] text-sm">Select a ticket to respond</p>
             </div>
           )}
         </div>

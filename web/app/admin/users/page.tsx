@@ -304,31 +304,31 @@ export default function AdminUsersPage() {
           <div className="flex items-center justify-center py-12">
             <div className="flex flex-col items-center gap-3">
               <div className="w-12 h-12 rounded-full border-4 border-red-200 border-t-red-600 animate-spin" />
-              <p className="text-gray-600 dark:text-gray-400 font-medium">Loading users...</p>
+              <p className="text-[var(--text-muted)] font-medium">Loading users...</p>
             </div>
           </div>
         )}
         {!loading && (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-gray-800">
+              <table className="min-w-full divide-y divide-[var(--separator)]">
+                <thead className="bg-[var(--bg)]">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">User</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Role</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Performance</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Joined</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Actions</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">User</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Role</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Performance</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Joined</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody className="bg-[var(--card)] divide-y divide-[var(--separator)]">
                   {users.map((u) => (
-                    <tr key={u.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                    <tr key={u.id} className="hover:bg-[var(--fill-secondary)] transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
                           <div className="relative group">
-                            <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 flex items-center justify-center flex-shrink-0 relative">
+                            <div className="w-10 h-10 rounded-full overflow-hidden bg-[var(--fill-secondary)] flex items-center justify-center flex-shrink-0 relative">
                               {u.avatar && (u.avatar.startsWith('http') || u.avatar.startsWith('/')) && !avatarErrors.has(u.id) ? (
                                 <Image
                                   src={u.avatar.startsWith('http') ? u.avatar : getAvatarUrl(u.avatar, 40)!}
@@ -342,7 +342,7 @@ export default function AdminUsersPage() {
                                   onError={() => setAvatarErrors((prev) => new Set(prev).add(u.id))}
                                 />
                               ) : null}
-                              <span className={`text-sm font-bold text-gray-500 dark:text-gray-400 ${u.avatar && (u.avatar.startsWith('http') || u.avatar.startsWith('/')) && !avatarErrors.has(u.id) ? 'hidden' : ''}`} data-avatar-fallback>
+                              <span className={`text-sm font-bold text-[var(--text-tertiary)] ${u.avatar && (u.avatar.startsWith('http') || u.avatar.startsWith('/')) && !avatarErrors.has(u.id) ? 'hidden' : ''}`} data-avatar-fallback>
                                 {(u.displayName || u.username || 'U').charAt(0).toUpperCase()}
                               </span>
                             </div>
@@ -361,8 +361,8 @@ export default function AdminUsersPage() {
                             </label>
                           </div>
                           <div>
-                            <p className="font-semibold text-gray-900 dark:text-white">{u.displayName}</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{u.email}</p>
+                            <p className="font-semibold text-[var(--text)]">{u.displayName}</p>
+                            <p className="text-sm text-[var(--text-muted)]">{u.email}</p>
                             {(u.contactEmail != null && u.contactEmail !== '') && (
                               <p className="text-xs text-emerald-600 dark:text-emerald-400" title="Use this for communication if set">
                                 Contact: {u.contactEmail}
@@ -376,7 +376,7 @@ export default function AdminUsersPage() {
                           value={u.role}
                           onChange={(e) => updateUser(u.id, { role: e.target.value })}
                           disabled={updating === u.id || u.role === 'admin'}
-                          className="text-sm rounded-sm border border-gray-300 dark:border-gray-600 px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent disabled:opacity-50"
+                          className="text-sm rounded-sm border border-[var(--border)] px-3 py-1.5 bg-[var(--card)] text-[var(--text)] focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent disabled:opacity-50"
                         >
                           <option value="user">User</option>
                           <option value="tipster">Tipster</option>
@@ -395,11 +395,11 @@ export default function AdminUsersPage() {
                         {(u.role === 'tipster' || u.role === 'admin') && (u.wonPicks != null || u.roi != null) ? (
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1.5">
-                              <span className={`font-semibold ${(u.roi ?? 0) > 0 ? 'text-emerald-600' : (u.roi ?? 0) < 0 ? 'text-red-500' : 'text-gray-500'}`}>
+                              <span className={`font-semibold ${(u.roi ?? 0) > 0 ? 'text-emerald-600' : (u.roi ?? 0) < 0 ? 'text-red-500' : 'text-[var(--text-tertiary)]'}`}>
                                 ROI {u.roi != null ? `${Number(u.roi).toFixed(1)}%` : '—'}
                               </span>
                             </div>
-                            <div className="text-xs text-gray-500">
+                            <div className="text-xs text-[var(--text-tertiary)]">
                               {u.wonPicks ?? 0}W / {u.lostPicks ?? 0}L
                               {u.winRate != null ? ` · ${Number(u.winRate).toFixed(0)}%` : ''}
                             </div>
@@ -410,10 +410,10 @@ export default function AdminUsersPage() {
                             )}
                           </div>
                         ) : (
-                          <span className="text-gray-400 text-xs">—</span>
+                          <span className="text-[var(--text-tertiary)] text-xs">—</span>
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--text-muted)]">
                         {new Date(u.createdAt).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -466,7 +466,7 @@ export default function AdminUsersPage() {
                             </button>
                           )}
                           {u.role === 'admin' && (u.cannotDeleteReason != null && u.cannotDeleteReason !== '') && (
-                            <span className="text-xs text-gray-500 dark:text-gray-400" title={u.cannotDeleteReason}>
+                            <span className="text-xs text-[var(--text-tertiary)]" title={u.cannotDeleteReason}>
                               Can&apos;t delete: {u.cannotDeleteReason}
                             </span>
                           )}
@@ -478,21 +478,21 @@ export default function AdminUsersPage() {
               </table>
             </div>
             {totalPages > 1 && (
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:items-center py-6 px-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:items-center py-6 px-6 border-t border-[var(--separator)] bg-[var(--bg)]">
                 <button type="button"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page <= 1}
-                  className="w-full sm:w-auto order-2 sm:order-1 px-4 py-2 rounded-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+                  className="w-full sm:w-auto order-2 sm:order-1 px-4 py-2 rounded-sm bg-[var(--card)] border border-[var(--border)] text-[var(--text-muted)] font-medium hover:bg-[var(--fill-secondary)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
                 >
                   Previous
                 </button>
-                <span className="order-1 sm:order-2 text-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 w-full sm:w-auto">
+                <span className="order-1 sm:order-2 text-center px-4 py-2 text-sm font-medium text-[var(--text-muted)] w-full sm:w-auto">
                   Page {page} of {totalPages}
                 </span>
                 <button type="button"
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page >= totalPages}
-                  className="w-full sm:w-auto order-3 px-4 py-2 rounded-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+                  className="w-full sm:w-auto order-3 px-4 py-2 rounded-sm bg-[var(--card)] border border-[var(--border)] text-[var(--text-muted)] font-medium hover:bg-[var(--fill-secondary)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
                 >
                   Next
                 </button>

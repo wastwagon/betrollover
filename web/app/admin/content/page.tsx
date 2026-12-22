@@ -88,8 +88,8 @@ export default function AdminContentPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Content Pages</h1>
-          <p className="text-gray-600 dark:text-gray-400">Edit About, Terms, Privacy, and Contact pages.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">Content Pages</h1>
+          <p className="text-[var(--text-muted)]">Edit About, Terms, Privacy, and Contact pages.</p>
         </div>
         <AdminHubTabs hub="content" />
 
@@ -97,7 +97,7 @@ export default function AdminContentPage() {
           <div className="flex items-center justify-center py-12">
             <div className="flex flex-col items-center gap-3">
               <div className="w-12 h-12 rounded-full border-4 border-red-200 border-t-red-600 animate-spin" />
-              <p className="text-gray-600 dark:text-gray-400 font-medium">Loading content pages...</p>
+              <p className="text-[var(--text-muted)] font-medium">Loading content pages...</p>
             </div>
           </div>
         )}
@@ -109,10 +109,10 @@ export default function AdminContentPage() {
               return (
                 <div
                   key={slug}
-                  className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 sm:p-6 shadow-sm transition-shadow"
+                  className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4 sm:p-6 shadow-sm transition-shadow"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-6">
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white capitalize">{slug}</h2>
+                    <h2 className="text-xl font-bold text-[var(--text)] capitalize">{slug}</h2>
                     {!isEditing ? (
                       <button type="button"
                         onClick={() => page && startEdit(page)}

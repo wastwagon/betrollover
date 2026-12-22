@@ -223,11 +223,11 @@ export default function AdminAiTipsterPackagesPage() {
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">AI Tipster Packages</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">AI Tipster Packages</h1>
             <AdminHubTabs hub="subscriptions" className="mb-3" />
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-[var(--text-muted)]">
               Edit each AI tipster subscription package and toggle publish on/off safely.{' '}
-              <span className="text-gray-500 dark:text-gray-500">
+              <span className="text-[var(--text-tertiary)]">
                 (Customer purchase rows after checkout are on{' '}
                 <Link href="/admin/subscriptions" className="text-[var(--primary)] hover:underline font-medium">
                   VIP subscribers
@@ -276,21 +276,21 @@ export default function AdminAiTipsterPackagesPage() {
 
         {!loading && (
           <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-              <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">AI tipsters</p>
-              <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{totalTipsters}</p>
+            <div className="rounded-xl border border-[var(--separator)] bg-[var(--card)] p-4">
+              <p className="text-xs uppercase tracking-wide text-[var(--text-tertiary)]">AI tipsters</p>
+              <p className="mt-1 text-2xl font-bold text-[var(--text)]">{totalTipsters}</p>
             </div>
-            <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-              <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">With package</p>
-              <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{totalWithPackage}</p>
+            <div className="rounded-xl border border-[var(--separator)] bg-[var(--card)] p-4">
+              <p className="text-xs uppercase tracking-wide text-[var(--text-tertiary)]">With package</p>
+              <p className="mt-1 text-2xl font-bold text-[var(--text)]">{totalWithPackage}</p>
             </div>
             <div className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20 p-4">
               <p className="text-xs uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Published ON</p>
               <p className="mt-1 text-2xl font-bold text-emerald-800 dark:text-emerald-200">{totalOn}</p>
             </div>
-            <div className="rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-900 p-4">
-              <p className="text-xs uppercase tracking-wide text-gray-700 dark:text-gray-300">Published OFF</p>
-              <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{totalOff}</p>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--fill-secondary)] p-4">
+              <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">Published OFF</p>
+              <p className="mt-1 text-2xl font-bold text-[var(--text)]">{totalOff}</p>
             </div>
           </div>
         )}
@@ -302,7 +302,7 @@ export default function AdminAiTipsterPackagesPage() {
               className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'all'
                   ? 'bg-red-600 text-white'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+                  : 'bg-[var(--fill-secondary)] text-[var(--text)] hover:bg-[var(--border)]'
               }`}
             >
               All ({rows.length})
@@ -312,7 +312,7 @@ export default function AdminAiTipsterPackagesPage() {
               className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'on'
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+                  : 'bg-[var(--fill-secondary)] text-[var(--text)] hover:bg-[var(--border)]'
               }`}
             >
               ON ({totalOn})
@@ -321,8 +321,8 @@ export default function AdminAiTipsterPackagesPage() {
               onClick={() => setViewFilter('off')}
               className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'off'
-                  ? 'bg-gray-800 text-white'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+                  ? 'bg-[var(--text)] text-[var(--bg)]'
+                  : 'bg-[var(--fill-secondary)] text-[var(--text)] hover:bg-[var(--border)]'
               }`}
             >
               OFF ({totalOff})
@@ -332,7 +332,7 @@ export default function AdminAiTipsterPackagesPage() {
               className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'missing'
                   ? 'bg-amber-600 text-white'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+                  : 'bg-[var(--fill-secondary)] text-[var(--text)] hover:bg-[var(--border)]'
               }`}
             >
               Missing package ({Math.max(totalTipsters - totalWithPackage, 0)})
@@ -377,25 +377,25 @@ export default function AdminAiTipsterPackagesPage() {
             <div className="w-10 h-10 rounded-full border-4 border-[var(--primary)] border-t-transparent animate-spin" />
           </div>
         ) : (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-gray-800">
+              <table className="min-w-full divide-y divide-[var(--separator)]">
+                <thead className="bg-[var(--bg)]">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tipster</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Package Name</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Price</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Duration</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Publish</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Tipster</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Package Name</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Price</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Duration</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Publish</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody className="bg-[var(--card)] divide-y divide-[var(--separator)]">
                   {filteredRows.map((row) => (
-                    <tr key={row.tipster.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <tr key={row.tipster.id} className="hover:bg-[var(--fill-secondary)] transition-colors">
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-gray-900 dark:text-white">{row.tipster.displayName}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">@{row.tipster.username}</p>
+                        <p className="text-sm font-semibold text-[var(--text)]">{row.tipster.displayName}</p>
+                        <p className="text-xs text-[var(--text-tertiary)]">@{row.tipster.username}</p>
                       </td>
                       <td className="px-6 py-4">
                         {row.package ? (
@@ -406,7 +406,7 @@ export default function AdminAiTipsterPackagesPage() {
                             aria-label="Package name"
                           />
                         ) : (
-                          <span className="text-sm text-gray-500 dark:text-gray-400">No package</span>
+                          <span className="text-sm text-[var(--text-tertiary)]">No package</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
@@ -427,7 +427,7 @@ export default function AdminAiTipsterPackagesPage() {
                             />
                           </div>
                         ) : (
-                          <span className="text-sm text-gray-500 dark:text-gray-400">-</span>
+                          <span className="text-sm text-[var(--text-tertiary)]">-</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
@@ -448,7 +448,7 @@ export default function AdminAiTipsterPackagesPage() {
                             />
                           </div>
                         ) : (
-                          <span className="text-sm text-gray-500 dark:text-gray-400">-</span>
+                          <span className="text-sm text-[var(--text-tertiary)]">-</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
@@ -467,7 +467,7 @@ export default function AdminAiTipsterPackagesPage() {
                             <option value="inactive">OFF</option>
                           </select>
                         ) : (
-                          <span className="text-sm text-gray-500 dark:text-gray-400">-</span>
+                          <span className="text-sm text-[var(--text-tertiary)]">-</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
@@ -480,14 +480,14 @@ export default function AdminAiTipsterPackagesPage() {
                             {savingId === row.package.id ? 'Saving...' : 'Save'}
                           </button>
                         ) : (
-                          <span className="text-xs text-gray-500 dark:text-gray-400">Run initializer</span>
+                          <span className="text-xs text-[var(--text-tertiary)]">Run initializer</span>
                         )}
                       </td>
                     </tr>
                   ))}
                   {filteredRows.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                      <td colSpan={6} className="px-6 py-8 text-center text-sm text-[var(--text-tertiary)]">
                         No AI tipsters match this filter.
                       </td>
                     </tr>

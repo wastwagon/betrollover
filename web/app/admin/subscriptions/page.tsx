@@ -98,9 +98,9 @@ interface AdminSubscriptionRow {
 function statusBadgeClass(status: string) {
   const s = status.toLowerCase();
   if (s === 'active') return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200';
-  if (s === 'ended') return 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200';
+  if (s === 'ended') return 'bg-[var(--fill-secondary)] text-[var(--text)]';
   if (s === 'cancelled') return 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100';
-  return 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
+  return 'bg-[var(--fill-secondary)] text-[var(--text)]';
 }
 
 function formatShort(iso: string) {
@@ -792,7 +792,7 @@ export default function AdminSubscriptionsPage() {
                   </span>
                 )}
                 {row.escrowStatus && (
-                  <span className="px-2 py-0.5 rounded-sm bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 font-medium">
+                  <span className="px-2 py-0.5 rounded-sm bg-[var(--fill-secondary)] text-[var(--text-muted)] font-medium">
                     Settlement: {settlementStatusLabel(row.escrowStatus)}
                   </span>
                 )}
@@ -821,7 +821,7 @@ export default function AdminSubscriptionsPage() {
               className={`mt-2 w-full text-center py-2 rounded-lg text-sm font-semibold border ${
                 isReviewed
                   ? 'border-emerald-300 text-emerald-700 dark:border-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/20'
-                  : 'border-gray-300 text-gray-700 dark:border-gray-600 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'
+                  : 'border-[var(--border)] text-[var(--text-muted)] hover:bg-[var(--fill-secondary)]'
               }`}
             >
               {isReviewed ? 'Unmark reviewed' : 'Mark reviewed'}
@@ -856,10 +856,10 @@ export default function AdminSubscriptionsPage() {
         <AdminHubTabs hub="subscriptions" className="mb-4" />
         <div className="mb-6">
           <p className="text-sm text-[var(--text-muted)] mb-3">
-            <strong className="text-gray-800 dark:text-gray-200">Marketplace catalog</strong> mirrors the public VIP shop
-            (human + AI tipsters). Use <strong className="text-gray-800 dark:text-gray-200">Delete</strong> on a card to
+            <strong className="text-[var(--text)]">Marketplace catalog</strong> mirrors the public VIP shop
+            (human + AI tipsters). Use <strong className="text-[var(--text)]">Delete</strong> on a card to
             unpublish that package from the shop (existing subscribers keep access until their period ends).{' '}
-            <strong className="text-gray-800 dark:text-gray-200">VIP subscribers</strong> lists real checkouts — remove a
+            <strong className="text-[var(--text)]">VIP subscribers</strong> lists real checkouts — remove a
             row to revoke access (refunds pending settlement like picks).
           </p>
           <div className="flex flex-wrap gap-2 mb-4">
@@ -869,20 +869,20 @@ export default function AdminSubscriptionsPage() {
             >
               View VIP shop as customer →
             </Link>
-            <span className="text-gray-400">·</span>
+            <span className="text-[var(--text-tertiary)]">·</span>
             <Link href="/admin/ai-tipster-packages" className="text-sm text-[var(--primary)] hover:underline font-medium">
               AI tipster packages →
             </Link>
           </div>
 
-          <div className="flex flex-wrap gap-2 p-1 rounded-xl bg-white/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 w-full sm:w-fit">
+          <div className="flex flex-wrap gap-2 p-1 rounded-xl bg-[var(--card)]/80 border border-[var(--separator)] w-full sm:w-fit">
             <button
               type="button"
               onClick={() => setTab('catalog')}
               className={`flex-1 min-w-0 sm:flex-none px-4 py-2 rounded-sm text-sm font-semibold transition-colors ${
                 tab === 'catalog'
                   ? 'bg-[var(--primary)] text-white shadow'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)] dark:hover:text-white'
               }`}
             >
               Marketplace catalog
@@ -893,7 +893,7 @@ export default function AdminSubscriptionsPage() {
               className={`flex-1 min-w-0 sm:flex-none px-4 py-2 rounded-sm text-sm font-semibold transition-colors ${
                 tab === 'purchases'
                   ? 'bg-[var(--primary)] text-white shadow'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)] dark:hover:text-white'
               }`}
             >
               VIP subscribers (purchases)
@@ -909,8 +909,8 @@ export default function AdminSubscriptionsPage() {
               </div>
             )}
             {!catalogLoading && catalogItems.length === 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <p className="text-gray-600 dark:text-gray-400">No active packages on the marketplace.</p>
+              <div className="bg-[var(--card)] rounded-2xl shadow-lg border border-[var(--separator)] p-12 text-center">
+                <p className="text-[var(--text-muted)]">No active packages on the marketplace.</p>
               </div>
             )}
             {!catalogLoading && catalogItems.length > 0 && (
@@ -935,7 +935,7 @@ export default function AdminSubscriptionsPage() {
                 <option value="ended">Ended</option>
                 <option value="cancelled">Cancelled</option>
               </select>
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-2">Tipster type:</label>
+              <label className="text-sm font-medium text-[var(--text-muted)] ml-2">Tipster type:</label>
               <select
                 id="admin-subs-kind"
                 value={tipsterKind}
@@ -947,7 +947,7 @@ export default function AdminSubscriptionsPage() {
                 <option value="human">Human tipsters only</option>
                 <option value="ai">AI tipsters only</option>
               </select>
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-2">Tipster:</label>
+              <label className="text-sm font-medium text-[var(--text-muted)] ml-2">Tipster:</label>
               <select
                 id="admin-subs-tipster"
                 value={tipsterUserId}
@@ -967,12 +967,12 @@ export default function AdminSubscriptionsPage() {
                 <button
                   type="button"
                   onClick={() => setTipsterUserId('')}
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:underline"
+                  className="text-sm text-[var(--text-muted)] hover:underline"
                 >
                   Clear
                 </button>
               )}
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-2">Subscriber user ID:</label>
+              <label className="text-sm font-medium text-[var(--text-muted)] ml-2">Subscriber user ID:</label>
               <div className="w-[140px]">
                 <Input
                   id="admin-subs-subscriber-id"
@@ -989,7 +989,7 @@ export default function AdminSubscriptionsPage() {
                 <button
                   type="button"
                   onClick={() => setSubscriberUserIdFilter('')}
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:underline"
+                  className="text-sm text-[var(--text-muted)] hover:underline"
                 >
                   Clear
                 </button>
@@ -1029,7 +1029,7 @@ export default function AdminSubscriptionsPage() {
                     setCreatedFrom('');
                     setCreatedTo('');
                   }}
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:underline"
+                  className="text-sm text-[var(--text-muted)] hover:underline"
                 >
                   Clear dates
                 </button>
@@ -1047,8 +1047,8 @@ export default function AdminSubscriptionsPage() {
                 onClick={() => setHideReviewed((v) => !v)}
                 className={`inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border ${
                   hideReviewed
-                    ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-700 dark:border-slate-700'
-                    : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    ? 'bg-[var(--text)] text-[var(--bg)] border-[var(--text)]'
+                    : 'bg-[var(--card)] text-[var(--text)] border-[var(--border)] hover:bg-[var(--fill-secondary)]'
                 }`}
               >
                 {hideReviewed ? 'Showing unreviewed only' : 'Hide reviewed'}
@@ -1065,7 +1065,7 @@ export default function AdminSubscriptionsPage() {
                 className={`inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border ${
                   reconcileMode
                     ? 'bg-amber-600 text-white border-amber-600 hover:bg-amber-700'
-                    : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'bg-[var(--card)] text-[var(--text)] border-[var(--border)] hover:bg-[var(--fill-secondary)]'
                 }`}
               >
                 {reconcileMode ? 'Reconcile mode: on' : 'Reconcile mode'}
@@ -1074,7 +1074,7 @@ export default function AdminSubscriptionsPage() {
                 <button
                   type="button"
                   onClick={() => setReviewedIds([])}
-                  className="inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border border-[var(--border)] text-[var(--text-muted)] hover:bg-[var(--fill-secondary)]"
                 >
                   Clear reviewed ({reviewedIds.length})
                 </button>
@@ -1101,7 +1101,7 @@ export default function AdminSubscriptionsPage() {
               createdTo ||
               reconcileMode) && (
               <div className="mb-4 flex flex-wrap gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mr-1 self-center">
+                <span className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)] mr-1 self-center">
                   Active filters:
                 </span>
                 {reconcileMode && (
@@ -1110,7 +1110,7 @@ export default function AdminSubscriptionsPage() {
                   </span>
                 )}
                 {statusFilter !== 'all' && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-xs font-medium">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-[var(--fill-secondary)] text-[var(--text-muted)] text-xs font-medium">
                     Status: {statusFilter}
                   </span>
                 )}
@@ -1138,33 +1138,33 @@ export default function AdminSubscriptionsPage() {
             )}
             {!loading && rows.length > 0 && (
               <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-2">
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Rows</p>
                   <p className="text-sm font-semibold text-[var(--text)]">{totals.count}</p>
                 </div>
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Gross</p>
                   <p className="text-sm font-semibold text-[var(--text)]">{formatMoney(totals.gross)}</p>
                 </div>
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Released tipster net</p>
                   <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                     {formatMoney(totals.releasedNet)}
                   </p>
                 </div>
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Released platform fee</p>
                   <p className="text-sm font-semibold text-amber-700 dark:text-amber-300">
                     {formatMoney(totals.platformFee)}
                   </p>
                 </div>
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Settlement statuses</p>
                   <p className="text-xs font-medium text-[var(--text)]">
                     held {totals.heldCount} · released {totals.releasedCount} · refunded {totals.refundedCount}
                   </p>
                 </div>
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-white dark:bg-gray-800 px-3 py-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-2">
                   <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">Unreleased gross</p>
                   <p
                     className={`text-sm font-semibold ${
@@ -1238,17 +1238,17 @@ export default function AdminSubscriptionsPage() {
               <div className="flex items-center justify-center py-12">
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-12 h-12 rounded-full border-4 border-emerald-200 border-t-emerald-600 animate-spin" />
-                  <p className="text-gray-600 dark:text-gray-400 font-medium">Loading subscriptions…</p>
+                  <p className="text-[var(--text-muted)] font-medium">Loading subscriptions…</p>
                 </div>
               </div>
             )}
 
             {!loading && filteredRows.length === 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-3xl">
+              <div className="bg-[var(--card)] rounded-2xl shadow-lg border border-[var(--separator)] p-12 text-center">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--fill-secondary)] flex items-center justify-center text-3xl">
                   ⭐
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-2">
                   {tipsterUserId ||
                   subscriberUserIdFilter ||
                   statusFilter !== 'all' ||
@@ -1260,7 +1260,7 @@ export default function AdminSubscriptionsPage() {
                     ? 'No matching subscriptions'
                     : 'No subscriptions'}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 max-w-lg mx-auto">
+                <p className="text-[var(--text-muted)] max-w-lg mx-auto">
                   {tipsterUserId ||
                   subscriberUserIdFilter ||
                   statusFilter !== 'all' ||

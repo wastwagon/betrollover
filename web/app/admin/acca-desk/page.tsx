@@ -399,13 +399,13 @@ export default function AdminAccaDeskPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Acca Desk</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">Acca Desk</h1>
           {isFreeVipEnabled() ? (
             <p className="mb-3 inline-flex items-center gap-2 rounded-[var(--radius-xs)] bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
               Free VIP on · AccaSure1X2 slips are open to everyone, pinned in Tips of the Day and posted in full to the free Telegram channel
             </p>
           ) : null}
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-[var(--text-muted)]">
             Acca Desk personas (AccaSure*, AccaSafe*, …) plus AccaSure1X2 {isFreeVipEnabled() ? 'Free VIP' : 'VIP Telegram'} and the{' '}
             <strong>7-day Rollover</strong> board. Free Sure · Two-Fold Home+Home is a separate desk —{' '}
             <Link href="/admin/sure-two-fold" className="font-medium text-teal-700 dark:text-teal-300 hover:underline">
@@ -478,7 +478,7 @@ export default function AdminAccaDeskPage() {
             type="button"
             onClick={() => loadData()}
             disabled={loading}
-            className="px-6 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 font-semibold rounded-xl"
+            className="px-6 py-3 bg-[var(--card)] border border-[var(--border)] text-[var(--text)] font-semibold rounded-xl"
           >
             Refresh
           </button>
@@ -508,18 +508,18 @@ export default function AdminAccaDeskPage() {
               ].map((c) => (
                 <div
                   key={c.label}
-                  className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 shadow-sm"
+                  className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4 shadow-sm"
                 >
-                  <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{c.label}</p>
-                  <p className="mt-1 text-xl font-bold text-gray-900 dark:text-white">{c.value}</p>
+                  <p className="text-xs uppercase tracking-wide text-[var(--text-tertiary)]">{c.label}</p>
+                  <p className="mt-1 text-xl font-bold text-[var(--text)]">{c.value}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mb-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 shadow-sm space-y-3">
-              <h2 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Last cron / sync status</h2>
+            <div className="mb-8 bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4 shadow-sm space-y-3">
+              <h2 className="text-sm font-semibold text-[var(--text)] mb-2">Last cron / sync status</h2>
               {overview.syncStatus ? (
-                <p className="text-sm text-gray-600 dark:text-gray-300">
+                <p className="text-sm text-[var(--text-muted)]">
                   <span className="font-medium">Catch-up (today)</span>
                   {' · '}
                   <span className="font-medium">{overview.syncStatus.status}</span>
@@ -533,10 +533,10 @@ export default function AdminAccaDeskPage() {
                   )}
                 </p>
               ) : (
-                <p className="text-sm text-gray-500">No today catch-up sync status yet.</p>
+                <p className="text-sm text-[var(--text-tertiary)]">No today catch-up sync status yet.</p>
               )}
               {overview.earlySyncStatus ? (
-                <p className="text-sm text-gray-600 dark:text-gray-300">
+                <p className="text-sm text-[var(--text-muted)]">
                   <span className="font-medium">Early (tomorrow)</span>
                   {' · '}
                   <span className="font-medium">{overview.earlySyncStatus.status}</span>
@@ -552,27 +552,27 @@ export default function AdminAccaDeskPage() {
                   )}
                 </p>
               ) : (
-                <p className="text-sm text-gray-500">No early/tomorrow sync status yet (20:10 Accra or Publish tomorrow).</p>
+                <p className="text-sm text-[var(--text-tertiary)]">No early/tomorrow sync status yet (20:10 Accra or Publish tomorrow).</p>
               )}
             </div>
 
             {overview.rollover ? (
               <div
                 id="rollover"
-                className="mb-8 scroll-mt-24 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 sm:p-6 shadow-sm"
+                className="mb-8 scroll-mt-24 bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4 sm:p-6 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                   <div>
-                    <h2 className="text-sm font-semibold text-gray-900 dark:text-white">7-day rollover (AccaSure1X2)</h2>
-                    <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+                    <h2 className="text-sm font-semibold text-[var(--text)]">7-day rollover (AccaSure1X2)</h2>
+                    <p className="mt-1 text-sm text-[var(--text-muted)]">
                       {overview.rollover.run
                         ? `${overview.rollover.run.status} · day ${overview.rollover.run.currentDay}/${overview.rollover.planDays ?? 7} · started ${formatWhen(overview.rollover.run.startedAt)}`
                         : 'No run yet. AccaSure1X2 auto-attaches after publish, or reset then attach Day 1 manually.'}
                     </p>
-                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    <p className="mt-1 text-xs text-[var(--text-tertiary)]">
                       Owner is AccaSure1X2. Flow: win a day → roll to the next → Day 7 finish &amp; new cycle; a loss starts Day 1.
                       Two same-day slips → Day N and Day N+1. Live tips on{' '}
-                      <span className="font-medium text-gray-700 dark:text-gray-200">/rollover</span>{' '}
+                      <span className="font-medium text-[var(--text-muted)]">/rollover</span>{' '}
                       {isFreeVipEnabled()
                         ? 'are open to everyone (Free VIP) and lead the homepage Free VIP section.'
                         : 'are free for signed-in users (VIP plans stay paid).'}{' '}
@@ -586,7 +586,7 @@ export default function AdminAccaDeskPage() {
                 </div>
 
                 {overview.rollover.archive ? (
-                  <p className="mb-3 text-sm text-gray-600 dark:text-gray-300">
+                  <p className="mb-3 text-sm text-[var(--text-muted)]">
                     Public cycle: {overview.rollover.archive.campaignsCompleted} finished ·{' '}
                     {overview.rollover.archive.campaignsCut} cut
                     {overview.rollover.archive.campaignsReset
@@ -661,7 +661,7 @@ export default function AdminAccaDeskPage() {
                 </div>
 
                 {overview.rollover.pendingDay ? (
-                  <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">
+                  <p className="mb-3 text-sm text-[var(--text-tertiary)]">
                     Pending day {overview.rollover.pendingDay.dayNumber}
                     {overview.rollover.pendingDay.calendarDate
                       ? ` · ${overview.rollover.pendingDay.calendarDate}`
@@ -736,7 +736,7 @@ export default function AdminAccaDeskPage() {
                 </div>
 
                 {(overview.rollover.candidates?.length ?? 0) === 0 ? (
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-[var(--text-tertiary)]">
                     No AccaSure1X2 coupons for today’s or tomorrow’s desk day. Publish Acca Desk (or wait for the
                     cron), then sync — unused slips auto-attach, or attach manually below.
                   </p>
@@ -745,11 +745,11 @@ export default function AdminAccaDeskPage() {
                     {overview.rollover.candidates!.map((c) => (
                       <div
                         key={c.id}
-                        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-lg bg-gray-50 dark:bg-gray-700"
+                        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-lg bg-[var(--bg)]"
                       >
                         <div className="min-w-0">
-                          <p className="font-medium text-gray-900 dark:text-white truncate">{c.title}</p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <p className="font-medium text-[var(--text)] truncate">{c.title}</p>
+                          <p className="text-xs text-[var(--text-tertiary)]">
                             {c.deskDay
                               ? c.deskDay === overview.rollover?.calendarDate
                                 ? 'today'
@@ -834,25 +834,25 @@ export default function AdminAccaDeskPage() {
             ) : null}
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h2 className="text-lg font-semibold text-[var(--text)] mb-4">
                   Today&apos;s Acca Desk picks
                   {overview.todayDeskDay ? (
-                    <span className="ml-2 text-sm font-normal text-gray-500">({overview.todayDeskDay})</span>
+                    <span className="ml-2 text-sm font-normal text-[var(--text-tertiary)]">({overview.todayDeskDay})</span>
                   ) : null}
                 </h2>
                 {overview.todayTickets.length === 0 ? (
-                  <p className="text-gray-500 dark:text-gray-400 py-4">
+                  <p className="text-[var(--text-tertiary)] py-4">
                     No Acca Desk coupons for today&apos;s desk day. Run catch-up after fixtures/odds are synced.
                   </p>
                 ) : (
                   <div className="space-y-3 max-h-[32rem] overflow-y-auto">
                     {overview.todayTickets.map((t) => (
-                      <div key={t.id} className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                      <div key={t.id} className="p-3 bg-[var(--bg)] rounded-lg">
                         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="font-medium text-gray-900 dark:text-white truncate">{t.title}</p>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                            <p className="font-medium text-[var(--text)] truncate">{t.title}</p>
+                            <p className="text-sm text-[var(--text-tertiary)]">
                               {t.displayName} · @{t.username} · {Number(t.totalOdds).toFixed(2)} odds ·{' '}
                               {formatWhen(t.createdAt)}
                             </p>
@@ -866,25 +866,25 @@ export default function AdminAccaDeskPage() {
                   </div>
                 )}
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h2 className="text-lg font-semibold text-[var(--text)] mb-4">
                   Tomorrow&apos;s Acca Desk picks
                   {overview.tomorrowDeskDay ? (
-                    <span className="ml-2 text-sm font-normal text-gray-500">({overview.tomorrowDeskDay})</span>
+                    <span className="ml-2 text-sm font-normal text-[var(--text-tertiary)]">({overview.tomorrowDeskDay})</span>
                   ) : null}
                 </h2>
                 {(overview.tomorrowTickets?.length ?? 0) === 0 ? (
-                  <p className="text-gray-500 dark:text-gray-400 py-4">
+                  <p className="text-[var(--text-tertiary)] py-4">
                     No tomorrow board yet. Early cron posts at 20:10 Accra (after VIP), or use &quot;Publish tomorrow&quot;.
                   </p>
                 ) : (
                   <div className="space-y-3 max-h-[32rem] overflow-y-auto">
                     {(overview.tomorrowTickets || []).map((t) => (
-                      <div key={t.id} className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                      <div key={t.id} className="p-3 bg-[var(--bg)] rounded-lg">
                         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="font-medium text-gray-900 dark:text-white truncate">{t.title}</p>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                            <p className="font-medium text-[var(--text)] truncate">{t.title}</p>
+                            <p className="text-sm text-[var(--text-tertiary)]">
                               {t.displayName} · @{t.username} · {Number(t.totalOdds).toFixed(2)} odds ·{' '}
                               {formatWhen(t.createdAt)}
                             </p>
@@ -901,25 +901,25 @@ export default function AdminAccaDeskPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 lg:col-span-2">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6 lg:col-span-2">
+                <h2 className="text-lg font-semibold text-[var(--text)] mb-4">
                   Roster ({overview.rosterSize})
                 </h2>
                 <div className="space-y-2 max-h-[32rem] overflow-y-auto">
                   {overview.roster.map((r) => (
                     <div
                       key={r.username}
-                      className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm"
+                      className="p-3 bg-[var(--bg)] rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-600 shrink-0">
+                        <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[var(--fill-secondary)] shrink-0">
                           {r.avatarUrl ? (
                             <Image src={r.avatarUrl} alt={r.displayName} fill className="object-cover" sizes="40px" unoptimized />
                           ) : null}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-medium text-gray-900 dark:text-white">{r.displayName}</p>
-                          <p className="text-gray-500 dark:text-gray-400 truncate">
+                          <p className="font-medium text-[var(--text)]">{r.displayName}</p>
+                          <p className="text-[var(--text-tertiary)] truncate">
                             @{r.username}
                             {r.userId != null ? ` · user #${r.userId}` : ''} · {r.riskLevel}
                             {r.maxPerDay != null ? ` · max ${r.maxPerDay}/day` : ''}
@@ -935,7 +935,7 @@ export default function AdminAccaDeskPage() {
                               ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
                               : r.setup
                                 ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
-                                : 'bg-gray-200 text-gray-700 dark:bg-gray-600 dark:text-gray-200'
+                                : 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'
                           }`}
                         >
                           {!r.setup ? 'Not setup' : r.isActive ? 'Active' : 'Inactive'}
@@ -966,16 +966,16 @@ export default function AdminAccaDeskPage() {
             </div>
 
             {lastRun && lastRun.details?.length > 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-8">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Last run details</h2>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6 mb-8">
+                <h2 className="text-lg font-semibold text-[var(--text)] mb-4">Last run details</h2>
                 <div className="space-y-2 max-h-64 overflow-y-auto text-sm">
                   {lastRun.details.map((d, i) => (
-                    <div key={`${d.username}-${d.slotKey || i}`} className="flex justify-between gap-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                      <span className="font-medium text-gray-900 dark:text-white">
+                    <div key={`${d.username}-${d.slotKey || i}`} className="flex justify-between gap-3 p-2 bg-[var(--bg)] rounded-lg">
+                      <span className="font-medium text-[var(--text)]">
                         @{d.username}
                         {d.slotKey ? ` · ${d.slotKey}` : ''}
                       </span>
-                      <span className="text-gray-600 dark:text-gray-300">
+                      <span className="text-[var(--text-muted)]">
                         {d.status}
                         {d.ticketId ? ` #${d.ticketId}` : ''}
                         {d.message ? ` · ${d.message}` : ''}

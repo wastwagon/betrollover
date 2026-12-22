@@ -279,8 +279,8 @@ export default function AdminSureTwoFoldPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Sure · Two-Fold (free)</h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">Sure · Two-Fold (free)</h1>
+          <p className="text-[var(--text-muted)]">
             {isFreeVipEnabled()
               ? 'Free Home+Home desk — part of Free VIP, separate from AccaSure1X2 and the 7-day Rollover board. Public name: “Low Odds · Two-match” (@SureTwoFold). The homepage Free VIP section shows Match Winner Tips only, so these slips are on the desk and leaderboard, not the homepage.'
               : 'Free Home+Home desk only — not VIP, not AccaSure1X2, not the 7-day Rollover board. Public name: “Low Odds · Two-match” (@SureTwoFold).'}{' '}
@@ -311,7 +311,7 @@ export default function AdminSureTwoFoldPage() {
         )}
 
         {loading && !overview ? (
-          <p className="text-gray-600 dark:text-gray-400">Loading…</p>
+          <p className="text-[var(--text-muted)]">Loading…</p>
         ) : (
           <>
             <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

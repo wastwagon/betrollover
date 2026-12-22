@@ -279,7 +279,7 @@ export default function AdminAdsPage() {
               <button
                 type="button"
                 onClick={exportCsv}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-muted)] font-medium hover:bg-[var(--fill-secondary)] transition-colors"
               >
                 Export CSV
               </button>
@@ -294,27 +294,27 @@ export default function AdminAdsPage() {
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-gray-600">Loading...</div>
+          <div className="py-12 text-center text-[var(--text-muted)]">Loading...</div>
         ) : (
           <div className="space-y-8">
             {/* Overall summary */}
             {campaigns.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 min-w-0">
-                <div className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4">
-                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Total Impressions</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{totals.impressions.toLocaleString()}</p>
+                <div className="rounded-xl bg-[var(--card)] border border-[var(--separator)] p-4">
+                  <p className="text-xs font-medium text-[var(--text-tertiary)] uppercase tracking-wider">Total Impressions</p>
+                  <p className="text-2xl font-bold text-[var(--text)] mt-1">{totals.impressions.toLocaleString()}</p>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4">
-                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Total Clicks</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{totals.clicks.toLocaleString()}</p>
+                <div className="rounded-xl bg-[var(--card)] border border-[var(--separator)] p-4">
+                  <p className="text-xs font-medium text-[var(--text-tertiary)] uppercase tracking-wider">Total Clicks</p>
+                  <p className="text-2xl font-bold text-[var(--text)] mt-1">{totals.clicks.toLocaleString()}</p>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4">
-                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Overall CTR</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                <div className="rounded-xl bg-[var(--card)] border border-[var(--separator)] p-4">
+                  <p className="text-xs font-medium text-[var(--text-tertiary)] uppercase tracking-wider">Overall CTR</p>
+                  <p className="text-2xl font-bold text-[var(--text)] mt-1">
                     {totals.impressions > 0 ? ((totals.clicks / totals.impressions) * 100).toFixed(2) : '—'}%
                   </p>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-gray-800 border border-emerald-200 dark:border-emerald-800 p-4">
+                <div className="rounded-xl bg-[var(--card)] border border-emerald-200 dark:border-emerald-800 p-4">
                   <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Est. Total Revenue</p>
                   <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
                     {totals.revenue > 0 ? `GHS ${totals.revenue.toFixed(2)}` : '—'}
@@ -326,8 +326,8 @@ export default function AdminAdsPage() {
             {/* Charts */}
             {campaigns.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
-                <div className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 min-w-0">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Top Campaigns by Impressions</h3>
+                <div className="rounded-xl bg-[var(--card)] border border-[var(--separator)] p-4 min-w-0">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Top Campaigns by Impressions</h3>
                   <div className="h-[280px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
@@ -347,7 +347,7 @@ export default function AdminAdsPage() {
                           .slice(0, 8)}
                         margin={{ top: 8, right: 8, left: 8, bottom: 8 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" className="stroke-gray-200 dark:stroke-gray-600" />
+                        <CartesianGrid strokeDasharray="3 3" className="stroke-[var(--separator)]" />
                         <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                         <YAxis tick={{ fontSize: 11 }} />
                         <Tooltip
@@ -359,8 +359,8 @@ export default function AdminAdsPage() {
                     </ResponsiveContainer>
                   </div>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 min-w-0">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Revenue by Zone</h3>
+                <div className="rounded-xl bg-[var(--card)] border border-[var(--separator)] p-4 min-w-0">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Revenue by Zone</h3>
                   <div className="h-[280px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
@@ -392,7 +392,7 @@ export default function AdminAdsPage() {
             )}
 
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Ad Zones & Analytics</h2>
+              <h2 className="text-xl font-semibold text-[var(--text)] mb-4">Ad Zones & Analytics</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0">
                 {zones.map((z) => {
                   const zoneCampaigns = campaigns.filter((c) => c.zoneId === z.id);
@@ -406,26 +406,26 @@ export default function AdminAdsPage() {
                     return s + (imp / 1000) * cpm + clk * cpc;
                   }, 0);
                   return (
-                    <div key={z.id} className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="font-medium text-gray-900 dark:text-white">{z.name}</p>
-                      <p className="text-sm text-gray-500">{z.slug}</p>
-                      <p className="text-xs text-gray-400 mt-1">{z.width}×{z.height}</p>
-                      <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 space-y-1 text-xs">
-                        <p className="text-gray-600 dark:text-gray-400">
+                    <div key={z.id} className="rounded-xl bg-[var(--card)] border border-[var(--separator)] p-4">
+                      <p className="font-medium text-[var(--text)]">{z.name}</p>
+                      <p className="text-sm text-[var(--text-tertiary)]">{z.slug}</p>
+                      <p className="text-xs text-[var(--text-tertiary)] mt-1">{z.width}×{z.height}</p>
+                      <div className="mt-3 pt-3 border-t border-[var(--separator)] space-y-1 text-xs">
+                        <p className="text-[var(--text-muted)]">
                           <span className="font-medium">Impressions:</span> {totalImpressions.toLocaleString()}
                         </p>
-                        <p className="text-gray-600 dark:text-gray-400">
+                        <p className="text-[var(--text-muted)]">
                           <span className="font-medium">Clicks:</span> {totalClicks.toLocaleString()}
                         </p>
-                        <p className="text-gray-600 dark:text-gray-400">
+                        <p className="text-[var(--text-muted)]">
                           <span className="font-medium">CTR:</span>{' '}
                           {totalImpressions > 0 ? ((totalClicks / totalImpressions) * 100).toFixed(2) : '—'}%
                         </p>
                         <p className="text-emerald-600 dark:text-emerald-400 font-medium">
-                          <span className="text-gray-600 dark:text-gray-400">Est. Revenue:</span>{' '}
+                          <span className="text-[var(--text-muted)]">Est. Revenue:</span>{' '}
                           {totalRevenue > 0 ? `GHS ${totalRevenue.toFixed(2)}` : '—'}
                         </p>
-                        <p className="text-gray-500 dark:text-gray-500">
+                        <p className="text-[var(--text-tertiary)]">
                           {zoneCampaigns.length} campaign{zoneCampaigns.length !== 1 ? 's' : ''}
                         </p>
                       </div>
@@ -436,15 +436,15 @@ export default function AdminAdsPage() {
             </div>
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Campaigns & Analytics</h2>
+                <h2 className="text-xl font-semibold text-[var(--text)]">Campaigns & Analytics</h2>
                 {campaigns.length > 0 && (
                   <div className="flex flex-wrap items-center gap-4">
                     <div className="flex items-center gap-2">
-                      <label className="text-sm text-gray-600 dark:text-gray-400">Filter by zone:</label>
+                      <label className="text-sm text-[var(--text-muted)]">Filter by zone:</label>
                     <select
                       value={zoneFilter}
                       onChange={(e) => setZoneFilter(e.target.value === 'all' ? 'all' : parseInt(e.target.value, 10))}
-                      className="px-3 py-1.5 rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm"
+                      className="px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] text-sm"
                     >
                       <option value="all">All zones</option>
                       {zones.map((z) => (
@@ -454,7 +454,7 @@ export default function AdminAdsPage() {
                     </div>
                     {selectedIds.size > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-gray-600 dark:text-gray-400">{selectedIds.size} selected</span>
+                        <span className="text-sm text-[var(--text-muted)]">{selectedIds.size} selected</span>
                         <button
                           type="button"
                           onClick={bulkDelete}
@@ -470,7 +470,7 @@ export default function AdminAdsPage() {
                             e.target.value = '';
                           }}
                           disabled={bulkActioning}
-                          className="px-3 py-1.5 rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm"
+                          className="px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] text-sm"
                         >
                           <option value="">Set status...</option>
                           <option value="draft">Draft</option>
@@ -481,7 +481,7 @@ export default function AdminAdsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedIds(new Set())}
-                          className="px-3 py-1.5 rounded-sm text-sm text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          className="px-3 py-1.5 rounded-sm text-sm text-[var(--text-muted)] hover:bg-[var(--fill-secondary)]"
                         >
                           Clear
                         </button>
@@ -491,33 +491,33 @@ export default function AdminAdsPage() {
                 )}
               </div>
               {campaigns.length === 0 ? (
-                <div className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-12 text-center">
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">No campaigns yet.</p>
+                <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] p-12 text-center">
+                  <p className="text-[var(--text-muted)] mb-4">No campaigns yet.</p>
                   <Link href="/admin/ads/create" className="text-[var(--primary)] hover:underline">
                     Create your first campaign
                   </Link>
                 </div>
               ) : (
-                <div className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 overflow-hidden overflow-x-auto">
+                <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] overflow-hidden overflow-x-auto">
                   <table className="w-full min-w-[800px]">
-                    <thead className="bg-gray-50 dark:bg-gray-700/50">
+                    <thead className="bg-[var(--bg)]">
                       <tr>
                         <th className="px-4 py-4 w-10">
                           <input
                             type="checkbox"
                             checked={filteredCampaigns.length > 0 && selectedIds.size === filteredCampaigns.length}
                             onChange={toggleSelectAll}
-                            className="rounded border-gray-300"
+                            className="rounded border-[var(--border)]"
                           />
                         </th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Advertiser</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Zone</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Dates</th>
-                        <th className="text-right px-6 py-4 font-semibold text-gray-900 dark:text-white">Impressions</th>
-                        <th className="text-right px-6 py-4 font-semibold text-gray-900 dark:text-white">Clicks</th>
-                        <th className="text-right px-6 py-4 font-semibold text-gray-900 dark:text-white">CTR</th>
-                        <th className="text-right px-6 py-4 font-semibold text-gray-900 dark:text-white">Est. Revenue</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Status</th>
+                        <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Advertiser</th>
+                        <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Zone</th>
+                        <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Dates</th>
+                        <th className="text-right px-6 py-4 font-semibold text-[var(--text)]">Impressions</th>
+                        <th className="text-right px-6 py-4 font-semibold text-[var(--text)]">Clicks</th>
+                        <th className="text-right px-6 py-4 font-semibold text-[var(--text)]">CTR</th>
+                        <th className="text-right px-6 py-4 font-semibold text-[var(--text)]">Est. Revenue</th>
+                        <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Status</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -529,32 +529,32 @@ export default function AdminAdsPage() {
                         const ctr = imp > 0 ? ((clk / imp) * 100).toFixed(2) : '—';
                         const estRevenue = (imp / 1000) * cpm + clk * cpc;
                         return (
-                          <tr key={c.id} className="border-t border-gray-200 dark:border-gray-700">
+                          <tr key={c.id} className="border-t border-[var(--separator)]">
                             <td className="px-4 py-4">
                               <input
                                 type="checkbox"
                                 checked={selectedIds.has(c.id)}
                                 onChange={() => toggleSelect(c.id)}
-                                className="rounded border-gray-300"
+                                className="rounded border-[var(--border)]"
                               />
                             </td>
-                            <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">{c.advertiserName}</td>
-                            <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-sm">
+                            <td className="px-6 py-4 font-medium text-[var(--text)]">{c.advertiserName}</td>
+                            <td className="px-6 py-4 text-[var(--text-muted)] text-sm">
                               {c.zone?.name ?? zones.find((z) => z.id === c.zoneId)?.slug ?? c.zoneId}
                             </td>
-                            <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-sm">
+                            <td className="px-6 py-4 text-[var(--text-muted)] text-sm">
                               {c.startDate} → {c.endDate}
                             </td>
-                            <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-right tabular-nums">{imp.toLocaleString()}</td>
-                            <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-right tabular-nums">{clk.toLocaleString()}</td>
-                            <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-right tabular-nums">{ctr}{ctr !== '—' ? '%' : ''}</td>
+                            <td className="px-6 py-4 text-[var(--text-muted)] text-right tabular-nums">{imp.toLocaleString()}</td>
+                            <td className="px-6 py-4 text-[var(--text-muted)] text-right tabular-nums">{clk.toLocaleString()}</td>
+                            <td className="px-6 py-4 text-[var(--text-muted)] text-right tabular-nums">{ctr}{ctr !== '—' ? '%' : ''}</td>
                             <td className="px-6 py-4 text-right font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">
                               {estRevenue > 0 ? `GHS ${estRevenue.toFixed(2)}` : '—'}
                             </td>
                             <td className="px-6 py-4">
                               <span className={`px-2 py-1 rounded text-xs font-medium ${
                                 c.status === 'active' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
-                                c.status === 'draft' ? 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400' : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
+                                c.status === 'draft' ? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]' : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
                               }`}>
                                 {c.status}
                               </span>

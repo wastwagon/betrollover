@@ -167,8 +167,8 @@ export default function AdminAiPredictionsPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">AI Predictions</h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">AI Predictions</h1>
+          <p className="text-[var(--text-muted)]">
             Generate and manage AI tipster predictions. Automatic run is 8:00 PM (Africa/Accra) with a 2:00 AM catch-up.
           </p>
         </div>
@@ -203,7 +203,7 @@ export default function AdminAiPredictionsPage() {
               'Generate Predictions'
             )}
           </Button>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-[var(--text-tertiary)]">
             Runs automatically at 8:00 PM (Africa/Accra) with a 2:00 AM catch-up. You can also run it manually here.
             Check sync status in Settings.
           </p>
@@ -226,7 +226,7 @@ export default function AdminAiPredictionsPage() {
               'Sync Predictions to Marketplace'
             )}
           </Button>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-[var(--text-tertiary)]">
             Sync predictions to the marketplace. AI picks are <strong>free</strong> unless the tipster meets minimum ROI
             and win rate in Admin → Settings; then they list at your configured <strong>AI pick price</strong> (GHS),
             with the same purchase protection as human paid picks. Run setup/ai-tipsters first if tipsters have no user link.
@@ -240,10 +240,10 @@ export default function AdminAiPredictionsPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Latest Predictions */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Latest Predictions</h2>
+            <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+              <h2 className="text-lg font-semibold text-[var(--text)] mb-4">Latest Predictions</h2>
               {todayPredictions.length === 0 ? (
-                <p className="text-gray-500 dark:text-gray-400 py-4">
+                <p className="text-[var(--text-tertiary)] py-4">
                   No predictions yet. The 8:00 PM run builds the next calendar day. The 2:00 AM catch-up fills today if that run saved nothing.
                 </p>
               ) : (
@@ -251,14 +251,14 @@ export default function AdminAiPredictionsPage() {
                   {todayPredictions.slice(0, 10).map((p) => (
                     <div
                       key={p.id}
-                      className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                      className="p-3 bg-[var(--bg)] rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
                     >
                       <Link
                         href="/marketplace"
                         className="flex-1 min-w-0 hover:opacity-80 transition-opacity"
                       >
-                        <p className="font-medium text-gray-900 dark:text-white truncate">{p.prediction_title}</p>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                        <p className="font-medium text-[var(--text)] truncate">{p.prediction_title}</p>
+                        <p className="text-sm text-[var(--text-tertiary)]">
                           {p.username} · {p.combined_odds.toFixed(2)} odds
                           {p.posted_at && (
                             <span className="ml-2 text-xs">· Posted {formatPostedAt(p.posted_at)}</span>
@@ -275,19 +275,19 @@ export default function AdminAiPredictionsPage() {
             </div>
 
             {/* Generation Logs */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Generation Logs</h2>
+            <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+              <h2 className="text-lg font-semibold text-[var(--text)] mb-4">Generation Logs</h2>
               {logs.length === 0 ? (
-                <p className="text-gray-500 dark:text-gray-400 py-4">No generation logs yet.</p>
+                <p className="text-[var(--text-tertiary)] py-4">No generation logs yet.</p>
               ) : (
                 <div className="space-y-3 max-h-96 overflow-y-auto">
                   {logs.map((log) => (
                     <div
                       key={log.id}
-                      className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm"
+                      className="p-3 bg-[var(--bg)] rounded-lg text-sm"
                     >
                       <div className="flex flex-col gap-1.5 sm:flex-row sm:justify-between sm:items-start">
-                        <span className="font-medium text-gray-900 dark:text-white min-w-0">
+                        <span className="font-medium text-[var(--text)] min-w-0">
                           {new Date(log.log_date).toLocaleDateString()}
                         </span>
                         <span
@@ -302,7 +302,7 @@ export default function AdminAiPredictionsPage() {
                           {log.status}
                         </span>
                       </div>
-                      <p className="text-gray-600 dark:text-gray-400 mt-1">
+                      <p className="text-[var(--text-muted)] mt-1">
                         {log.predictions_generated} predictions · {log.fixtures_analyzed} fixtures · {log.execution_time_seconds}s
                       </p>
                       {log.errors && (

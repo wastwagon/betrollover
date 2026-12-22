@@ -110,7 +110,7 @@ export default function AdminNewsEditPage() {
       <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
         <AdminSidebar />
         <main className="admin-main-sibling section-ux-admin-main min-w-0">
-          <div className="py-12 text-center text-gray-600">Loading...</div>
+          <div className="py-12 text-center text-[var(--text-muted)]">Loading...</div>
         </main>
       </div>
     );
@@ -135,7 +135,7 @@ export default function AdminNewsEditPage() {
         <Link href="/admin/news" className="text-sm text-[var(--primary)] hover:underline mb-6 inline-block">
           ← Back to News
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6">Edit News Article</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-6">Edit News Article</h1>
         <form onSubmit={submit} className="max-w-2xl space-y-4">
           <Input
             id="news-title"
@@ -247,7 +247,7 @@ export default function AdminNewsEditPage() {
             >
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
-            <Link href="/admin/news" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300">
+            <Link href="/admin/news" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-muted)]">
               Cancel
             </Link>
           </div>

@@ -163,7 +163,7 @@ export default function AdminDepositsPage() {
                               <div className="text-xs text-[var(--text-muted)]">@{d.userUsername}</div>
                             ) : null}
                             {d.userEmail ? (
-                              <div className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[14rem]" title={d.userEmail}>
+                              <div className="text-xs text-[var(--text-tertiary)] truncate max-w-[14rem]" title={d.userEmail}>
                                 {d.userEmail}
                               </div>
                             ) : null}

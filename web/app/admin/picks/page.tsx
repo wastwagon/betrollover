@@ -17,7 +17,7 @@ export default function AdminPicksPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">Redirecting to Marketplace…</p>
+          <p className="text-[var(--text-muted)] mb-4">Redirecting to Marketplace…</p>
           <Link href="/admin/marketplace" className="text-[var(--primary)] hover:underline font-medium">
             Go to Marketplace →
           </Link>

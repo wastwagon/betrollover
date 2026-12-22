@@ -793,13 +793,13 @@ export default function AdminFixturesPage() {
       <AdminSidebar />
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Fixtures</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">Fixtures</h1>
           <AdminHubTabs hub="fixtures" className="mb-3" />
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-[var(--text-muted)]">
             Upcoming matches from API-Sports. Sync and manage fixtures for your platform.
           </p>
-          <p className="text-gray-600 dark:text-gray-400 mt-2">
-            Showing page <strong className="text-gray-900 dark:text-white">{page}</strong> of <strong className="text-gray-900 dark:text-white">{totalPages}</strong> · <strong className="text-gray-900 dark:text-white">{allFixtures.length}</strong> fixture{allFixtures.length !== 1 ? 's' : ''} total for next {LOOKAHEAD_HOURS} hours
+          <p className="text-[var(--text-muted)] mt-2">
+            Showing page <strong className="text-[var(--text)]">{page}</strong> of <strong className="text-[var(--text)]">{totalPages}</strong> · <strong className="text-[var(--text)]">{allFixtures.length}</strong> fixture{allFixtures.length !== 1 ? 's' : ''} total for next {LOOKAHEAD_HOURS} hours
             {syncResult && syncResult.fixtures > 0 && (
               <span className="ml-2 text-emerald-600 dark:text-emerald-400">
                 (Last sync: {syncResult.fixtures} fixtures{syncResult.leagues > 0 ? `, ${syncResult.leagues} leagues` : ''}
@@ -809,35 +809,35 @@ export default function AdminFixturesPage() {
               </span>
             )}
             {enabledLeaguesCount != null && (
-              <span className="ml-2 text-gray-500 dark:text-gray-400">· {enabledLeaguesCount} leagues enabled</span>
+              <span className="ml-2 text-[var(--text-tertiary)]">· {enabledLeaguesCount} leagues enabled</span>
             )}
           </p>
 
-          <div className="mt-4 p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Odds Sync Health</h2>
+          <div className="mt-4 p-4 rounded-xl bg-[var(--card)] border border-[var(--separator)] shadow-sm">
+            <h2 className="text-sm font-semibold text-[var(--text)] mb-2">Odds Sync Health</h2>
             {!oddsHealth ? (
-              <p className="text-xs text-gray-500 dark:text-gray-400">No odds sync status yet.</p>
+              <p className="text-xs text-[var(--text-tertiary)]">No odds sync status yet.</p>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs">
                 <div>
-                  <p className="text-gray-500 dark:text-gray-400">Status</p>
-                  <p className="font-semibold text-gray-900 dark:text-white uppercase">{oddsHealth.status}</p>
+                  <p className="text-[var(--text-tertiary)]">Status</p>
+                  <p className="font-semibold text-[var(--text)] uppercase">{oddsHealth.status}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 dark:text-gray-400">Last synced fixtures</p>
-                  <p className="font-semibold text-gray-900 dark:text-white">{oddsHealth.lastSyncCount}</p>
+                  <p className="text-[var(--text-tertiary)]">Last synced fixtures</p>
+                  <p className="font-semibold text-[var(--text)]">{oddsHealth.lastSyncCount}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 dark:text-gray-400">Due missing</p>
-                  <p className="font-semibold text-gray-900 dark:text-white">{oddsHealth.dueMissing}</p>
+                  <p className="text-[var(--text-tertiary)]">Due missing</p>
+                  <p className="font-semibold text-[var(--text)]">{oddsHealth.dueMissing}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 dark:text-gray-400">Due stale</p>
-                  <p className="font-semibold text-gray-900 dark:text-white">{oddsHealth.dueStale}</p>
+                  <p className="text-[var(--text-tertiary)]">Due stale</p>
+                  <p className="font-semibold text-[var(--text)]">{oddsHealth.dueStale}</p>
                 </div>
                 <div className="col-span-2 md:col-span-1">
-                  <p className="text-gray-500 dark:text-gray-400">Last run</p>
-                  <p className="font-semibold text-gray-900 dark:text-white">
+                  <p className="text-[var(--text-tertiary)]">Last run</p>
+                  <p className="font-semibold text-[var(--text)]">
                     {oddsHealth.lastSyncAt ? new Date(oddsHealth.lastSyncAt).toLocaleString() : '—'}
                   </p>
                 </div>
@@ -846,27 +846,27 @@ export default function AdminFixturesPage() {
           </div>
 
           {/* Leagues & coverage — ensure enough leagues so you get all fixtures */}
-          <div className="mt-6 p-5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Leagues &amp; coverage</h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          <div className="mt-6 p-5 rounded-xl bg-[var(--card)] border border-[var(--separator)] shadow-sm">
+            <h2 className="text-lg font-semibold text-[var(--text)] mb-2">Leagues &amp; coverage</h2>
+            <p className="text-sm text-[var(--text-muted)] mb-4">
               Sync only keeps fixtures from <strong>enabled</strong> leagues. If you see fewer fixtures than expected (e.g. weekend), enable more leagues below, then run Sync.
             </p>
             {diagnosticLoading && (
-              <p className="text-sm text-gray-500 dark:text-gray-400">Loading diagnostic…</p>
+              <p className="text-sm text-[var(--text-tertiary)]">Loading diagnostic…</p>
             )}
             {diagnostic && diagnostic.ok && !diagnosticLoading && (
               <div className="grid gap-3 text-sm mb-4">
                 <div className="flex flex-wrap gap-4">
-                  <span className="text-gray-700 dark:text-gray-300">
+                  <span className="text-[var(--text-muted)]">
                     <strong>API total:</strong> {diagnostic.apiTotalFixtures} fixtures from {diagnostic.apiLeagues.length} leagues
                   </span>
-                  <span className="text-gray-700 dark:text-gray-300">
+                  <span className="text-[var(--text-muted)]">
                     <strong>API with odds:</strong> {diagnostic.apiFixturesWithOdds} ({diagnostic.apiCoveragePercent}% coverage)
                   </span>
-                  <span className="text-gray-700 dark:text-gray-300">
+                  <span className="text-[var(--text-muted)]">
                     <strong>Enabled-league API with odds:</strong> {diagnostic.apiEnabledLeagueFixturesWithOdds} ({diagnostic.apiEnabledCoveragePercent}%)
                   </span>
-                  <span className="text-gray-700 dark:text-gray-300">
+                  <span className="text-[var(--text-muted)]">
                     <strong>You have:</strong> {diagnostic.enabledCount} leagues enabled → <strong>{diagnostic.dbUpcomingCount}</strong> fixtures in DB
                   </span>
                   {diagnostic.dbWithoutOddsCount > 0 && (
@@ -908,7 +908,7 @@ export default function AdminFixturesPage() {
                 type="button"
                 onClick={() => { loadDiagnostic(); loadEnabledLeaguesCount(); }}
                 disabled={diagnosticLoading}
-                className="px-5 py-2.5 rounded-xl font-semibold bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-500 disabled:opacity-50 transition-all"
+                className="px-5 py-2.5 rounded-xl font-semibold bg-[var(--fill-secondary)] text-[var(--text)] hover:bg-[var(--border)] disabled:opacity-50 transition-all"
               >
                 Refresh diagnostic
               </button>
@@ -921,13 +921,13 @@ export default function AdminFixturesPage() {
           </div>
 
           {/* Live scores stream observability */}
-          <div className="mt-4 p-5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
+          <div className="mt-4 p-5 rounded-xl bg-[var(--card)] border border-[var(--separator)] shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Live stream metrics</h2>
+              <h2 className="text-lg font-semibold text-[var(--text)]">Live stream metrics</h2>
               <button
                 type="button"
                 onClick={loadStreamMetrics}
-                className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                className="px-3 py-1.5 rounded-sm text-sm font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:bg-[var(--border)] transition-colors"
               >
                 Refresh
               </button>
@@ -949,45 +949,45 @@ export default function AdminFixturesPage() {
               </div>
             )}
             {!streamMetrics ? (
-              <p className="text-sm text-gray-500 dark:text-gray-400">Metrics unavailable right now.</p>
+              <p className="text-sm text-[var(--text-tertiary)]">Metrics unavailable right now.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-                <div className="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-3">
-                  <p className="text-gray-500 dark:text-gray-400">Active connections</p>
-                  <p className="text-xl font-bold text-gray-900 dark:text-white">{streamMetrics.activeConnections}</p>
+                <div className="rounded-lg bg-[var(--bg)] p-3">
+                  <p className="text-[var(--text-tertiary)]">Active connections</p>
+                  <p className="text-xl font-bold text-[var(--text)]">{streamMetrics.activeConnections}</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-3">
-                  <p className="text-gray-500 dark:text-gray-400">Total connections</p>
-                  <p className="text-xl font-bold text-gray-900 dark:text-white">{streamMetrics.totalConnections}</p>
+                <div className="rounded-lg bg-[var(--bg)] p-3">
+                  <p className="text-[var(--text-tertiary)]">Total connections</p>
+                  <p className="text-xl font-bold text-[var(--text)]">{streamMetrics.totalConnections}</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-3">
-                  <p className="text-gray-500 dark:text-gray-400">Events/min</p>
-                  <p className="text-xl font-bold text-gray-900 dark:text-white">{streamMetrics.avgEventsPerMinute}</p>
+                <div className="rounded-lg bg-[var(--bg)] p-3">
+                  <p className="text-[var(--text-tertiary)]">Events/min</p>
+                  <p className="text-xl font-bold text-[var(--text)]">{streamMetrics.avgEventsPerMinute}</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-3">
-                  <p className="text-gray-500 dark:text-gray-400">Avg payload/event</p>
-                  <p className="text-xl font-bold text-gray-900 dark:text-white">{streamMetrics.avgPayloadBytesPerEvent} B</p>
+                <div className="rounded-lg bg-[var(--bg)] p-3">
+                  <p className="text-[var(--text-tertiary)]">Avg payload/event</p>
+                  <p className="text-xl font-bold text-[var(--text)]">{streamMetrics.avgPayloadBytesPerEvent} B</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-3 col-span-full sm:col-span-2 md:col-span-2">
-                  <p className="text-gray-500 dark:text-gray-400">Total payload</p>
-                  <p className="text-lg font-bold text-gray-900 dark:text-white">{streamMetrics.totalPayloadBytes.toLocaleString()} B</p>
+                <div className="rounded-lg bg-[var(--bg)] p-3 col-span-full sm:col-span-2 md:col-span-2">
+                  <p className="text-[var(--text-tertiary)]">Total payload</p>
+                  <p className="text-lg font-bold text-[var(--text)]">{streamMetrics.totalPayloadBytes.toLocaleString()} B</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-3 col-span-full sm:col-span-2 md:col-span-2">
-                  <p className="text-gray-500 dark:text-gray-400">Last event</p>
-                  <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                <div className="rounded-lg bg-[var(--bg)] p-3 col-span-full sm:col-span-2 md:col-span-2">
+                  <p className="text-[var(--text-tertiary)]">Last event</p>
+                  <p className="text-sm font-semibold text-[var(--text)]">
                     {streamMetrics.lastEventAt ? new Date(streamMetrics.lastEventAt).toLocaleString() : 'No events yet'}
                   </p>
                   {streamHealth?.lastEventAgeSec != null && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-xs text-[var(--text-tertiary)] mt-1">
                       Age: {streamHealth.lastEventAgeSec}s
                     </p>
                   )}
                 </div>
               </div>
             )}
-            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-              <p className="text-sm font-semibold text-gray-900 dark:text-white mb-1">Alert thresholds</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+            <div className="mt-4 pt-4 border-t border-[var(--separator)]">
+              <p className="text-sm font-semibold text-[var(--text)] mb-1">Alert thresholds</p>
+              <p className="text-xs text-[var(--text-tertiary)] mb-2">
                 Stored in the database for all admins. Apply migration <code className="text-[10px]">074_stream_alert_thresholds</code> on production before saving.
               </p>
               {streamThresholdError && (
@@ -1059,7 +1059,7 @@ export default function AdminFixturesPage() {
                     void saveStreamThresholdsToServer(DEFAULT_STREAM_THRESHOLDS);
                   }}
                   disabled={savingStreamThresholds}
-                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:bg-[var(--border)] transition-colors disabled:opacity-50"
                 >
                   Reset defaults
                 </button>
@@ -1068,14 +1068,14 @@ export default function AdminFixturesPage() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <label className="text-gray-600 dark:text-gray-400 text-sm font-medium">Country</label>
+            <label className="text-[var(--text-muted)] text-sm font-medium">Country</label>
             <select
               value={selectedCountry}
               onChange={(e) => {
                 setSelectedCountry(e.target.value);
                 setSelectedCompetition('');
               }}
-              className="w-full sm:w-auto sm:min-w-[160px] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-sm px-3 py-2 text-gray-900 dark:text-white text-sm"
+              className="w-full sm:w-auto sm:min-w-[160px] bg-[var(--card)] border border-[var(--border)] rounded-sm px-3 py-2 text-[var(--text)] text-sm"
             >
               <option value="">All countries</option>
               <option value="World">World</option>
@@ -1083,11 +1083,11 @@ export default function AdminFixturesPage() {
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
-            <label className="text-gray-600 dark:text-gray-400 text-sm font-medium">Competition</label>
+            <label className="text-[var(--text-muted)] text-sm font-medium">Competition</label>
             <select
               value={selectedCompetition}
               onChange={(e) => setSelectedCompetition(e.target.value)}
-              className="w-full sm:w-auto sm:min-w-[200px] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-sm px-3 py-2 text-gray-900 dark:text-white text-sm"
+              className="w-full sm:w-auto sm:min-w-[200px] bg-[var(--card)] border border-[var(--border)] rounded-sm px-3 py-2 text-[var(--text)] text-sm"
             >
               <option value="">All competitions</option>
               {competitionOptions.map((t) => (
@@ -1101,7 +1101,7 @@ export default function AdminFixturesPage() {
 
         {/* Upcoming Fixtures */}
         <div className="mb-4">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Upcoming Fixtures</p>
+          <p className="text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-2">Upcoming Fixtures</p>
           <div className="flex flex-wrap gap-3">
             <button type="button"
               onClick={sync}
@@ -1146,7 +1146,7 @@ export default function AdminFixturesPage() {
 
         {/* Results & Settlement */}
         <div className="mb-6">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Results & Settlement</p>
+          <p className="text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-2">Results & Settlement</p>
           <div className="flex flex-wrap gap-3 items-start">
             <button type="button"
               onClick={fetchResults}
@@ -1199,10 +1199,10 @@ export default function AdminFixturesPage() {
                 '↩ Reconcile settled picks'
               )}
             </button>
-            <p className="w-full text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="w-full text-xs text-[var(--text-tertiary)] mt-0.5">
               Use when matches have finished but picks are still &quot;pending&quot;. Scheduled sync runs about every minute — this forces it immediately.
               {' '}
-              <strong className="text-gray-600 dark:text-gray-300">Reconcile</strong> is for when scores were wrong at settlement (e.g. API quota): fetch correct scores first, then run it — it updates already-settled picks (last 30 days) and wallets if the outcome flips.
+              <strong className="text-[var(--text-muted)]">Reconcile</strong> is for when scores were wrong at settlement (e.g. API quota): fetch correct scores first, then run it — it updates already-settled picks (last 30 days) and wallets if the outcome flips.
             </p>
           </div>
         </div>
@@ -1310,10 +1310,10 @@ export default function AdminFixturesPage() {
               {stuckFixtures.map((f) => (
                 <li key={f.id} className="py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <div>
-                    <div className="font-medium text-gray-900 dark:text-white text-sm">
+                    <div className="font-medium text-[var(--text)] text-sm">
                       {f.homeTeamName} vs {f.awayTeamName}
                     </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">
+                    <div className="text-xs text-[var(--text-tertiary)]">
                       id {f.id}
                       {f.apiId != null ? ` · api ${f.apiId}` : ''}
                       {f.leagueName ? ` · ${f.leagueName}` : ''}
@@ -1341,25 +1341,25 @@ export default function AdminFixturesPage() {
           <div className="flex items-center justify-center py-12">
             <div className="flex flex-col items-center gap-3">
               <div className="w-12 h-12 rounded-full border-4 border-red-200 border-t-red-600 animate-spin" />
-              <p className="text-gray-600 dark:text-gray-400 font-medium">Loading fixtures...</p>
+              <p className="text-[var(--text-muted)] font-medium">Loading fixtures...</p>
             </div>
           </div>
         )}
         {!loading && fixtures.length === 0 && (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-              <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-[var(--card)] rounded-2xl shadow-lg border border-[var(--separator)] p-12 text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--fill-secondary)] flex items-center justify-center">
+              <svg className="w-8 h-8 text-[var(--text-tertiary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No fixtures for next {LOOKAHEAD_HOURS} hours</h3>
-            <p className="text-gray-600 dark:text-gray-400">Click Sync to fetch fixtures from API-Sports.</p>
+            <h3 className="text-lg font-semibold text-[var(--text)] mb-2">No fixtures for next {LOOKAHEAD_HOURS} hours</h3>
+            <p className="text-[var(--text-muted)]">Click Sync to fetch fixtures from API-Sports.</p>
           </div>
         )}
         {!loading && fixtures.length > 0 && (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-              <span className="text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left order-1">
+          <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--separator)] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <span className="text-sm text-[var(--text-muted)] text-center sm:text-left order-1">
                 Page {page} of {totalPages}
               </span>
               <div className="flex items-center justify-center sm:justify-end gap-2 w-full sm:w-auto order-2">
@@ -1367,7 +1367,7 @@ export default function AdminFixturesPage() {
                   type="button"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page <= 1}
-                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] disabled:opacity-50"
                 >
                   Prev
                 </button>
@@ -1375,34 +1375,34 @@ export default function AdminFixturesPage() {
                   type="button"
                   onClick={() => setPage((p) => p + 1)}
                   disabled={!hasNextPage || page >= totalPages}
-                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] disabled:opacity-50"
                 >
                   Next
                 </button>
               </div>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-gray-800">
+              <table className="min-w-full divide-y divide-[var(--separator)]">
+                <thead className="bg-[var(--bg)]">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Match</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">League</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Date</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">FT</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">HT</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Actions</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Match</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">League</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Date</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">FT</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">HT</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody className="bg-[var(--card)] divide-y divide-[var(--separator)]">
                   {fixtures.map((f) => (
-                    <tr key={f.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                    <tr key={f.id} className="hover:bg-[var(--fill-secondary)] transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="font-medium text-gray-900 dark:text-white">{f.homeTeamName} vs {f.awayTeamName}</div>
-                        <div className="text-xs text-gray-400">id {f.id}</div>
+                        <div className="font-medium text-[var(--text)]">{f.homeTeamName} vs {f.awayTeamName}</div>
+                        <div className="text-xs text-[var(--text-tertiary)]">id {f.id}</div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-400">{f.leagueName || '-'}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-400">
+                      <td className="px-6 py-4 whitespace-nowrap text-[var(--text-muted)]">{f.leagueName || '-'}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-[var(--text-muted)]">
                         {new Date(f.matchDate).toLocaleString()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -1410,10 +1410,10 @@ export default function AdminFixturesPage() {
                           {f.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm tabular-nums text-gray-700 dark:text-gray-300">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm tabular-nums text-[var(--text-muted)]">
                         {scoreLine(f.homeScore, f.awayScore)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm tabular-nums text-gray-600 dark:text-gray-400">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm tabular-nums text-[var(--text-muted)]">
                         {scoreLine(f.htHomeScore, f.htAwayScore)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -1443,16 +1443,16 @@ export default function AdminFixturesPage() {
 
         {manualSettle && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-            <div className="w-full max-w-md rounded-xl bg-white dark:bg-gray-800 p-5 shadow-xl">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Manual settle</h3>
-              <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+            <div className="w-full max-w-md rounded-xl bg-[var(--card)] p-5 shadow-xl">
+              <h3 className="text-lg font-semibold text-[var(--text)]">Manual settle</h3>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
                 {manualSettle.homeTeamName} vs {manualSettle.awayTeamName}
               </p>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-[var(--text-tertiary)] mt-0.5">
                 Use when API-Sports still shows NS / no score after full time (e.g. WSL Cup).
               </p>
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <label className="text-sm text-gray-700 dark:text-gray-200">
+                <label className="text-sm text-[var(--text-muted)]">
                   Home
                   <Input
                     type="number"
@@ -1462,7 +1462,7 @@ export default function AdminFixturesPage() {
                     className="mt-1"
                   />
                 </label>
-                <label className="text-sm text-gray-700 dark:text-gray-200">
+                <label className="text-sm text-[var(--text-muted)]">
                   Away
                   <Input
                     type="number"
@@ -1477,7 +1477,7 @@ export default function AdminFixturesPage() {
                 <button
                   type="button"
                   onClick={() => setManualSettle(null)}
-                  className="px-3 py-1.5 rounded-sm text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200"
+                  className="px-3 py-1.5 rounded-sm text-sm bg-[var(--fill-secondary)] text-[var(--text-muted)]"
                   disabled={manualSettling}
                 >
                   Cancel

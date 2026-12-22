@@ -45,23 +45,23 @@ export function AdminFreeVipMetricsPanel() {
   ];
 
   return (
-    <section className="mb-8 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+    <section className="mb-8 rounded-xl border border-[var(--separator)] bg-[var(--card)] p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 className="text-base font-semibold text-gray-900 dark:text-white">Free VIP · trust to paid signals</h2>
-        <span className="text-xs text-gray-500 dark:text-gray-400">
+        <h2 className="text-base font-semibold text-[var(--text)]">Free VIP · trust to paid signals</h2>
+        <span className="text-xs text-[var(--text-tertiary)]">
           Last {data.windowDays} days · waitlist total is all-time (+ new in window)
         </span>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {stats.map((s) => (
           <div key={s.label}>
-            <div className="text-lg font-semibold tabular-nums text-gray-900 dark:text-white">{s.value}</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">{s.label}</div>
+            <div className="text-lg font-semibold tabular-nums text-[var(--text)]">{s.value}</div>
+            <div className="text-xs text-[var(--text-tertiary)]">{s.label}</div>
           </div>
         ))}
       </div>
       {data.waitlist.byPrice.length > 0 ? (
-        <p className="mt-3 text-xs text-gray-600 dark:text-gray-300">
+        <p className="mt-3 text-xs text-[var(--text-muted)]">
           Price votes:{' '}
           {data.waitlist.byPrice
             .map((p) => `${p.priceGhs != null ? `GHS ${p.priceGhs}` : 'no price'} × ${p.count}`)
@@ -69,14 +69,14 @@ export function AdminFreeVipMetricsPanel() {
         </p>
       ) : null}
       {data.record.length > 0 ? (
-        <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">
+        <p className="mt-1 text-xs text-[var(--text-muted)]">
           Record:{' '}
           {data.record
             .map((d) => `${d.displayName} ${d.winRate.toFixed(1)}% (${d.won}W / ${d.lost}L)`)
             .join(' · ')}
         </p>
       ) : null}
-      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+      <p className="mt-2 text-xs text-[var(--text-tertiary)]">
         Use the VIP mode switch above to go paid. Subscriptions return automatically.
       </p>
     </section>

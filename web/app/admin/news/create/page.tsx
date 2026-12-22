@@ -72,7 +72,7 @@ export default function AdminNewsCreatePage() {
         <Link href="/admin/news" className="text-sm text-[var(--primary)] hover:underline mb-6 inline-block">
           ← Back to News
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6">Create News Article</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-6">Create News Article</h1>
         <form onSubmit={submit} className="max-w-2xl space-y-4">
           {error ? <p className="text-red-600 text-sm">{error}</p> : null}
           <Input
@@ -184,7 +184,7 @@ export default function AdminNewsCreatePage() {
             >
               {saving ? 'Saving...' : 'Create Article'}
             </button>
-            <Link href="/admin/news" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300">
+            <Link href="/admin/news" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-muted)]">
               Cancel
             </Link>
           </div>

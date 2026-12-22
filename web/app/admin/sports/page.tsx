@@ -471,7 +471,7 @@ export default function AdminSportsPage() {
                         <td className="px-5 py-3">
                           <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                             ev.status === 'NS' ? 'bg-blue-100 text-blue-700' :
-                            ev.status === 'FT' ? 'bg-slate-100 text-slate-600' :
+                            ev.status === 'FT' ? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]' :
                             'bg-emerald-100 text-emerald-700'
                           }`}>
                             {ev.status === 'FT' && ev.homeScore != null && ev.awayScore != null

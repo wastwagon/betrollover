@@ -137,7 +137,7 @@ export default function AdminNewsPage() {
               type="button"
               onClick={probeNewsSync}
               disabled={probing || syncing || syncingInjuries}
-              className="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl border border-gray-400 text-gray-700 dark:text-gray-200 font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50"
+              className="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-muted)] font-semibold hover:bg-[var(--fill-secondary)] disabled:opacity-50"
             >
               {probing ? 'Probing...' : 'Probe APIs'}
             </button>
@@ -216,26 +216,26 @@ export default function AdminNewsPage() {
         )}
 
         {probeResult && (
-          <div className="mb-6 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-            <div className="px-4 py-3 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-              <p className="text-sm font-semibold text-gray-900 dark:text-white">
+          <div className="mb-6 rounded-xl border border-[var(--separator)] overflow-hidden">
+            <div className="px-4 py-3 bg-[var(--bg)] border-b border-[var(--separator)]">
+              <p className="text-sm font-semibold text-[var(--text)]">
                 API probe {probeResult.configured ? '(key configured)' : '(no API key)'}
               </p>
             </div>
-            <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+            <ul className="divide-y divide-[var(--separator)]">
               {probeResult.results.map((r) => (
                 <li key={`${r.sport}-${r.kind}-${r.label}`} className="px-4 py-3 text-sm">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
                     <span className={`px-2 py-0.5 rounded text-xs font-medium ${r.ok ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
                       {r.ok ? 'OK' : 'No data'}
                     </span>
-                    <span className="font-medium text-gray-900 dark:text-white">{r.label}</span>
+                    <span className="font-medium text-[var(--text)]">{r.label}</span>
                     {r.candidateOnly ? (
-                      <span className="text-xs text-gray-500">candidate</span>
+                      <span className="text-xs text-[var(--text-tertiary)]">candidate</span>
                     ) : null}
-                    <span className="text-xs text-gray-500">{r.resultCount} rows</span>
+                    <span className="text-xs text-[var(--text-tertiary)]">{r.resultCount} rows</span>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">{r.message}</p>
+                  <p className="text-[var(--text-muted)]">{r.message}</p>
                 </li>
               ))}
             </ul>
@@ -243,46 +243,46 @@ export default function AdminNewsPage() {
         )}
 
         {loading ? (
-          <div className="py-12 text-center text-gray-600">Loading...</div>
+          <div className="py-12 text-center text-[var(--text-muted)]">Loading...</div>
         ) : articles.length === 0 ? (
-          <div className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-12 text-center">
-            <p className="text-gray-600 dark:text-gray-400 mb-4">No articles yet.</p>
+          <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] p-12 text-center">
+            <p className="text-[var(--text-muted)] mb-4">No articles yet.</p>
             <Link href="/admin/news/create" className="text-[var(--primary)] hover:underline">
               Create your first article
             </Link>
           </div>
         ) : (
-          <div className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] overflow-hidden">
             <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
-              <thead className="bg-gray-50 dark:bg-gray-700/50">
+              <thead className="bg-[var(--bg)]">
                 <tr>
-                  <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Title</th>
-                  <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Category</th>
-                  <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Sport</th>
-                  <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Lang</th>
-                  <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Status</th>
-                  <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white">Date</th>
-                  <th className="text-right px-6 py-4 font-semibold text-gray-900 dark:text-white">Actions</th>
+                  <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Title</th>
+                  <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Category</th>
+                  <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Sport</th>
+                  <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Lang</th>
+                  <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Status</th>
+                  <th className="text-left px-6 py-4 font-semibold text-[var(--text)]">Date</th>
+                  <th className="text-right px-6 py-4 font-semibold text-[var(--text)]">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {articles.map((a) => (
-                  <tr key={a.id} className="border-t border-gray-200 dark:border-gray-700">
+                  <tr key={a.id} className="border-t border-[var(--separator)]">
                     <td className="px-6 py-4">
                       <Link href={`/news/${a.slug}`} className="font-medium text-[var(--primary)] hover:underline" target="_blank">
                         {a.title}
                       </Link>
                     </td>
-                    <td className="px-6 py-4 text-gray-600 dark:text-gray-400">{a.category}</td>
-                    <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-sm">{a.sport || 'football'}</td>
-                    <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-sm">{a.language || 'en'}</td>
+                    <td className="px-6 py-4 text-[var(--text-muted)]">{a.category}</td>
+                    <td className="px-6 py-4 text-[var(--text-muted)] text-sm">{a.sport || 'football'}</td>
+                    <td className="px-6 py-4 text-[var(--text-muted)] text-sm">{a.language || 'en'}</td>
                     <td className="px-6 py-4">
-                      <span className={`px-2 py-1 rounded text-xs font-medium ${a.publishedAt ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                      <span className={`px-2 py-1 rounded text-xs font-medium ${a.publishedAt ? 'bg-green-100 text-green-800' : 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}>
                         {a.publishedAt ? 'Published' : 'Draft'}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-gray-600 dark:text-gray-400 text-sm">
+                    <td className="px-6 py-4 text-[var(--text-muted)] text-sm">
                       {a.publishedAt ? new Date(a.publishedAt).toLocaleDateString() : '-'}
                     </td>
                     <td className="px-6 py-4 text-right">

@@ -297,18 +297,18 @@ export default function AdminMarketplacePage() {
             <select
               value={priceFilter}
               onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
-              className="w-full sm:w-auto sm:min-w-[180px] rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500"
+              className="w-full sm:w-auto sm:min-w-[180px] rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--text)] focus:ring-2 focus:ring-emerald-500"
             >
               <option value="all">All listings</option>
               <option value="free">Free only</option>
               <option value="paid">Paid only</option>
               <option value="sold">Sold only (purchase count &gt; 0)</option>
             </select>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 shrink-0">Filter by tipster:</label>
+            <label className="text-sm font-medium text-[var(--text-muted)] shrink-0">Filter by tipster:</label>
             <select
               value={tipsterUsername}
               onChange={(e) => setTipsterUsername(e.target.value)}
-              className="w-full sm:w-auto sm:min-w-[200px] rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500"
+              className="w-full sm:w-auto sm:min-w-[200px] rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--text)] focus:ring-2 focus:ring-emerald-500"
             >
               <option value="">All tipsters</option>
               {tipsters.map((t) => (
@@ -324,7 +324,7 @@ export default function AdminMarketplacePage() {
                   setTipsterUsername('');
                   setPriceFilter('all');
                 }}
-                className="text-sm text-gray-600 dark:text-gray-400 hover:underline"
+                className="text-sm text-[var(--text-muted)] hover:underline"
               >
                 Clear filter
               </button>
@@ -332,26 +332,26 @@ export default function AdminMarketplacePage() {
           </div>
         </div>
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800/80 px-4 py-3">
-            <span className="text-sm font-medium text-gray-800 dark:text-gray-200">Multi-select:</span>
-            <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700 dark:text-gray-300">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--separator)] bg-[var(--card)] px-4 py-3">
+            <span className="text-sm font-medium text-[var(--text)]">Multi-select:</span>
+            <label className="flex items-center gap-2 cursor-pointer text-sm text-[var(--text-muted)]">
               <input
                 type="checkbox"
                 checked={allVisibleSelected}
                 onChange={() => (allVisibleSelected ? clearSelection() : selectAllVisible())}
                 disabled={picks.length === 0 || loading}
-                className="w-4 h-4 rounded border-gray-400 text-emerald-600 focus:ring-emerald-500"
+                className="w-4 h-4 rounded border-[var(--border)] text-emerald-600 focus:ring-emerald-500"
               />
               Select visible ({picks.length})
             </label>
-            <span className="text-sm text-gray-600 dark:text-gray-400">
+            <span className="text-sm text-[var(--text-muted)]">
               {selectedIds.length} selected
             </span>
             {selectedIds.length > 0 && (
               <button
                 type="button"
                 onClick={clearSelection}
-                className="text-sm text-gray-600 dark:text-gray-400 hover:underline"
+                className="text-sm text-[var(--text-muted)] hover:underline"
               >
                 Clear
               </button>
@@ -383,12 +383,12 @@ export default function AdminMarketplacePage() {
         </div>
 
         {diagnostic && (
-          <div className="mb-6 p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Marketplace diagnostic</h3>
-            <pre className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
+          <div className="mb-6 p-4 rounded-xl bg-[var(--fill-secondary)] border border-[var(--separator)]">
+            <h3 className="font-semibold text-[var(--text)] mb-2">Marketplace diagnostic</h3>
+            <pre className="text-sm text-[var(--text-muted)] whitespace-pre-wrap">
               {JSON.stringify(diagnostic, null, 2)}
             </pre>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
               {diagnostic.reason === 'All picks settled (matches finished)'
                 ? 'Matches have finished. Generate new predictions for upcoming fixtures.'
                 : diagnostic.reason === 'All pending picks have fixtures that already started'
@@ -400,14 +400,14 @@ export default function AdminMarketplacePage() {
 
         {loading && <LoadingSkeleton count={8} variant="cards" />}
         {!loading && picks.length === 0 && (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-              <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-[var(--card)] rounded-2xl shadow-lg border border-[var(--separator)] p-12 text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--fill-secondary)] flex items-center justify-center">
+              <svg className="w-8 h-8 text-[var(--text-tertiary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No picks on marketplace</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <h3 className="text-lg font-semibold text-[var(--text)] mb-2">No picks on marketplace</h3>
+            <p className="text-[var(--text-muted)]">
               {tipsterUsername
                 ? 'No picks for this tipster with the selected filters.'
                 : 'No picks match the selected filters (Pending / Not stated / Settled).'}
@@ -419,14 +419,14 @@ export default function AdminMarketplacePage() {
             {picks.map((a) => (
               <div key={a.id} className="relative">
                 <label
-                  className="absolute top-2 left-2 z-20 flex items-center justify-center w-8 h-8 rounded-lg bg-white/95 dark:bg-gray-900/95 border border-gray-200 dark:border-gray-600 shadow cursor-pointer"
+                  className="absolute top-2 left-2 z-20 flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--card)]/95 border border-[var(--separator)] shadow cursor-pointer"
                   title="Select for bulk delete"
                 >
                   <input
                     type="checkbox"
                     checked={selectedIds.includes(a.id)}
                     onChange={() => toggleSelect(a.id)}
-                    className="w-4 h-4 rounded border-gray-400 text-emerald-600 focus:ring-emerald-500"
+                    className="w-4 h-4 rounded border-[var(--border)] text-emerald-600 focus:ring-emerald-500"
                   />
                 </label>
                 <PickCard

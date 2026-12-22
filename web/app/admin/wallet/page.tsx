@@ -148,8 +148,8 @@ export default function AdminWalletPage() {
             </div>
 
             {adjustingWallet !== null && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Adjust Wallet Balance</h3>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6 mb-6">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Adjust Wallet Balance</h3>
                 <div className="space-y-4">
                   <Input
                     id="wallet-adjust-amount"
@@ -181,7 +181,7 @@ export default function AdminWalletPage() {
                         setAdjustAmount('');
                         setAdjustReason('');
                       }}
-                      className="px-6 py-2 rounded-xl bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                      className="px-6 py-2 rounded-xl bg-[var(--fill-secondary)] text-[var(--text-muted)] font-semibold hover:bg-[var(--border)] transition-colors"
                     >
                       Cancel
                     </button>
@@ -194,27 +194,27 @@ export default function AdminWalletPage() {
               <div className="ios-grouped-section overflow-hidden">
                 {wallets.length === 0 ? (
                   <div className="p-12 text-center">
-                    <p className="text-gray-600 dark:text-gray-400 text-lg">No wallets found</p>
+                    <p className="text-[var(--text-muted)] text-lg">No wallets found</p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                   <table className="min-w-full divide-y divide-[var(--border)]">
-                    <thead className="bg-gray-50 dark:bg-gray-800">
+                    <thead className="bg-[var(--bg)]">
                       <tr>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">User</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Balance</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">User</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Balance</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Status</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody className="divide-y divide-[var(--separator)]">
                       {wallets.map((w) => (
-                        <tr key={w.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                        <tr key={w.id} className="hover:bg-[var(--fill-secondary)] transition-colors">
                           <td className="px-6 py-4">
-                            <p className="font-medium text-gray-900 dark:text-white">{w.user?.displayName || `User ${w.userId}`}</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{w.user?.email || '-'}</p>
+                            <p className="font-medium text-[var(--text)]">{w.user?.displayName || `User ${w.userId}`}</p>
+                            <p className="text-sm text-[var(--text-muted)]">{w.user?.email || '-'}</p>
                           </td>
-                          <td className="px-6 py-4 font-semibold text-gray-900 dark:text-white">GHS {Number(w.balance).toFixed(2)}</td>
+                          <td className="px-6 py-4 font-semibold text-[var(--text)]">GHS {Number(w.balance).toFixed(2)}</td>
                           <td className="px-6 py-4">
                             <span className={`px-2 py-1 rounded text-xs font-medium ${
                               w.status === 'active' 
@@ -265,28 +265,28 @@ export default function AdminWalletPage() {
               </div>
             )}
             {!loading && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] overflow-hidden">
                 {transactions.length === 0 ? (
                   <div className="p-12 text-center">
-                    <p className="text-gray-600 dark:text-gray-400 text-lg">No transactions found</p>
+                    <p className="text-[var(--text-muted)] text-lg">No transactions found</p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead className="bg-gray-50 dark:bg-gray-800">
+                  <table className="min-w-full divide-y divide-[var(--separator)]">
+                    <thead className="bg-[var(--bg)]">
                       <tr>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">User ID</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Type</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Amount</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Description</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Date</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">User ID</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Type</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Amount</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Status</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Description</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Date</th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody className="bg-[var(--card)] divide-y divide-[var(--separator)]">
                       {transactions.map((t) => (
-                        <tr key={t.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{t.userId}</td>
+                        <tr key={t.id} className="hover:bg-[var(--fill-secondary)] transition-colors">
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--text)]">{t.userId}</td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">{t.type}</span>
                           </td>
@@ -304,8 +304,8 @@ export default function AdminWalletPage() {
                               {t.status}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{t.description || '-'}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                          <td className="px-6 py-4 text-sm text-[var(--text-muted)]">{t.description || '-'}</td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--text-muted)]">
                             {new Date(t.createdAt).toLocaleString()}
                           </td>
                         </tr>

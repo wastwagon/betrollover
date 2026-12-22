@@ -158,12 +158,12 @@ export default function AdminNotificationsPage() {
             {deliverySummary.map((s, idx) => (
               <div
                 key={`${s.audience}-${s.deliveryMode}-${idx}`}
-                className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4"
+                className="rounded-xl border border-[var(--separator)] bg-[var(--card)] p-4"
               >
-                <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                <p className="text-xs uppercase tracking-wide text-[var(--text-tertiary)]">
                   {(s.audience || 'unknown')} · {(s.deliveryMode || 'unknown')}
                 </p>
-                <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{s.count}</p>
+                <p className="mt-1 text-2xl font-bold text-[var(--text)]">{s.count}</p>
               </div>
             ))}
           </div>
@@ -176,33 +176,33 @@ export default function AdminNotificationsPage() {
         )}
 
         {!loading && (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] overflow-hidden">
             {notifications.length === 0 ? (
               <div className="p-12 text-center">
-                <p className="text-gray-600 dark:text-gray-400 text-lg">No notifications found</p>
+                <p className="text-[var(--text-muted)] text-lg">No notifications found</p>
               </div>
             ) : (
               <>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead className="bg-gray-50 dark:bg-gray-800">
+                  <table className="min-w-full divide-y divide-[var(--separator)]">
+                    <thead className="bg-[var(--bg)]">
                       <tr>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">User ID</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Title</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Message</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Type</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Routing</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Date</th>
-                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">User ID</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Title</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Message</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Type</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Status</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Routing</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Date</th>
+                        <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody className="bg-[var(--card)] divide-y divide-[var(--separator)]">
                       {notifications.map((n) => (
-                        <tr key={n.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                          <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">{n.userId}</td>
-                          <td className="px-6 py-4 text-sm text-gray-900 dark:text-white font-medium">{n.title}</td>
-                          <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400 max-w-md truncate">{n.message}</td>
+                        <tr key={n.id} className="hover:bg-[var(--fill-secondary)] transition-colors">
+                          <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-[var(--text)]">{n.userId}</td>
+                          <td className="px-6 py-4 text-sm text-[var(--text)] font-medium">{n.title}</td>
+                          <td className="px-6 py-4 text-sm text-[var(--text-muted)] max-w-md truncate">{n.message}</td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">{n.type}</span>
                           </td>
@@ -221,7 +221,7 @@ export default function AdminNotificationsPage() {
                               </span>
                             </div>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--text-muted)]">
                             {new Date(n.createdAt).toLocaleString()}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
@@ -239,23 +239,23 @@ export default function AdminNotificationsPage() {
                   </table>
                 </div>
                 {totalPages > 1 && (
-                  <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="px-6 py-4 border-t border-[var(--separator)] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="button"
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       disabled={page === 1}
-                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-2 sm:order-1"
+                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:bg-[var(--border)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-2 sm:order-1"
                     >
                       Previous
                     </button>
-                    <span className="text-sm text-gray-600 dark:text-gray-400 text-center order-1 sm:order-2">
+                    <span className="text-sm text-[var(--text-muted)] text-center order-1 sm:order-2">
                       Page {page} of {totalPages}
                     </span>
                     <button
                       type="button"
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                       disabled={page === totalPages}
-                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-3"
+                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:bg-[var(--border)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-3"
                     >
                       Next
                     </button>

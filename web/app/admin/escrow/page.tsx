@@ -174,8 +174,8 @@ export default function AdminEscrowPage() {
           <div className="space-y-10">
             {!hasAnyRows ? (
               <div className="ios-grouped-section p-12 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-                  <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--fill-secondary)] flex items-center justify-center">
+                  <svg className="w-8 h-8 text-[var(--text-tertiary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -197,33 +197,33 @@ export default function AdminEscrowPage() {
                         <table className="min-w-full divide-y divide-[var(--separator)]">
                           <thead className="bg-[var(--fill-secondary)]/50">
                             <tr>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[10rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[10rem]">
                                 Buyer
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[10rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[10rem]">
                                 Tipster
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Pick
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Gross
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[7rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[7rem]">
                                 Tipster (net)
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[7rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[7rem]">
                                 Platform fee
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Status
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Date
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="bg-white dark:bg-gray-800 divide-y divide-[var(--separator)]">
+                          <tbody className="bg-[var(--card)] divide-y divide-[var(--separator)]">
                             {funds.map((f) => {
                               const buyer = formatPerson(f.buyerDisplayName, f.buyerUsername, f.userId, f.buyerEmail);
                               const tipsterId = f.tipsterUserId ?? 0;
@@ -243,7 +243,7 @@ export default function AdminEscrowPage() {
                                     <div className="text-xs text-[var(--text-tertiary)]">{tipster.sub}</div>
                                   </td>
                                   <td className="px-4 py-4 text-sm text-[var(--text)] max-w-[14rem]">
-                                    <div className="font-mono text-xs text-gray-600 dark:text-gray-300">#{f.pickId}</div>
+                                    <div className="font-mono text-xs text-[var(--text-muted)]">#{f.pickId}</div>
                                     {f.pickTitle ? (
                                       <div className="text-xs text-[var(--text-tertiary)] truncate" title={f.pickTitle}>
                                         {f.pickTitle}
@@ -276,7 +276,7 @@ export default function AdminEscrowPage() {
                                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                                           : f.status === 'released'
                                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
-                                            : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
+                                            : 'bg-[var(--fill-secondary)] text-[var(--text)]'
                                       }`}
                                     >
                                       {settlementStatusLabel(f.status)}
@@ -303,33 +303,33 @@ export default function AdminEscrowPage() {
                         <table className="min-w-full divide-y divide-[var(--separator)]">
                           <thead className="bg-[var(--fill-secondary)]/50">
                             <tr>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[10rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[10rem]">
                                 Subscriber
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[10rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[10rem]">
                                 Tipster
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Package
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Gross
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[7rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[7rem]">
                                 Tipster (net)
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider min-w-[7rem]">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider min-w-[7rem]">
                                 Platform fee
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Status
                               </th>
-                              <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                              <th className="px-4 py-4 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                                 Date
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="bg-white dark:bg-gray-800 divide-y divide-[var(--separator)]">
+                          <tbody className="bg-[var(--card)] divide-y divide-[var(--separator)]">
                             {subscriptionFunds.map((f) => {
                               const buyer = formatPerson(f.buyerDisplayName, f.buyerUsername, f.userId, f.buyerEmail);
                               const tipsterId = f.tipsterUserId ?? 0;
@@ -350,7 +350,7 @@ export default function AdminEscrowPage() {
                                   </td>
                                   <td className="px-4 py-4 text-sm text-[var(--text)] max-w-[14rem]">
                                     {f.subscriptionId != null ? (
-                                      <div className="font-mono text-xs text-gray-600 dark:text-gray-300">sub #{f.subscriptionId}</div>
+                                      <div className="font-mono text-xs text-[var(--text-muted)]">sub #{f.subscriptionId}</div>
                                     ) : null}
                                     {f.packageName ? (
                                       <div className="text-xs text-[var(--text-tertiary)] truncate" title={f.packageName}>
@@ -384,7 +384,7 @@ export default function AdminEscrowPage() {
                                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                                           : f.status === 'released'
                                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
-                                            : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
+                                            : 'bg-[var(--fill-secondary)] text-[var(--text)]'
                                       }`}
                                     >
                                       {settlementStatusLabel(f.status)}

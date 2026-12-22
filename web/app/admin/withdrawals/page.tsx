@@ -136,10 +136,10 @@ function DetailRow({
   const { notify } = useAppFeedback();
   if (value == null || value === '') return null;
   return (
-    <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 py-2 border-b border-gray-100 dark:border-gray-700/80 last:border-0">
+    <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 py-2 border-b border-[var(--separator)] last:border-0">
       <span className="text-xs font-semibold text-[var(--text-tertiary)] shrink-0 sm:w-36">{label}</span>
       <div className="flex-1 min-w-0 flex items-start gap-2">
-        <span className={`text-sm text-gray-900 dark:text-gray-100 break-all ${mono ? 'font-mono text-[13px]' : ''}`}>
+        <span className={`text-sm text-[var(--text)] break-all ${mono ? 'font-mono text-[13px]' : ''}`}>
           {value}
         </span>
         {copyLabel && (
@@ -170,17 +170,17 @@ function PayoutDetailModal({ w, onClose }: { w: Withdrawal; onClose: () => void 
       onKeyDown={(e) => e.key === 'Escape' && onClose()}
     >
       <div
-        className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-[var(--separator)]"
+        className="bg-[var(--card)] rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-[var(--separator)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 px-5 py-4 border-b border-[var(--separator)] bg-white/95 dark:bg-gray-900/95 backdrop-blur">
+        <div className="sticky top-0 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 px-5 py-4 border-b border-[var(--separator)] bg-[var(--card)]/95 backdrop-blur">
           <h2 id="payout-detail-title" className="text-lg font-bold text-[var(--text)] min-w-0 pr-2">
             Payout details · Withdrawal #{w.id}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto shrink-0 rounded-sm px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-center"
+            className="w-full sm:w-auto shrink-0 rounded-sm px-3 py-1.5 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] text-center"
           >
             Close
           </button>
@@ -277,7 +277,7 @@ function PayoutDetailModal({ w, onClose }: { w: Withdrawal; onClose: () => void 
           {pm?.manualDetails && !parsed && (
             <section>
               <h3 className="text-xs font-bold uppercase tracking-wide text-amber-600 mb-2">Raw manual details</h3>
-              <pre className="text-xs font-mono bg-gray-100 dark:bg-gray-800 p-3 rounded-lg overflow-x-auto whitespace-pre-wrap break-all">
+              <pre className="text-xs font-mono bg-[var(--fill-secondary)] p-3 rounded-lg overflow-x-auto whitespace-pre-wrap break-all">
                 {pm.manualDetails}
               </pre>
             </section>
@@ -483,7 +483,7 @@ export default function AdminWithdrawalsPage() {
                             <td className="px-5 py-4 whitespace-nowrap text-sm font-bold text-red-600 dark:text-red-400">
                               {w.currency || 'GHS'} {Number(w.amount).toFixed(2)}
                             </td>
-                            <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300 max-w-[min(100%,280px)]">
+                            <td className="px-5 py-4 text-sm text-[var(--text-muted)] max-w-[min(100%,280px)]">
                               <p className="line-clamp-2 break-words" title={formatPayoutInfo(w.payoutMethod)}>
                                 {formatPayoutInfo(w.payoutMethod)}
                               </p>
@@ -499,7 +499,7 @@ export default function AdminWithdrawalsPage() {
                               <span className={`px-2 py-1 rounded-[var(--radius-xs)] text-xs font-semibold ${adminWithdrawalStatusBadgeClass(w.status)}`}>
                                 {adminWithdrawalStatusLabel(w.status)}
                               </span>
-                              <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-1">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)] mt-1">
                                 {payoutRailLabel(w)}
                               </p>
                               {w.failureReason && (
@@ -514,18 +514,18 @@ export default function AdminWithdrawalsPage() {
                               {w.updatedAt &&
                                 w.createdAt &&
                                 new Date(w.updatedAt).getTime() !== new Date(w.createdAt).getTime() && (
-                                  <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">
+                                  <p className="text-[11px] text-[var(--text-tertiary)] mt-0.5">
                                     Updated {formatDate(w.updatedAt)}
                                   </p>
                                 )}
                               {w.paystackTransferCode && (
-                                <p className="text-[11px] font-mono text-gray-400 dark:text-gray-500 mt-0.5 truncate max-w-[140px]" title={w.paystackTransferCode}>
+                                <p className="text-[11px] font-mono text-[var(--text-tertiary)] mt-0.5 truncate max-w-[140px]" title={w.paystackTransferCode}>
                                   PS: {w.paystackTransferCode.slice(0, 18)}
                                   {w.paystackTransferCode.length > 18 ? '…' : ''}
                                 </p>
                               )}
                               {w.externalTxHash && (
-                                <p className="text-[11px] font-mono text-gray-400 dark:text-gray-500 mt-0.5 truncate max-w-[140px]" title={w.externalTxHash}>
+                                <p className="text-[11px] font-mono text-[var(--text-tertiary)] mt-0.5 truncate max-w-[140px]" title={w.externalTxHash}>
                                   TX: {w.externalTxHash.slice(0, 18)}
                                   {w.externalTxHash.length > 18 ? '…' : ''}
                                 </p>
@@ -536,11 +536,11 @@ export default function AdminWithdrawalsPage() {
                             <td className="px-5 py-4 min-w-[180px]">
                               {rowBusy ? (
                                 <span className="text-xs text-[var(--text-tertiary)] inline-flex items-center gap-1">
-                                  <span className="inline-block h-3 w-3 rounded-full border-2 border-gray-400 border-t-transparent animate-spin" aria-hidden />
+                                  <span className="inline-block h-3 w-3 rounded-full border-2 border-[var(--border)] border-t-transparent animate-spin" aria-hidden />
                                   Updating…
                                 </span>
                               ) : !canAdminActOnWithdrawal(w.status) ? (
-                                <span className="text-xs text-gray-400 dark:text-gray-500">—</span>
+                                <span className="text-xs text-[var(--text-tertiary)]">—</span>
                               ) : action.type === 'none' ? (
                                 <div className="flex flex-wrap gap-2">
                                   <button
@@ -565,7 +565,7 @@ export default function AdminWithdrawalsPage() {
                                         void updateStatus(w.id, 'cancelled', 'Cancelled by admin');
                                       }
                                     }}
-                                    className="px-3 py-1.5 rounded-sm bg-gray-500 hover:bg-gray-600 text-white text-xs font-semibold transition-colors"
+                                    className="px-3 py-1.5 rounded-sm bg-[var(--fill-secondary)] hover:bg-[var(--border)] text-[var(--text)] text-xs font-semibold transition-colors"
                                   >
                                     Cancel & refund
                                   </button>
@@ -601,7 +601,7 @@ export default function AdminWithdrawalsPage() {
                                     <button
                                       type="button"
                                       onClick={() => setAction(w.id, { type: 'none' })}
-                                      className="px-3 py-1.5 rounded-sm border border-gray-300 text-gray-700 dark:text-gray-300 text-xs hover:bg-[var(--fill-secondary)]/40"
+                                      className="px-3 py-1.5 rounded-sm border border-[var(--border)] text-[var(--text-muted)] text-xs hover:bg-[var(--fill-secondary)]/40"
                                     >
                                       Back
                                     </button>
@@ -630,7 +630,7 @@ export default function AdminWithdrawalsPage() {
                                     <button
                                       type="button"
                                       onClick={() => setAction(w.id, { type: 'none' })}
-                                      className="px-3 py-1.5 rounded-sm border border-gray-300 text-gray-700 dark:text-gray-300 text-xs hover:bg-[var(--fill-secondary)]/40"
+                                      className="px-3 py-1.5 rounded-sm border border-[var(--border)] text-[var(--text-muted)] text-xs hover:bg-[var(--fill-secondary)]/40"
                                     >
                                       Back
                                     </button>
@@ -651,7 +651,7 @@ export default function AdminWithdrawalsPage() {
                       type="button"
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       disabled={page === 1}
-                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-2 sm:order-1"
+                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:bg-[var(--border)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-2 sm:order-1"
                     >
                       Previous
                     </button>
@@ -660,7 +660,7 @@ export default function AdminWithdrawalsPage() {
                       type="button"
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                       disabled={page === totalPages}
-                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-3"
+                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:bg-[var(--border)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-3"
                     >
                       Next
                     </button>

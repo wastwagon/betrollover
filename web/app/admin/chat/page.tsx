@@ -226,7 +226,7 @@ export default function AdminChatPage() {
         </div>
 
         {loading && (
-          <div className="text-center py-12 text-gray-500">Loading...</div>
+          <div className="text-center py-12 text-[var(--text-tertiary)]">Loading...</div>
         )}
 
         {/* ── Flagged Messages ── */}
@@ -254,7 +254,7 @@ export default function AdminChatPage() {
                         )}
                       </div>
                       <p className="text-[var(--text)] text-sm bg-[var(--fill-secondary)] rounded-sm px-3 py-2">{msg.content}</p>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-[var(--text-tertiary)] mt-1">
                         {new Date(msg.created_at).toLocaleString()}
                       </p>
                     </div>
@@ -269,7 +269,7 @@ export default function AdminChatPage() {
                       <button
                         type="button"
                         onClick={() => openBanModal(msg.user_id, msg.username)}
-                        className="flex-1 sm:flex-none bg-gray-700 hover:bg-gray-600 text-white text-xs px-3 py-1.5 rounded-sm"
+                        className="flex-1 sm:flex-none bg-[var(--fill-secondary)] hover:bg-[var(--border)] text-[var(--text)] text-xs px-3 py-1.5 rounded-sm"
                       >
                         Mute/Ban
                       </button>
@@ -309,7 +309,7 @@ export default function AdminChatPage() {
                       <th className="pb-3">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-800">
+                  <tbody className="divide-y divide-[var(--separator)]">
                     {bans.map((ban) => (
                       <tr key={ban.id} className="py-3">
                         <td className="py-3 pr-4 font-medium">{ban.username}</td>
@@ -363,7 +363,7 @@ export default function AdminChatPage() {
                 <button
                   type="button"
                   onClick={() => setEditRoom({ ...room })}
-                  className="w-full sm:w-auto shrink-0 bg-gray-700 hover:bg-gray-600 text-sm px-3 py-1.5 rounded-sm text-center"
+                  className="w-full sm:w-auto shrink-0 bg-[var(--fill-secondary)] hover:bg-[var(--border)] text-[var(--text)] text-sm px-3 py-1.5 rounded-sm text-center"
                 >
                   Edit
                 </button>
@@ -376,7 +376,7 @@ export default function AdminChatPage() {
       {/* Ban modal */}
       {banModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-[var(--card)] rounded-xl p-6 w-full max-w-md border border-gray-700">
+          <div className="bg-[var(--card)] rounded-xl p-6 w-full max-w-md border border-[var(--border)]">
             <h3 className="font-bold text-lg mb-4">
               {banModal.username ? `Mute / Ban ${banModal.username}` : 'Issue Ban'}
             </h3>
@@ -401,7 +401,7 @@ export default function AdminChatPage() {
                     key={t}
                     onClick={() => setBanType(t)}
                     className={`flex-1 py-2 rounded-lg text-sm font-medium border ${
-                      banType === t ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'border-gray-700 text-[var(--text-muted)]'
+                      banType === t ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'border-[var(--border)] text-[var(--text-muted)]'
                     }`}
                   >
                     {t === 'mute' ? 'Mute' : 'Ban'}
@@ -448,7 +448,7 @@ export default function AdminChatPage() {
               </button>
               <button type="button"
                 onClick={() => setBanModal(null)}
-                className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-[var(--radius-sm)] font-medium text-sm"
+                className="flex-1 bg-[var(--fill-secondary)] hover:bg-[var(--border)] text-[var(--text)] py-2 rounded-[var(--radius-sm)] font-medium text-sm"
               >
                 Cancel
               </button>
@@ -460,7 +460,7 @@ export default function AdminChatPage() {
       {/* Room edit modal */}
       {editRoom && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-[var(--card)] rounded-xl p-6 w-full max-w-md border border-gray-700">
+          <div className="bg-[var(--card)] rounded-xl p-6 w-full max-w-md border border-[var(--border)]">
             <h3 className="font-bold text-lg mb-4">Edit Room: {editRoom.icon} {editRoom.name}</h3>
 
             <div className="mb-4">
@@ -504,7 +504,7 @@ export default function AdminChatPage() {
               </button>
               <button type="button"
                 onClick={() => setEditRoom(null)}
-                className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-[var(--radius-sm)] font-medium text-sm"
+                className="flex-1 bg-[var(--fill-secondary)] hover:bg-[var(--border)] text-[var(--text)] py-2 rounded-[var(--radius-sm)] font-medium text-sm"
               >
                 Cancel
               </button>

@@ -145,11 +145,11 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
 
   return (
     <div className="space-y-4">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+      <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-4 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active users</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+            <h3 className="text-lg font-semibold text-[var(--text)]">Active users</h3>
+            <p className="text-sm text-[var(--text-tertiary)] mt-0.5">
               Signed-in members and guest devices seen in the selected window. A guest who signs in is counted once, as the member. Admin accounts (including yours) are hidden unless you tick Include admins; search-engine crawlers are excluded.
             </p>
           </div>
@@ -160,7 +160,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                 setWindowKey(e.target.value as ActiveWindow);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
+              className="px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--text)]"
               aria-label="Time window"
             >
               {WINDOWS.map((w) => (
@@ -172,9 +172,9 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search username or email"
-              className="w-full sm:w-56 px-3 py-2 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
+              className="w-full sm:w-56 px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--text)]"
             />
-            <label className="inline-flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
+            <label className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
               <input
                 type="checkbox"
                 checked={includeAdmins}
@@ -200,20 +200,20 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
               className={`px-3.5 py-1.5 rounded-sm text-sm font-semibold border transition-colors ${
                 type === tab.value
                   ? 'bg-emerald-600 border-emerald-600 text-white'
-                  : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-emerald-500'
+                  : 'bg-[var(--card)] border-[var(--border)] text-[var(--text-muted)] hover:border-emerald-500'
               }`}
             >
               {tab.label} <span className="opacity-80">({tab.count.toLocaleString()})</span>
             </button>
           ))}
-          <span className="ml-auto text-xs text-gray-500 dark:text-gray-400">
+          <span className="ml-auto text-xs text-[var(--text-tertiary)]">
             {LIVE_WINDOWS.includes(windowKey) ? 'Auto-refreshes every 30s · ' : ''}
             {updatedAt ? `Updated ${updatedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}` : ''}
           </span>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] overflow-hidden">
         {error ? (
           <p className="p-6 text-sm text-red-600">{error}</p>
         ) : loading && !data ? (
@@ -221,14 +221,14 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
             <div className="w-8 h-8 rounded-full border-4 border-[var(--primary)] border-t-transparent animate-spin" />
           </div>
         ) : data && data.items.length === 0 ? (
-          <p className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">
+          <p className="p-8 text-center text-sm text-[var(--text-tertiary)]">
             Nobody matches these filters in this window.
           </p>
         ) : data ? (
           <div className="overflow-x-auto">
             <table className="w-full text-sm min-w-[760px]">
               <thead>
-                <tr className="text-left text-xs uppercase tracking-wider text-gray-500 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/30">
+                <tr className="text-left text-xs uppercase tracking-wider text-[var(--text-tertiary)] border-b border-[var(--separator)] bg-[var(--bg)]">
                   <th className="px-4 py-3 font-semibold">User</th>
                   <th className="px-4 py-3 font-semibold">Last seen</th>
                   <th className="px-4 py-3 font-semibold text-right">Pages</th>
@@ -238,9 +238,9 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                   <th className="px-4 py-3 font-semibold">Source</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+              <tbody className="divide-y divide-[var(--separator)]">
                 {data.items.map((u, i) => (
-                  <tr key={`${u.kind}-${u.userId ?? u.guestId ?? i}`} className="hover:bg-gray-50 dark:hover:bg-gray-700/40">
+                  <tr key={`${u.kind}-${u.userId ?? u.guestId ?? i}`} className="hover:bg-[var(--fill-secondary)]">
                     <td className="px-4 py-3">
                       {u.kind === 'member' ? (
                         <div className="flex items-center gap-3 min-w-0">
@@ -253,7 +253,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-semibold text-gray-900 dark:text-white truncate">
+                            <p className="font-semibold text-[var(--text)] truncate">
                               {u.displayName || u.username || `User #${u.userId}`}
                               {u.role && u.role !== 'user' && (
                                 <span className={`ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
@@ -265,7 +265,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                                 </span>
                               )}
                             </p>
-                            <p className="text-xs text-gray-500 truncate">
+                            <p className="text-xs text-[var(--text-tertiary)] truncate">
                               @{u.username ?? u.userId}
                               {u.email ? ` · ${u.email}` : ''}
                             </p>
@@ -273,28 +273,28 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                         </div>
                       ) : (
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 shrink-0 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-500 flex items-center justify-center text-xs font-bold">G</div>
+                          <div className="w-8 h-8 shrink-0 rounded-full bg-[var(--fill-secondary)] text-[var(--text-tertiary)] flex items-center justify-center text-xs font-bold">G</div>
                           <div>
-                            <p className="font-medium text-gray-700 dark:text-gray-300">Guest</p>
-                            <p className="text-xs text-gray-500 font-mono">device …{u.guestId ?? '—'}</p>
+                            <p className="font-medium text-[var(--text-muted)]">Guest</p>
+                            <p className="text-xs text-[var(--text-tertiary)] font-mono">device …{u.guestId ?? '—'}</p>
                           </div>
                         </div>
                       )}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <span className="text-gray-900 dark:text-white">{timeAgo(u.lastSeen)}</span>
+                      <span className="text-[var(--text)]">{timeAgo(u.lastSeen)}</span>
                       {!u.trackedActivity && (
-                        <span className="block text-[10px] text-gray-500">login only</span>
+                        <span className="block text-[10px] text-[var(--text-tertiary)]">login only</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-right font-semibold">{u.trackedActivity ? u.pageViews : '—'}</td>
                     <td className="px-4 py-3 text-right">{u.trackedActivity ? u.sessions : '—'}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-gray-700 dark:text-gray-300 max-w-[200px] truncate">{u.lastPage ?? '—'}</td>
-                    <td className="px-4 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">
+                    <td className="px-4 py-3 font-mono text-xs text-[var(--text-muted)] max-w-[200px] truncate">{u.lastPage ?? '—'}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-[var(--text-muted)]">
                       {u.country ? `${flagEmoji(u.country)} ${u.country}` : '—'}
-                      {u.deviceType ? <span className="text-xs text-gray-500"> · {u.deviceType}</span> : null}
+                      {u.deviceType ? <span className="text-xs text-[var(--text-tertiary)]"> · {u.deviceType}</span> : null}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">
+                    <td className="px-4 py-3 whitespace-nowrap text-[var(--text-muted)]">
                       {u.source ? SOURCE_LABELS[u.source] ?? u.source : '—'}
                     </td>
                   </tr>
@@ -305,8 +305,8 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
         ) : null}
 
         {data && data.total > PAGE_SIZE && (
-          <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-gray-200 dark:border-gray-700 text-sm">
-            <span className="text-gray-500">
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-[var(--separator)] text-sm">
+            <span className="text-[var(--text-tertiary)]">
               {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, data.total)} of {data.total.toLocaleString()}
             </span>
             <div className="flex gap-2">
@@ -314,7 +314,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 disabled:opacity-40"
+                className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] disabled:opacity-40"
               >
                 Previous
               </button>
@@ -322,7 +322,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-gray-300 dark:border-gray-600 disabled:opacity-40"
+                className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] disabled:opacity-40"
               >
                 Next
               </button>

@@ -374,14 +374,14 @@ export default function AdminSettingsPage() {
           <div className="flex items-center justify-center py-12">
             <div className="flex flex-col items-center gap-3">
               <div className="w-12 h-12 rounded-full border-4 border-red-200 border-t-red-600 animate-spin" />
-              <p className="text-gray-600 dark:text-gray-400 font-medium">Loading settings...</p>
+              <p className="text-[var(--text-muted)] font-medium">Loading settings...</p>
             </div>
           </div>
         )}
         {!loading && !settings && (
           <div className="bg-amber-50 dark:bg-amber-900/20 border-2 border-amber-200 dark:border-amber-800 rounded-2xl p-4 sm:p-8 max-w-2xl">
             <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200 mb-2">Could not load settings</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+            <p className="text-sm text-[var(--text-muted)] mb-4">
               The settings API may be unavailable or your session may have expired. Try refreshing the page or logging in again.
             </p>
             <button type="button"
@@ -395,7 +395,7 @@ export default function AdminSettingsPage() {
         {!loading && settings && (
           <div className="space-y-8 max-w-6xl">
             {/* API Configuration Card */}
-            <div className={`bg-white dark:bg-gray-800 rounded-2xl shadow-sm border-2 overflow-hidden transition-all ${
+            <div className={`bg-[var(--card)] rounded-2xl shadow-sm border-2 overflow-hidden transition-all ${
               settings.apiSportsConfigured 
                 ? 'border-emerald-200 dark:border-emerald-800' 
                 : 'border-amber-200 dark:border-amber-800'
@@ -423,8 +423,8 @@ export default function AdminSettingsPage() {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">API-Sports Football</h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                      <h3 className="text-xl font-bold text-[var(--text)] mb-1">API-Sports Football</h3>
+                      <p className="text-sm text-[var(--text-muted)] mb-3">
                         External API integration for fixtures and match data
                       </p>
                       <div className="flex items-center gap-3">
@@ -443,7 +443,7 @@ export default function AdminSettingsPage() {
                 {/* API Key Input */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-[var(--text-muted)] mb-2">
                       API Key
                     </label>
                     <div className="relative">
@@ -458,7 +458,7 @@ export default function AdminSettingsPage() {
                       <button
                         type="button"
                         onClick={() => setShowApiKey(!showApiKey)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] hover:text-[var(--text)]"
                       >
                         {showApiKey ? (
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -476,9 +476,9 @@ export default function AdminSettingsPage() {
 
                   {/* Usage Display */}
                   {usage && usage.limit > 0 && (
-                    <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
+                    <div className="bg-[var(--bg)] rounded-xl p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Daily API Usage</span>
+                        <span className="text-sm font-medium text-[var(--text-muted)]">Daily API Usage</span>
                         <span className={`text-sm font-semibold ${
                           usage.remaining < usage.limit * 0.1 
                             ? 'text-red-600 dark:text-red-400' 
@@ -489,7 +489,7 @@ export default function AdminSettingsPage() {
                           {usage.remaining} / {usage.limit} remaining
                         </span>
                       </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2.5">
+                      <div className="w-full bg-[var(--fill-secondary)] rounded-full h-2.5">
                         <div
                           className={`h-2.5 rounded-full transition-all ${
                             usage.remaining < usage.limit * 0.1
@@ -501,7 +501,7 @@ export default function AdminSettingsPage() {
                           style={{ width: `${(usage.remaining / usage.limit) * 100}%` }}
                         />
                       </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+                      <p className="text-xs text-[var(--text-muted)] mt-2">
                         {usage.used} requests used today
                       </p>
                     </div>
@@ -596,7 +596,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Paystack Payment Gateway */}
-            <div className={`bg-white dark:bg-gray-800 rounded-2xl shadow-sm border-2 overflow-hidden ${
+            <div className={`bg-[var(--card)] rounded-2xl shadow-sm border-2 overflow-hidden ${
               paystackConfigured
                 ? 'border-emerald-200 dark:border-emerald-800'
                 : 'border-amber-200 dark:border-amber-800'
@@ -613,8 +613,8 @@ export default function AdminSettingsPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">Paystack Payment Gateway</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                    <h3 className="text-xl font-bold text-[var(--text)] mb-1">Paystack Payment Gateway</h3>
+                    <p className="text-sm text-[var(--text-muted)] mb-2">
                       Wallet top-ups are manual on Telegram while Paystack cannot activate this account. Keys below stay saved for if a registered business is approved later. Instant Ghana Mobile Money payouts (Transfers) stay off until then.
                     </p>
                     <span className={`inline-flex items-center px-4 py-2 rounded-sm text-sm font-semibold ${
@@ -656,19 +656,19 @@ export default function AdminSettingsPage() {
                     onChange={(e) => setPaystackPublicKey(e.target.value)}
                     placeholder="pk_live_xxxx or pk_test_xxxx"
                   />
-                  <p className="text-xs text-gray-600 dark:text-gray-400">
+                  <p className="text-xs text-[var(--text-muted)]">
                     Get keys from <a href="https://dashboard.paystack.com/#/settings/developers" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 underline">Paystack Dashboard</a>. Paste a full live secret (not <code className="font-mono">sk_live_xxx</code>). Leave blank to keep the stored key. If deposits fail with “integration deactivated”, paste a fresh live secret or clear the stored key so <code className="font-mono">PAYSTACK_SECRET_KEY</code> is used.
                   </p>
-                  <label className="flex items-start gap-2 text-sm text-gray-800 dark:text-gray-200">
+                  <label className="flex items-start gap-2 text-sm text-[var(--text)]">
                     <input
                       type="checkbox"
                       checked={paystackTransfersEnabled}
                       onChange={(e) => setPaystackTransfersEnabled(e.target.checked)}
-                      className="mt-0.5 rounded border-gray-300"
+                      className="mt-0.5 rounded border-[var(--border)]"
                     />
                     <span>
                       <span className="font-semibold">Enable instant Mobile Money payouts</span>
-                      <span className="block text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+                      <span className="block text-xs text-[var(--text-muted)] mt-0.5">
                         Uses Paystack Transfers. Leave off on a Starter account — withdrawals stay on the admin manual queue. Turn on only after Paystack has approved a Registered Business.
                       </span>
                     </span>
@@ -765,7 +765,7 @@ export default function AdminSettingsPage() {
                       }
                     }}
                     disabled={paystackSaving}
-                    className="text-sm font-medium text-gray-600 dark:text-gray-300 underline underline-offset-2 hover:text-gray-900 dark:hover:text-white disabled:opacity-50"
+                    className="text-sm font-medium text-[var(--text-muted)] underline underline-offset-2 hover:text-[var(--text)] dark:hover:text-white disabled:opacity-50"
                   >
                     Clear stored secret (use .env)
                   </button>
@@ -774,7 +774,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Database migrations – auto-run on deploy; admin can run or mark applied */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border-2 border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div className="bg-[var(--card)] rounded-2xl shadow-sm border-2 border-[var(--separator)] overflow-hidden">
               <div className="p-4 sm:p-8 bg-[var(--fill-secondary)]">
                 <div className="flex items-start justify-between mb-6 min-w-0">
                   <div className="flex items-start gap-4 min-w-0 flex-1">
@@ -784,10 +784,10 @@ export default function AdminSettingsPage() {
                       </svg>
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">Database migrations</h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                        Pending SQL files matching <code className="text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded">NNN_description.sql</code> in{' '}
-                        <code className="text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded">database/migrations</code> run automatically: on Docker/Coolify they run in the
+                      <h3 className="text-xl font-bold text-[var(--text)] mb-1">Database migrations</h3>
+                      <p className="text-sm text-[var(--text-muted)] mb-3">
+                        Pending SQL files matching <code className="text-xs bg-[var(--fill-secondary)] px-1 rounded">NNN_description.sql</code> in{' '}
+                        <code className="text-xs bg-[var(--fill-secondary)] px-1 rounded">database/migrations</code> run automatically: on Docker/Coolify they run in the
                         container entrypoint (before Node starts), then the API runs any still-pending migrations at bootstrap. This panel shows status and lets you run or mark applied manually.
                       </p>
                     </div>
@@ -799,20 +799,20 @@ export default function AdminSettingsPage() {
                   </div>
                 )}
                 {!migrationStatusLoaded ? (
-                  <p className="text-sm text-gray-500 dark:text-gray-400">Loading migration status...</p>
+                  <p className="text-sm text-[var(--text-tertiary)]">Loading migration status...</p>
                 ) : migrationStatus ? (
                   <>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                      <div className="p-3 bg-white/80 dark:bg-gray-700/80 rounded-xl">
-                        <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Applied</p>
-                        <p className="text-lg font-bold text-gray-900 dark:text-white">{migrationStatus.applied.length}</p>
+                      <div className="p-3 bg-[var(--card)]/80 rounded-xl">
+                        <p className="text-xs font-semibold text-[var(--text-tertiary)] uppercase mb-1">Applied</p>
+                        <p className="text-lg font-bold text-[var(--text)]">{migrationStatus.applied.length}</p>
                         {migrationStatus.applied.length > 0 && (
-                          <p className="text-xs text-gray-600 dark:text-gray-400 truncate">{migrationStatus.applied[migrationStatus.applied.length - 1]?.filename}</p>
+                          <p className="text-xs text-[var(--text-muted)] truncate">{migrationStatus.applied[migrationStatus.applied.length - 1]?.filename}</p>
                         )}
                       </div>
-                      <div className="p-3 bg-white/80 dark:bg-gray-700/80 rounded-xl">
-                        <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Pending</p>
-                        <p className="text-lg font-bold text-gray-900 dark:text-white">{migrationStatus.pending.length}</p>
+                      <div className="p-3 bg-[var(--card)]/80 rounded-xl">
+                        <p className="text-xs font-semibold text-[var(--text-tertiary)] uppercase mb-1">Pending</p>
+                        <p className="text-lg font-bold text-[var(--text)]">{migrationStatus.pending.length}</p>
                         {migrationStatus.pending.length > 0 && (
                           <p className="text-xs text-amber-600 dark:text-amber-400">{migrationStatus.pending.join(', ')}</p>
                         )}
@@ -841,7 +841,7 @@ export default function AdminSettingsPage() {
                         {markAllAppliedLoading ? '...' : 'Mark all as applied'}
                       </button>
                     </div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
+                    <p className="text-xs text-[var(--text-tertiary)] mt-3">
                       Use &quot;Mark all as applied&quot; only when this database was already migrated manually (e.g. imported dump or first production deploy) so the tracker matches reality without re-running SQL. Normal deploys do not need this.
                     </p>
                   </>
@@ -868,8 +868,8 @@ export default function AdminSettingsPage() {
 
             {/* Platform Configuration Grid */}
             <div>
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                <svg className="w-6 h-6 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <h2 className="text-xl font-bold text-[var(--text)] mb-6 flex items-center gap-2">
+                <svg className="w-6 h-6 text-[var(--text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -878,8 +878,8 @@ export default function AdminSettingsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {/* Minimum ROI Card */}
                 <div className="rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] shadow-sm p-4 sm:p-6">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Minimum ROI</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  <h3 className="text-lg font-bold text-[var(--text)] mb-4">Minimum ROI</h3>
+                  <p className="text-sm text-[var(--text-muted)] mb-4">
                     Human tipsters need this ROI% to list paid picks. AI tipsters use the same bar for automatic paid
                     listings when <strong>AI pick price</strong> is greater than zero.
                   </p>
@@ -893,7 +893,7 @@ export default function AdminSettingsPage() {
                       value={minimumROI}
                       onChange={(e) => setMinimumROI(parseFloat(e.target.value) || 0)}
                     />
-                    <span className="text-gray-600 dark:text-gray-400 font-medium shrink-0">%</span>
+                    <span className="text-[var(--text-muted)] font-medium shrink-0">%</span>
                   </div>
                   <button type="button"
                     onClick={async () => {
@@ -941,8 +941,8 @@ export default function AdminSettingsPage() {
 
                 {/* Minimum win rate (paid marketplace) */}
                 <div className="rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] shadow-sm p-4 sm:p-6">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Minimum win rate</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  <h3 className="text-lg font-bold text-[var(--text)] mb-4">Minimum win rate</h3>
+                  <p className="text-sm text-[var(--text-muted)] mb-4">
                     Human tipsters need this settled win rate for paid marketplace picks. AI tipsters use the same
                     thresholds for auto-priced picks. If either metric is below the minimum, only free listings apply
                     until both recover.
@@ -957,7 +957,7 @@ export default function AdminSettingsPage() {
                       value={minimumWinRate}
                       onChange={(e) => setMinimumWinRate(Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)))}
                     />
-                    <span className="text-gray-600 dark:text-gray-400 font-medium shrink-0">%</span>
+                    <span className="text-[var(--text-muted)] font-medium shrink-0">%</span>
                   </div>
                   <button type="button"
                     onClick={async () => {
@@ -1003,15 +1003,15 @@ export default function AdminSettingsPage() {
 
                 {/* AI marketplace pick price */}
                 <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--border)] p-4 sm:p-6 transition-colors">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">AI pick price</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  <h3 className="text-lg font-bold text-[var(--text)] mb-4">AI pick price</h3>
+                  <p className="text-sm text-[var(--text-muted)] mb-4">
                     When an AI tipster’s <strong>ROI</strong> and <strong>win rate</strong> (on their profile / leaderboard)
                     meet the minimum ROI and minimum win rate above, new prediction syncs list at this price on the
                     marketplace with the same purchase-protection rules as human paid picks. Set to <strong>0</strong> to keep all AI
                     picks free.
                   </p>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-gray-600 dark:text-gray-400 font-medium shrink-0">GHS</span>
+                    <span className="text-[var(--text-muted)] font-medium shrink-0">GHS</span>
                     <Input
                       id="admin-ai-price"
                       type="number"
@@ -1070,16 +1070,16 @@ export default function AdminSettingsPage() {
 
                 {/* AI tipsters: daily pick cap */}
                 <div className="rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] shadow-sm p-4 sm:p-6">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">AI tipsters — picks per day</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                  <h3 className="text-lg font-bold text-[var(--text)] mb-4">AI tipsters — picks per day</h3>
+                  <p className="text-sm text-[var(--text-muted)] mb-3">
                     Maximum <strong>marketplace picks each AI tipster</strong> can publish per <strong>UTC calendar day</strong>{' '}
                     (scheduled run defaults to <strong>8:00 PM Africa/Accra</strong>; admins can also run manual generation in{' '}
                     <strong>Admin → AI predictions</strong>). The engine uses the <strong>lower</strong> of this value and each
-                    tipster&apos;s own cap in server config (<code className="text-xs bg-white/60 dark:bg-gray-800 px-1 rounded">ai-tipsters.config.ts</code>
-                    , <code className="text-xs bg-white/60 dark:bg-gray-800 px-1 rounded">max_daily_predictions</code>).
+                    tipster&apos;s own cap in server config (<code className="text-xs bg-[var(--card)]/60 px-1 rounded">ai-tipsters.config.ts</code>
+                    , <code className="text-xs bg-[var(--card)]/60 px-1 rounded">max_daily_predictions</code>).
                     Default <strong>2</strong> keeps volume controlled.
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-500 mb-4 leading-relaxed">
+                  <p className="text-xs text-[var(--text-tertiary)] mb-4 leading-relaxed">
                     How picks are built: same-day fixtures with odds from your DB; API-Football <strong>predictions</strong> endpoint
                     supplies probabilities per outcome when available; otherwise implied probability from decimal odds. Each AI profile
                     filters by <strong>min win probability</strong>, <strong>min expected value (EV)</strong>, optional{' '}
@@ -1097,7 +1097,7 @@ export default function AdminSettingsPage() {
                         setAiMaxCouponsPerDay(Math.min(50, Math.max(1, parseInt(e.target.value, 10) || 1)))
                       }
                     />
-                    <span className="text-gray-600 dark:text-gray-400 font-medium whitespace-nowrap shrink-0">/ tipster / day</span>
+                    <span className="text-[var(--text-muted)] font-medium whitespace-nowrap shrink-0">/ tipster / day</span>
                   </div>
                   <button
                     type="button"
@@ -1144,8 +1144,8 @@ export default function AdminSettingsPage() {
 
                 {/* Max picks per UTC day (anti-spam) */}
                 <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--border)] p-4 sm:p-6 transition-colors">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Human tipsters — picks per day</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  <h3 className="text-lg font-bold text-[var(--text)] mb-4">Human tipsters — picks per day</h3>
+                  <p className="text-sm text-[var(--text-muted)] mb-4">
                     Maximum picks a <strong>human</strong> tipster can create per UTC day. Use <strong>0</strong> for unlimited.
                     AI tipsters use the separate <strong>AI tipsters — picks per day</strong> setting above.
                   </p>
@@ -1159,7 +1159,7 @@ export default function AdminSettingsPage() {
                       value={maxCouponsPerDay}
                       onChange={(e) => setMaxCouponsPerDay(Math.min(500, Math.max(0, parseInt(e.target.value, 10) || 0)))}
                     />
-                    <span className="text-gray-600 dark:text-gray-400 font-medium whitespace-nowrap shrink-0">/ day</span>
+                    <span className="text-[var(--text-muted)] font-medium whitespace-nowrap shrink-0">/ day</span>
                   </div>
                   <button type="button"
                     onClick={async () => {
@@ -1206,7 +1206,7 @@ export default function AdminSettingsPage() {
                 {/* Acca Generator limits */}
                 <div className="rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] shadow-sm p-4 sm:p-6 sm:col-span-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">Acca Generator</h3>
+                    <h3 className="text-lg font-bold text-[var(--text)]">Acca Generator</h3>
                     <div className="flex items-center gap-3">
                       <a
                         href="/admin/analytics?tab=acca"
@@ -1217,17 +1217,17 @@ export default function AdminSettingsPage() {
                       <span className="text-sm font-medium text-emerald-700 dark:text-emerald-300">/acca-generator</span>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  <p className="text-sm text-[var(--text-muted)] mb-4">
                     Controls the user Acca Generator tool (separate from AI tipsters). These values are saved here — not via .env.
                     Max legs can go up to <strong>{accaLegsCeiling}</strong> for heavy match-day analysis, then set it back lower for normal users.
                     Use <strong>0</strong> daily generations for unlimited.
                   </p>
-                  <label className="flex items-center gap-2 mb-4 text-sm text-gray-800 dark:text-gray-200">
+                  <label className="flex items-center gap-2 mb-4 text-sm text-[var(--text)]">
                     <input
                       type="checkbox"
                       checked={accaEnabled}
                       onChange={(e) => setAccaEnabled(e.target.checked)}
-                      className="rounded border-gray-300"
+                      className="rounded border-[var(--border)]"
                     />
                     Feature enabled
                   </label>
@@ -1321,15 +1321,15 @@ export default function AdminSettingsPage() {
 
                 {/* Platform Commission Rate Card */}
                 <div className="rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] shadow-sm p-4 sm:p-6">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Platform Commission</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                  <h3 className="text-lg font-bold text-[var(--text)] mb-4">Platform Commission</h3>
+                  <p className="text-sm text-[var(--text-muted)] mb-3">
                     % deducted from tipster payouts when a winning pick is paid after results.
                   </p>
                   {/* Live preview */}
                   <div className="bg-amber-100/60 dark:bg-amber-900/30 rounded-xl p-3 mb-4 text-xs space-y-1">
                     <p className="font-semibold text-amber-800 dark:text-amber-200">Example payout (GHS 100 purchase)</p>
-                    <p className="text-gray-600 dark:text-gray-400">Platform fee ({commissionRate}%): <span className="font-bold text-amber-700 dark:text-amber-300">GHS {(100 * commissionRate / 100).toFixed(2)}</span></p>
-                    <p className="text-gray-600 dark:text-gray-400">Tipster receives: <span className="font-bold text-emerald-600">GHS {(100 - 100 * commissionRate / 100).toFixed(2)}</span></p>
+                    <p className="text-[var(--text-muted)]">Platform fee ({commissionRate}%): <span className="font-bold text-amber-700 dark:text-amber-300">GHS {(100 * commissionRate / 100).toFixed(2)}</span></p>
+                    <p className="text-[var(--text-muted)]">Tipster receives: <span className="font-bold text-emerald-600">GHS {(100 - 100 * commissionRate / 100).toFixed(2)}</span></p>
                   </div>
                   <div className="flex items-center gap-3 mb-4">
                     <Input
@@ -1341,7 +1341,7 @@ export default function AdminSettingsPage() {
                       value={commissionRate}
                       onChange={(e) => setCommissionRate(Math.min(50, Math.max(0, parseFloat(e.target.value) || 0)))}
                     />
-                    <span className="text-gray-600 dark:text-gray-400 font-medium shrink-0">%</span>
+                    <span className="text-[var(--text-muted)] font-medium shrink-0">%</span>
                   </div>
                   <button type="button"
                     onClick={async () => {
@@ -1391,11 +1391,11 @@ export default function AdminSettingsPage() {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Currency</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{settings.currency}</p>
+                      <p className="text-sm font-medium text-[var(--text-muted)] mb-1">Currency</p>
+                      <p className="text-2xl font-bold text-[var(--text)]">{settings.currency}</p>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">Default currency for all transactions</p>
+                  <p className="text-xs text-[var(--text-muted)]">Default currency for all transactions</p>
                 </div>
 
                 {/* Country Card */}
@@ -1407,11 +1407,11 @@ export default function AdminSettingsPage() {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Country</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{settings.country}</p>
+                      <p className="text-sm font-medium text-[var(--text-muted)] mb-1">Country</p>
+                      <p className="text-2xl font-bold text-[var(--text)]">{settings.country}</p>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">Primary operating region</p>
+                  <p className="text-xs text-[var(--text-muted)]">Primary operating region</p>
                 </div>
 
                 {/* App Name Card */}
@@ -1423,11 +1423,11 @@ export default function AdminSettingsPage() {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">App Name</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{settings.appName}</p>
+                      <p className="text-sm font-medium text-[var(--text-muted)] mb-1">App Name</p>
+                      <p className="text-2xl font-bold text-[var(--text)]">{settings.appName}</p>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">Platform branding identifier</p>
+                  <p className="text-xs text-[var(--text-muted)]">Platform branding identifier</p>
                 </div>
               </div>
             </div>
@@ -1441,8 +1441,8 @@ export default function AdminSettingsPage() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">About Platform Settings</h3>
-                  <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                  <h3 className="font-semibold text-[var(--text)] mb-2">About Platform Settings</h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                     Currency, country, and app name come from backend environment configuration and are not edited here.
                     Acca Generator, commission, AI limits, and similar cards on this page are saved with their own buttons.
                   </p>

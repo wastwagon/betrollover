@@ -163,17 +163,17 @@ function KpiCard({
 }) {
   const body = (
     <>
-      <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{label}</p>
-      <p className={`text-2xl sm:text-3xl font-bold ${accent ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-900 dark:text-white'}`}>{value}</p>
+      <p className="text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-1">{label}</p>
+      <p className={`text-2xl sm:text-3xl font-bold ${accent ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--text)]'}`}>{value}</p>
       {delta != null && Number.isFinite(delta) && (
         <p className={`text-xs font-semibold mt-1 ${delta >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
-          {delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(0)}% <span className="font-normal text-gray-500">vs previous {periodLabel}</span>
+          {delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(0)}% <span className="font-normal text-[var(--text-tertiary)]">vs previous {periodLabel}</span>
         </p>
       )}
-      {sub ? <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">{sub}</div> : null}
+      {sub ? <div className="text-xs text-[var(--text-tertiary)] mt-1">{sub}</div> : null}
     </>
   );
-  const cls = 'text-left bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 min-w-0';
+  const cls = 'text-left bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-5 min-w-0';
   return onClick ? (
     <button type="button" onClick={onClick} className={`${cls} hover:border-emerald-500 transition-colors`}>
       {body}
@@ -442,7 +442,7 @@ export default function AdminAnalyticsPage() {
   };
 
   const SimpleChart = ({ data, color = 'blue', height = 200, valueLabel = 'value' }: { data: { date: string; value: number }[]; color?: string; height?: number; valueLabel?: string }) => {
-    if (!data || data.length === 0) return <div className="text-gray-400 text-center py-8">No data available</div>;
+    if (!data || data.length === 0) return <div className="text-[var(--text-tertiary)] text-center py-8">No data available</div>;
     const fill = chartColors[color] || chartColors.blue;
     const chartData = data.map((d) => ({ ...d, name: d.date }));
     return (
@@ -500,13 +500,13 @@ export default function AdminAnalyticsPage() {
       <main className="admin-main-sibling section-ux-admin-main min-w-0">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Advanced Analytics</h1>
-            <p className="text-gray-600 dark:text-gray-400">Platform insights and performance metrics.</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">Advanced Analytics</h1>
+            <p className="text-[var(--text-muted)]">Platform insights and performance metrics.</p>
           </div>
           <select
             value={dateRange}
             onChange={(e) => setDateRange(e.target.value as '7d' | '30d' | '90d')}
-            className="w-full sm:w-auto shrink-0 px-4 py-2 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            className="w-full sm:w-auto shrink-0 px-4 py-2 rounded-xl border-2 border-[var(--border)] bg-[var(--card)] text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           >
             <option value="7d">Last 7 days</option>
             <option value="30d">Last 30 days</option>
@@ -558,7 +558,7 @@ export default function AdminAnalyticsPage() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-3 mb-6 border-b border-gray-200 dark:border-gray-700 overflow-x-auto">
+        <div className="flex gap-3 mb-6 border-b border-[var(--separator)] overflow-x-auto">
           {(['overview', 'active', 'visitors', 'revenue', 'wallet', 'sports', 'acca'] as const).map((tab) => (
             <button type="button"
               key={tab}
@@ -566,7 +566,7 @@ export default function AdminAnalyticsPage() {
               className={`px-6 py-3 font-semibold transition-colors border-b-2 whitespace-nowrap ${
                 activeTab === tab
                   ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400'
-                  : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)] dark:hover:text-white'
               }`}
             >
               {{
@@ -588,24 +588,24 @@ export default function AdminAnalyticsPage() {
             {/* Time Series Charts - with numeric axes and tooltips */}
             {timeSeries && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">User Growth</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">New registrations per day</p>
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">User Growth</h3>
+                  <p className="text-sm text-[var(--text-tertiary)] mb-2">New registrations per day</p>
                   <SimpleChart data={timeSeries.users} color="blue" valueLabel="Users" />
                 </div>
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Purchases</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Purchases per day</p>
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Purchases</h3>
+                  <p className="text-sm text-[var(--text-tertiary)] mb-2">Purchases per day</p>
                   <SimpleChart data={timeSeries.purchases} color="green" valueLabel="Purchases" />
                 </div>
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Revenue</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">GHS per day</p>
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Revenue</h3>
+                  <p className="text-sm text-[var(--text-tertiary)] mb-2">GHS per day</p>
                   <SimpleChart data={timeSeries.revenue.map((r) => ({ ...r, value: Math.round(r.value * 100) / 100 }))} color="orange" valueLabel="GHS" />
                 </div>
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Daily visitors</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Unique devices per day</p>
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Daily visitors</h3>
+                  <p className="text-sm text-[var(--text-tertiary)] mb-2">Unique devices per day</p>
                   <SimpleChart
                     data={(visitorStats?.dailyVisitors ?? []).map((d) => ({
                       date: d.date,
@@ -620,9 +620,9 @@ export default function AdminAnalyticsPage() {
 
             {/* Conversion Funnel - user-centric, % = conversion from previous step */}
             {funnel && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Conversion Funnel</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Conversion Funnel</h3>
+                <p className="text-sm text-[var(--text-tertiary)] mb-6">
                   Unique devices at the top (session ID if no device ID yet). Seller and buyer counts are parallel, not a nested pipe.
                   {funnel.visitorSessions != null ? ` All-time sessions: ${funnel.visitorSessions}.` : ''}
                 </p>
@@ -637,21 +637,21 @@ export default function AdminAnalyticsPage() {
                     const rate = Number.isFinite(step.rate) ? step.rate : 0;
                     return (
                     <div key={i} className="flex items-center gap-4">
-                      <div className="w-40 text-sm font-medium text-gray-700 dark:text-gray-300">{step.label}</div>
-                      <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-sm h-8 relative overflow-hidden">
+                      <div className="w-40 text-sm font-medium text-[var(--text-muted)]">{step.label}</div>
+                      <div className="flex-1 bg-[var(--fill-secondary)] rounded-sm h-8 relative overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full transition-all"
                           style={{ width: `${Math.min(100, rate)}%` }}
                         />
-                        <div className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-gray-900 dark:text-white">
+                        <div className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-[var(--text)]">
                           {step.value} ({rate.toFixed(1)}%)
                         </div>
                       </div>
                     </div>
                   );})}
                 </div>
-                <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">Volume metrics</p>
+                <div className="mt-6 pt-4 border-t border-[var(--separator)]">
+                  <p className="text-sm font-medium text-[var(--text-muted)] mb-2">Volume metrics</p>
                   <div className="flex flex-wrap gap-4 text-sm">
                     <span><strong>{funnel.totalPicks ?? 0}</strong> picks created</span>
                     <span><strong>{funnel.totalListings ?? 0}</strong> marketplace listings</span>
@@ -667,7 +667,7 @@ export default function AdminAnalyticsPage() {
         {activeTab === 'wallet' && walletAnalytics && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-[var(--text-muted)]">
                 Period: <strong>{walletAnalytics.period.start}</strong> → <strong>{walletAnalytics.period.end}</strong>
                 {' · '}Matches the date range selector above.
               </p>
@@ -680,40 +680,40 @@ export default function AdminAnalyticsPage() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-5 text-gray-900 dark:text-white">
+              <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] shadow-sm p-5 text-[var(--text)]">
                 <p className="text-xs font-semibold opacity-90 uppercase tracking-wider mb-1">Deposits (completed)</p>
                 <p className="text-2xl font-bold">GHS {walletAnalytics.deposits.completedGhs.toFixed(2)}</p>
                 <p className="text-xs opacity-80 mt-1">{walletAnalytics.deposits.completedCount} payments</p>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow">
-                <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Withdrawals requested</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">GHS {walletAnalytics.withdrawals.requestedInPeriod.ghs.toFixed(2)}</p>
-                <p className="text-xs text-gray-500 mt-1">{walletAnalytics.withdrawals.requestedInPeriod.count} requests</p>
+              <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-5 shadow">
+                <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider mb-1">Withdrawals requested</p>
+                <p className="text-2xl font-bold text-[var(--text)]">GHS {walletAnalytics.withdrawals.requestedInPeriod.ghs.toFixed(2)}</p>
+                <p className="text-xs text-[var(--text-tertiary)] mt-1">{walletAnalytics.withdrawals.requestedInPeriod.count} requests</p>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow">
-                <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Withdrawals completed</p>
+              <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-5 shadow">
+                <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider mb-1">Withdrawals completed</p>
                 <p className="text-2xl font-bold text-emerald-600">GHS {walletAnalytics.withdrawals.completedInPeriod.ghs.toFixed(2)}</p>
-                <p className="text-xs text-gray-500 mt-1">{walletAnalytics.withdrawals.completedInPeriod.count} settled</p>
+                <p className="text-xs text-[var(--text-tertiary)] mt-1">{walletAnalytics.withdrawals.completedInPeriod.count} settled</p>
               </div>
               <div className="bg-amber-50 dark:bg-amber-900/20 rounded-2xl border border-amber-200 dark:border-amber-800/40 p-5 shadow">
                 <p className="text-xs text-amber-800 dark:text-amber-200 uppercase tracking-wider mb-1">In queue now</p>
                 <p className="text-2xl font-bold text-amber-700 dark:text-amber-300">GHS {walletAnalytics.withdrawals.inQueue.ghs.toFixed(2)}</p>
                 <p className="text-xs text-amber-700/80 mt-1">{walletAnalytics.withdrawals.inQueue.count} pending / processing</p>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow md:col-span-2 lg:col-span-2">
-                <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Avg. time to complete</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+              <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-5 shadow md:col-span-2 lg:col-span-2">
+                <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider mb-1">Avg. time to complete</p>
+                <p className="text-2xl font-bold text-[var(--text)]">
                   {walletAnalytics.withdrawals.avgCompletionHours != null
                     ? `${walletAnalytics.withdrawals.avgCompletionHours} h`
                     : '—'}
                 </p>
-                <p className="text-xs text-gray-500 mt-1">For withdrawals marked completed in this period</p>
+                <p className="text-xs text-[var(--text-tertiary)] mt-1">For withdrawals marked completed in this period</p>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Withdrawal volume by status (requested in period)</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Amount (GHS) and count for each status where the request was created in the selected range.</p>
+            <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+              <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Withdrawal volume by status (requested in period)</h3>
+              <p className="text-sm text-[var(--text-tertiary)] mb-4">Amount (GHS) and count for each status where the request was created in the selected range.</p>
               <div style={{ height: 280 }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -749,9 +749,9 @@ export default function AdminAnalyticsPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Deposits (GHS / day)</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Completed deposits by day</p>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Deposits (GHS / day)</h3>
+                <p className="text-sm text-[var(--text-tertiary)] mb-2">Completed deposits by day</p>
                 <SimpleChart
                   data={walletAnalytics.daily.deposits.map((d) => ({ date: d.date, value: Math.round(d.amount * 100) / 100 }))}
                   color="green"
@@ -759,9 +759,9 @@ export default function AdminAnalyticsPage() {
                   height={220}
                 />
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Withdrawal requests (GHS / day)</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">New requests by created date (any status)</p>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Withdrawal requests (GHS / day)</h3>
+                <p className="text-sm text-[var(--text-tertiary)] mb-2">New requests by created date (any status)</p>
                 <SimpleChart
                   data={walletAnalytics.daily.withdrawalRequests.map((d) => ({ date: d.date, value: Math.round(d.amount * 100) / 100 }))}
                   color="orange"
@@ -769,9 +769,9 @@ export default function AdminAnalyticsPage() {
                   height={220}
                 />
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 lg:col-span-2">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Completed withdrawals (GHS / day)</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">By completion date (when status became completed)</p>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6 lg:col-span-2">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Completed withdrawals (GHS / day)</h3>
+                <p className="text-sm text-[var(--text-tertiary)] mb-2">By completion date (when status became completed)</p>
                 <SimpleChart
                   data={walletAnalytics.daily.withdrawalCompleted.map((d) => ({ date: d.date, value: Math.round(d.amount * 100) / 100 }))}
                   color="purple"
@@ -796,25 +796,25 @@ export default function AdminAnalyticsPage() {
               <div className="rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] p-4 sm:p-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-4">
                   <div className="min-w-0">
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                    <h3 className="text-lg font-bold text-[var(--text)]">
                       Platform Commission Revenue
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
+                    <p className="text-sm text-[var(--text-muted)] mt-0.5">
                       Automatically deducted from tipster payouts on winning pick settlements.
                     </p>
                   </div>
                   <div className="text-left sm:text-right shrink-0">
                     <p className="text-2xl font-bold text-amber-600">GHS {commissionRevenue.allTime.toFixed(2)}</p>
-                    <p className="text-xs text-gray-500">All time</p>
+                    <p className="text-xs text-[var(--text-tertiary)]">All time</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-                  <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-amber-100 dark:border-amber-800/30">
-                    <p className="text-xs text-gray-500 mb-1">Last 30 Days</p>
+                  <div className="bg-[var(--card)] rounded-xl p-4 border border-amber-100 dark:border-amber-800/30">
+                    <p className="text-xs text-[var(--text-tertiary)] mb-1">Last 30 Days</p>
                     <p className="text-xl font-bold text-amber-600">GHS {commissionRevenue.last30d.toFixed(2)}</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-amber-100 dark:border-amber-800/30">
-                    <p className="text-xs text-gray-500 mb-1">Last 7 Days</p>
+                  <div className="bg-[var(--card)] rounded-xl p-4 border border-amber-100 dark:border-amber-800/30">
+                    <p className="text-xs text-[var(--text-tertiary)] mb-1">Last 7 Days</p>
                     <p className="text-xl font-bold text-amber-600">GHS {commissionRevenue.last7d.toFixed(2)}</p>
                   </div>
                 </div>
@@ -824,22 +824,22 @@ export default function AdminAnalyticsPage() {
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="bg-amber-50 dark:bg-amber-900/20 text-left">
-                          <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
-                          <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Pick Ref</th>
-                          <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Tipster</th>
-                          <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Commission</th>
+                          <th className="px-4 py-2.5 text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Date</th>
+                          <th className="px-4 py-2.5 text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Pick Ref</th>
+                          <th className="px-4 py-2.5 text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Tipster</th>
+                          <th className="px-4 py-2.5 text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider text-right">Commission</th>
                         </tr>
                       </thead>
-                      <tbody className="bg-white dark:bg-gray-800 divide-y divide-amber-50 dark:divide-amber-900/10">
+                      <tbody className="bg-[var(--card)] divide-y divide-amber-50 dark:divide-amber-900/10">
                         {commissionRevenue.recentTransactions.map((tx) => (
                           <tr key={tx.id} className="hover:bg-amber-50/50 dark:hover:bg-amber-900/10 transition-colors">
-                            <td className="px-4 py-2.5 text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                            <td className="px-4 py-2.5 text-[var(--text-muted)] whitespace-nowrap">
                               {new Date(tx.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' })}
                             </td>
-                            <td className="px-4 py-2.5 text-gray-700 dark:text-gray-300 font-mono text-xs">
+                            <td className="px-4 py-2.5 text-[var(--text-muted)] font-mono text-xs">
                               {tx.reference ?? '—'}
                             </td>
-                            <td className="px-4 py-2.5 text-gray-600 dark:text-gray-400">
+                            <td className="px-4 py-2.5 text-[var(--text-muted)]">
                               {tx.displayName || tx.username || `#${tx.userId}`}
                             </td>
                             <td className="px-4 py-2.5 text-right font-bold text-amber-600 whitespace-nowrap">
@@ -850,7 +850,7 @@ export default function AdminAnalyticsPage() {
                       </tbody>
                       <tfoot>
                         <tr className="bg-amber-50 dark:bg-amber-900/20 font-semibold">
-                          <td colSpan={3} className="px-4 py-2.5 text-gray-700 dark:text-gray-300">Total (shown)</td>
+                          <td colSpan={3} className="px-4 py-2.5 text-[var(--text-muted)]">Total (shown)</td>
                           <td className="px-4 py-2.5 text-right text-amber-700 dark:text-amber-400">
                             GHS {commissionRevenue.recentTransactions.reduce((s, t) => s + Number(t.amount), 0).toFixed(2)}
                           </td>
@@ -863,32 +863,32 @@ export default function AdminAnalyticsPage() {
             )}
 
             {revenue && <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Pick sales revenue</p>
+              <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] shadow-sm p-6 text-[var(--text)]">
+                <p className="text-sm text-[var(--text-tertiary)] mb-1">Pick sales revenue</p>
                 <p className="text-3xl font-bold">GHS {(revenue.totalRevenue ?? 0).toFixed(2)}</p>
               </div>
-              <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Average Order Value</p>
+              <div className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] shadow-sm p-6 text-[var(--text)]">
+                <p className="text-sm text-[var(--text-tertiary)] mb-1">Average Order Value</p>
                 <p className="text-3xl font-bold">GHS {(revenue.avgOrderValue ?? 0).toFixed(2)}</p>
               </div>
             </div>}
 
             {revenue && (
               <>
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Pick sales revenue trend</h3>
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Pick sales revenue trend</h3>
                   <SimpleChart data={revenue.revenueTrend.map((r) => ({ date: r.date, value: r.revenue }))} color="green" />
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Top Selling Picks</h3>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Top Selling Picks</h3>
                     <div className="space-y-3">
                       {revenue.topSellingPicks.slice(0, 5).map((pick, i) => (
-                        <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 bg-[var(--bg)] rounded-lg">
                           <div className="min-w-0">
-                            <p className="font-medium text-gray-900 dark:text-white truncate">{pick.title || `Pick #${pick.pickId}`}</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{pick.sales} sales</p>
+                            <p className="font-medium text-[var(--text)] truncate">{pick.title || `Pick #${pick.pickId}`}</p>
+                            <p className="text-sm text-[var(--text-muted)]">{pick.sales} sales</p>
                           </div>
                           <p className="font-semibold text-green-600 dark:text-green-400 shrink-0">GHS {pick.revenue.toFixed(2)}</p>
                         </div>
@@ -896,17 +896,17 @@ export default function AdminAnalyticsPage() {
                     </div>
                   </div>
 
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Revenue by Tipster</h3>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Revenue by Tipster</h3>
                     <div className="space-y-3">
                       {revenue.revenueByTipster.slice(0, 5).map((tipster, i) => (
-                        <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 bg-[var(--bg)] rounded-lg">
                           <div className="min-w-0">
-                            <p className="font-medium text-gray-900 dark:text-white truncate">
+                            <p className="font-medium text-[var(--text)] truncate">
                               {tipster.displayName || tipster.username || `Tipster #${tipster.tipsterId}`}
-                              {tipster.username && <span className="ml-1.5 text-xs font-normal text-gray-500">@{tipster.username}</span>}
+                              {tipster.username && <span className="ml-1.5 text-xs font-normal text-[var(--text-tertiary)]">@{tipster.username}</span>}
                             </p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{tipster.sales} sales</p>
+                            <p className="text-sm text-[var(--text-muted)]">{tipster.sales} sales</p>
                           </div>
                           <p className="font-semibold text-green-600 dark:text-green-400 shrink-0">GHS {tipster.revenue.toFixed(2)}</p>
                         </div>
@@ -917,28 +917,28 @@ export default function AdminAnalyticsPage() {
               </>
             )}
             {userBehavior && (
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Top buyers</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-snug">
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Top buyers</h3>
+                <p className="text-xs text-[var(--text-tertiary)] mb-4 leading-snug">
                   Spent on wins = user dashboard “Total spent” (lost/void refunded). Gross = sum of all purchase prices.
                 </p>
                 {userBehavior.topUsers && userBehavior.topUsers.length > 0 ? (
                   <div className="space-y-3">
                     {userBehavior.topUsers.map((user, i) => (
-                      <div key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                      <div key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 p-3 bg-[var(--bg)] rounded-lg">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">
+                          <p className="font-medium text-[var(--text)]">
                             {user.displayName || user.username || `User #${user.userId}`}
-                            {user.username && <span className="ml-1.5 text-xs font-normal text-gray-500">@{user.username}</span>}
+                            {user.username && <span className="ml-1.5 text-xs font-normal text-[var(--text-tertiary)]">@{user.username}</span>}
                           </p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">{user.purchaseCount} purchases</p>
+                          <p className="text-sm text-[var(--text-muted)]">{user.purchaseCount} purchases</p>
                         </div>
                         <div className="text-left sm:text-right text-sm shrink-0">
                           <p className="font-semibold text-green-600 dark:text-green-400">
                             GHS {(user.spentOnWinningCoupons ?? 0).toFixed(2)}{' '}
-                            <span className="text-xs font-normal text-gray-500 dark:text-gray-400">on wins</span>
+                            <span className="text-xs font-normal text-[var(--text-tertiary)]">on wins</span>
                           </p>
-                          <p className="text-gray-600 dark:text-gray-400 text-xs">
+                          <p className="text-[var(--text-muted)] text-xs">
                             GHS {(user.grossPurchaseTotal ?? 0).toFixed(2)} gross
                           </p>
                         </div>
@@ -947,7 +947,7 @@ export default function AdminAnalyticsPage() {
                   </div>
                 ) : (
                   <div className="p-12 text-center">
-                    <p className="text-gray-600 dark:text-gray-400 text-lg">No user purchase data available</p>
+                    <p className="text-[var(--text-muted)] text-lg">No user purchase data available</p>
                   </div>
                 )}
               </div>
@@ -960,8 +960,8 @@ export default function AdminAnalyticsPage() {
         {/* Visitors & Expanded Analytics Tab */}
         {activeTab === 'visitors' && (
           <div className="space-y-6">
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Visitor & Traffic Analytics</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <h2 className="text-xl font-semibold text-[var(--text)]">Visitor & Traffic Analytics</h2>
+            <p className="text-sm text-[var(--text-tertiary)]">
               Devices = unique browsers (localStorage). Sessions = 30-minute visits. Tag Telegram channel links with{' '}
               <code className="text-xs">?utm_source=telegram</code>. The Android app sends <code className="text-xs">src=android_app</code>.
             </p>
@@ -970,17 +970,17 @@ export default function AdminAnalyticsPage() {
               <>
                 {/* Traffic Sources */}
                 {visitorStats?.trafficSources && visitorStats.trafficSources.length > 0 && (
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Traffic Sources</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Traffic Sources</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">
                       First-touch per session (last {dateRange}). Telegram, Android/iOS app, and email are tagged from UTMs, <code className="text-xs">src=</code>, or user-agent — not from the beacon&apos;s HTTP Referer.
                     </p>
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
                       {visitorStats.trafficSources.map((s) => (
-                        <div key={s.source} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600">
-                          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{sourceLabel(s.source)}</p>
-                          <p className="text-2xl font-bold text-gray-900 dark:text-white">{s.count}</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-300">{s.percent}%</p>
+                        <div key={s.source} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--separator)]">
+                          <p className="text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">{sourceLabel(s.source)}</p>
+                          <p className="text-2xl font-bold text-[var(--text)]">{s.count}</p>
+                          <p className="text-sm text-[var(--text-muted)]">{s.percent}%</p>
                         </div>
                       ))}
                     </div>
@@ -1017,12 +1017,12 @@ export default function AdminAnalyticsPage() {
                 {/* Conversion by source + session duration + device + country */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {visitorStats.conversionBySource && visitorStats.conversionBySource.length > 0 && (
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Conversion by Source</h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Logged-in sessions by traffic source</p>
+                    <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                      <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Conversion by Source</h3>
+                      <p className="text-sm text-[var(--text-tertiary)] mb-4">Logged-in sessions by traffic source</p>
                       <div className="space-y-2">
                         {visitorStats.conversionBySource.map((s) => (
-                          <div key={s.source} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between p-2 rounded-lg bg-gray-50 dark:bg-gray-700/50">
+                          <div key={s.source} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between p-2 rounded-lg bg-[var(--bg)]">
                             <span className="font-medium min-w-0">{sourceLabel(s.source)}</span>
                             <span className="shrink-0 text-sm sm:text-base">{s.sessions} ({s.percent}%)</span>
                           </div>
@@ -1032,20 +1032,20 @@ export default function AdminAnalyticsPage() {
                   )}
                   <div className="space-y-6">
                     {visitorStats.avgSessionDurationSec != null && visitorStats.avgSessionDurationSec > 0 && (
-                      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Avg Session Duration</h3>
+                      <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                        <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Avg Session Duration</h3>
                         <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
                           {Math.floor(visitorStats.avgSessionDurationSec / 60)}m {Math.round(visitorStats.avgSessionDurationSec % 60)}s
                         </p>
-                        <p className="text-sm text-gray-500 mt-1">Multi-page sessions only</p>
+                        <p className="text-sm text-[var(--text-tertiary)] mt-1">Multi-page sessions only</p>
                       </div>
                     )}
                     {visitorStats.deviceBreakdown && visitorStats.deviceBreakdown.length > 0 && (
-                      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Device Breakdown</h3>
+                      <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                        <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Device Breakdown</h3>
                         <div className="flex flex-wrap gap-3">
                           {visitorStats.deviceBreakdown.map((d) => (
-                            <span key={d.device} className="px-3 py-1.5 rounded-sm bg-gray-100 dark:bg-gray-700 text-sm font-medium">
+                            <span key={d.device} className="px-3 py-1.5 rounded-sm bg-[var(--fill-secondary)] text-sm font-medium">
                               {d.device}: {d.count}
                             </span>
                           ))}
@@ -1053,8 +1053,8 @@ export default function AdminAnalyticsPage() {
                       </div>
                     )}
                     {visitorStats.byCountry && visitorStats.byCountry.length > 0 && (
-                      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Top Countries</h3>
+                      <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                        <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Top Countries</h3>
                         <div className="space-y-6 max-h-48 overflow-y-auto">
                           {visitorStats.byCountry.slice(0, 10).map((c) => (
                             <div key={c.country} className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
@@ -1069,27 +1069,27 @@ export default function AdminAnalyticsPage() {
                 </div>
 
                 {/* Individual Page Performance */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Page Performance</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Views per page (last {dateRange})</p>
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Page Performance</h3>
+                  <p className="text-sm text-[var(--text-tertiary)] mb-4">Views per page (last {dateRange})</p>
                   {visitorStats.topPages && visitorStats.topPages.length > 0 ? (
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-gray-200 dark:border-gray-600 text-left">
-                            <th className="py-3 px-2 font-semibold text-gray-500 uppercase tracking-wider">#</th>
-                            <th className="py-3 px-2 font-semibold text-gray-500 uppercase tracking-wider">Page</th>
-                            <th className="py-3 px-2 font-semibold text-gray-500 uppercase tracking-wider text-right">Views</th>
-                            <th className="py-3 px-2 font-semibold text-gray-500 uppercase tracking-wider text-right">% of Total</th>
+                          <tr className="border-b border-[var(--separator)] text-left">
+                            <th className="py-3 px-2 font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">#</th>
+                            <th className="py-3 px-2 font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Page</th>
+                            <th className="py-3 px-2 font-semibold text-[var(--text-tertiary)] uppercase tracking-wider text-right">Views</th>
+                            <th className="py-3 px-2 font-semibold text-[var(--text-tertiary)] uppercase tracking-wider text-right">% of Total</th>
                           </tr>
                         </thead>
                         <tbody>
                           {visitorStats.topPages.map((p, i) => (
-                            <tr key={i} className="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                              <td className="py-2 px-2 text-gray-500">{i + 1}</td>
-                              <td className="py-2 px-2 font-mono text-gray-900 dark:text-white">{p.page || '/'}</td>
+                            <tr key={i} className="border-b border-[var(--separator)] hover:bg-[var(--fill-secondary)]">
+                              <td className="py-2 px-2 text-[var(--text-tertiary)]">{i + 1}</td>
+                              <td className="py-2 px-2 font-mono text-[var(--text)]">{p.page || '/'}</td>
                               <td className="py-2 px-2 text-right font-semibold">{p.views.toLocaleString()}</td>
-                              <td className="py-2 px-2 text-right text-gray-600">
+                              <td className="py-2 px-2 text-right text-[var(--text-muted)]">
                                 {visitorStats.pageViews > 0 ? ((p.views / visitorStats.pageViews) * 100).toFixed(1) : 0}%
                               </td>
                             </tr>
@@ -1098,12 +1098,12 @@ export default function AdminAnalyticsPage() {
                       </table>
                     </div>
                   ) : (
-                    <p className="text-sm text-gray-500 py-4">No page data yet. Tracking populates as users browse the site.</p>
+                    <p className="text-sm text-[var(--text-tertiary)] py-4">No page data yet. Tracking populates as users browse the site.</p>
                   )}
                 </div>
 
                 {visitorStats.uniqueSessions === 0 && (
-                  <p className="text-sm text-gray-500 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl">
+                  <p className="text-sm text-[var(--text-tertiary)] p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl">
                     Visitor tracking will populate as users browse the site. The beacon runs on every page load. Ensure AnalyticsBeacon is mounted in your layout.
                   </p>
                 )}
@@ -1111,23 +1111,23 @@ export default function AdminAnalyticsPage() {
             )}
 
             {retention && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Retention</h3>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Retention</h3>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Active (7d)</p>
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{retention.activeLast7d}</p>
+                  <div className="p-4 bg-[var(--bg)] rounded-xl">
+                    <p className="text-sm text-[var(--text-muted)] mb-1">Active (7d)</p>
+                    <p className="text-2xl font-bold text-[var(--text)]">{retention.activeLast7d}</p>
                   </div>
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Active (14d)</p>
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{retention.activeLast14d}</p>
+                  <div className="p-4 bg-[var(--bg)] rounded-xl">
+                    <p className="text-sm text-[var(--text-muted)] mb-1">Active (14d)</p>
+                    <p className="text-2xl font-bold text-[var(--text)]">{retention.activeLast14d}</p>
                   </div>
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Returning</p>
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{retention.returningUsers}</p>
+                  <div className="p-4 bg-[var(--bg)] rounded-xl">
+                    <p className="text-sm text-[var(--text-muted)] mb-1">Returning</p>
+                    <p className="text-2xl font-bold text-[var(--text)]">{retention.returningUsers}</p>
                   </div>
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Retention Rate</p>
+                  <div className="p-4 bg-[var(--bg)] rounded-xl">
+                    <p className="text-sm text-[var(--text-muted)] mb-1">Retention Rate</p>
                     <p className="text-2xl font-bold text-green-600 dark:text-green-400">{(retention.retentionRate ?? 0).toFixed(1)}%</p>
                   </div>
                 </div>
@@ -1135,8 +1135,8 @@ export default function AdminAnalyticsPage() {
             )}
 
             {cohorts && cohorts.length > 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Signup Cohorts (by Week)</h3>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Signup Cohorts (by Week)</h3>
                 <SimpleChart data={cohorts.map((c) => ({ date: c.week, value: c.signups }))} color="blue" height={180} />
               </div>
             )}
@@ -1147,32 +1147,32 @@ export default function AdminAnalyticsPage() {
         {activeTab === 'sports' && (
           <div className="space-y-8">
             {sportBreakdown.length === 0 ? (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <p className="text-gray-500 text-lg">No sport data yet — create picks across different sports to see breakdown here.</p>
+              <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-12 text-center">
+                <p className="text-[var(--text-tertiary)] text-lg">No sport data yet — create picks across different sports to see breakdown here.</p>
               </div>
             ) : (
               <>
                 {/* KPI cards */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {sportBreakdown.map((s) => (
-                    <div key={s.sport} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm">
+                    <div key={s.sport} className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-5 shadow-sm">
                       <p className="text-2xl mb-1">{SPORT_ICONS[s.sport] ?? '🎽'}</p>
-                      <p className="font-bold text-gray-900 dark:text-white text-sm">{s.sport}</p>
+                      <p className="font-bold text-[var(--text)] text-sm">{s.sport}</p>
                       <p className="text-2xl font-bold text-emerald-600 mt-1">{s.totalPicks}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">picks total</p>
+                      <p className="text-xs text-[var(--text-tertiary)] mt-0.5">picks total</p>
                       <div className="mt-2 flex gap-2 text-xs">
                         <span className="text-emerald-600 font-semibold">{s.winRate}% WR</span>
-                        <span className="text-gray-400">·</span>
-                        <span className="text-gray-600 dark:text-gray-400">{s.avgOdds}x odds</span>
+                        <span className="text-[var(--text-tertiary)]">·</span>
+                        <span className="text-[var(--text-muted)]">{s.avgOdds}x odds</span>
                       </div>
                     </div>
                   ))}
                 </div>
 
                 {/* Picks by sport — horizontal bar chart */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Picks by Sport</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">Total, won, and lost picks per sport</p>
+                <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Picks by Sport</h3>
+                  <p className="text-sm text-[var(--text-tertiary)] mb-6">Total, won, and lost picks per sport</p>
                   <ResponsiveContainer width="100%" height={280}>
                     <BarChart data={sportBreakdown} layout="vertical" margin={{ left: 20, right: 20 }}>
                       <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -1193,9 +1193,9 @@ export default function AdminAnalyticsPage() {
                 {/* Win rate & Revenue — side by side */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Win rate by sport */}
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Win Rate by Sport</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">% of settled picks that won</p>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Win Rate by Sport</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-6">% of settled picks that won</p>
                     <ResponsiveContainer width="100%" height={220}>
                       <BarChart data={sportBreakdown.filter((s) => s.totalPicks - s.pendingPicks > 0)}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -1212,11 +1212,11 @@ export default function AdminAnalyticsPage() {
                   </div>
 
                   {/* Revenue by sport — pie */}
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Revenue by Sport</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">From paid pick purchases</p>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Revenue by Sport</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">From paid pick purchases</p>
                     {sportBreakdown.every((s) => s.revenue === 0) ? (
-                      <div className="py-10 text-center text-gray-400 text-sm">No paid pick revenue yet</div>
+                      <div className="py-10 text-center text-[var(--text-tertiary)] text-sm">No paid pick revenue yet</div>
                     ) : (
                       <ResponsiveContainer width="100%" height={220}>
                         <PieChart>
@@ -1245,9 +1245,9 @@ export default function AdminAnalyticsPage() {
 
                 {/* Revenue trend (30d line chart) */}
                 {revenueTrend.length > 0 && (
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Revenue Trend</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Revenue Trend</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-6">
                       Green / amber = GHS (left axis). Purple / violet = purchase counts (right axis).
                     </p>
                     <ResponsiveContainer width="100%" height={260}>
@@ -1326,35 +1326,35 @@ export default function AdminAnalyticsPage() {
 
                 {/* Top tipsters by sport — table */}
                 {topTipstersBySport.length > 0 && (
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Top Tipsters by Sport</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Ranked by win rate (settled picks only)</p>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Top Tipsters by Sport</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">Ranked by win rate (settled picks only)</p>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-gray-200 dark:border-gray-700">
-                            <th className="text-left py-2 px-3 font-semibold text-gray-600 dark:text-gray-400">Sport</th>
-                            <th className="text-left py-2 px-3 font-semibold text-gray-600 dark:text-gray-400">Tipster</th>
-                            <th className="text-right py-2 px-3 font-semibold text-gray-600 dark:text-gray-400">Picks</th>
-                            <th className="text-right py-2 px-3 font-semibold text-gray-600 dark:text-gray-400">Won</th>
-                            <th className="text-right py-2 px-3 font-semibold text-gray-600 dark:text-gray-400">Win Rate</th>
-                            <th className="text-right py-2 px-3 font-semibold text-gray-600 dark:text-gray-400">ROI</th>
+                          <tr className="border-b border-[var(--separator)]">
+                            <th className="text-left py-2 px-3 font-semibold text-[var(--text-muted)]">Sport</th>
+                            <th className="text-left py-2 px-3 font-semibold text-[var(--text-muted)]">Tipster</th>
+                            <th className="text-right py-2 px-3 font-semibold text-[var(--text-muted)]">Picks</th>
+                            <th className="text-right py-2 px-3 font-semibold text-[var(--text-muted)]">Won</th>
+                            <th className="text-right py-2 px-3 font-semibold text-[var(--text-muted)]">Win Rate</th>
+                            <th className="text-right py-2 px-3 font-semibold text-[var(--text-muted)]">ROI</th>
                           </tr>
                         </thead>
                         <tbody>
                           {topTipstersBySport.map((t, i) => (
-                            <tr key={`${t.sport}-${t.userId}`} className={`border-b border-gray-100 dark:border-gray-700/50 ${i % 2 === 0 ? '' : 'bg-gray-50/50 dark:bg-gray-700/20'}`}>
+                            <tr key={`${t.sport}-${t.userId}`} className={`border-b border-[var(--separator)] ${i % 2 === 0 ? '' : 'bg-[var(--bg)]'}`}>
                               <td className="py-2.5 px-3">
                                 <span className="flex items-center gap-1.5">
                                   <span>{SPORT_ICONS[t.sport] ?? '🎽'}</span>
-                                  <span className="text-gray-700 dark:text-gray-300 font-medium">{t.sport}</span>
+                                  <span className="text-[var(--text-muted)] font-medium">{t.sport}</span>
                                 </span>
                               </td>
                               <td className="py-2.5 px-3">
-                                <span className="font-semibold text-gray-900 dark:text-white">{t.displayName}</span>
-                                <span className="text-gray-400 text-xs ml-1">@{t.username}</span>
+                                <span className="font-semibold text-[var(--text)]">{t.displayName}</span>
+                                <span className="text-[var(--text-tertiary)] text-xs ml-1">@{t.username}</span>
                               </td>
-                              <td className="py-2.5 px-3 text-right tabular-nums text-gray-700 dark:text-gray-300">{t.totalPicks}</td>
+                              <td className="py-2.5 px-3 text-right tabular-nums text-[var(--text-muted)]">{t.totalPicks}</td>
                               <td className="py-2.5 px-3 text-right tabular-nums text-emerald-600 font-semibold">{t.wonPicks}</td>
                               <td className="py-2.5 px-3 text-right">
                                 <span className={`inline-block px-2 py-0.5 rounded text-xs font-bold ${t.winRate >= 60 ? 'bg-emerald-100 text-emerald-700' : t.winRate >= 40 ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'}`}>
@@ -1382,71 +1382,71 @@ export default function AdminAnalyticsPage() {
         {activeTab === 'acca' && (
           <div className="space-y-6">
             <div className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 sm:p-5">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Acca Generator</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+              <h3 className="text-lg font-semibold text-[var(--text)]">Acca Generator</h3>
+              <p className="text-sm text-[var(--text-muted)] mt-1">
                 Free for signed-in users. Adoption, retention (D1/D7), funnel (open → generate → publish → purchase), daily-cap pressure, and published slip quality.
                 Use the date range above for period metrics.
               </p>
             </div>
 
             {!accaUsage ? (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 text-center text-gray-500">
+              <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-8 text-center text-[var(--text-tertiary)]">
                 No Acca Generator analytics loaded yet (endpoint unavailable or empty).
               </div>
             ) : (
               <>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">All time</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-3">All time</p>
                   <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Unique users</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{accaUsage.allTime.uniqueUsers}</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Unique users</p>
+                      <p className="text-2xl font-bold text-[var(--text)] mt-1">{accaUsage.allTime.uniqueUsers}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Non-admin users</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Non-admin users</p>
                       <p className="text-2xl font-bold text-emerald-600 mt-1">{accaUsage.allTime.uniqueNonAdminUsers}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Generations</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{accaUsage.allTime.generations}</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Generations</p>
+                      <p className="text-2xl font-bold text-[var(--text)] mt-1">{accaUsage.allTime.generations}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Non-admin gens</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{accaUsage.allTime.nonAdminGenerations}</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Non-admin gens</p>
+                      <p className="text-2xl font-bold text-[var(--text)] mt-1">{accaUsage.allTime.nonAdminGenerations}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Published</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Published</p>
                       <p className="text-2xl font-bold text-[var(--primary)] mt-1">{accaUsage.allTime.published}</p>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-3">
                     Last {accaUsage.days} days
                   </p>
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Unique users</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{accaUsage.period.uniqueUsers}</p>
-                      <p className="text-xs text-gray-500 mt-1">{accaUsage.period.uniqueNonAdminUsers} non-admin</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Unique users</p>
+                      <p className="text-2xl font-bold text-[var(--text)] mt-1">{accaUsage.period.uniqueUsers}</p>
+                      <p className="text-xs text-[var(--text-tertiary)] mt-1">{accaUsage.period.uniqueNonAdminUsers} non-admin</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Generations</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{accaUsage.period.generations}</p>
-                      <p className="text-xs text-gray-500 mt-1">{accaUsage.period.generationsPerUser} per user</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Generations</p>
+                      <p className="text-2xl font-bold text-[var(--text)] mt-1">{accaUsage.period.generations}</p>
+                      <p className="text-xs text-[var(--text-tertiary)] mt-1">{accaUsage.period.generationsPerUser} per user</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Published</p>
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Published</p>
                       <p className="text-2xl font-bold text-[var(--primary)] mt-1">{accaUsage.period.published}</p>
-                      <p className="text-xs text-gray-500 mt-1">{accaUsage.period.publishRate}% publish rate</p>
+                      <p className="text-xs text-[var(--text-tertiary)] mt-1">{accaUsage.period.publishRate}% publish rate</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider">Avg slip</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                    <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                      <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Avg slip</p>
+                      <p className="text-2xl font-bold text-[var(--text)] mt-1">
                         {accaUsage.period.avgLegs != null ? `${accaUsage.period.avgLegs} legs` : '—'}
                       </p>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-[var(--text-tertiary)] mt-1">
                         {accaUsage.period.avgCombinedOdds != null
                           ? `@ ${accaUsage.period.avgCombinedOdds}`
                           : 'combined odds n/a'}
@@ -1457,33 +1457,33 @@ export default function AdminAnalyticsPage() {
 
                 {accaUsage.retention && (
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Retention (non-admin)</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-3">Retention (non-admin)</p>
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                      <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider">D1 return</p>
+                      <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                        <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">D1 return</p>
                         <p className="text-2xl font-bold text-emerald-600 mt-1">{accaUsage.retention.d1Rate}%</p>
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-[var(--text-tertiary)] mt-1">
                           {accaUsage.retention.returnedD1}/{accaUsage.retention.eligibleD1} eligible new users
                         </p>
                       </div>
-                      <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider">D7 return</p>
+                      <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                        <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">D7 return</p>
                         <p className="text-2xl font-bold text-emerald-600 mt-1">{accaUsage.retention.d7Rate}%</p>
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-[var(--text-tertiary)] mt-1">
                           {accaUsage.retention.returnedD7}/{accaUsage.retention.eligibleD7} eligible new users
                         </p>
                       </div>
-                      <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider">One-and-done</p>
+                      <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                        <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">One-and-done</p>
                         <p className="text-2xl font-bold text-amber-600 mt-1">{accaUsage.retention.oneAndDoneRate}%</p>
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-[var(--text-tertiary)] mt-1">
                           {accaUsage.retention.oneAndDone} of {accaUsage.retention.activeNonAdminUsers} active
                         </p>
                       </div>
-                      <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider">Power users (5+ gens)</p>
+                      <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-4">
+                        <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Power users (5+ gens)</p>
                         <p className="text-2xl font-bold text-[var(--primary)] mt-1">{accaUsage.retention.powerUsers}</p>
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-[var(--text-tertiary)] mt-1">
                           {accaUsage.retention.powerUserRate}% · {accaUsage.retention.returningLight} light returners
                         </p>
                       </div>
@@ -1492,31 +1492,31 @@ export default function AdminAnalyticsPage() {
                 )}
 
                 {accaUsage.funnel && (
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Funnel</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Funnel</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">
                       Open → generate → publish → marketplace purchase (period)
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                      <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-                        <p className="text-xs text-gray-500">Tool opens</p>
-                        <p className="text-xl font-bold text-gray-900 dark:text-white">{accaUsage.funnel.toolOpens}</p>
-                        <p className="text-xs text-gray-500">{accaUsage.funnel.toolOpenUsers} users</p>
+                      <div className="rounded-xl border border-[var(--separator)] p-3">
+                        <p className="text-xs text-[var(--text-tertiary)]">Tool opens</p>
+                        <p className="text-xl font-bold text-[var(--text)]">{accaUsage.funnel.toolOpens}</p>
+                        <p className="text-xs text-[var(--text-tertiary)]">{accaUsage.funnel.toolOpenUsers} users</p>
                       </div>
-                      <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-                        <p className="text-xs text-gray-500">Generations</p>
-                        <p className="text-xl font-bold text-gray-900 dark:text-white">{accaUsage.funnel.generations}</p>
+                      <div className="rounded-xl border border-[var(--separator)] p-3">
+                        <p className="text-xs text-[var(--text-tertiary)]">Generations</p>
+                        <p className="text-xl font-bold text-[var(--text)]">{accaUsage.funnel.generations}</p>
                         <p className="text-xs text-emerald-600">{accaUsage.funnel.openToGenerateRate}% of opens</p>
                       </div>
-                      <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-                        <p className="text-xs text-gray-500">Published</p>
+                      <div className="rounded-xl border border-[var(--separator)] p-3">
+                        <p className="text-xs text-[var(--text-tertiary)]">Published</p>
                         <p className="text-xl font-bold text-[var(--primary)]">{accaUsage.funnel.published}</p>
                         <p className="text-xs text-emerald-600">{accaUsage.funnel.generateToPublishRate}% of gens</p>
                       </div>
-                      <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-                        <p className="text-xs text-gray-500">Purchases of Acca pubs</p>
-                        <p className="text-xl font-bold text-gray-900 dark:text-white">{accaUsage.funnel.marketplacePurchases}</p>
-                        <p className="text-xs text-gray-500">
+                      <div className="rounded-xl border border-[var(--separator)] p-3">
+                        <p className="text-xs text-[var(--text-tertiary)]">Purchases of Acca pubs</p>
+                        <p className="text-xl font-bold text-[var(--text)]">{accaUsage.funnel.marketplacePurchases}</p>
+                        <p className="text-xs text-[var(--text-tertiary)]">
                           {accaUsage.funnel.marketplaceViews} views · {accaUsage.funnel.publishToPurchaseRate}% buy rate
                         </p>
                       </div>
@@ -1526,9 +1526,9 @@ export default function AdminAnalyticsPage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {accaUsage.monetizationSignals && (
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-amber-200 dark:border-amber-800 p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Monetization signals</h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-amber-200 dark:border-amber-800 p-6">
+                      <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Monetization signals</h3>
+                      <p className="text-sm text-[var(--text-tertiary)] mb-4">
                         Quota hits = users wanting more than the free daily cap
                       </p>
                       <div className="grid grid-cols-2 gap-3">
@@ -1537,17 +1537,17 @@ export default function AdminAnalyticsPage() {
                           <p className="text-2xl font-bold text-amber-700 dark:text-amber-300 mt-1">
                             {accaUsage.monetizationSignals.quotaHits}
                           </p>
-                          <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                          <p className="text-xs text-[var(--text-muted)] mt-1">
                             {accaUsage.monetizationSignals.uniqueQuotaUsers} users ·{' '}
                             {accaUsage.monetizationSignals.quotaHitUserRate}% of active
                           </p>
                         </div>
-                        <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-                          <p className="text-xs text-gray-500 uppercase tracking-wider">Empty pool</p>
-                          <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                        <div className="rounded-xl border border-[var(--separator)] p-3">
+                          <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Empty pool</p>
+                          <p className="text-2xl font-bold text-[var(--text)] mt-1">
                             {accaUsage.monetizationSignals.emptyPoolHits}
                           </p>
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-[var(--text-tertiary)] mt-1">
                             {accaUsage.monetizationSignals.uniqueEmptyPoolUsers} users (not enough fixtures)
                           </p>
                         </div>
@@ -1556,27 +1556,27 @@ export default function AdminAnalyticsPage() {
                   )}
 
                   {accaUsage.quality && (
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Published quality</h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                      <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Published quality</h3>
+                      <p className="text-sm text-[var(--text-tertiary)] mb-4">
                         Settled marketplace slips that came from Acca Generator
                       </p>
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-                          <p className="text-xs text-gray-500 uppercase tracking-wider">Win rate</p>
+                        <div className="rounded-xl border border-[var(--separator)] p-3">
+                          <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Win rate</p>
                           <p className="text-2xl font-bold text-emerald-600 mt-1">{accaUsage.quality.winRate}%</p>
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-[var(--text-tertiary)] mt-1">
                             {accaUsage.quality.won}W / {accaUsage.quality.lost}L · {accaUsage.quality.pending} pending
                           </p>
                         </div>
-                        <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-                          <p className="text-xs text-gray-500 uppercase tracking-wider">Avg published odds</p>
-                          <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                        <div className="rounded-xl border border-[var(--separator)] p-3">
+                          <p className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">Avg published odds</p>
+                          <p className="text-2xl font-bold text-[var(--text)] mt-1">
                             {accaUsage.quality.avgPublishedOdds != null
                               ? accaUsage.quality.avgPublishedOdds.toFixed(2)
                               : '—'}
                           </p>
-                          <p className="text-xs text-gray-500 mt-1">{accaUsage.quality.publishedSettled} settled pubs</p>
+                          <p className="text-xs text-[var(--text-tertiary)] mt-1">{accaUsage.quality.publishedSettled} settled pubs</p>
                         </div>
                       </div>
                     </div>
@@ -1584,16 +1584,16 @@ export default function AdminAnalyticsPage() {
                 </div>
 
                 {accaUsage.segments && accaUsage.segments.length > 0 && (
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5">
-                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Who uses it</h3>
+                  <div className="bg-[var(--card)] rounded-2xl border border-[var(--separator)] p-5">
+                    <h3 className="text-sm font-semibold text-[var(--text)] mb-3">Who uses it</h3>
                     <div className="flex flex-wrap gap-3">
                       {accaUsage.segments.map((s) => (
                         <div
                           key={s.segment}
-                          className="rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-2"
+                          className="rounded-xl border border-[var(--separator)] px-4 py-2"
                         >
-                          <span className="font-semibold capitalize text-gray-900 dark:text-white">{s.segment}</span>
-                          <span className="text-sm text-gray-500 ml-2">
+                          <span className="font-semibold capitalize text-[var(--text)]">{s.segment}</span>
+                          <span className="text-sm text-[var(--text-tertiary)] ml-2">
                             {s.uniqueUsers} users · {s.generations} gens
                           </span>
                         </div>
@@ -1603,11 +1603,11 @@ export default function AdminAnalyticsPage() {
                 )}
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Daily generations</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Generates + unique users per UTC day</p>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Daily generations</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">Generates + unique users per UTC day</p>
                     {accaUsage.daily.length === 0 ? (
-                      <p className="text-gray-400 text-center py-8">No generations in this period</p>
+                      <p className="text-[var(--text-tertiary)] text-center py-8">No generations in this period</p>
                     ) : (
                       <ResponsiveContainer width="100%" height={240}>
                         <ComposedChart data={accaUsage.daily}>
@@ -1624,18 +1624,18 @@ export default function AdminAnalyticsPage() {
                     )}
                   </div>
 
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">By risk band</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Sure / Safe / Medium / High usage in period</p>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">By risk band</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">Sure / Safe / Medium / High usage in period</p>
                     {accaUsage.byRisk.length === 0 ? (
-                      <p className="text-gray-400 text-center py-8">No risk data yet</p>
+                      <p className="text-[var(--text-tertiary)] text-center py-8">No risk data yet</p>
                     ) : (
                       <div className="space-y-3">
                         {accaUsage.byRisk.map((r) => (
-                          <div key={r.riskLevel} className="flex items-center justify-between rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-3">
+                          <div key={r.riskLevel} className="flex items-center justify-between rounded-xl border border-[var(--separator)] px-4 py-3">
                             <div>
-                              <p className="font-semibold text-gray-900 dark:text-white capitalize">{r.riskLevel}</p>
-                              <p className="text-xs text-gray-500">{r.uniqueUsers} unique users</p>
+                              <p className="font-semibold text-[var(--text)] capitalize">{r.riskLevel}</p>
+                              <p className="text-xs text-[var(--text-tertiary)]">{r.uniqueUsers} unique users</p>
                             </div>
                             <p className="text-xl font-bold tabular-nums text-emerald-600">{r.generations}</p>
                           </div>
@@ -1646,25 +1646,25 @@ export default function AdminAnalyticsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 overflow-x-auto">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Top users</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Most generations in the selected period</p>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6 overflow-x-auto">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Top users</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">Most generations in the selected period</p>
                     {accaUsage.topUsers.length === 0 ? (
-                      <p className="text-gray-400 text-center py-8">No users yet</p>
+                      <p className="text-[var(--text-tertiary)] text-center py-8">No users yet</p>
                     ) : (
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-gray-200 dark:border-gray-700">
-                            <th className="text-left py-2 px-2 font-semibold text-gray-600 dark:text-gray-400">User</th>
-                            <th className="text-right py-2 px-2 font-semibold text-gray-600 dark:text-gray-400">Gens</th>
-                            <th className="text-right py-2 px-2 font-semibold text-gray-600 dark:text-gray-400">Published</th>
+                          <tr className="border-b border-[var(--separator)]">
+                            <th className="text-left py-2 px-2 font-semibold text-[var(--text-muted)]">User</th>
+                            <th className="text-right py-2 px-2 font-semibold text-[var(--text-muted)]">Gens</th>
+                            <th className="text-right py-2 px-2 font-semibold text-[var(--text-muted)]">Published</th>
                           </tr>
                         </thead>
                         <tbody>
                           {accaUsage.topUsers.map((u) => (
-                            <tr key={u.userId} className="border-b border-gray-100 dark:border-gray-700/50">
+                            <tr key={u.userId} className="border-b border-[var(--separator)]">
                               <td className="py-2 px-2">
-                                <span className="font-medium text-gray-900 dark:text-white">@{u.username}</span>
+                                <span className="font-medium text-[var(--text)]">@{u.username}</span>
                                 {u.role === 'admin' ? (
                                   <span className="ml-2 text-[10px] uppercase tracking-wide text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">admin</span>
                                 ) : null}
@@ -1678,32 +1678,32 @@ export default function AdminAnalyticsPage() {
                     )}
                   </div>
 
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 overflow-x-auto">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Recent generates</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Latest 20 runs (all time)</p>
+                  <div className="bg-[var(--card)] rounded-2xl shadow-sm border border-[var(--separator)] p-6 overflow-x-auto">
+                    <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Recent generates</h3>
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">Latest 20 runs (all time)</p>
                     {accaUsage.recent.length === 0 ? (
-                      <p className="text-gray-400 text-center py-8">No runs yet</p>
+                      <p className="text-[var(--text-tertiary)] text-center py-8">No runs yet</p>
                     ) : (
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-gray-200 dark:border-gray-700">
-                            <th className="text-left py-2 px-2 font-semibold text-gray-600 dark:text-gray-400">When</th>
-                            <th className="text-left py-2 px-2 font-semibold text-gray-600 dark:text-gray-400">User</th>
-                            <th className="text-left py-2 px-2 font-semibold text-gray-600 dark:text-gray-400">Risk</th>
-                            <th className="text-right py-2 px-2 font-semibold text-gray-600 dark:text-gray-400">Odds</th>
+                          <tr className="border-b border-[var(--separator)]">
+                            <th className="text-left py-2 px-2 font-semibold text-[var(--text-muted)]">When</th>
+                            <th className="text-left py-2 px-2 font-semibold text-[var(--text-muted)]">User</th>
+                            <th className="text-left py-2 px-2 font-semibold text-[var(--text-muted)]">Risk</th>
+                            <th className="text-right py-2 px-2 font-semibold text-[var(--text-muted)]">Odds</th>
                           </tr>
                         </thead>
                         <tbody>
                           {accaUsage.recent.map((r) => (
-                            <tr key={r.id} className="border-b border-gray-100 dark:border-gray-700/50">
-                              <td className="py-2 px-2 text-xs text-gray-500 whitespace-nowrap">
+                            <tr key={r.id} className="border-b border-[var(--separator)]">
+                              <td className="py-2 px-2 text-xs text-[var(--text-tertiary)] whitespace-nowrap">
                                 {r.createdAt ? new Date(r.createdAt).toLocaleString() : '—'}
                               </td>
-                              <td className="py-2 px-2 font-medium text-gray-900 dark:text-white">@{r.username}</td>
-                              <td className="py-2 px-2 capitalize text-gray-700 dark:text-gray-300">{r.riskLevel}</td>
+                              <td className="py-2 px-2 font-medium text-[var(--text)]">@{r.username}</td>
+                              <td className="py-2 px-2 capitalize text-[var(--text-muted)]">{r.riskLevel}</td>
                               <td className="py-2 px-2 text-right tabular-nums">
                                 {r.combinedOdds != null ? r.combinedOdds.toFixed(2) : '—'}
-                                <span className="text-gray-400 text-xs ml-1">· {r.legs}L</span>
+                                <span className="text-[var(--text-tertiary)] text-xs ml-1">· {r.legs}L</span>
                                 {r.publishedTicketId ? (
                                   <span className="ml-1 text-[10px] text-[var(--primary)]">pub</span>
                                 ) : null}
