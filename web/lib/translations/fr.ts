@@ -1783,6 +1783,7 @@ const fr: Record<string, string> = {
   'community.report': 'Signaler',
   'community.loading_page': 'Chargement de la communauté…',
   'community.loading_messages': 'Chargement des messages…',
+  'community.new_messages': '{count} nouveaux messages',
   'community.no_messages': 'Aucun message pour l’instant',
   'community.empty_invite': 'Soyez le premier à écrire !',
   'community.messages_today_badge': '{count} aujourd’hui',

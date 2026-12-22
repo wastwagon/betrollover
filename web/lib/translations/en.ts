@@ -1789,6 +1789,7 @@ const en = {
   'community.report': 'Report',
   'community.loading_page': 'Loading community…',
   'community.loading_messages': 'Loading messages…',
+  'community.new_messages': '{count} new messages',
   'community.no_messages': 'No messages yet',
   'community.empty_invite': 'Be the first to say something!',
   'community.messages_today_badge': '{count} today',

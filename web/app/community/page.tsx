@@ -126,7 +126,27 @@ function CommunityPageInner() {
   const lastIdRef = useRef(0);
   const idleCountRef = useRef(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const nearBottomRef = useRef(true);
+  const [unseenCount, setUnseenCount] = useState(0);
+
+  const scrollToBottom = useCallback((behavior: ScrollBehavior = 'smooth') => {
+    requestAnimationFrame(() => {
+      const el = listRef.current;
+      if (!el) return;
+      el.scrollTo({ top: el.scrollHeight, behavior });
+      nearBottomRef.current = true;
+      setUnseenCount(0);
+    });
+  }, []);
+
+  const handleListScroll = useCallback(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const near = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
+    nearBottomRef.current = near;
+    if (near) setUnseenCount(0);
+  }, []);
 
   // Load current user (uses /users/me - same as header)
   useEffect(() => {
@@ -188,10 +208,11 @@ function CommunityPageInner() {
         setMessages(arr);
         if (arr.length > 0) lastIdRef.current = (arr[arr.length - 1] as Message).id;
         setLoading(false);
-        setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 100);
+        setUnseenCount(0);
+        scrollToBottom('auto');
       })
       .catch(() => setLoading(false));
-  }, [activeSlug]);
+  }, [activeSlug, scrollToBottom]);
 
   // Fetch pinned message if room has one
   useEffect(() => {
@@ -220,12 +241,13 @@ function CommunityPageInner() {
         });
         lastIdRef.current = newMsgs[newMsgs.length - 1].id;
         idleCountRef.current = 0;
-        setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
+        if (nearBottomRef.current) scrollToBottom();
+        else setUnseenCount((n) => n + newMsgs.length);
       } else {
         idleCountRef.current += 1;
       }
     } catch {}
-  }, [activeSlug]);
+  }, [activeSlug, scrollToBottom]);
 
   useEffect(() => {
     if (intervalRef.current) clearInterval(intervalRef.current);
@@ -259,7 +281,7 @@ function CommunityPageInner() {
         });
         lastIdRef.current = Math.max(lastIdRef.current, data.id);
         setInput('');
-        setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
+        scrollToBottom();
       }
     } catch {
       setError('Network error. Please try again.');
@@ -298,16 +320,7 @@ function CommunityPageInner() {
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] w-full min-w-0 max-w-full overflow-x-hidden">
       <UnifiedHeader />
 
-      <main className="section-ux-community-shell w-full min-w-0" style={{ height: 'calc(100vh - 140px)' }}>
-        {/* Active users bar - top center */}
-        <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100vw-1rem)] flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[var(--card)] border border-[var(--separator)] text-sm text-[var(--text-muted)]">
-          <span className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" aria-hidden />
-          {totalOnline !== null ? (
-            <span>{totalOnline === 1 ? t('community.users_online', { count: '1' }) : t('community.users_online_plural', { count: String(totalOnline) })}</span>
-          ) : (
-            <span>—</span>
-          )}
-        </div>
+      <main className="section-ux-community-shell w-full min-w-0" style={{ height: 'calc(100dvh - 140px)' }}>
 
         {/* Room sidebar */}
         <aside className="w-64 shrink-0 hidden md:flex flex-col gap-1">
@@ -384,6 +397,14 @@ function CommunityPageInner() {
                 <p className="text-xs text-[var(--text-muted)]">{activeRoom.description}</p>
               )}
             </div>
+            <div className="ml-auto shrink-0 flex items-center gap-1.5 rounded-[var(--radius-xs)] bg-[var(--fill-secondary)] px-2 py-1 text-xs text-[var(--text-muted)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" aria-hidden />
+              {totalOnline !== null ? (
+                <span>{totalOnline === 1 ? t('community.users_online', { count: '1' }) : t('community.users_online_plural', { count: String(totalOnline) })}</span>
+              ) : (
+                <span>—</span>
+              )}
+            </div>
           </div>
           {/* Mobile room picker — leading chips; desktop uses the sidebar */}
           <div
@@ -420,7 +441,12 @@ function CommunityPageInner() {
           )}
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+          <div className="relative flex-1 min-h-0 flex flex-col">
+          <div
+            ref={listRef}
+            onScroll={handleListScroll}
+            className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-4"
+          >
             {loading ? (
               <div className="flex items-center justify-center h-full text-[var(--text-muted)]">
                 <div className="text-center">
@@ -505,7 +531,19 @@ function CommunityPageInner() {
                 </div>
               ))
             )}
-            <div ref={bottomRef} />
+          </div>
+          {unseenCount > 0 && (
+            <button
+              type="button"
+              onClick={() => scrollToBottom()}
+              className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-white shadow-lg hover:bg-[var(--primary-hover)] transition-colors"
+            >
+              {t('community.new_messages', { count: String(unseenCount) })}
+              <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14m0 0-6-6m6 6 6-6" />
+              </svg>
+            </button>
+          )}
           </div>
 
           {/* Full-width ad above input */}
