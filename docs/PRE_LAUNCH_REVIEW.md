@@ -242,7 +242,7 @@ And build step: `npm run build`
 
 ## 9. Quick Wins (Optional Before Launch)
 
-1. **Debounce team search** – `create-pick` page (see CODE_REVIEW_IMPROVEMENTS.md)
+1. **Debounce team search** – `create-pick` page (see archive/CODE_REVIEW_IMPROVEMENTS.md)
 2. **Stricter auth rate limit** – e.g. `@Throttle(5, 60)` on login
 3. **User-friendly error messages** – Map 500/401 to readable text
 4. **Loading states** – Skeleton loaders on key pages

@@ -8,15 +8,12 @@
 
 - **What:** PostgreSQL database (default DB name: `betrollover`).
 - **Where:** Use your host’s backup (e.g. Coolify, VPS cron, managed Postgres backups).
-- **How (manual):**
-  - With Docker:  
-    `docker compose exec postgres pg_dump -U betrollover betrollover > backup_$(date +%Y%m%d_%H%M).sql`
-  - Direct:  
-    `PGPASSWORD=... pg_dump -h localhost -p 5435 -U betrollover betrollover > backup_YYYYMMDD.sql`
-- **Restore (manual):**  
-  `psql -h ... -U betrollover -d betrollover -f backup_YYYYMMDD.sql`  
-  (or `docker compose exec -T postgres psql -U betrollover betrollover < backup_YYYYMMDD.sql`)
-- **Recommendation:** Daily backups, retain 7–30 days; test restore periodically.
+- **Backup:** `./scripts/db-backup.sh` writes a compressed, verified archive to `database/backups/` (gitignored) and prunes files older than `BACKUP_RETENTION_DAYS` (default 14). It uses the `postgres` container's `pg_dump` when that service is running, so client and server versions always match.
+  - Daily cron: `30 2 * * * cd /path/to/project && ./scripts/db-backup.sh >> /var/log/betrollover-backup.log 2>&1`
+  - Copy `database/backups/` off the server (S3, another host); a backup on the same disk does not survive losing that disk.
+- **Inspect:** `./scripts/db-restore.sh --list database/backups/<file>.dump` lists the tables in an archive without touching the database.
+- **Restore:** stop the API, then `./scripts/db-restore.sh database/backups/<file>.dump`. You must type the database name to confirm; a safety backup of the current data goes to `database/backups/pre-restore/` first. Plain `.sql` dumps from `export-db-for-vps.sh` are accepted too.
+- **Recommendation:** Rehearse a restore into a scratch database every few months so the procedure is known to work.
 
 ---
 

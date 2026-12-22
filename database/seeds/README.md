@@ -25,7 +25,7 @@ docker compose exec -T postgres psql -U betrollover -d betrollover < database/mi
 # 4. Sync fixtures in Admin → Fixtures → Sync Fixtures
 ```
 
-The script fetches from API-Football, filters to professional men's leagues + major cups, and outputs `database/migrations/026_comprehensive_professional_leagues.sql`. See `docs/RESTORATION_PLAN.md` for full details.
+The script fetches from API-Football, filters to professional men's leagues + major cups, and outputs `database/migrations/026_comprehensive_professional_leagues.sql`. See `docs/archive/RESTORATION_PLAN.md` for full details.
 
 ## 🚀 Usage
 
@@ -196,4 +196,4 @@ If you encounter errors:
 
 - Database Schema: `database/init/01-schema.sql`
 - Core Tables: `database/init/03-core-tables.sql`
-- Seeding Strategy: `DATABASE_SEEDING_STRATEGY.md`
+- Seeding Strategy: `docs/DATABASE_SEEDING_STRATEGY.md`
