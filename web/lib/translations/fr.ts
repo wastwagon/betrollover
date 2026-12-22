@@ -1781,6 +1781,7 @@ const fr: Record<string, string> = {
   'community.send': 'Envoyer',
   'community.sending': 'Envoi…',
   'community.report': 'Signaler',
+  'community.add_reaction': 'Ajouter une réaction',
   'community.loading_page': 'Chargement de la communauté…',
   'community.loading_messages': 'Chargement des messages…',
   'community.new_messages': '{count} nouveaux messages',

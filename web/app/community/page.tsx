@@ -10,7 +10,6 @@ import { AdSlot } from '@/components/AdSlot';
 import { useT } from '@/context/LanguageContext';
 import { getApiUrl } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
-import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { filterDiscoveryChatRooms, isDiscoveryChatRoomAllowed } from '@/lib/football-only-discovery';
@@ -122,6 +121,7 @@ function CommunityPageInner() {
   const [pinnedMsg, setPinnedMsg] = useState<Message | null>(null);
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [reportingId, setReportingId] = useState<number | null>(null);
+  const [pickerFor, setPickerFor] = useState<number | null>(null);
 
   const lastIdRef = useRef(0);
   const idleCountRef = useRef(0);
@@ -320,7 +320,7 @@ function CommunityPageInner() {
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] w-full min-w-0 max-w-full overflow-x-hidden">
       <UnifiedHeader />
 
-      <main className="section-ux-community-shell w-full min-w-0" style={{ height: 'calc(100dvh - 140px)' }}>
+      <main className="section-ux-community-shell w-full min-w-0" style={{ height: 'calc(100dvh - 140px)', minHeight: '26rem', flex: 'none' }}>
 
         {/* Room sidebar */}
         <aside className="w-64 shrink-0 hidden md:flex flex-col gap-1">
@@ -456,19 +456,25 @@ function CommunityPageInner() {
               </div>
             ) : messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-[var(--text-muted)] space-y-2">
-                {activeRoom?.icon ? (
-                  <span className="text-5xl" aria-hidden>{activeRoom.icon}</span>
-                ) : (
-                  <IconChat className="w-12 h-12 text-[var(--text-tertiary)]" />
-                )}
-                <p className="font-medium">{t('community.no_messages')}</p>
+                <span className="mb-1 flex h-14 w-14 items-center justify-center rounded-[var(--radius)] bg-[var(--primary-light)] text-[var(--primary)]">
+                  <IconChat className="h-7 w-7" />
+                </span>
+                <p className="font-semibold text-[var(--text)]">{t('community.no_messages')}</p>
                 <p className="text-sm">{t('community.empty_invite')}</p>
               </div>
             ) : (
-              messages.map((msg) => (
-                <div key={msg.id} className="flex gap-3 group">
-                  <Avatar user={msg.user} size={36} />
+              messages.map((msg, idx) => {
+                const prev = idx > 0 ? messages[idx - 1] : null;
+                const grouped =
+                  !!prev &&
+                  prev.user.id === msg.user.id &&
+                  new Date(msg.createdAt).getTime() - new Date(prev.createdAt).getTime() < 5 * 60_000;
+                const usedReactions = ALLOWED_REACTIONS.filter((emoji) => (msg.reactions[emoji] || 0) > 0);
+                return (
+                <div key={msg.id} className={`flex gap-3 group ${grouped ? '-mt-3' : ''}`}>
+                  {grouped ? <div className="w-9 shrink-0" aria-hidden /> : <Avatar user={msg.user} size={36} />}
                   <div className="flex-1 min-w-0">
+                    {!grouped && (
                     <div className="flex items-center gap-1 mb-0.5 flex-wrap">
                       <span className="font-semibold text-sm">{msg.user.username}</span>
                       {msg.user.flagEmoji && (
@@ -479,27 +485,48 @@ function CommunityPageInner() {
                       <UserBadge role={msg.user.role} />
                       <span className="text-xs text-[var(--text-tertiary)] ml-1">{timeAgo(msg.createdAt, t)}</span>
                     </div>
+                    )}
                     <p className="text-[var(--text)] text-sm leading-relaxed break-words">{msg.content}</p>
 
                     {/* Reactions */}
-                    <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                      {ALLOWED_REACTIONS.map((emoji) => {
-                        const count = msg.reactions[emoji] || 0;
-                        return (
-                          <button
-                            key={emoji}
-                            type="button"
-                            onClick={() => handleReact(msg.id, emoji)}
-                            className={`text-sm px-2 py-0.5 rounded-sm border transition-colors ${
-                              count > 0
-                                ? 'border-[var(--primary)] bg-[var(--primary-light)] text-[var(--text)]'
-                                : 'border-[var(--separator)] text-[var(--text-tertiary)] hover:border-[var(--text-muted)]'
-                            }`}
-                          >
-                            {emoji}{count > 0 && <span className="ml-1 text-xs">{count}</span>}
-                          </button>
-                        );
-                      })}
+                    <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                      {usedReactions.map((emoji) => (
+                        <button
+                          key={emoji}
+                          type="button"
+                          onClick={() => handleReact(msg.id, emoji)}
+                          className="inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--primary)]/30 bg-[var(--primary-light)] px-1.5 py-0.5 text-sm text-[var(--text)] transition-colors hover:border-[var(--primary)]"
+                        >
+                          {emoji}
+                          <span className="text-xs font-semibold tabular-nums">{msg.reactions[emoji]}</span>
+                        </button>
+                      ))}
+                      {pickerFor === msg.id ? (
+                        <div className="inline-flex items-center gap-0.5 rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] p-0.5 shadow-sm">
+                          {ALLOWED_REACTIONS.map((emoji) => (
+                            <button
+                              key={emoji}
+                              type="button"
+                              onClick={() => { handleReact(msg.id, emoji); setPickerFor(null); }}
+                              className="rounded-[var(--radius-xs)] px-1.5 py-0.5 text-base transition-colors hover:bg-[var(--fill-secondary)]"
+                            >
+                              {emoji}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setPickerFor(msg.id)}
+                          aria-label={t('community.add_reaction')}
+                          title={t('community.add_reaction')}
+                          className="inline-flex h-6 w-7 items-center justify-center rounded-[var(--radius-xs)] text-[var(--text-tertiary)] transition-all hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+                        >
+                          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M15.5 4.5A8.5 8.5 0 1 0 20.5 12M8.5 14.5s1.2 1.5 3.5 1.5 3.5-1.5 3.5-1.5M9 9.5h.01M15 9.5h.01M19 2v5m-2.5-2.5h5" />
+                          </svg>
+                        </button>
+                      )}
                       {currentUser && msg.user.id !== currentUser.id && (
                         <button
                           type="button"
@@ -529,7 +556,8 @@ function CommunityPageInner() {
                     )}
                   </div>
                 </div>
-              ))
+                );
+              })
             )}
           </div>
           {unseenCount > 0 && (
@@ -546,17 +574,13 @@ function CommunityPageInner() {
           )}
           </div>
 
-          {/* Full-width ad above input */}
-          <div className="px-4 py-2 border-t border-[var(--separator)]">
-            <AdSlot zoneSlug="community-above-input" fullWidth className="w-full" />
-          </div>
           {/* Input area */}
           <div className="px-4 py-3 border-t border-[var(--separator)]">
             {error && (
               <p className="text-[var(--destructive)] text-xs mb-2 px-1">{error}</p>
             )}
             {currentUser ? (
-              <div className="flex flex-col sm:flex-row gap-2 sm:items-end">
+              <div className="flex items-center gap-2">
                 <div className="flex-1 min-w-0">
                   <Input
                     id="community-composer"
@@ -568,15 +592,18 @@ function CommunityPageInner() {
                     maxLength={500}
                   />
                 </div>
-                <Button
+                <button
                   type="button"
                   onClick={handleSend}
                   disabled={sending || !input.trim()}
-                  size="sm"
-                  className="w-full sm:w-auto shrink-0"
+                  aria-label={sending ? t('community.sending') : t('community.send')}
+                  className="inline-flex h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] bg-[var(--primary)] px-3.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--primary-hover)] disabled:opacity-40 disabled:hover:bg-[var(--primary)]"
                 >
-                  {sending ? t('community.sending') : t('community.send')}
-                </Button>
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h13m0 0-5-5m5 5-5 5" />
+                  </svg>
+                  <span className="hidden sm:inline">{sending ? t('community.sending') : t('community.send')}</span>
+                </button>
               </div>
             ) : (
               <div className="text-center py-2">

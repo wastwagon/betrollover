@@ -1787,6 +1787,7 @@ const en = {
   'community.send': 'Send',
   'community.sending': 'Sending…',
   'community.report': 'Report',
+  'community.add_reaction': 'Add reaction',
   'community.loading_page': 'Loading community…',
   'community.loading_messages': 'Loading messages…',
   'community.new_messages': '{count} new messages',
