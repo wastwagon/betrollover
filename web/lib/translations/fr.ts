@@ -2188,7 +2188,7 @@ const fr: Record<string, string> = {
     'Parcourez les pronostics de tipsters vérifiés — football et plus. Comparez taux de victoire et ROI. Pronostics gratuits et payants ; protection d’achat si un pick payant perd.',
   'seo.tipsters_title': 'Meilleur Pronostiqueur Foot Gratuit & Tipsters Vérifiés',
   'seo.tipsters_desc':
-    'Comparez des tipsters football vérifiés par ROI et taux de réussite. Ouvrez un plan VIP ou parcourez le marketplace. Protection d’achat. Basé au Ghana.',
+    'Comparez des tipsters football vérifiés par ROI et taux de réussite, puis parcourez leurs pronos sur le marketplace. Protection d’achat. Basé au Ghana.',
   'seo.vip_title': 'Abonnements tipsters football VIP',
   'seo.vip_desc': 'Abonnez-vous aux pronostics VIP Match Winner Tips ou aux forfaits VIP de tipsters indépendants, payés depuis le portefeuille. Les frais sont rendus si aucun pronostic VIP n’est publié pendant votre période. 18+.',
   'seo.leaderboard_title': 'Classement de forme des tipsters',
@@ -2968,6 +2968,16 @@ const fr: Record<string, string> = {
   'buy.faq_q2': 'Les pronostics VIP sont-ils garantis ?',
   'buy.faq_a2': 'Non. Les pronos payants du marché sont remboursés sur votre portefeuille s\'ils perdent. Les frais d\'abonnement ne sont rendus que si le tipster ne publie aucun coupon VIP inclus pendant votre période.',
   'buy.faq_q3': 'Quelle est la différence entre un prono payant et un abonnement VIP ?',
+  'buy.meta_title_free': 'Acheter des pronostics football & tips VIP gratuits',
+  'buy.meta_desc_free':
+    'Achetez un pronostic football en GHS avec protection d’achat : les picks payants du marché sont remboursés au portefeuille s’ils perdent ou sont annulés après confirmation du résultat. Tips VIP gratuits et Relance 7 jours offerts. Pas un bookmaker. 18+.',
+  'buy.title_free': 'Acheter un pronostic football',
+  'buy.tagline_free': 'Payez un prono unique, ou ouvrez gratuitement les tips VIP du jour. Les résultats réglés restent publics pour juger la forme avant d’acheter.',
+  'buy.intro_free':
+    'Cette page concerne l’achat. Vous pouvez acheter un pronostic à l’unité sur le marché. Les tips VIP gratuits et la Relance 7 jours sont ouverts sans frais. Vous ne placez pas de paris sur BetRollover. Nous ne sommes pas un bookmaker. 18+ uniquement.',
+  'buy.faq_a1_free': 'Créez un compte, approvisionnez le portefeuille, puis achetez un prono sur le marché. Les tips VIP gratuits ne demandent aucun paiement. Vous payez une information de tipster, pas un pari placé chez nous.',
+  'buy.faq_q2_free': 'Les pronostics payants sont-ils garantis ?',
+  'buy.faq_a2_free': 'Non. Aucun prono n’est garanti. Les pronos payants du marché sont remboursés sur votre portefeuille s’ils perdent ou sont annulés après confirmation du résultat.',
   'buy.faq_a3': 'Un prono payant est un seul coupon. Un abonnement VIP couvre un tipster pour un nombre de jours et inclut ses coupons réservés aux abonnés sur cette période.',
   'buy.regions_ghana_hub_link': 'Plateforme tipsters Ghana — guide complet',
 
@@ -2984,7 +2994,7 @@ const fr: Record<string, string> = {
     'Si vous cherchez des pronostics ou une plateforme tipsters au Ghana, vous voulez en général un historique public, des prix clairs et une aide quand un prono payant perd. BetRollover est basé au Ghana pour cela. Plateforme tipsters et contenu pédagogique — pas un bookmaker ni un canal Telegram « gain sûr ». Chaque pick payant sur le marketplace inclut la protection d\'achat : en cas de perte, remboursement automatique au portefeuille. 18+ uniquement.',
   'ghana_hub.platform_h': 'Qu\'est-ce que BetRollover ?',
   'ghana_hub.platform_body':
-    'Parcourez des tipsters vérifiés, achetez les pronos du jour sur le marketplace ou suivez des plans tipster. Les coupons réglés restent publics pour juger la forme avant de payer. Portefeuille en GHS, Mobile Money lorsque disponible. Acheteurs aussi au Nigeria, Kenya, Afrique du Sud et dans le monde.',
+    'Parcourez des tipsters vérifiés, achetez les pronos du jour sur le marketplace ou ouvrez les tips VIP gratuits et la Relance 7 jours. Les coupons réglés restent publics pour juger la forme avant de payer. Portefeuille en GHS, Mobile Money lorsque disponible. Acheteurs aussi au Nigeria, Kenya, Afrique du Sud et dans le monde.',
   'ghana_hub.gpl_h': 'Pronostics Ghana Premier League',
   'ghana_hub.gpl_body':
     'Les matchs et picks Ghana Premier League apparaissent quand notre flux et les tipsters les publient. Nous n\'inventons pas les matchs ni les résultats. Pour le hub GPL dédié, utilisez le lien ci-dessous.',

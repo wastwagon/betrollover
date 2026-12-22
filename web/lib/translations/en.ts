@@ -2195,7 +2195,7 @@ const en = {
     'Browse verified tipster picks across football and more. Compare win rate and ROI. Free and paid marketplace picks; paid marketplace picks refund if they lose or are cancelled after the result is confirmed. Tipster plans use a separate refund rule.',
   'seo.tipsters_title': 'Verified Football Tipsters — ROI & Win Rate',
   'seo.tipsters_desc':
-    'Compare verified football tipsters by settled ROI and win rate. Open tipster plans or browse marketplace picks. Refund-protected. Ghana-based, worldwide audience.',
+    'Compare verified football tipsters by settled ROI and win rate, then browse their marketplace picks. Refund-protected. Ghana-based, worldwide audience.',
   'seo.vip_title': 'VIP Football Tipster Subscriptions',
   'seo.vip_desc': 'Subscribe to Match Winner Tips VIP football tips or independent tipster plans, paid from your wallet. The fee is returned if no VIP picks are posted during your period. 18+.',
   'seo.leaderboard_title': 'Football Tipster Recent-Form Leaderboard',
@@ -2968,6 +2968,16 @@ const en = {
   'buy.faq_q2': 'Are VIP football tips guaranteed?',
   'buy.faq_a2': 'No. Paid marketplace picks are refunded to your wallet if they lose or are cancelled after the result is confirmed. A subscription fee is returned only when the tipster posts no included VIP picks during your period.',
   'buy.faq_q3': 'What is the difference between a paid pick and a VIP subscription?',
+  'buy.meta_title_free': 'Buy Football Predictions & Free VIP Tips',
+  'buy.meta_desc_free':
+    'Buy a single football prediction in GHS with purchase protection: paid marketplace picks refund to your wallet if they lose or are cancelled after the result is confirmed. Free VIP tips and the 7-Day Rollover are free. Not a bookmaker. 18+.',
+  'buy.title_free': 'Buy a football prediction',
+  'buy.tagline_free': 'Pay for one tip, or open today’s Free VIP tips at no cost. Settled results stay public so you can judge form before you buy.',
+  'buy.intro_free':
+    'This page is about buying. You can purchase one marketplace prediction from a tipster. Free VIP tips and the 7-Day Rollover are open at no cost. You do not place bets on BetRollover. We are not a bookmaker. 18+ only.',
+  'buy.faq_a1_free': 'Create an account, add wallet funds, and buy a pick on the marketplace. Free VIP tips need no payment. You are paying for tipster information, not placing a bet with us.',
+  'buy.faq_q2_free': 'Are paid football tips guaranteed?',
+  'buy.faq_a2_free': 'No. No tip is guaranteed. Paid marketplace picks are refunded to your wallet if they lose or are cancelled after the result is confirmed.',
   'buy.faq_a3': 'A paid pick is one pick. A VIP subscription covers one tipster for a set number of days and includes their subscriber-only picks for that period.',
   'buy.regions_ghana_hub_link': 'Football predictions in Ghana — full guide',
 
@@ -2984,7 +2994,7 @@ const en = {
     'If you search for football tips or tipster platforms in Ghana, you usually want three things: a public track record, clear prices, and help when a paid tip loses. BetRollover is a football predictions marketplace based in Ghana. Tipsters publish predictions. You buy a tip if you want it. You do not place bets on BetRollover. We are not a bookmaker and we do not sell “sure win” or “fixed match” claims. Every paid marketplace pick includes purchase protection: if it finishes as a loss, your wallet is refunded automatically. 18+ only.',
   'ghana_hub.platform_h': 'What BetRollover is',
   'ghana_hub.platform_body':
-    'Browse tipsters, buy today’s football predictions on the marketplace, or follow a VIP plan. Settled picks stay public so you can check form before you pay. Buyers also join from Nigeria, Kenya, South Africa, Francophone Africa, and worldwide. Predictions are for information. If you place a bet elsewhere, that is your choice with that bookmaker.',
+    'Browse tipsters, buy today’s football predictions on the marketplace, or open the Free VIP and 7-Day Rollover tips. Settled picks stay public so you can check form before you pay. Buyers also join from Nigeria, Kenya, South Africa, Francophone Africa, and worldwide. Predictions are for information. If you place a bet elsewhere, that is your choice with that bookmaker.',
   'ghana_hub.gpl_h': 'Ghana Premier League predictions',
   'ghana_hub.gpl_body':
     'Ghana Premier League fixtures and tipster picks appear when our fixture feed and tipsters publish them. We do not invent matches or results. For the dedicated GPL hub, use the link below.',

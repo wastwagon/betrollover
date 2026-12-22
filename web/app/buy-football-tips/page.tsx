@@ -66,8 +66,9 @@ async function fetchVipPlans(): Promise<VipMarketplaceRow[]> {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = buildT(locale);
-  const title = t('buy.meta_title');
-  const description = t('buy.meta_desc');
+  const vipOpen = isSubscriptionsEnabled();
+  const title = t(vipOpen ? 'buy.meta_title' : 'buy.meta_title_free');
+  const description = t(vipOpen ? 'buy.meta_desc' : 'buy.meta_desc_free');
   return {
     title,
     description,
@@ -78,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     keywords: [
       'buy football predictions',
-      'VIP football tipster subscription',
+      ...(vipOpen ? ['VIP football tipster subscription'] : ['free VIP football tips']),
       'refund-protected football tips',
       'refund if paid football tip loses',
       'Match Winner Tips VIP',
@@ -105,8 +106,10 @@ export default async function BuyFootballTipsPage() {
   const freeVipOn = isFreeVipEnabled();
   const plans = vipOpen ? await fetchVipPlans() : [];
   const faqs = [
-    { question: t('buy.faq_q1'), answer: t('buy.faq_a1') },
-    { question: t('buy.faq_q2'), answer: t('buy.faq_a2') },
+    { question: t('buy.faq_q1'), answer: t(vipOpen ? 'buy.faq_a1' : 'buy.faq_a1_free') },
+    vipOpen
+      ? { question: t('buy.faq_q2'), answer: t('buy.faq_a2') }
+      : { question: t('buy.faq_q2_free'), answer: t('buy.faq_a2_free') },
     vipOpen || !freeVipOn
       ? { question: t('buy.faq_q3'), answer: t('buy.faq_a3') }
       : { question: t('free_vip.faq_q'), answer: t('free_vip.faq_a') },
@@ -135,10 +138,10 @@ export default async function BuyFootballTipsPage() {
             {t('buy.label')}
           </p>
           <h1 className="font-display text-[1.7rem] sm:text-4xl font-semibold tracking-tight text-[var(--text)] leading-tight">
-            {t('buy.title')}
+            {t(vipOpen ? 'buy.title' : 'buy.title_free')}
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
-            {t('buy.tagline')}
+            {t(vipOpen ? 'buy.tagline' : 'buy.tagline_free')}
           </p>
         </header>
 
@@ -170,7 +173,7 @@ export default async function BuyFootballTipsPage() {
             </section>
           ) : null}
           <section className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-4 sm:px-5 sm:py-5">
-            <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">{t('buy.intro')}</p>
+            <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">{t(vipOpen ? 'buy.intro' : 'buy.intro_free')}</p>
           </section>
 
           <section className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-4 sm:px-5 sm:py-5">
@@ -187,6 +190,7 @@ export default async function BuyFootballTipsPage() {
             </p>
           </section>
 
+          {vipOpen ? (
           <section className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-4 sm:px-5 sm:py-5">
             <h2 className="text-[17px] font-semibold tracking-tight text-[var(--text)]">{t('buy.vip_h')}</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-muted)]">{t('buy.vip_body')}</p>
@@ -260,6 +264,7 @@ export default async function BuyFootballTipsPage() {
               </ul>
             )}
           </section>
+          ) : null}
 
           <section className="rounded-2xl border border-[var(--separator)] bg-[var(--card)] px-4 py-4 sm:px-5 sm:py-5">
             <h2 className="text-[17px] font-semibold tracking-tight text-[var(--text)]">{t('buy.compare_h')}</h2>

@@ -15,7 +15,7 @@ import { getSportApiBaseUrl } from '../../config/sports.config';
 import { normalizeFixtureElapsed } from './fixture-status-elapsed.util';
 import { extractHalftimeScores } from './fixture-halftime.util';
 import { safeJson } from '../../common/fetch-json.util';
-import { extractTeamNames, isPlaceholderTeamNames } from './fixture-team-names.util';
+import { extractTeamNames, isPlaceholderTeamNames, repairPlaceholderPickLabels } from './fixture-team-names.util';
 import {
   API_ODDS_CALL_DELAY_MS,
   MAX_FOOTBALL_ODDS_FIXTURES,
@@ -537,6 +537,9 @@ export class OddsSyncService {
     }
     if (fixed > 0) {
       this.logger.log(`Odds-first sync backfilled ${fixed}/${apiIds.length} placeholder fixture(s) with real team names`);
+      await repairPlaceholderPickLabels((sql, params) => this.fixtureRepo.query(sql, params)).catch((err) =>
+        this.logger.warn(`Placeholder pick label repair failed: ${err instanceof Error ? err.message : String(err)}`),
+      );
     }
     return fixed;
   }

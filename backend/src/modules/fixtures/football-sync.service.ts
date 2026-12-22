@@ -16,7 +16,7 @@ import { SyncLockService } from './sync-lock.service';
 import { getSportApiBaseUrl } from '../../config/sports.config';
 import { normalizeFixtureElapsed } from './fixture-status-elapsed.util';
 import { extractHalftimeScores } from './fixture-halftime.util';
-import { extractTeamNames, isPlaceholderTeamNames } from './fixture-team-names.util';
+import { extractTeamNames, isPlaceholderTeamNames, repairPlaceholderPickLabels } from './fixture-team-names.util';
 import {
   API_ODDS_CALL_DELAY_MS,
   getSyncDates,
@@ -623,6 +623,7 @@ export class FootballSyncService {
       .getMany();
     if (placeholders.length === 0) {
       this.logger.debug('Backfill: no Home vs Away fixtures found');
+      await this.repairPickLabels();
       return 0;
     }
     this.logger.log(`Backfill: found ${placeholders.length} Home vs Away fixture(s) to fix`);
@@ -670,6 +671,15 @@ export class FootballSyncService {
     if (fixed > 0) {
       this.logger.log(`Backfilled ${fixed} fixture(s) with real team names (was "Home vs Away")`);
     }
+    await this.repairPickLabels();
     return fixed;
+  }
+
+  private async repairPickLabels(): Promise<void> {
+    try {
+      await repairPlaceholderPickLabels((sql, params) => this.fixtureRepo.query(sql, params));
+    } catch (err) {
+      this.logger.warn(`Placeholder pick label repair failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
 }
