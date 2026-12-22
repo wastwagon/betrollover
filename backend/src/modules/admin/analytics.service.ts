@@ -763,6 +763,147 @@ export class AnalyticsService {
    * Comprehensive visitor analytics from self-hosted tracking (visitor_sessions).
    * No placeholders; returns real data or zeros.
    */
+  /**
+   * Who was active in a time window: logged-in members (by user id) and guests (by device).
+   * A device that signed in during the window is attributed to that member, not counted as a guest.
+   * Members whose last login falls in the window are included even without tracked page views.
+   */
+  async getActiveUsers(opts: {
+    windowMinutes: number;
+    type: 'all' | 'members' | 'guests';
+    search?: string;
+    includeAdmins?: boolean;
+    page: number;
+    limit: number;
+  }) {
+    const since = new Date(Date.now() - opts.windowMinutes * 60 * 1000);
+    const search = opts.search?.trim().slice(0, 64) || null;
+    const includeAdmins = !!opts.includeAdmins;
+
+    const baseCte = `
+      WITH w AS (
+        SELECT user_id, ${UNIQUE_DEVICE_SQL} AS dev, session_id, page, country, device_type, traffic_source, created_at
+        FROM visitor_sessions
+        WHERE created_at >= $1
+      ),
+      dm AS (
+        SELECT dev, MAX(user_id) AS uid FROM w WHERE user_id IS NOT NULL GROUP BY dev
+      ),
+      agg AS (
+        SELECT
+          COALESCE(w.user_id, dm.uid) AS uid,
+          CASE WHEN COALESCE(w.user_id, dm.uid) IS NULL THEN w.dev END AS guest_dev,
+          MAX(w.created_at) AS last_seen,
+          MIN(w.created_at) AS first_seen,
+          COUNT(*)::int AS page_views,
+          COUNT(DISTINCT w.session_id)::int AS sessions,
+          (ARRAY_AGG(w.page ORDER BY w.created_at DESC))[1] AS last_page,
+          (ARRAY_AGG(w.country ORDER BY w.created_at DESC))[1] AS country,
+          (ARRAY_AGG(w.device_type ORDER BY w.created_at DESC))[1] AS device_type,
+          (ARRAY_AGG(w.traffic_source ORDER BY w.created_at ASC))[1] AS source
+        FROM w LEFT JOIN dm ON dm.dev = w.dev
+        GROUP BY 1, 2
+      ),
+      logins AS (
+        SELECT u.id AS uid, NULL::varchar AS guest_dev, u.last_login AS last_seen, u.last_login AS first_seen,
+               0 AS page_views, 0 AS sessions, NULL::varchar AS last_page, NULL::varchar AS country,
+               NULL::varchar AS device_type, NULL::varchar AS source
+        FROM users u
+        WHERE u.last_login >= $1
+          AND NOT EXISTS (SELECT 1 FROM agg WHERE agg.uid = u.id)
+      ),
+      act AS (
+        SELECT a.*, u.username, u.display_name, u.email, u.role, u.avatar, u.created_at AS joined_at
+        FROM (SELECT * FROM agg UNION ALL SELECT * FROM logins) a
+        LEFT JOIN users u ON u.id = a.uid
+        WHERE ($2::boolean OR u.role IS NULL OR u.role <> 'admin')
+      )`;
+
+    const filters: string[] = [];
+    const params: unknown[] = [since, includeAdmins];
+    if (opts.type === 'members') filters.push('uid IS NOT NULL');
+    if (opts.type === 'guests') filters.push('uid IS NULL');
+    if (search) {
+      params.push(`%${search.replace(/[%_\\]/g, (c) => `\\${c}`)}%`);
+      const i = params.length;
+      filters.push(`(username ILIKE $${i} OR display_name ILIKE $${i} OR email ILIKE $${i})`);
+    }
+    const where = filters.length ? `WHERE ${filters.join(' AND ')}` : '';
+
+    const limit = Math.min(Math.max(opts.limit, 1), 200);
+    const page = Math.max(opts.page, 1);
+    const offset = (page - 1) * limit;
+
+    const [list, totals] = await Promise.all([
+      this.visitorRepo.manager.query(
+        `${baseCte}
+         SELECT *, COUNT(*) OVER()::int AS total_count FROM act ${where}
+         ORDER BY last_seen DESC NULLS LAST
+         LIMIT ${limit} OFFSET ${offset}`,
+        params,
+      ),
+      this.visitorRepo.manager.query(
+        `${baseCte}
+         SELECT COUNT(*) FILTER (WHERE uid IS NOT NULL)::int AS members,
+                COUNT(*) FILTER (WHERE uid IS NULL)::int AS guests
+         FROM act`,
+        [since, includeAdmins],
+      ),
+    ]);
+
+    type Row = {
+      uid: number | null;
+      guest_dev: string | null;
+      last_seen: Date | null;
+      first_seen: Date | null;
+      page_views: number;
+      sessions: number;
+      last_page: string | null;
+      country: string | null;
+      device_type: string | null;
+      source: string | null;
+      username: string | null;
+      display_name: string | null;
+      email: string | null;
+      role: string | null;
+      avatar: string | null;
+      joined_at: Date | null;
+      total_count: number;
+    };
+    const rows = list as Row[];
+    const members = Number(totals?.[0]?.members) || 0;
+    const guests = Number(totals?.[0]?.guests) || 0;
+
+    return {
+      windowMinutes: opts.windowMinutes,
+      since: since.toISOString(),
+      counts: { members, guests, total: members + guests },
+      total: rows[0]?.total_count ?? 0,
+      page,
+      limit,
+      items: rows.map((r) => ({
+        kind: r.uid != null ? ('member' as const) : ('guest' as const),
+        userId: r.uid,
+        username: r.username,
+        displayName: r.display_name,
+        email: r.email,
+        role: r.role,
+        avatar: r.avatar,
+        joinedAt: r.joined_at,
+        guestId: r.uid == null && r.guest_dev ? r.guest_dev.slice(-6) : null,
+        lastSeen: r.last_seen,
+        firstSeen: r.first_seen,
+        pageViews: Number(r.page_views) || 0,
+        sessions: Number(r.sessions) || 0,
+        lastPage: r.last_page,
+        country: r.country,
+        deviceType: r.device_type,
+        source: r.source,
+        trackedActivity: (Number(r.page_views) || 0) > 0,
+      })),
+    };
+  }
+
   async getVisitorStats(days = 7) {
     const start = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
     const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000);

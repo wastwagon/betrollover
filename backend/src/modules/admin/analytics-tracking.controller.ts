@@ -12,6 +12,7 @@ export class AnalyticsTrackingController {
   constructor(private readonly tracking: AnalyticsTrackingService) {}
 
   @Post('track')
+  @UseGuards(OptionalJwtGuard)
   async track(
     @Body()
     body: {

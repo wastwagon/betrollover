@@ -9,9 +9,18 @@ import {
 
 function track(page: string) {
   if (shouldSkipAnalyticsBeacon()) return;
+  let token: string | null = null;
+  try {
+    token = localStorage.getItem('token');
+  } catch {
+    token = null;
+  }
   fetch('/api/analytics/track', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
     body: JSON.stringify(buildPageViewPayload(page)),
     keepalive: true,
   }).catch(() => {});

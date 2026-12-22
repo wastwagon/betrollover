@@ -1,14 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  LineChart, Line, ComposedChart, PieChart, Pie, Cell, Legend,
+  Line, ComposedChart, PieChart, Pie, Cell, Legend,
 } from 'recharts';
 import { AdminSidebar } from '@/components/AdminSidebar';
 import { getApiUrl } from '@/lib/site-config';
+import { ActiveUsersPanel } from './ActiveUsersPanel';
 
 interface TimeSeriesData {
   users: { date: string; value: number }[];
@@ -61,60 +62,6 @@ interface RevenueAnalytics {
   topSellingPicks: { pickId: number; sales: number; revenue: number }[];
   revenueByTipster: { tipsterId: number; revenue: number; sales: number }[];
   revenueTrend: { date: string; revenue: number; count: number }[];
-}
-
-interface PickPerformance {
-  totalPicks: number;
-  wonPicks: number;
-  lostPicks: number;
-  pendingPicks: number;
-  avgOdds: number;
-  winRate: number;
-  topPerformers: { tipsterId: number; totalPicks: number; wonPicks: number; lostPicks: number; winRate: number }[];
-}
-
-interface EngagementMetrics {
-  totalNotifications: number;
-  readNotifications: number;
-  unreadNotifications: number;
-  readRate: number;
-  avgNotificationsPerUser: number;
-  activeTipsters: number;
-  avgPicksPerTipster: number;
-  totalReactions?: number;
-  totalViews?: number;
-}
-
-interface RealTimeStats {
-  users: { last24h: number; last7d: number; last30d: number };
-  picks: { last24h: number; last7d: number; last30d: number };
-  purchases: { last24h: number; last7d: number; last30d: number };
-  revenue: { last24h: number; last7d: number; last30d: number };
-  marketplace?: {
-    purchases: { last24h: number; last7d: number; last30d: number };
-    revenue: { last24h: number; last7d: number; last30d: number };
-  };
-}
-
-interface AiDashboardMetrics {
-  system_health: {
-    predictions_generated_today: number;
-    api_uptime: number;
-    average_response_time: number;
-    errors_today: number;
-  };
-  tipster_performance: {
-    avg_roi_all_tipsters: number;
-    best_tipster_roi: number;
-    worst_tipster_roi: number;
-    total_profit_all_tipsters: number;
-  };
-  platform_engagement: {
-    active_users_today: number;
-    predictions_viewed_today: number;
-    predictions_followed_today: number;
-    new_followers_today: number;
-  };
 }
 
 interface SportStat {
@@ -193,6 +140,45 @@ const SPORT_ICONS: Record<string, string> = {
   Volleyball: '🏐', Hockey: '🏒', 'American Football': '🏈', Tennis: '🎾',
 };
 
+function KpiCard({
+  label,
+  value,
+  sub,
+  delta,
+  periodLabel,
+  accent,
+  onClick,
+}: {
+  label: string;
+  value: string;
+  sub?: React.ReactNode;
+  delta?: number | null;
+  periodLabel?: string;
+  accent?: boolean;
+  onClick?: () => void;
+}) {
+  const body = (
+    <>
+      <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{label}</p>
+      <p className={`text-2xl sm:text-3xl font-bold ${accent ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-900 dark:text-white'}`}>{value}</p>
+      {delta != null && Number.isFinite(delta) && (
+        <p className={`text-xs font-semibold mt-1 ${delta >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
+          {delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(0)}% <span className="font-normal text-gray-500">vs previous {periodLabel}</span>
+        </p>
+      )}
+      {sub ? <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">{sub}</div> : null}
+    </>
+  );
+  const cls = 'text-left bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 min-w-0';
+  return onClick ? (
+    <button type="button" onClick={onClick} className={`${cls} hover:border-emerald-500 transition-colors`}>
+      {body}
+    </button>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
+
 export default function AdminAnalyticsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -200,10 +186,9 @@ export default function AdminAnalyticsPage() {
   const [funnel, setFunnel] = useState<ConversionFunnel | null>(null);
   const [userBehavior, setUserBehavior] = useState<UserBehavior | null>(null);
   const [revenue, setRevenue] = useState<RevenueAnalytics | null>(null);
-  const [pickPerformance, setPickPerformance] = useState<PickPerformance | null>(null);
-  const [engagement, setEngagement] = useState<EngagementMetrics | null>(null);
-  const [realTime, setRealTime] = useState<RealTimeStats | null>(null);
-  const [aiMetrics, setAiMetrics] = useState<AiDashboardMetrics | null>(null);
+  const [prevTimeSeries, setPrevTimeSeries] = useState<TimeSeriesData | null>(null);
+  const [activeNow, setActiveNow] = useState<{ members: number; guests: number; total: number } | null>(null);
+  const [activeMembersPeriod, setActiveMembersPeriod] = useState<number | null>(null);
   const [cohorts, setCohorts] = useState<{ week: string; signups: number }[] | null>(null);
   const [retention, setRetention] = useState<{ activeLast7d: number; activeLast14d: number; returningUsers: number; retentionRate: number } | null>(null);
   const [visitorStats, setVisitorStats] = useState<{
@@ -230,7 +215,6 @@ export default function AdminAnalyticsPage() {
   const [topTipstersBySport, setTopTipstersBySport] = useState<TopTipsterBySport[]>([]);
   const [commissionRevenue, setCommissionRevenue] = useState<CommissionRevenue | null>(null);
   const [walletAnalytics, setWalletAnalytics] = useState<WalletAnalytics | null>(null);
-  const [chatStats, setChatStats] = useState<{ totalMessages: number; todayMessages: number; flaggedMessages: number; activeBans: number; roomBreakdown: { name: string; icon: string; count: number }[] } | null>(null);
   const [accaUsage, setAccaUsage] = useState<{
     days: number;
     allTime: {
@@ -317,7 +301,7 @@ export default function AdminAnalyticsPage() {
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'revenue' | 'users' | 'picks' | 'engagement' | 'visitors' | 'ai' | 'sports' | 'wallet' | 'acca'
+    'overview' | 'active' | 'visitors' | 'revenue' | 'wallet' | 'sports' | 'acca'
   >('overview');
   const [dateRange, setDateRange] = useState<'7d' | '30d' | '90d'>('30d');
 
@@ -340,10 +324,9 @@ export default function AdminAnalyticsPage() {
 
   useEffect(() => {
     const tab = searchParams.get('tab');
-    if (tab === 'ai') setActiveTab('ai');
-    if (tab === 'visitors') setActiveTab('visitors');
-    if (tab === 'sports') setActiveTab('sports');
-    if (tab === 'acca') setActiveTab('acca');
+    if (tab === 'active' || tab === 'visitors' || tab === 'revenue' || tab === 'wallet' || tab === 'sports' || tab === 'acca') {
+      setActiveTab(tab);
+    }
   }, [searchParams]);
 
   useEffect(() => {
@@ -357,6 +340,9 @@ export default function AdminAnalyticsPage() {
     const days = dateRange === '7d' ? 7 : dateRange === '30d' ? 30 : 90;
     const startDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
     const endDate = new Date().toISOString().split('T')[0];
+    const prevStartDate = new Date(Date.now() - 2 * days * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    const prevEndDate = new Date(Date.now() - (days + 1) * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    const activeWindow = dateRange === '7d' ? '7d' : dateRange === '30d' ? '30d' : '90d';
     Promise.all([
       fetch(`${getApiUrl()}/admin/analytics/time-series?startDate=${startDate}&endDate=${endDate}&interval=day`, { headers })
         .then((r) => (r.ok ? r.json() : null))
@@ -377,18 +363,15 @@ export default function AdminAnalyticsPage() {
       fetch(`${getApiUrl()}/admin/analytics/revenue?startDate=${startDate}&endDate=${endDate}`, { headers })
         .then((r) => (r.ok ? r.json() : null))
         .catch((e) => { console.error('Revenue error:', e); return null; }),
-      fetch(`${getApiUrl()}/admin/analytics/pick-performance`, { headers })
+      fetch(`${getApiUrl()}/admin/analytics/time-series?startDate=${prevStartDate}&endDate=${prevEndDate}&interval=day`, { headers })
         .then((r) => (r.ok ? r.json() : null))
-        .catch((e) => { console.error('Pick performance error:', e); return null; }),
-      fetch(`${getApiUrl()}/admin/analytics/engagement`, { headers })
+        .catch(() => null),
+      fetch(`${getApiUrl()}/admin/analytics/active-users?window=5m&limit=1`, { headers })
         .then((r) => (r.ok ? r.json() : null))
-        .catch((e) => { console.error('Engagement error:', e); return null; }),
-      fetch(`${getApiUrl()}/admin/analytics/real-time`, { headers })
+        .catch(() => null),
+      fetch(`${getApiUrl()}/admin/analytics/active-users?window=${activeWindow}&type=members&limit=1`, { headers })
         .then((r) => (r.ok ? r.json() : null))
-        .catch((e) => { console.error('Real-time error:', e); return null; }),
-      fetch(`${getApiUrl()}/admin/analytics/ai-dashboard`, { headers })
-        .then((r) => (r.ok ? r.json() : null))
-        .catch((e) => { console.error('AI dashboard error:', e); return null; }),
+        .catch(() => null),
       fetch(`${getApiUrl()}/admin/analytics/cohorts?days=${days}`, { headers })
         .then((r) => (r.ok ? r.json() : null))
         .catch((e) => { console.error('Cohorts error:', e); return null; }),
@@ -417,15 +400,14 @@ export default function AdminAnalyticsPage() {
         .then((r) => (r.ok ? r.json() : null))
         .catch((e) => { console.error('Acca generator analytics error:', e); return null; }),
     ])
-      .then(([ts, f, ub, rev, pp, eng, rt, ai, coh, ret, vis, sb, rt2, ttbs, commRev, wallet, acca]) => {
+      .then(([ts, f, ub, rev, prevTs, nowActive, periodActive, coh, ret, vis, sb, rt2, ttbs, commRev, wallet, acca]) => {
         setTimeSeries(ts);
         setFunnel(f);
         setUserBehavior(ub);
         setRevenue(rev);
-        setPickPerformance(pp);
-        setEngagement(eng);
-        setRealTime(rt);
-        setAiMetrics(ai);
+        setPrevTimeSeries(prevTs);
+        setActiveNow(nowActive?.counts ?? null);
+        setActiveMembersPeriod(periodActive?.counts?.members ?? null);
         setCohorts(Array.isArray(coh) ? coh : null);
         setRetention(ret);
         setVisitorStats(vis);
@@ -442,25 +424,6 @@ export default function AdminAnalyticsPage() {
         setWalletAnalytics(wallet ?? null);
         setAccaUsage(acca ?? null);
 
-        // Fetch chat stats separately (non-blocking)
-        fetch(`${getApiUrl()}/chat/admin/flagged?page=1`, { headers })
-          .then((r) => r.ok ? r.json() : null)
-          .then((flaggedData) => {
-            Promise.all([
-              fetch(`${getApiUrl()}/chat/rooms`, { headers }).then((r) => r.ok ? r.json() : []),
-              fetch(`${getApiUrl()}/chat/admin/bans`, { headers }).then((r) => r.ok ? r.json() : {}),
-            ]).then(([roomsData, bansData]) => {
-              const rooms = Array.isArray(roomsData) ? roomsData : [];
-              const today = rooms.reduce((s: number, r: any) => s + (r.todayMessages || 0), 0);
-              setChatStats({
-                totalMessages: rooms.reduce((s: number, r: any) => s + (r.todayMessages || 0), 0),
-                todayMessages: today,
-                flaggedMessages: flaggedData?.total ?? 0,
-                activeBans: (bansData as any)?.data?.length ?? (Array.isArray(bansData) ? bansData.length : 0),
-                roomBreakdown: rooms.map((r: any) => ({ name: r.name, icon: r.icon, count: r.todayMessages || 0 })),
-              });
-            }).catch(() => {});
-          }).catch(() => {});
       })
       .catch((e) => { console.error('Analytics fetch error:', e); })
       .finally(() => setLoading(false));
@@ -499,6 +462,23 @@ export default function AdminAnalyticsPage() {
     );
   };
 
+  const sumSeries = (rows?: { value: number }[]) => (rows ?? []).reduce((acc, r) => acc + (Number(r.value) || 0), 0);
+  const pctChange = (cur: number, prev: number) => (prev > 0 ? ((cur - prev) / prev) * 100 : null);
+  const ghs = (n: number) => `GHS ${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const newMembers = sumSeries(timeSeries?.users);
+  const periodPurchases = sumSeries(timeSeries?.purchases);
+  const periodRevenue = sumSeries(timeSeries?.revenue);
+  const hasPrev = !!prevTimeSeries;
+  const periodVisitors = visitorStats?.uniqueDevices ?? visitorStats?.uniqueSessions ?? 0;
+  const signupRate = periodVisitors > 0 ? (newMembers / periodVisitors) * 100 : null;
+  const commissionForPeriod = commissionRevenue
+    ? dateRange === '7d'
+      ? { value: commissionRevenue.last7d, label: 'last 7 days' }
+      : dateRange === '30d'
+        ? { value: commissionRevenue.last30d, label: 'last 30 days' }
+        : { value: commissionRevenue.allTime, label: 'all time' }
+    : null;
+
   if (loading) {
     return (
       <div className="flex min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
@@ -530,168 +510,52 @@ export default function AdminAnalyticsPage() {
           </select>
         </div>
 
-        {/* Visitor & Traffic KPI Cards - Self-hosted analytics */}
-        {visitorStats && (
-          <div className="mb-6">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Today&apos;s devices</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{visitorStats.todayDevices ?? visitorStats.todayVisitors ?? 0}</p>
-              <p className="text-xs text-gray-500 mt-1">Unique browsers (localStorage). Telegram in-app may still split.</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Today&apos;s sessions</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{visitorStats.todaySessions ?? visitorStats.todayVisitors ?? 0}</p>
-              <p className="text-xs text-gray-500 mt-1">30-minute windows, not people</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Active Now</p>
-              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{visitorStats.activeSessionsNow ?? 0}</p>
-              <p className="text-xs text-gray-500 mt-1">Sessions in last 5 min</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Page Views Today</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{visitorStats.todayPageViews ?? 0}</p>
-              <p className="text-xs text-gray-500 mt-1">Total views today</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Period devices</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{visitorStats.uniqueDevices ?? visitorStats.uniqueSessions}</p>
-              <p className="text-xs text-gray-500 mt-1">Last {dateRange} unique browsers</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Period sessions</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{visitorStats.uniqueSessions}</p>
-              <p className="text-xs text-gray-500 mt-1">Last {dateRange} 30-min sessions</p>
-            </div>
-            </div>
-            {realTime && (visitorStats.todayDevices ?? visitorStats.todayVisitors) ? (
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
-                Signup vs today&apos;s devices:{' '}
-                <span className="font-semibold text-gray-800 dark:text-gray-200">
-                  {realTime.users.last24h} / {visitorStats.todayDevices ?? visitorStats.todayVisitors} ={' '}
-                  {(
-                    (realTime.users.last24h / Math.max(1, visitorStats.todayDevices ?? visitorStats.todayVisitors ?? 1)) *
-                    100
-                  ).toFixed(2)}
-                  %
-                </span>
-                {' '}
-                (members are rolling 24h; devices are calendar UTC today). Historic rows without a device ID still count as one device per session.
-              </p>
-            ) : null}
-          </div>
-        )}
-
-        {/* Real-time Stats */}
-        {realTime && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">New members (24h)</p>
-              <p className="text-3xl font-bold text-gray-900 dark:text-white">{realTime.users.last24h}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">{realTime.users.last7d} this week</p>
-              <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-2 leading-snug">User + tipster roles; excludes admins.</p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Picks (24h)</p>
-              <p className="text-3xl font-bold text-gray-900 dark:text-white">{realTime.picks.last24h}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">{realTime.picks.last7d} this week</p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Purchases — all (24h)</p>
-              <p className="text-3xl font-bold text-gray-900 dark:text-white">{realTime.purchases.last24h}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">{realTime.purchases.last7d} this week</p>
-              <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-2 leading-snug">Every successful checkout (any channel).</p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Gross revenue — all (24h)</p>
-              <p className="text-3xl font-bold">GHS {(realTime.revenue.last24h ?? 0).toFixed(2)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">GHS {(realTime.revenue.last7d ?? 0).toFixed(2)} this week</p>
-              <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-2 leading-snug">Sum of purchase prices (all paths). Not net tipster pay or platform fee.</p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Marketplace purchases (24h)</p>
-              <p className="text-3xl font-bold">
-                {realTime.marketplace == null ? '—' : realTime.marketplace.purchases.last24h}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                {realTime.marketplace != null ? `${realTime.marketplace.purchases.last7d} this week` : '—'}
-              </p>
-              <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-2 leading-snug">Joined to pick_marketplace — same scope as public homepage.</p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Marketplace revenue (24h)</p>
-              <p className="text-3xl font-bold">
-                {realTime.marketplace != null ? `GHS ${realTime.marketplace.revenue.last24h.toFixed(2)}` : '—'}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                {realTime.marketplace != null
-                  ? `GHS ${realTime.marketplace.revenue.last7d.toFixed(2)} this week`
-                  : '—'}
-              </p>
-              <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-2 leading-snug">Gross spend on marketplace-listed picks only.</p>
-            </div>
-          </div>
-        )}
-
-        {/* Platform Commission Revenue strip */}
-        {commissionRevenue && (
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            <div className="md:col-span-1 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 shadow-sm p-5 text-amber-950 dark:text-amber-100">
-              <p className="text-xs font-semibold opacity-90 uppercase tracking-wider mb-1">Commission (All Time)</p>
-              <p className="text-2xl font-bold">GHS {commissionRevenue.allTime.toFixed(2)}</p>
-              <p className="text-xs opacity-80 mt-1">Pick wins only — wallet rows with reference commission-pick-*</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow p-5">
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Last 30 Days</p>
-              <p className="text-xl font-bold text-amber-600">GHS {commissionRevenue.last30d.toFixed(2)}</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow p-5">
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Last 7 Days</p>
-              <p className="text-xl font-bold text-amber-600">GHS {commissionRevenue.last7d.toFixed(2)}</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow p-5 flex flex-col justify-between">
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Settlements</p>
-              <p className="text-xl font-bold text-gray-900 dark:text-white">{commissionRevenue.recentTransactions.length}</p>
-              <button type="button"
-                onClick={() => setActiveTab('revenue')}
-                className="text-xs text-amber-600 hover:underline mt-auto"
-              >
-                View commission log →
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Community Chat Stats */}
-        {chatStats && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-5 text-gray-900 dark:text-white">
-              <p className="text-xs font-semibold opacity-90 uppercase tracking-wider mb-1">Messages Today</p>
-              <p className="text-3xl font-bold text-gray-900 dark:text-white">{chatStats.todayMessages}</p>
-              <p className="text-xs opacity-80 mt-1">Across all rooms</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-5">
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Flagged Messages</p>
-              <p className={`text-2xl font-bold ${chatStats.flaggedMessages > 0 ? 'text-red-500' : 'text-emerald-600'}`}>
-                {chatStats.flaggedMessages}
-              </p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-5">
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Active Bans</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{chatStats.activeBans}</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-5 flex flex-col justify-between">
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Chat Rooms</p>
-              <p className="text-2xl font-bold text-[var(--primary)]">{chatStats.roomBreakdown.length}</p>
-              <Link href="/admin/chat" className="text-xs text-[var(--primary)] hover:underline mt-auto">Manage chat →</Link>
-            </div>
-          </div>
-        )}
+        {/* Growth snapshot */}
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
+          <KpiCard
+            label="Active now"
+            value={(activeNow?.total ?? 0).toLocaleString()}
+            accent
+            sub={activeNow ? `${activeNow.members} members · ${activeNow.guests} guests — view list →` : 'Last 5 minutes'}
+            onClick={() => setActiveTab('active')}
+          />
+          <KpiCard
+            label="Visitors"
+            value={periodVisitors.toLocaleString()}
+            sub={`Unique devices, last ${dateRange} · ${(visitorStats?.todayDevices ?? visitorStats?.todayVisitors ?? 0).toLocaleString()} today`}
+          />
+          <KpiCard
+            label="New members"
+            value={newMembers.toLocaleString()}
+            delta={hasPrev ? pctChange(newMembers, sumSeries(prevTimeSeries?.users)) : null}
+            periodLabel={dateRange}
+            sub={signupRate != null ? `${signupRate.toFixed(1)}% of visitors signed up` : undefined}
+          />
+          <KpiCard
+            label="Active members"
+            value={activeMembersPeriod != null ? activeMembersPeriod.toLocaleString() : '—'}
+            sub={`Signed-in members seen, last ${dateRange}`}
+            onClick={() => setActiveTab('active')}
+          />
+          <KpiCard
+            label="Purchases"
+            value={periodPurchases.toLocaleString()}
+            delta={hasPrev ? pctChange(periodPurchases, sumSeries(prevTimeSeries?.purchases)) : null}
+            periodLabel={dateRange}
+            sub={periodPurchases > 0 ? `Avg ${ghs(periodRevenue / periodPurchases)} per order` : undefined}
+          />
+          <KpiCard
+            label="Gross revenue"
+            value={ghs(periodRevenue)}
+            delta={hasPrev ? pctChange(periodRevenue, sumSeries(prevTimeSeries?.revenue)) : null}
+            periodLabel={dateRange}
+            sub={commissionForPeriod ? `Commission ${ghs(commissionForPeriod.value)} (${commissionForPeriod.label})` : undefined}
+          />
+        </div>
 
         {/* Tabs */}
         <div className="flex gap-3 mb-6 border-b border-gray-200 dark:border-gray-700 overflow-x-auto">
-          {(['overview', 'wallet', 'sports', 'revenue', 'users', 'picks', 'engagement', 'visitors', 'ai', 'acca'] as const).map((tab) => (
+          {(['overview', 'active', 'visitors', 'revenue', 'wallet', 'sports', 'acca'] as const).map((tab) => (
             <button type="button"
               key={tab}
               onClick={() => setActiveTab(tab)}
@@ -701,7 +565,15 @@ export default function AdminAnalyticsPage() {
                   : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              {tab === 'acca' ? 'Acca Gen' : tab.charAt(0).toUpperCase() + tab.slice(1)}
+              {{
+                overview: 'Overview',
+                active: 'Active users',
+                visitors: 'Traffic',
+                revenue: 'Revenue',
+                wallet: 'Cashflow',
+                sports: 'Sports & tipsters',
+                acca: 'Acca Gen',
+              }[tab]}
             </button>
           ))}
         </div>
@@ -718,11 +590,6 @@ export default function AdminAnalyticsPage() {
                   <SimpleChart data={timeSeries.users} color="blue" valueLabel="Users" />
                 </div>
                 <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Pick Creation</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Picks created per day</p>
-                  <SimpleChart data={timeSeries.picks} color="purple" valueLabel="Picks" />
-                </div>
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Purchases</h3>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Purchases per day</p>
                   <SimpleChart data={timeSeries.purchases} color="green" valueLabel="Purchases" />
@@ -732,78 +599,17 @@ export default function AdminAnalyticsPage() {
                   <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">GHS per day</p>
                   <SimpleChart data={timeSeries.revenue.map((r) => ({ ...r, value: Math.round(r.value * 100) / 100 }))} color="orange" valueLabel="GHS" />
                 </div>
-              </div>
-            )}
-
-            {/* Visitor Traffic Chart - from self-hosted tracking */}
-            {visitorStats?.dailyVisitors && visitorStats.dailyVisitors.length > 0 && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Daily unique devices</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Unique browsers per day. Rows without a device ID fall back to session.</p>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Daily visitors</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Unique devices per day</p>
                   <SimpleChart
-                    data={visitorStats.dailyVisitors.map((d) => ({
+                    data={(visitorStats?.dailyVisitors ?? []).map((d) => ({
                       date: d.date,
                       value: d.uniqueDevices ?? d.uniqueSessions,
                     }))}
-                    color="green"
+                    color="blue"
                     valueLabel="Devices"
                   />
-                </div>
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Daily sessions</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">30-minute sessions per day (from page tracking beacon)</p>
-                  <SimpleChart
-                    data={visitorStats.dailyVisitors.map((d) => ({ date: d.date, value: d.uniqueSessions }))}
-                    color="blue"
-                    valueLabel="Sessions"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Traffic Sources */}
-            {visitorStats?.trafficSources && visitorStats.trafficSources.length > 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Traffic Sources</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                  First-touch per session (last {dateRange}). Telegram, Android/iOS app, and email are tagged from UTMs, <code className="text-xs">src=</code>, or user-agent — not from the beacon&apos;s HTTP Referer.
-                </p>
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
-                  {visitorStats.trafficSources.map((s) => (
-                    <div key={s.source} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600">
-                      <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{sourceLabel(s.source)}</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{s.count}</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-300">{s.percent}%</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4" style={{ height: 200 }}>
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={visitorStats.trafficSources.filter((s) => s.count > 0)}
-                        dataKey="count"
-                        nameKey="source"
-                        cx="50%"
-                        cy="50%"
-                        outerRadius={70}
-                        label={(entry: { source?: string; percent?: number }) =>
-                          `${sourceLabel(entry?.source ?? '')} ${piePercent(entry?.percent).toFixed(0)}%`
-                        }
-                      >
-                        {visitorStats.trafficSources.filter((s) => s.count > 0).map((_, i) => (
-                          <Cell key={i} fill={['#3b82f6', '#10b981', '#8b5cf6', '#f97316', '#06b6d4', '#e11d48', '#64748b', '#a3a3a3'][i % 8]} />
-                        ))}
-                      </Pie>
-                      <Tooltip formatter={(v, _n, props) => {
-  const p = props as { payload?: { percent?: number; source?: string } };
-  const val = typeof v === 'number' ? v : 0;
-  const pct = piePercent(p?.payload?.percent);
-  return [`${val} (${pct.toFixed(1)}%)`, sourceLabel(p?.payload?.source ?? '')];
-}} />
-                    </PieChart>
-                  </ResponsiveContainer>
                 </div>
               </div>
             )}
@@ -1052,7 +858,7 @@ export default function AdminAnalyticsPage() {
               </div>
             )}
 
-            {revenue && <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {revenue && <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Pick sales revenue</p>
                 <p className="text-3xl font-bold">GHS {(revenue.totalRevenue ?? 0).toFixed(2)}</p>
@@ -1060,10 +866,6 @@ export default function AdminAnalyticsPage() {
               <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Average Order Value</p>
                 <p className="text-3xl font-bold">GHS {(revenue.avgOrderValue ?? 0).toFixed(2)}</p>
-              </div>
-              <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm p-6 text-gray-900 dark:text-white">
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Revenue Trend</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{revenue.revenueTrend.length} days</p>
               </div>
             </div>}
 
@@ -1107,126 +909,43 @@ export default function AdminAnalyticsPage() {
                 </div>
               </>
             )}
-          </div>
-        )}
-
-        {/* Users Tab */}
-        {activeTab === 'users' && (
-          <div className="space-y-6">
-            {loading ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="w-10 h-10 rounded-full border-4 border-[var(--primary)] border-t-transparent animate-spin" />
-              </div>
-            ) : userBehavior ? (
-              <>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Active Users</p>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white">{userBehavior.activeUsers ?? 0}</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">New Users</p>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white">{userBehavior.newUsers ?? 0}</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Returning Users</p>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white">{userBehavior.returningUsers ?? 0}</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Avg Purchases/User</p>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white">{(userBehavior.avgPurchasesPerUser ?? 0).toFixed(1)}</p>
-                  </div>
-                </div>
-
+            {userBehavior && (
                 <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Top Users by Purchases</h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-snug">
-                    Spent on wins = user dashboard “Total spent” (lost/void refunded). Gross = sum of all purchase prices.
-                  </p>
-                  {userBehavior.topUsers && userBehavior.topUsers.length > 0 ? (
-                    <div className="space-y-3">
-                      {userBehavior.topUsers.map((user, i) => (
-                        <div key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <div>
-                            <p className="font-medium text-gray-900 dark:text-white">User #{user.userId}</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{user.purchaseCount} purchases</p>
-                          </div>
-                          <div className="text-left sm:text-right text-sm shrink-0">
-                            <p className="font-semibold text-green-600 dark:text-green-400">
-                              GHS {(user.spentOnWinningCoupons ?? 0).toFixed(2)}{' '}
-                              <span className="text-xs font-normal text-gray-500 dark:text-gray-400">on wins</span>
-                            </p>
-                            <p className="text-gray-600 dark:text-gray-400 text-xs">
-                              GHS {(user.grossPurchaseTotal ?? 0).toFixed(2)} gross
-                            </p>
-                          </div>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Top buyers</h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-snug">
+                  Spent on wins = user dashboard “Total spent” (lost/void refunded). Gross = sum of all purchase prices.
+                </p>
+                {userBehavior.topUsers && userBehavior.topUsers.length > 0 ? (
+                  <div className="space-y-3">
+                    {userBehavior.topUsers.map((user, i) => (
+                      <div key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">User #{user.userId}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{user.purchaseCount} purchases</p>
                         </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="p-12 text-center">
-                      <p className="text-gray-600 dark:text-gray-400 text-lg">No user purchase data available</p>
-                    </div>
-                  )}
-                </div>
-              </>
-            ) : (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <p className="text-gray-600 dark:text-gray-400 text-lg mb-2">Unable to load user analytics</p>
-                <p className="text-sm text-gray-500 dark:text-gray-500">Please try refreshing the page</p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Picks Tab */}
-        {activeTab === 'picks' && (
-          <div className="space-y-6">
-            {!pickPerformance ? (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <p className="text-gray-600 dark:text-gray-400 text-lg">Unable to load pick performance data</p>
-              </div>
-            ) : (
-            <>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Picks</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{pickPerformance.totalPicks}</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Win Rate</p>
-                <p className="text-3xl font-bold text-green-600 dark:text-green-400">{(pickPerformance.winRate ?? 0).toFixed(1)}%</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Won Picks</p>
-                <p className="text-3xl font-bold text-green-600 dark:text-green-400">{pickPerformance.wonPicks}</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Avg Odds</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{(pickPerformance.avgOdds ?? 0).toFixed(2)}</p>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Top Performing Tipsters</h3>
-              <div className="space-y-3">
-                {pickPerformance.topPerformers.map((performer, i) => (
-                  <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <div className="min-w-0">
-                      <p className="font-medium text-gray-900 dark:text-white">Tipster #{performer.tipsterId}</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {performer.wonPicks}W / {performer.lostPicks}L ({performer.totalPicks} total)
-                      </p>
-                    </div>
-                    <p className="font-semibold text-green-600 dark:text-green-400 shrink-0">{(performer.winRate ?? 0).toFixed(1)}%</p>
+                        <div className="text-left sm:text-right text-sm shrink-0">
+                          <p className="font-semibold text-green-600 dark:text-green-400">
+                            GHS {(user.spentOnWinningCoupons ?? 0).toFixed(2)}{' '}
+                            <span className="text-xs font-normal text-gray-500 dark:text-gray-400">on wins</span>
+                          </p>
+                          <p className="text-gray-600 dark:text-gray-400 text-xs">
+                            GHS {(user.grossPurchaseTotal ?? 0).toFixed(2)} gross
+                          </p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                ) : (
+                  <div className="p-12 text-center">
+                    <p className="text-gray-600 dark:text-gray-400 text-lg">No user purchase data available</p>
+                  </div>
+                )}
               </div>
-            </div>
-            </>
             )}
           </div>
         )}
+
+        {activeTab === 'active' && <ActiveUsersPanel />}
 
         {/* Visitors & Expanded Analytics Tab */}
         {activeTab === 'visitors' && (
@@ -1239,39 +958,48 @@ export default function AdminAnalyticsPage() {
 
             {visitorStats && (
               <>
-                {/* Visitor KPI summary */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Today&apos;s devices</p>
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">{visitorStats.todayDevices ?? visitorStats.todayVisitors ?? 0}</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Today&apos;s sessions</p>
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">{visitorStats.todaySessions ?? visitorStats.todayVisitors ?? 0}</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">All-time devices</p>
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">{visitorStats.totalDevices ?? visitorStats.totalVisitors ?? visitorStats.uniqueSessions ?? 0}</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Page Views (period)</p>
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">{visitorStats.pageViews}</p>
-                  </div>
-                </div>
-
                 {/* Traffic Sources */}
-                {visitorStats.trafficSources && visitorStats.trafficSources.length > 0 && (
+                {visitorStats?.trafficSources && visitorStats.trafficSources.length > 0 && (
                   <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Traffic Sources (Last {dateRange})</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">First-touch per session: Telegram, Android/iOS app, email, organic, social, referral, direct</p>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Traffic Sources</h3>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                      First-touch per session (last {dateRange}). Telegram, Android/iOS app, and email are tagged from UTMs, <code className="text-xs">src=</code>, or user-agent — not from the beacon&apos;s HTTP Referer.
+                    </p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
                       {visitorStats.trafficSources.map((s) => (
-                        <div key={s.source} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50">
-                          <p className="text-xs font-semibold text-gray-500 uppercase">{sourceLabel(s.source)}</p>
-                          <p className="text-2xl font-bold">{s.count}</p>
-                          <p className="text-sm text-gray-600">{s.percent}%</p>
+                        <div key={s.source} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600">
+                          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{sourceLabel(s.source)}</p>
+                          <p className="text-2xl font-bold text-gray-900 dark:text-white">{s.count}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-300">{s.percent}%</p>
                         </div>
                       ))}
+                    </div>
+                    <div className="mt-4" style={{ height: 200 }}>
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={visitorStats.trafficSources.filter((s) => s.count > 0)}
+                            dataKey="count"
+                            nameKey="source"
+                            cx="50%"
+                            cy="50%"
+                            outerRadius={70}
+                            label={(entry: { source?: string; percent?: number }) =>
+                              `${sourceLabel(entry?.source ?? '')} ${piePercent(entry?.percent).toFixed(0)}%`
+                            }
+                          >
+                            {visitorStats.trafficSources.filter((s) => s.count > 0).map((_, i) => (
+                              <Cell key={i} fill={['#3b82f6', '#10b981', '#8b5cf6', '#f97316', '#06b6d4', '#e11d48', '#64748b', '#a3a3a3'][i % 8]} />
+                            ))}
+                          </Pie>
+                          <Tooltip formatter={(v, _n, props) => {
+  const p = props as { payload?: { percent?: number; source?: string } };
+  const val = typeof v === 'number' ? v : 0;
+  const pct = piePercent(p?.payload?.percent);
+  return [`${val} (${pct.toFixed(1)}%)`, sourceLabel(p?.payload?.source ?? '')];
+}} />
+                        </PieChart>
+                      </ResponsiveContainer>
                     </div>
                   </div>
                 )}
@@ -1364,22 +1092,6 @@ export default function AdminAnalyticsPage() {
                   )}
                 </div>
 
-                {/* Daily visitor chart */}
-                {visitorStats.dailyVisitors && visitorStats.dailyVisitors.length > 0 && (
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Daily unique devices</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Unique browsers per day. Rows without a device ID fall back to session.</p>
-                    <SimpleChart
-                      data={visitorStats.dailyVisitors.map((d) => ({
-                        date: d.date,
-                        value: d.uniqueDevices ?? d.uniqueSessions,
-                      }))}
-                      color="green"
-                      valueLabel="Devices"
-                    />
-                  </div>
-                )}
-
                 {visitorStats.uniqueSessions === 0 && (
                   <p className="text-sm text-gray-500 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl">
                     Visitor tracking will populate as users browse the site. The beacon runs on every page load. Ensure AnalyticsBeacon is mounted in your layout.
@@ -1417,95 +1129,6 @@ export default function AdminAnalyticsPage() {
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Signup Cohorts (by Week)</h3>
                 <SimpleChart data={cohorts.map((c) => ({ date: c.week, value: c.signups }))} color="blue" height={180} />
               </div>
-            )}
-          </div>
-        )}
-
-        {/* AI Dashboard Tab */}
-        {activeTab === 'ai' && (
-          <div className="space-y-6">
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">AI Tipsters Dashboard</h2>
-
-            {!aiMetrics ? (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <p className="text-gray-600 dark:text-gray-400 text-lg mb-2">Unable to load AI dashboard metrics</p>
-                <p className="text-sm text-gray-500 dark:text-gray-500">Please try refreshing the page</p>
-              </div>
-            ) : (
-              <>
-            {/* System Health */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">System Health</h3>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Predictions Today</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.system_health.predictions_generated_today}</p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">API Uptime</p>
-                  <p className="text-2xl font-bold text-green-600 dark:text-green-400">
-                    {aiMetrics.system_health.api_uptime != null ? `${aiMetrics.system_health.api_uptime}%` : '—'}
-                  </p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Avg Response Time</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                    {aiMetrics.system_health.average_response_time != null ? `${aiMetrics.system_health.average_response_time} ms` : '—'}
-                  </p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Errors Today</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.system_health.errors_today}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Tipster Performance */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Tipster Performance</h3>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Avg ROI (All Tipsters)</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.tipster_performance.avg_roi_all_tipsters}%</p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Best Tipster ROI</p>
-                  <p className="text-2xl font-bold text-green-600 dark:text-green-400">{aiMetrics.tipster_performance.best_tipster_roi}%</p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Worst Tipster ROI</p>
-                  <p className="text-2xl font-bold text-red-600 dark:text-red-400">{aiMetrics.tipster_performance.worst_tipster_roi}%</p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Profit (Units)</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.tipster_performance.total_profit_all_tipsters}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Platform Engagement */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Platform Engagement</h3>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Active Users Today</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.platform_engagement.active_users_today}</p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Predictions Viewed Today</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.platform_engagement.predictions_viewed_today}</p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Predictions Followed Today</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.platform_engagement.predictions_followed_today}</p>
-                </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">New Followers Today</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{aiMetrics.platform_engagement.new_followers_today}</p>
-                </div>
-              </div>
-            </div>
-              </>
             )}
           </div>
         )}
@@ -1741,52 +1364,6 @@ export default function AdminAnalyticsPage() {
                   </div>
                 )}
               </>
-            )}
-          </div>
-        )}
-
-        {/* Engagement Tab */}
-        {activeTab === 'engagement' && (
-          <div className="space-y-6">
-            {!engagement ? (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <p className="text-gray-600 dark:text-gray-400 text-lg">Unable to load engagement data</p>
-              </div>
-            ) : (
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Notification Read Rate</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{(engagement.readRate ?? 0).toFixed(1)}%</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Active Tipsters</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{engagement.activeTipsters}</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Avg Picks/Tipster</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{(engagement.avgPicksPerTipster ?? 0).toFixed(1)}</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Notifications</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{engagement.totalNotifications}</p>
-              </div>
-              {(engagement.totalReactions != null || engagement.totalViews != null) && (
-                <>
-                  {engagement.totalReactions != null && (
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Reactions (Likes)</p>
-                      <p className="text-3xl font-bold text-gray-900 dark:text-white">{engagement.totalReactions}</p>
-                    </div>
-                  )}
-                  {engagement.totalViews != null && (
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Pick Views</p>
-                      <p className="text-3xl font-bold text-gray-900 dark:text-white">{engagement.totalViews}</p>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
             )}
           </div>
         )}

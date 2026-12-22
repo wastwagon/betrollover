@@ -1936,6 +1936,37 @@ export class AdminController {
     return this.analyticsService.getVisitorStats(days ? parseInt(days, 10) : 7);
   }
 
+  /** Members and guests active in a window (5m … 90d), newest first. */
+  @Get('analytics/active-users')
+  async getActiveUsers(
+    @CurrentUser() user: User,
+    @Query('window') window?: string,
+    @Query('type') type?: string,
+    @Query('search') search?: string,
+    @Query('includeAdmins') includeAdmins?: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
+  ) {
+    if (user.role !== 'admin') throw new ForbiddenException('Admin access required');
+    const windows: Record<string, number> = {
+      '5m': 5,
+      '30m': 30,
+      '1h': 60,
+      '24h': 24 * 60,
+      '7d': 7 * 24 * 60,
+      '30d': 30 * 24 * 60,
+      '90d': 90 * 24 * 60,
+    };
+    return this.analyticsService.getActiveUsers({
+      windowMinutes: windows[window ?? ''] ?? 5,
+      type: type === 'members' || type === 'guests' ? type : 'all',
+      search,
+      includeAdmins: includeAdmins === 'true',
+      page: parseInt(page ?? '1', 10) || 1,
+      limit: parseInt(limit ?? '50', 10) || 50,
+    });
+  }
+
   /** Acca Generator adoption: unique users + generations over a period. */
   @Get('analytics/acca-generator')
   async getAccaGeneratorUsage(
