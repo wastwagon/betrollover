@@ -1,33 +1,34 @@
 # BetRollover API - Production Dockerfile
 # Build context: project root (.)
 # package.json uses file:../packages/shared-types → /packages/shared-types (sibling of /app).
+#
+# Dependencies are installed once in the builder, pruned to production, and copied into the
+# runtime image. Coolify builds api + web in parallel; a second `npm ci` in the runtime stage
+# ran alongside two other installs and pushed the build host out of memory (exit 255).
 FROM node:20-alpine AS builder
 
 RUN apk add --no-cache python3 make g++
 
 COPY packages/shared-types/package.json packages/shared-types/package-lock.json packages/shared-types/tsconfig.json /packages/shared-types/
 COPY packages/shared-types/src /packages/shared-types/src
-RUN cd /packages/shared-types && npm ci && npm run build
+RUN cd /packages/shared-types && npm ci --no-audit --no-fund && npm run build
 
 WORKDIR /app
 COPY backend/package.json backend/package-lock.json ./
-RUN npm ci
+RUN npm ci --no-audit --no-fund
 COPY backend/ ./
-RUN npm run build
+RUN npm run build && npm prune --omit=dev --no-audit --no-fund && npm cache clean --force
 
 # Production stage
 FROM node:20-alpine
 
 RUN apk add --no-cache dumb-init curl postgresql-client
 
-COPY packages/shared-types/package.json packages/shared-types/package-lock.json packages/shared-types/tsconfig.json /packages/shared-types/
-COPY packages/shared-types/src /packages/shared-types/src
-RUN cd /packages/shared-types && npm ci && npm run build
+COPY --from=builder /packages/shared-types /packages/shared-types
 
 WORKDIR /app
-COPY backend/package.json backend/package-lock.json ./
-RUN npm ci --omit=dev
-
+COPY --from=builder /app/package.json /app/package-lock.json ./
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY database/ ./database/
 COPY scripts/coolify-full-db-setup.sh /app/scripts/
