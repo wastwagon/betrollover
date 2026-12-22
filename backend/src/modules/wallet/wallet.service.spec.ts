@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
 import { TwoFactorService } from '../security/two-factor.service';
+import { ResponsibleGamblingService } from '../responsible-gambling/responsible-gambling.service';
 import { ForbiddenException } from '@nestjs/common';
 import { WalletService } from './wallet.service';
 import { PaystackService } from './paystack.service';
@@ -74,6 +75,7 @@ describe('WalletService', () => {
         { provide: EmailService, useValue: { sendAdminNotification: jest.fn().mockResolvedValue({}) } },
         { provide: ConfigService, useValue: { get: jest.fn() } },
         { provide: TwoFactorService, useValue: { confirmAction: jest.fn().mockResolvedValue(undefined) } },
+        { provide: ResponsibleGamblingService, useValue: { assertCanSpend: jest.fn().mockResolvedValue(undefined) } },
       ],
     }).compile();
 

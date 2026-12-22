@@ -14,6 +14,7 @@ import { UsersService } from '../users/users.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { EmailService } from '../email/email.service';
 import { TwoFactorService } from '../security/two-factor.service';
+import { ResponsibleGamblingService, SPEND_TRANSACTION_TYPES } from '../responsible-gambling/responsible-gambling.service';
 import {
   isPaystackRecipientCode,
   isPaystackTransfersUnavailableMessage,
@@ -51,6 +52,7 @@ export class WalletService {
     private readonly config: ConfigService,
     @Inject(forwardRef(() => TwoFactorService))
     private readonly twoFactorService: TwoFactorService,
+    private readonly responsibleGamblingService: ResponsibleGamblingService,
   ) { }
 
   private async getWalletForUpdate(userId: number, manager: EntityManager): Promise<UserWallet> {
@@ -138,6 +140,9 @@ export class WalletService {
     if (manager) {
       const wallet = await this.getWalletForUpdate(userId, manager);
       this.ensureWalletActive(wallet, 'Debit');
+      if ((SPEND_TRANSACTION_TYPES as readonly string[]).includes(type)) {
+        await this.responsibleGamblingService.assertCanSpend(userId, amount, manager);
+      }
       const bal = Number(wallet.balance);
       if (bal < amount) {
         throw new BadRequestException('Insufficient balance');

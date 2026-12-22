@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { UnifiedHeader } from '@/components/UnifiedHeader';
 import { PageHeader } from '@/components/PageHeader';
 import { AppFooter } from '@/components/AppFooter';
@@ -54,6 +55,16 @@ export default async function ResponsibleGamblingPage() {
               <ul className="list-disc pl-6 space-y-2">
                 {tips.map((tip) => <li key={tip}>{tip}</li>)}
               </ul>
+            </section>
+
+            <section>
+              <h2 className="text-xl font-semibold mt-8 mb-3">{t('resp.tools_title')}</h2>
+              <p>{t('resp.tools_desc')}</p>
+              <p className="mt-3">
+                <Link href="/profile#spending-limits" className="text-[var(--primary)] font-medium hover:underline">
+                  {t('resp.tools_cta')} →
+                </Link>
+              </p>
             </section>
 
             <section>

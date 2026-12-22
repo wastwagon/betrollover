@@ -18,6 +18,7 @@ import { ThemeToggle } from '@/components/theme/ThemeControls';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { TwoFactorSection } from '@/components/security/TwoFactorSection';
+import { SpendingLimitsSection } from '@/components/security/SpendingLimitsSection';
 
 interface Profile {
   id: number;
@@ -423,6 +424,8 @@ export default function ProfilePage() {
           </form>
 
           <TwoFactorSection />
+
+          <SpendingLimitsSection />
 
           <div className="ios-grouped-section p-5 min-w-0">
             <h2 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">{t('profile.logout_all_devices')}</h2>

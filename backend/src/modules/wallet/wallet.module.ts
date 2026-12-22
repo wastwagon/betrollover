@@ -13,6 +13,7 @@ import { UsersModule } from '../users/users.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { EmailModule } from '../email/email.module';
 import { SecurityModule } from '../security/security.module';
+import { ResponsibleGamblingModule } from '../responsible-gambling/responsible-gambling.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { SecurityModule } from '../security/security.module';
     NotificationsModule,
     forwardRef(() => EmailModule),
     SecurityModule,
+    ResponsibleGamblingModule,
     TypeOrmModule.forFeature([
       UserWallet,
       WalletTransaction,
