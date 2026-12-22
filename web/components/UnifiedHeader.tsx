@@ -23,6 +23,7 @@ import { localizeHref, stripLocalePrefix } from '@/lib/locale-path';
 import { isHumanVipPackagesEnabled, isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { useAccaGeneratorEnabled } from '@/hooks/useAccaGeneratorEnabled';
+import { useCommunityPresence } from '@/hooks/useCommunityPresence';
 import { buttonClassName } from '@/components/ui/Button';
 import { LocaleSwitchers, TopBar } from '@/components/TopBar';
 import { GlobalSearchModal } from '@/components/GlobalSearchModal';
@@ -821,8 +822,9 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
               </div>
             )}
 
-            {/* Locale stays in the main header on small screens; desktop uses TopBar. */}
+            {/* Locale + community stay in the main header on small screens; desktop uses TopBar. */}
             <div className="br-mobile-header-ctrl flex md:hidden items-center gap-1.5">
+              <MobileCommunityButton pathname={pathname} />
               <LocaleSwitchers tone="icon" />
             </div>
             {!isAuthPath ? (
@@ -900,5 +902,46 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
       ) : null}
       <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
+  );
+}
+
+function MobileCommunityButton({ pathname }: { pathname: string }) {
+  const { t } = useLanguage();
+  const presence = useCommunityPresence();
+  const tipsters = presence?.tipstersOnline ?? 0;
+  const members = presence?.membersOnline ?? 0;
+  const live = tipsters > 0 || members > 0;
+  const badge = tipsters > 0 ? tipsters : members;
+  const active = stripLocalePrefix(pathname).startsWith('/community');
+  const label = tipsters > 0
+    ? `${t('nav.community')} · ${t(tipsters === 1 ? 'community.tipster_online' : 'community.tipsters_online', { count: String(tipsters) })}`
+    : members > 0
+      ? `${t('nav.community')} · ${t('community.members_online', { count: String(members) })}`
+      : t('nav.community');
+
+  return (
+    <Link
+      href={localizeHref('/community', pathname)}
+      aria-label={label}
+      title={label}
+      aria-current={active ? 'page' : undefined}
+      className={`relative flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border transition-colors ${
+        active
+          ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+          : 'border-[var(--separator)] bg-[var(--card)] text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)]'
+      }`}
+    >
+      <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+      {live ? (
+        <span className="absolute -right-1.5 -top-1.5 flex" aria-hidden>
+          <span className="absolute inset-0 rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+          <span className="relative inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] font-bold leading-none tabular-nums text-white ring-2 ring-[var(--card)]">
+            {badge > 99 ? '99+' : badge}
+          </span>
+        </span>
+      ) : null}
+    </Link>
   );
 }

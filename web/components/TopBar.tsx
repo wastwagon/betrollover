@@ -9,7 +9,8 @@ import { useCurrency } from '@/context/CurrencyContext';
 import { trackEvent } from '@/lib/analytics';
 import { localizeHref, stripLocalePrefix } from '@/lib/locale-path';
 import { intlLocaleForLanguage } from '@/lib/intl-locale';
-import { getApiUrl, TELEGRAM_ADS_URL } from '@/lib/site-config';
+import { TELEGRAM_ADS_URL } from '@/lib/site-config';
+import { useCommunityPresence } from '@/hooks/useCommunityPresence';
 
 function Dropdown({
   open, onClose, triggerRef, children, align = 'right', minWidth = 140, onPanelEnter, onPanelLeave, role = 'listbox',
@@ -356,33 +357,7 @@ function RailMenu({
 
 function CommunityPresenceTeaser({ pathname }: { pathname: string }) {
   const { t } = useLanguage();
-  const [presence, setPresence] = useState<{ membersOnline: number; tipstersOnline: number } | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = () => {
-      if (document.hidden) return;
-      fetch(`${getApiUrl()}/chat/presence`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (cancelled || !d) return;
-          setPresence({
-            membersOnline: Number(d.membersOnline ?? d.totalOnline ?? 0),
-            tipstersOnline: Number(d.tipstersOnline ?? 0),
-          });
-        })
-        .catch(() => {});
-    };
-    load();
-    const id = setInterval(load, 45_000);
-    const onVis = () => { if (!document.hidden) load(); };
-    document.addEventListener('visibilitychange', onVis);
-    return () => {
-      cancelled = true;
-      clearInterval(id);
-      document.removeEventListener('visibilitychange', onVis);
-    };
-  }, []);
+  const presence = useCommunityPresence();
 
   const tipsters = presence?.tipstersOnline ?? 0;
   const members = presence?.membersOnline ?? 0;

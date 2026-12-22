@@ -342,6 +342,85 @@ export class ChatService {
       deletedBy: adminId,
       deletedReason: reason || 'Removed by admin',
     });
+    await this.dataSource.query(`UPDATE chat_reports SET is_reviewed = TRUE, reviewed_by = $2, reviewed_at = NOW() WHERE message_id = $1 AND is_reviewed = FALSE`, [messageId, adminId]);
+    await this.dataSource.query(`UPDATE chat_rooms SET pinned_message_id = NULL WHERE pinned_message_id = $1`, [messageId]);
+  }
+
+  /** Keep a reported message: clear its flag and mark its reports reviewed. */
+  async dismissFlag(adminId: number, messageId: number): Promise<void> {
+    const msg = await this.msgRepo.findOne({ where: { id: messageId } });
+    if (!msg) throw new NotFoundException('This message could not be found.');
+    await this.dataSource.query(
+      `UPDATE chat_messages SET is_flagged = FALSE, flagged_count = 0 WHERE id = $1`,
+      [messageId],
+    );
+    await this.dataSource.query(`UPDATE chat_reports SET is_reviewed = TRUE, reviewed_by = $2, reviewed_at = NOW() WHERE message_id = $1 AND is_reviewed = FALSE`, [messageId, adminId]);
+  }
+
+  async resetWarnings(userId: number): Promise<void> {
+    await this.dataSource.query(`UPDATE users SET chat_warnings = 0 WHERE id = $1`, [userId]);
+  }
+
+  /** Resolve a user by numeric ID or username (case-insensitive), for admin actions typed by hand. */
+  async resolveUser(identifier: string | number): Promise<{ id: number; username: string; role: string }> {
+    const raw = String(identifier ?? '').trim().replace(/^@/, '');
+    if (!raw) throw new BadRequestException('Enter a username or user ID.');
+    const [user] = /^\d+$/.test(raw)
+      ? await this.dataSource.query(`SELECT id, username, role FROM users WHERE id = $1`, [parseInt(raw, 10)])
+      : await this.dataSource.query(`SELECT id, username, role FROM users WHERE LOWER(username) = LOWER($1)`, [raw]);
+    if (!user) throw new NotFoundException(`No user found for "${raw}".`);
+    return user;
+  }
+
+  async adminIssueBan(
+    identifier: string | number,
+    type: 'mute' | 'ban',
+    durationMinutes: number | null,
+    reason: string,
+    adminId: number,
+  ): Promise<{ userId: number; username: string }> {
+    if (type !== 'mute' && type !== 'ban') throw new BadRequestException('Choose mute or ban.');
+    const user = await this.resolveUser(identifier);
+    if (user.role === 'admin') throw new BadRequestException('Admins cannot be muted or banned.');
+    const minutes = durationMinutes && durationMinutes > 0 ? Math.min(durationMinutes, 525_600) : null;
+    if (type === 'mute' && !minutes) throw new BadRequestException('Mutes need a duration.');
+    await this.issueBan(user.id, type, minutes, (reason || 'Admin action').slice(0, 255), adminId);
+    return { userId: user.id, username: user.username };
+  }
+
+  async getAdminOverview(): Promise<any> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const [presence, [counts]] = await Promise.all([
+      this.getPresenceSummary(),
+      this.dataSource.query(
+        `SELECT
+           (SELECT COUNT(*) FROM chat_messages WHERE is_deleted = FALSE AND created_at >= $1)::int AS "messagesToday",
+           (SELECT COUNT(DISTINCT user_id) FROM chat_messages WHERE is_deleted = FALSE AND created_at >= $1)::int AS "chattersToday",
+           (SELECT COUNT(*) FROM chat_messages WHERE is_flagged = TRUE AND is_deleted = FALSE)::int AS "flaggedOpen",
+           (SELECT COUNT(*) FROM chat_reports WHERE created_at >= $1)::int AS "reportsToday",
+           (SELECT COUNT(*) FROM chat_bans WHERE is_active = TRUE AND (expires_at IS NULL OR expires_at > NOW()))::int AS "activeBans"`,
+        [today],
+      ),
+    ]);
+    return { ...presence, ...counts };
+  }
+
+  /** Recent messages for any room (including hidden sport rooms) for proactive moderation. */
+  async getAdminRoomMessages(roomIdOrSlug: string, beforeId?: number): Promise<any> {
+    const room = await this.getRoom(roomIdOrSlug);
+    const rows = await this.dataSource.query(
+      `SELECT m.id, m.content, m.created_at AS "createdAt", m.is_flagged AS "isFlagged",
+              m.flagged_count AS "flaggedCount", m.is_deleted AS "isDeleted",
+              u.id AS "userId", u.username, u.role, u.chat_warnings AS "chatWarnings"
+       FROM chat_messages m
+       LEFT JOIN users u ON u.id = m.user_id
+       WHERE m.room_id = $1 AND ($2::int IS NULL OR m.id < $2)
+       ORDER BY m.id DESC
+       LIMIT 50`,
+      [room.id, beforeId ?? null],
+    );
+    return { room: { id: room.id, slug: room.slug, name: room.name, pinnedMessageId: room.pinnedMessageId ?? null }, messages: rows };
   }
 
   async pinMessage(adminId: number, roomIdOrSlug: string, messageId: number): Promise<void> {
@@ -416,22 +495,49 @@ export class ChatService {
     const limit = 20;
     const offset = (page - 1) * limit;
 
+    const where = `b.is_active = TRUE AND (b.expires_at IS NULL OR b.expires_at > NOW())`;
     const rows = await this.dataSource.query(`
       SELECT b.id, b.ban_type, b.reason, b.expires_at, b.is_active, b.created_at,
-             u.id as user_id, u.username
+             u.id as user_id, u.username, u.chat_warnings
       FROM chat_bans b
       JOIN users u ON u.id = b.user_id
-      WHERE b.is_active = TRUE
+      WHERE ${where}
       ORDER BY b.created_at DESC
       LIMIT $1 OFFSET $2
     `, [limit, offset]);
+    const [{ total }] = await this.dataSource.query(`SELECT COUNT(*)::int AS total FROM chat_bans b WHERE ${where}`);
 
-    return { data: rows, total: rows.length, page };
+    return { data: rows, total, page, pages: Math.max(1, Math.ceil(total / limit)) };
   }
 
-  async updateRoom(adminId: number, roomId: number, dto: Partial<ChatRoom>): Promise<ChatRoom | null> {
-    await this.roomRepo.update(roomId, dto);
+  async updateRoom(
+    adminId: number,
+    roomId: number,
+    dto: { name?: string; description?: string; icon?: string; isActive?: boolean; sortOrder?: number },
+  ): Promise<ChatRoom | null> {
+    const room = await this.roomRepo.findOne({ where: { id: roomId } });
+    if (!room) throw new NotFoundException('This chat room does not exist.');
+    const patch: Partial<ChatRoom> = {};
+    if (typeof dto.name === 'string') {
+      const name = dto.name.trim();
+      if (!name || name.length > 100) throw new BadRequestException('Room name must be 1–100 characters.');
+      patch.name = name;
+    }
+    if (typeof dto.description === 'string') patch.description = dto.description.trim().slice(0, 255);
+    if (typeof dto.icon === 'string' && dto.icon.trim()) patch.icon = dto.icon.trim().slice(0, 10);
+    if (typeof dto.isActive === 'boolean') patch.isActive = dto.isActive;
+    if (Number.isInteger(dto.sortOrder)) patch.sortOrder = dto.sortOrder as number;
+    if (Object.keys(patch).length) await this.roomRepo.update(roomId, patch);
     return this.roomRepo.findOne({ where: { id: roomId } });
+  }
+
+  async pinMessageChecked(roomIdOrSlug: string, messageId: number): Promise<void> {
+    const room = await this.getRoom(roomIdOrSlug);
+    const msg = await this.msgRepo.findOne({ where: { id: messageId } });
+    if (!msg || msg.isDeleted || msg.roomId !== room.id) {
+      throw new BadRequestException('That message is not in this room.');
+    }
+    await this.roomRepo.update(room.id, { pinnedMessageId: messageId });
   }
 
   // ─── Private helpers ─────────────────────────────────────────────────────

@@ -107,7 +107,7 @@ export class ChatController {
     @Request() req: any,
   ) {
     this.assertAdmin(req.user);
-    return this.chatService.pinMessage(req.user.id, slug, parseInt(messageId));
+    return this.chatService.pinMessageChecked(slug, parseInt(messageId));
   }
 
   @Delete('admin/rooms/:slug/pin')
@@ -127,13 +127,9 @@ export class ChatController {
     @Request() req: any,
   ) {
     this.assertAdmin(req.user);
-    return this.chatService.issueBan(
-      parseInt(userId),
-      body.type,
-      body.duration ?? null,
-      body.reason || 'Admin action',
-      req.user.id,
-    );
+    return this.chatService
+      .adminIssueBan(userId, body.type, body.duration ?? null, body.reason || '', req.user.id)
+      .then(() => undefined);
   }
 
   @Delete('admin/users/:userId/ban')
@@ -142,6 +138,50 @@ export class ChatController {
   liftBan(@Param('userId') userId: string, @Request() req: any) {
     this.assertAdmin(req.user);
     return this.chatService.liftBan(parseInt(userId));
+  }
+
+  @Get('admin/overview')
+  @UseGuards(JwtAuthGuard)
+  getAdminOverview(@Request() req: any) {
+    this.assertAdmin(req.user);
+    return this.chatService.getAdminOverview();
+  }
+
+  @Get('admin/rooms/:slug/messages')
+  @UseGuards(JwtAuthGuard)
+  getAdminRoomMessages(
+    @Param('slug') slug: string,
+    @Query('before_id') beforeId: string,
+    @Request() req: any,
+  ) {
+    this.assertAdmin(req.user);
+    return this.chatService.getAdminRoomMessages(slug, beforeId ? parseInt(beforeId) : undefined);
+  }
+
+  @Post('admin/messages/:id/dismiss')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  dismissFlag(@Param('id') id: string, @Request() req: any) {
+    this.assertAdmin(req.user);
+    return this.chatService.dismissFlag(req.user.id, parseInt(id));
+  }
+
+  @Post('admin/bans')
+  @UseGuards(JwtAuthGuard)
+  issueBanByIdentifier(
+    @Body() body: { user: string; type: 'mute' | 'ban'; duration?: number | null; reason?: string },
+    @Request() req: any,
+  ) {
+    this.assertAdmin(req.user);
+    return this.chatService.adminIssueBan(body.user, body.type, body.duration ?? null, body.reason || '', req.user.id);
+  }
+
+  @Post('admin/users/:userId/reset-warnings')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  resetWarnings(@Param('userId') userId: string, @Request() req: any) {
+    this.assertAdmin(req.user);
+    return this.chatService.resetWarnings(parseInt(userId));
   }
 
   @Get('admin/rooms')
@@ -169,7 +209,7 @@ export class ChatController {
   @UseGuards(JwtAuthGuard)
   updateRoom(
     @Param('id') id: string,
-    @Body() body: { name?: string; description?: string; isActive?: boolean },
+    @Body() body: { name?: string; description?: string; icon?: string; isActive?: boolean; sortOrder?: number },
     @Request() req: any,
   ) {
     this.assertAdmin(req.user);
