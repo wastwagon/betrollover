@@ -27,8 +27,12 @@ export class ChatService {
     private emailService: EmailService,
   ) {}
 
-  /** Users who sent a message in last N minutes are considered "active" */
+  /** Users active in last N minutes are considered "online" */
   private readonly ACTIVE_WINDOW_MINUTES = 15;
+  private presenceCache: {
+    data: { totalOnline: number; membersOnline: number; tipstersOnline: number };
+    expiresAt: number;
+  } | null = null;
 
   // ─── Rooms ───────────────────────────────────────────────────────────────
 
@@ -48,18 +52,47 @@ export class ChatService {
     return this.withRoomActivity(rooms);
   }
 
+  /** Real online logged-in members & tipsters (visitor sessions, heartbeats, or recent chat), cached 20s */
+  async getPresenceSummary(): Promise<{
+    totalOnline: number;
+    membersOnline: number;
+    tipstersOnline: number;
+  }> {
+    if (this.presenceCache && this.presenceCache.expiresAt > Date.now()) {
+      return this.presenceCache.data;
+    }
+    const activeSince = new Date(Date.now() - this.ACTIVE_WINDOW_MINUTES * 60 * 1000);
+    const [row] = await this.dataSource.query(
+      `
+      WITH active_ids AS (
+        SELECT DISTINCT user_id FROM visitor_sessions
+        WHERE user_id IS NOT NULL AND created_at >= $1
+        UNION
+        SELECT DISTINCT user_id FROM analytics_events
+        WHERE event_type = 'heartbeat' AND user_id IS NOT NULL AND created_at >= $1
+        UNION
+        SELECT DISTINCT user_id FROM chat_messages
+        WHERE is_deleted = FALSE AND user_id IS NOT NULL AND created_at >= $1
+      )
+      SELECT
+        COUNT(*) FILTER (WHERE u.role != 'admin')::int AS "membersOnline",
+        COUNT(*) FILTER (WHERE u.role = 'tipster')::int AS "tipstersOnline"
+      FROM active_ids a
+      JOIN users u ON u.id = a.user_id
+      `,
+      [activeSince],
+    );
+    const membersOnline = Number(row?.membersOnline ?? 0);
+    const tipstersOnline = Number(row?.tipstersOnline ?? 0);
+    const data = { totalOnline: membersOnline, membersOnline, tipstersOnline };
+    this.presenceCache = { data, expiresAt: Date.now() + 20_000 };
+    return data;
+  }
+
   /** Total distinct users who sent a message in a public room in the last N minutes */
   async getTotalActiveOnline(): Promise<number> {
-    const publicIds = await this.publicRoomIds();
-    if (publicIds.length === 0) return 0;
-    const activeSince = new Date(Date.now() - this.ACTIVE_WINDOW_MINUTES * 60 * 1000);
-    const [row] = await this.dataSource.query(`
-      SELECT COUNT(DISTINCT user_id) as count
-      FROM chat_messages
-      WHERE is_deleted = FALSE AND created_at >= $1 AND user_id IS NOT NULL
-        AND room_id = ANY($2)
-    `, [activeSince, publicIds]);
-    return row ? parseInt(row.count) : 0;
+    const { totalOnline } = await this.getPresenceSummary();
+    return totalOnline;
   }
 
   async getRoom(idOrSlug: string): Promise<ChatRoom> {

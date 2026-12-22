@@ -15,7 +15,7 @@ export class ChatController {
 
   @Get('presence')
   getPresence() {
-    return this.chatService.getTotalActiveOnline().then((totalOnline) => ({ totalOnline }));
+    return this.chatService.getPresenceSummary();
   }
 
   @Get('rooms')

@@ -9,7 +9,7 @@ import { useCurrency } from '@/context/CurrencyContext';
 import { trackEvent } from '@/lib/analytics';
 import { localizeHref, stripLocalePrefix } from '@/lib/locale-path';
 import { intlLocaleForLanguage } from '@/lib/intl-locale';
-import { TELEGRAM_ADS_URL } from '@/lib/site-config';
+import { getApiUrl, TELEGRAM_ADS_URL } from '@/lib/site-config';
 
 function Dropdown({
   open, onClose, triggerRef, children, align = 'right', minWidth = 140, onPanelEnter, onPanelLeave, role = 'listbox',
@@ -241,7 +241,6 @@ const MATCH_LINKS: RailItem[] = [
 
 const EDITORIAL_LINKS: RailItem[] = [
   { href: '/news', labelKey: 'nav.news' },
-  { href: '/community', labelKey: 'topbar.community' },
 ];
 
 const LEARN_LINKS: RailItem[] = [
@@ -355,6 +354,67 @@ function RailMenu({
   );
 }
 
+function CommunityPresenceTeaser({ pathname }: { pathname: string }) {
+  const { t } = useLanguage();
+  const [presence, setPresence] = useState<{ membersOnline: number; tipstersOnline: number } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = () => {
+      if (document.hidden) return;
+      fetch(`${getApiUrl()}/chat/presence`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (cancelled || !d) return;
+          setPresence({
+            membersOnline: Number(d.membersOnline ?? d.totalOnline ?? 0),
+            tipstersOnline: Number(d.tipstersOnline ?? 0),
+          });
+        })
+        .catch(() => {});
+    };
+    load();
+    const id = setInterval(load, 45_000);
+    const onVis = () => { if (!document.hidden) load(); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, []);
+
+  const tipsters = presence?.tipstersOnline ?? 0;
+  const members = presence?.membersOnline ?? 0;
+  const teaser =
+    tipsters > 0
+      ? t(tipsters === 1 ? 'community.tipster_online' : 'community.tipsters_online', { count: String(tipsters) })
+      : members > 0
+        ? t('community.members_online', { count: String(members) })
+        : null;
+  const active = isActivePath(pathname, '/community');
+
+  return (
+    <Link
+      href={localizeHref('/community', pathname)}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.01em] whitespace-nowrap transition-colors ${
+        active
+          ? 'border-emerald-400/70 bg-emerald-500/25 text-white'
+          : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-100 hover:border-emerald-400/70 hover:bg-emerald-500/25 hover:text-white'
+      }`}
+    >
+      <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden>
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+      </span>
+      <span>{t('topbar.community')}</span>
+      {teaser ? (
+        <span className="hidden xl:inline text-emerald-300 font-medium">· {teaser}</span>
+      ) : null}
+    </Link>
+  );
+}
+
 /**
  * Desktop utility rail — grouped like a premium match-centre strip, not a sitemap.
  * Hidden on small screens; GHS/EN stay in UnifiedHeader there.
@@ -365,8 +425,12 @@ export function TopBar() {
 
   return (
     <div className="hidden md:flex h-[var(--br-topbar-h)] items-center bg-[#111111] text-white">
-      <div className="relative flex w-full min-w-0 items-center justify-center px-4 sm:px-6 lg:px-8 xl:px-10">
-        <nav className="flex min-w-0 max-w-[calc(100%-11rem)] lg:max-w-[calc(100%-14rem)] items-center justify-center overflow-x-auto scrollbar-hide" aria-label={t('footer.discover')}>
+      <div className="flex w-full min-w-0 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="flex shrink-0 items-center">
+          <CommunityPresenceTeaser pathname={pathname} />
+        </div>
+
+        <nav className="flex min-w-0 flex-1 items-center justify-center overflow-x-auto scrollbar-hide" aria-label={t('footer.discover')}>
           {[
             ...MATCH_LINKS.map((item) => (
               <RailLink key={item.href} item={item} pathname={pathname} label={t(item.labelKey)} />
@@ -384,7 +448,7 @@ export function TopBar() {
           ))}
         </nav>
 
-        <div className="absolute right-4 sm:right-6 lg:right-8 xl:right-10 top-1/2 -translate-y-1/2 flex shrink-0 items-center">
+        <div className="flex shrink-0 items-center">
           <a
             href={TELEGRAM_ADS_URL}
             target="_blank"
