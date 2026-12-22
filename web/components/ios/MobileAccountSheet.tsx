@@ -29,9 +29,11 @@ export interface MobileAccountSheetProps {
   walletLabel: string;
   pendingWithdrawalCount: number;
   unreadCount: number;
+  accaEnabled?: boolean;
   onSignOut: () => void;
   labels: {
     createPick: string;
+    accaBuilder?: string;
     dashboard: string;
     profile: string;
     wallet: string;
@@ -60,6 +62,7 @@ export function MobileAccountSheet({
   walletLabel,
   pendingWithdrawalCount,
   unreadCount,
+  accaEnabled,
   onSignOut,
   labels,
 }: MobileAccountSheetProps) {
@@ -105,16 +108,27 @@ export function MobileAccountSheet({
           <p className="text-xl font-semibold text-[var(--text)] tabular-nums">{balanceFormatted}</p>
         </a>
       ) : null}
-      <div className="px-4 pt-3">
+      <div className={`px-4 pt-3 ${accaEnabled && labels.accaBuilder ? 'grid grid-cols-2 gap-2' : ''}`}>
         <a
           href="/create-pick"
-          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-[15px] font-semibold text-white touch-manipulation hover:bg-[var(--primary-hover)]"
+          className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--primary)] px-3 py-2.5 text-[14px] font-semibold text-white touch-manipulation hover:bg-[var(--primary-hover)]"
         >
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden>
+          <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12h14" />
           </svg>
-          {labels.createPick}
+          <span className="truncate">{labels.createPick}</span>
         </a>
+        {accaEnabled && labels.accaBuilder ? (
+          <a
+            href="/acca-generator"
+            className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--separator)] bg-[var(--card)] px-3 py-2.5 text-[14px] font-semibold text-[var(--text)] touch-manipulation hover:bg-[var(--fill-secondary)]"
+          >
+            <svg className="h-4 w-4 shrink-0 text-[var(--primary)]" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+            </svg>
+            <span className="truncate">{labels.accaBuilder}</span>
+          </a>
+        ) : null}
       </div>
       <GroupedListSection className="mb-0 mt-2">
         {items.map((item) => (

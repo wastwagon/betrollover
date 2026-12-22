@@ -852,9 +852,11 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                       walletLabel={t('nav.wallet')}
                       pendingWithdrawalCount={pendingWithdrawalCount}
                       unreadCount={unreadCount}
+                      accaEnabled={accaEnabled}
                       onSignOut={signOut}
                       labels={{
                         createPick: t('nav.create_pick'),
+                        accaBuilder: t('nav.acca_generator_short'),
                         dashboard: t('nav.dashboard'),
                         profile: t('profile.title'),
                         wallet: t('nav.wallet'),
