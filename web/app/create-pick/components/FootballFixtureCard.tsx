@@ -101,7 +101,7 @@ export function FootballFixtureCard({
             </Button>
           )}
           {fixture.oddsError && (
-            <div className="min-w-0 max-w-full sm:max-w-xs px-3 py-1.5 text-xs text-[var(--accent)] bg-[var(--accent-light)] rounded-lg break-words">
+            <div className="min-w-0 max-w-full sm:max-w-xs px-3 py-1.5 text-xs text-[var(--accent)] bg-[var(--accent-light)] rounded-sm break-words">
               {fixture.oddsError}
             </div>
           )}

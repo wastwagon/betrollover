@@ -128,7 +128,7 @@ function NewsContent({
                 key={sfKey || 'all'}
                 type="button"
                 onClick={() => { setActiveSport(sfKey); pushUrl(activeCategory, sfKey); }}
-                className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-sm font-medium border transition-all ${
                   activeSport === sfKey
                     ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
                     : 'bg-[var(--card)] text-[var(--text-muted)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--text)]'
@@ -209,7 +209,7 @@ function NewsContent({
                       )}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-2">
-                          <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${CATEGORY_COLORS[article.category] ?? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}>
+                          <span className={`inline-flex px-2 py-0.5 rounded-[var(--radius-xs)] text-[10px] font-bold uppercase tracking-wide ${CATEGORY_COLORS[article.category] ?? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}>
                             {getCategoryLabel(t, article.category as NewsCategory)}
                           </span>
                           {article.sport && !activeSport && (

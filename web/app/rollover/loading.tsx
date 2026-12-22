@@ -22,7 +22,7 @@ export default function RolloverLoading() {
         <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] p-5 space-y-4 animate-pulse">
           <div className="flex items-center justify-between gap-3">
             <div className="h-5 w-40 rounded bg-[var(--fill-secondary)]" />
-            <div className="h-6 w-20 rounded-full bg-[var(--fill-secondary)]" />
+            <div className="h-6 w-20 rounded-sm bg-[var(--fill-secondary)]" />
           </div>
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="rounded-xl bg-[var(--bg)] border border-[var(--separator)] p-3.5 space-y-2">

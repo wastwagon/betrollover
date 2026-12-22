@@ -347,7 +347,7 @@ export default function MyPurchasesPage() {
                   key={key}
                   type="button"
                   onClick={() => setSportFilter(key)}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  className={`shrink-0 px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                     sportFilter === key
                       ? 'bg-[var(--primary)] text-white'
                       : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -381,14 +381,14 @@ export default function MyPurchasesPage() {
                 {isSubscriptionsEnabled() ? (
                   <Link
                     href="/subscriptions/marketplace"
-                    className="inline-flex justify-center items-center px-4 py-2 rounded-full bg-[var(--fill-secondary)] text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                    className="inline-flex justify-center items-center px-4 py-2 rounded-sm bg-[var(--fill-secondary)] text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
                   >
                     {t('my_purchases.explore_vip_marketplace')}
                   </Link>
                 ) : null}
                 <Link
                   href="/guides/evaluate-tipsters"
-                  className="inline-flex justify-center items-center px-4 py-2 rounded-full bg-[var(--fill-secondary)] text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                  className="inline-flex justify-center items-center px-4 py-2 rounded-sm bg-[var(--fill-secondary)] text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
                 >
                   {t('my_purchases.learn_before_buying')}
                 </Link>
@@ -407,7 +407,7 @@ export default function MyPurchasesPage() {
               <div className="pb-8 px-4 sm:px-8 -mt-6 flex justify-center">
                 <Link
                   href="/subscriptions"
-                  className="inline-flex justify-center items-center px-4 py-2 rounded-full bg-[var(--fill-secondary)] text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                  className="inline-flex justify-center items-center px-4 py-2 rounded-sm bg-[var(--fill-secondary)] text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
                 >
                   {t('my_purchases.open_my_subscriptions')}
                 </Link>

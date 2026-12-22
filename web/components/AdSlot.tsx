@@ -75,7 +75,7 @@ export function AdSlot({ zoneSlug, className = '', fullWidth = false }: AdSlotPr
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('telegram_cta_clicked', { source: `ad_slot_${zoneSlug}` }, token())}
-          className="inline-flex max-w-full items-center justify-center gap-1.5 rounded-lg bg-sky-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-800"
+          className="inline-flex max-w-full items-center justify-center gap-1.5 rounded-sm bg-sky-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-800"
         >
           {TELEGRAM_ICON}
           <span className="truncate">{t('ads.telegram_join')}</span>

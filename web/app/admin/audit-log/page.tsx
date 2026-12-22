@@ -77,7 +77,7 @@ export default function AdminAuditLogPage() {
             <select
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
-              className="w-full sm:w-auto sm:min-w-[200px] rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--text)] px-3 py-2 text-sm"
+              className="w-full sm:w-auto sm:min-w-[200px] rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--text)] px-3 py-2 text-sm"
             >
               <option value="">All</option>
               {Object.entries(actionLabels).map(([value, label]) => (

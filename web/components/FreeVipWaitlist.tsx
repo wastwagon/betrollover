@@ -70,7 +70,7 @@ export function FreeVipWaitlist({ source = 'home', className = 'mt-6 max-w-4xl' 
                   type="button"
                   disabled={saving}
                   onClick={() => join(p)}
-                  className="rounded-full border border-[var(--separator)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-60"
+                  className="rounded-[var(--radius-xs)] border border-[var(--separator)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-60"
                 >
                   {t('free_vip.waitlist_price', { price: format(p).primary })}
                 </button>

@@ -223,7 +223,7 @@ export function PickSocialBar({
             disabled={reacting}
             aria-pressed={hasReacted}
             aria-label={t('pick_social.like_pick')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-xs)] text-xs font-semibold transition-colors ${
               hasReacted
                 ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
                 : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:bg-[var(--primary)]/10'
@@ -263,7 +263,7 @@ export function PickSocialBar({
           onClick={openComments}
           aria-label={t('pick_social.open_comments')}
           title={guestCommentHint ? t('pick_social.sign_in_to_comment') : undefined}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-xs)] text-xs font-semibold bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors"
         >
           <IconChat className="w-4 h-4" />
           <span>

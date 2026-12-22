@@ -44,7 +44,7 @@ type GscHealthReport = {
 function StatusBadge({ ok }: { ok: boolean }) {
   return (
     <span
-      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${
+      className={`inline-flex rounded-[var(--radius-xs)] px-2 py-0.5 text-xs font-semibold ${
         ok ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200' : 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200'
       }`}
     >
@@ -113,7 +113,7 @@ export default function AdminSeoPage() {
         </div>
 
         {error && (
-          <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+          <p className="mb-4 rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
             {error}
           </p>
         )}

@@ -401,7 +401,7 @@ export default function AdminAccaDeskPage() {
         <div className="mb-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Acca Desk</h1>
           {isFreeVipEnabled() ? (
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
+            <p className="mb-3 inline-flex items-center gap-2 rounded-[var(--radius-xs)] bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
               Free VIP on · AccaSure1X2 slips are open to everyone, pinned in Tips of the Day and posted in full to the free Telegram channel
             </p>
           ) : null}

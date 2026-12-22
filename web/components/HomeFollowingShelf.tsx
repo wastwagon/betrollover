@@ -137,7 +137,7 @@ export function HomeFollowingShelf() {
           </div>
           <Link
             href="/marketplace?sort=following-only"
-            className="touch-target inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-sm font-semibold text-[var(--primary)] hover:border-[var(--primary)] transition-colors shrink-0 w-fit"
+            className="touch-target inline-flex items-center rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-sm font-semibold text-[var(--primary)] hover:border-[var(--primary)] transition-colors shrink-0 w-fit"
           >
             {t('home.following_shelf_see_all')} →
           </Link>

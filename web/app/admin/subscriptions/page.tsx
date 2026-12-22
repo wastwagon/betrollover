@@ -140,7 +140,7 @@ function escapeCsvCell(value: unknown): string {
 function AiHumanBadge({ isAi }: { isAi: boolean }) {
   return (
     <span
-      className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${
+      className={`inline-flex px-2 py-0.5 rounded-[var(--radius-xs)] text-[10px] font-bold uppercase tracking-wide ${
         isAi
           ? 'bg-[var(--primary-light)] text-[var(--primary)]'
           : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
@@ -563,7 +563,7 @@ export default function AdminSubscriptionsPage() {
             type="button"
             onClick={() => handleDeleteCatalogPackage(row)}
             disabled={deletingPackageId === pkg.id}
-            className="absolute top-2 right-2 px-2 py-1 rounded-lg bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-medium disabled:opacity-50 z-10 shadow"
+            className="absolute top-2 right-2 px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-medium disabled:opacity-50 z-10 shadow"
             title="Remove package from VIP marketplace"
           >
             {deletingPackageId === pkg.id ? 'Removing…' : 'Delete'}
@@ -668,7 +668,7 @@ export default function AdminSubscriptionsPage() {
             type="button"
             onClick={() => handleDelete(row)}
             disabled={deletingId === row.id}
-            className="absolute top-2 right-2 px-2 py-1 rounded-lg bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-medium disabled:opacity-50 z-10 shadow"
+            className="absolute top-2 right-2 px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-medium disabled:opacity-50 z-10 shadow"
             title="Delete subscription (refund pending settlement)"
           >
             {deletingId === row.id ? 'Deleting…' : 'Delete'}
@@ -785,14 +785,14 @@ export default function AdminSubscriptionsPage() {
               </p>
 
               <div className="flex flex-wrap gap-2 text-xs mt-3">
-                <span className={`px-2 py-0.5 rounded-full font-medium ${statusBadgeClass(row.status)}`}>{row.status}</span>
+                <span className={`px-2 py-0.5 rounded-sm font-medium ${statusBadgeClass(row.status)}`}>{row.status}</span>
                 {isReviewed && (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 font-medium">
+                  <span className="px-2 py-0.5 rounded-sm bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 font-medium">
                     Reviewed
                   </span>
                 )}
                 {row.escrowStatus && (
-                  <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 font-medium">
+                  <span className="px-2 py-0.5 rounded-sm bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 font-medium">
                     Settlement: {settlementStatusLabel(row.escrowStatus)}
                   </span>
                 )}
@@ -879,7 +879,7 @@ export default function AdminSubscriptionsPage() {
             <button
               type="button"
               onClick={() => setTab('catalog')}
-              className={`flex-1 min-w-0 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+              className={`flex-1 min-w-0 sm:flex-none px-4 py-2 rounded-sm text-sm font-semibold transition-colors ${
                 tab === 'catalog'
                   ? 'bg-[var(--primary)] text-white shadow'
                   : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
@@ -890,7 +890,7 @@ export default function AdminSubscriptionsPage() {
             <button
               type="button"
               onClick={() => setTab('purchases')}
-              className={`flex-1 min-w-0 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+              className={`flex-1 min-w-0 sm:flex-none px-4 py-2 rounded-sm text-sm font-semibold transition-colors ${
                 tab === 'purchases'
                   ? 'bg-[var(--primary)] text-white shadow'
                   : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
@@ -999,7 +999,7 @@ export default function AdminSubscriptionsPage() {
                   type="button"
                   onClick={() => void handleRevokeAllForSubscriber()}
                   disabled={revokingAllForSubscriber}
-                  className="inline-flex items-center rounded-lg bg-[var(--destructive)] hover:opacity-90 disabled:bg-red-300 disabled:cursor-not-allowed text-white text-sm font-semibold px-3 py-2"
+                  className="inline-flex items-center rounded-sm bg-[var(--destructive)] hover:opacity-90 disabled:bg-red-300 disabled:cursor-not-allowed text-white text-sm font-semibold px-3 py-2"
                 >
                   {revokingAllForSubscriber ? 'Revoking…' : 'Revoke all for this user'}
                 </button>
@@ -1045,7 +1045,7 @@ export default function AdminSubscriptionsPage() {
               <button
                 type="button"
                 onClick={() => setHideReviewed((v) => !v)}
-                className={`inline-flex items-center rounded-lg text-sm font-semibold px-3 py-2 border ${
+                className={`inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border ${
                   hideReviewed
                     ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-700 dark:border-slate-700'
                     : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -1062,7 +1062,7 @@ export default function AdminSubscriptionsPage() {
                     setShowOnlyMissingSnapshots(false);
                   }
                 }}
-                className={`inline-flex items-center rounded-lg text-sm font-semibold px-3 py-2 border ${
+                className={`inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border ${
                   reconcileMode
                     ? 'bg-amber-600 text-white border-amber-600 hover:bg-amber-700'
                     : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -1074,7 +1074,7 @@ export default function AdminSubscriptionsPage() {
                 <button
                   type="button"
                   onClick={() => setReviewedIds([])}
-                  className="inline-flex items-center rounded-lg text-sm font-semibold px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   Clear reviewed ({reviewedIds.length})
                 </button>
@@ -1083,7 +1083,7 @@ export default function AdminSubscriptionsPage() {
                 type="button"
                 onClick={jumpToNextUnresolved}
                 disabled={!nextUnresolved}
-                className="inline-flex items-center rounded-lg text-sm font-semibold px-3 py-2 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center rounded-sm text-sm font-semibold px-3 py-2 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Jump to next unreviewed anomaly"
               >
                 Next unresolved
@@ -1105,32 +1105,32 @@ export default function AdminSubscriptionsPage() {
                   Active filters:
                 </span>
                 {reconcileMode && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 text-xs font-medium">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 text-xs font-medium">
                     Reconcile mode (ended + oldest first)
                   </span>
                 )}
                 {statusFilter !== 'all' && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-xs font-medium">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-xs font-medium">
                     Status: {statusFilter}
                   </span>
                 )}
                 {tipsterKind !== 'all' && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--primary-light)] text-[var(--primary)] text-xs font-medium">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-[var(--primary-light)] text-[var(--primary)] text-xs font-medium">
                     Type: {tipsterKind}
                   </span>
                 )}
                 {tipsterUserId && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200 text-xs font-medium">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200 text-xs font-medium">
                     Tipster: {tipsters.find((x) => String(x.tipsterUserId) === tipsterUserId)?.displayName ?? `#${tipsterUserId}`}
                   </span>
                 )}
                 {subscriberUserIdFilter && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200 text-xs font-medium">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200 text-xs font-medium">
                     Subscriber user #{subscriberUserIdFilter}
                   </span>
                 )}
                 {(createdFrom || createdTo) && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 text-xs font-medium">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 text-xs font-medium">
                     Date: {createdFrom ? formatDateOnly(createdFrom) : 'Any'} to {createdTo ? formatDateOnly(createdTo) : 'Any'}
                   </span>
                 )}

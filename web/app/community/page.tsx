@@ -300,7 +300,7 @@ function CommunityPageInner() {
 
       <main className="section-ux-community-shell w-full min-w-0" style={{ height: 'calc(100vh - 140px)' }}>
         {/* Active users bar - top center */}
-        <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100vw-1rem)] flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--separator)] text-sm text-[var(--text-muted)]">
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100vw-1rem)] flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[var(--card)] border border-[var(--separator)] text-sm text-[var(--text-muted)]">
           <span className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" aria-hidden />
           {totalOnline !== null ? (
             <span>{totalOnline === 1 ? t('community.users_online', { count: '1' }) : t('community.users_online_plural', { count: String(totalOnline) })}</span>
@@ -319,7 +319,7 @@ function CommunityPageInner() {
                 key={room.slug}
                 type="button"
                 onClick={() => router.push(`/community?room=${room.slug}`)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-sm text-left transition-all ${
                   selected
                     ? 'bg-[var(--primary)] text-white'
                     : 'text-[var(--text-muted)] hover:bg-[var(--fill-secondary)]'
@@ -337,7 +337,7 @@ function CommunityPageInner() {
                       <span
                         className={
                           selected
-                            ? 'inline-flex items-center font-semibold text-[11px] leading-none px-1.5 py-0.5 rounded-full bg-white text-[var(--text)]'
+                            ? 'inline-flex items-center font-semibold text-[11px] leading-none px-1.5 py-0.5 rounded-[var(--radius-xs)] bg-white text-[var(--text)]'
                             : undefined
                         }
                       >
@@ -398,7 +398,7 @@ function CommunityPageInner() {
                 role="tab"
                 aria-selected={activeSlug === room.slug}
                 onClick={() => router.push(`/community?room=${room.slug}`)}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-sm font-medium border transition-colors ${
                   activeSlug === room.slug
                     ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
                     : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] border-[var(--separator)]'
@@ -464,7 +464,7 @@ function CommunityPageInner() {
                             key={emoji}
                             type="button"
                             onClick={() => handleReact(msg.id, emoji)}
-                            className={`text-sm px-2 py-0.5 rounded-full border transition-colors ${
+                            className={`text-sm px-2 py-0.5 rounded-sm border transition-colors ${
                               count > 0
                                 ? 'border-[var(--primary)] bg-[var(--primary-light)] text-[var(--text)]'
                                 : 'border-[var(--separator)] text-[var(--text-tertiary)] hover:border-[var(--text-muted)]'

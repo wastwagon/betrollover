@@ -324,7 +324,7 @@ export default function LeaderboardPage({
               key={s.key}
               type="button"
               onClick={() => setSport(s.key)}
-              className={`flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              className={`flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 sport === s.key
                   ? 'bg-[var(--primary)] text-white'
                   : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -427,9 +427,9 @@ export default function LeaderboardPage({
                 subscribedPackageIds.has(entry.vip_package_id as number);
 
               const joinVipClasses =
-                'inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--accent-light)] text-[var(--accent)] border border-[var(--accent)]/40 hover:opacity-90 transition-colors w-full md:w-auto md:min-w-[7.5rem]';
+                'inline-flex items-center justify-center px-3 py-1.5 rounded-sm text-xs font-semibold bg-[var(--accent-light)] text-[var(--accent)] border border-[var(--accent)]/40 hover:opacity-90 transition-colors w-full md:w-auto md:min-w-[7.5rem]';
               const subscribedVipClasses =
-                'inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--text-muted)]/15 text-[var(--text-muted)] border border-[var(--separator)] cursor-default w-full md:w-auto md:min-w-[7.5rem]';
+                'inline-flex items-center justify-center px-3 py-1.5 rounded-sm text-xs font-semibold bg-[var(--text-muted)]/15 text-[var(--text-muted)] border border-[var(--separator)] cursor-default w-full md:w-auto md:min-w-[7.5rem]';
 
               return (
                 <div

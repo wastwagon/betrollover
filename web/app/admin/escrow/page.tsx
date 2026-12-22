@@ -271,7 +271,7 @@ export default function AdminEscrowPage() {
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <span
-                                      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
+                                      className={`inline-flex items-center px-3 py-1 rounded-[var(--radius-xs)] text-xs font-medium ${
                                         f.status === 'held'
                                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                                           : f.status === 'released'
@@ -379,7 +379,7 @@ export default function AdminEscrowPage() {
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <span
-                                      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
+                                      className={`inline-flex items-center px-3 py-1 rounded-[var(--radius-xs)] text-xs font-medium ${
                                         f.status === 'held'
                                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                                           : f.status === 'released'

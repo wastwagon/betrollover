@@ -203,7 +203,7 @@ export default function AdminChatPage() {
 
         {/* Toast */}
         {toast && (
-          <div className="fixed top-4 right-4 z-50 bg-[var(--primary)] text-white px-4 py-2 rounded-lg shadow-lg text-sm">
+          <div className="fixed top-4 right-4 z-50 bg-[var(--primary)] text-white px-4 py-2 rounded-sm shadow-lg text-sm">
             {toast}
           </div>
         )}
@@ -253,7 +253,7 @@ export default function AdminChatPage() {
                           <span className="text-xs text-amber-400">{msg.chat_warnings} warnings</span>
                         )}
                       </div>
-                      <p className="text-[var(--text)] text-sm bg-[var(--fill-secondary)] rounded-lg px-3 py-2">{msg.content}</p>
+                      <p className="text-[var(--text)] text-sm bg-[var(--fill-secondary)] rounded-sm px-3 py-2">{msg.content}</p>
                       <p className="text-xs text-gray-500 mt-1">
                         {new Date(msg.created_at).toLocaleString()}
                       </p>
@@ -262,14 +262,14 @@ export default function AdminChatPage() {
                       <button
                         type="button"
                         onClick={() => deleteMessage(msg.id)}
-                        className="flex-1 sm:flex-none bg-[var(--destructive)] hover:opacity-90 text-white text-xs px-3 py-1.5 rounded-lg"
+                        className="flex-1 sm:flex-none bg-[var(--destructive)] hover:opacity-90 text-white text-xs px-3 py-1.5 rounded-sm"
                       >
                         Delete
                       </button>
                       <button
                         type="button"
                         onClick={() => openBanModal(msg.user_id, msg.username)}
-                        className="flex-1 sm:flex-none bg-gray-700 hover:bg-gray-600 text-white text-xs px-3 py-1.5 rounded-lg"
+                        className="flex-1 sm:flex-none bg-gray-700 hover:bg-gray-600 text-white text-xs px-3 py-1.5 rounded-sm"
                       >
                         Mute/Ban
                       </button>
@@ -363,7 +363,7 @@ export default function AdminChatPage() {
                 <button
                   type="button"
                   onClick={() => setEditRoom({ ...room })}
-                  className="w-full sm:w-auto shrink-0 bg-gray-700 hover:bg-gray-600 text-sm px-3 py-1.5 rounded-lg text-center"
+                  className="w-full sm:w-auto shrink-0 bg-gray-700 hover:bg-gray-600 text-sm px-3 py-1.5 rounded-sm text-center"
                 >
                   Edit
                 </button>
@@ -487,7 +487,7 @@ export default function AdminChatPage() {
               <label className="text-sm text-[var(--text-muted)]">Room Status</label>
               <button type="button"
                 onClick={() => setEditRoom({ ...editRoom, isActive: !editRoom.isActive })}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium ${
+                className={`px-4 py-1.5 rounded-sm text-sm font-medium ${
                   editRoom.isActive ? 'bg-emerald-700 text-white' : 'bg-red-800 text-white'
                 }`}
               >

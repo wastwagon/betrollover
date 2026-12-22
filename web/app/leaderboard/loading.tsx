@@ -13,7 +13,7 @@ export default function LeaderboardLoading() {
           {[96, 84, 92, 78].map((w, i) => (
             <div
               key={i}
-              className="h-9 rounded-full bg-[var(--fill-secondary)] animate-pulse"
+              className="h-9 rounded-sm bg-[var(--fill-secondary)] animate-pulse"
               style={{ width: w, animationDelay: `${i * 35}ms` }}
             />
           ))}

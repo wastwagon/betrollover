@@ -44,7 +44,7 @@ export function CreatePickSportChips({
               key={key}
               type="button"
               onClick={() => onSport(key)}
-              className={`shrink-0 px-4 py-2 rounded-full font-medium text-sm transition-colors ${
+              className={`shrink-0 px-4 py-2 rounded-sm font-medium text-sm transition-colors ${
                 sport === key
                   ? 'bg-[var(--primary)] text-white'
                   : 'bg-[var(--card)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'

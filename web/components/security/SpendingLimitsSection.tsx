@@ -135,7 +135,7 @@ export function SpendingLimitsSection() {
               key={d}
               type="button"
               onClick={() => setBreakDays(d)}
-              className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] rounded-[var(--radius-xs)] border px-3 text-xs font-semibold transition-colors ${
                 breakDays === d
                   ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
                   : 'border-[var(--separator)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--primary)]/50'

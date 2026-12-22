@@ -265,7 +265,7 @@ export default function AdminAdsPage() {
                 href={TELEGRAM_ADS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors"
               >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
                   <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
@@ -444,7 +444,7 @@ export default function AdminAdsPage() {
                     <select
                       value={zoneFilter}
                       onChange={(e) => setZoneFilter(e.target.value === 'all' ? 'all' : parseInt(e.target.value, 10))}
-                      className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm"
+                      className="px-3 py-1.5 rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm"
                     >
                       <option value="all">All zones</option>
                       {zones.map((z) => (
@@ -459,7 +459,7 @@ export default function AdminAdsPage() {
                           type="button"
                           onClick={bulkDelete}
                           disabled={bulkActioning}
-                          className="px-3 py-1.5 rounded-lg text-sm text-red-600 border border-red-300 hover:bg-red-50 dark:border-red-700 dark:hover:bg-red-900/20 disabled:opacity-50"
+                          className="px-3 py-1.5 rounded-sm text-sm text-red-600 border border-red-300 hover:bg-red-50 dark:border-red-700 dark:hover:bg-red-900/20 disabled:opacity-50"
                         >
                           Delete
                         </button>
@@ -470,7 +470,7 @@ export default function AdminAdsPage() {
                             e.target.value = '';
                           }}
                           disabled={bulkActioning}
-                          className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm"
+                          className="px-3 py-1.5 rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm"
                         >
                           <option value="">Set status...</option>
                           <option value="draft">Draft</option>
@@ -481,7 +481,7 @@ export default function AdminAdsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedIds(new Set())}
-                          className="px-3 py-1.5 rounded-lg text-sm text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          className="px-3 py-1.5 rounded-sm text-sm text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                           Clear
                         </button>

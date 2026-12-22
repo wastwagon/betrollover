@@ -117,7 +117,7 @@ export function TwoFactorSection() {
           <p className="text-sm text-[var(--text-muted)]">{t('profile.twofa_backup_desc')}</p>
           <ul className="grid grid-cols-2 gap-2 font-mono text-sm">
             {backupCodes.map((c) => (
-              <li key={c} className="rounded-lg bg-[var(--bg)] border border-[var(--border)] px-3 py-2 text-center">{c}</li>
+              <li key={c} className="rounded-sm bg-[var(--bg)] border border-[var(--border)] px-3 py-2 text-center">{c}</li>
             ))}
           </ul>
           <div className="flex gap-2">
@@ -132,7 +132,7 @@ export function TwoFactorSection() {
       ) : step === 'setup' ? (
         <form onSubmit={confirmEnable} className="space-y-3">
           <p className="text-sm text-[var(--text-muted)]">{t('profile.twofa_step1')}</p>
-          <p className="font-mono text-sm break-all rounded-lg bg-[var(--bg)] border border-[var(--border)] px-3 py-2 select-all">{secret.replace(/(.{4})/g, '$1 ').trim()}</p>
+          <p className="font-mono text-sm break-all rounded-sm bg-[var(--bg)] border border-[var(--border)] px-3 py-2 select-all">{secret.replace(/(.{4})/g, '$1 ').trim()}</p>
           <a href={otpauthUrl} className="inline-block text-sm font-medium text-[var(--primary)] hover:underline">{t('profile.twofa_open_app')}</a>
           <Input
             label={t('profile.twofa_step2')}

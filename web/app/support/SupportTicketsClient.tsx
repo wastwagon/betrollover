@@ -242,7 +242,7 @@ function SupportTicketsInner() {
                   </p>
                 </div>
                 <span
-                  className={`self-start sm:self-auto flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full font-semibold capitalize ${STATUS_STYLE[ticket.status] ?? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}
+                  className={`self-start sm:self-auto flex-shrink-0 text-[11px] px-2.5 py-1 rounded-[var(--radius-xs)] font-semibold capitalize ${STATUS_STYLE[ticket.status] ?? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}
                 >
                   {ticket.status.replace('_', ' ')}
                 </span>

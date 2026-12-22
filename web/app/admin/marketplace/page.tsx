@@ -297,7 +297,7 @@ export default function AdminMarketplacePage() {
             <select
               value={priceFilter}
               onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
-              className="w-full sm:w-auto sm:min-w-[180px] rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500"
+              className="w-full sm:w-auto sm:min-w-[180px] rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500"
             >
               <option value="all">All listings</option>
               <option value="free">Free only</option>
@@ -308,7 +308,7 @@ export default function AdminMarketplacePage() {
             <select
               value={tipsterUsername}
               onChange={(e) => setTipsterUsername(e.target.value)}
-              className="w-full sm:w-auto sm:min-w-[200px] rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500"
+              className="w-full sm:w-auto sm:min-w-[200px] rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500"
             >
               <option value="">All tipsters</option>
               {tipsters.map((t) => (
@@ -360,7 +360,7 @@ export default function AdminMarketplacePage() {
               type="button"
               onClick={handleBulkDelete}
               disabled={selectedIds.length === 0 || bulkDeleting}
-              className="px-3 py-1.5 rounded-lg bg-[var(--destructive)] hover:opacity-90 text-white text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 rounded-sm bg-[var(--destructive)] hover:opacity-90 text-white text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {bulkDeleting ? 'Deleting…' : `Delete selected (${selectedIds.length})`}
             </button>
@@ -369,7 +369,7 @@ export default function AdminMarketplacePage() {
             <button type="button"
               onClick={handleFixMarketplace}
               disabled={fixing}
-              className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium disabled:opacity-50"
+              className="px-4 py-2 rounded-sm bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium disabled:opacity-50"
             >
               {fixing ? 'Fixing...' : 'Fix duplicates & titles'}
             </button>
@@ -461,7 +461,7 @@ export default function AdminMarketplacePage() {
                 <button type="button"
                   onClick={() => handleDeleteCoupon(a.id, a.title)}
                   disabled={deletingId === a.id || bulkDeleting}
-                  className="absolute top-2 right-2 px-2 py-1 rounded-lg bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-medium disabled:opacity-50 z-10 shadow"
+                  className="absolute top-2 right-2 px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-medium disabled:opacity-50 z-10 shadow"
                   title="Delete pick (refunds pending purchases, recalculates tipster stats)"
                 >
                   {deletingId === a.id ? 'Deleting…' : 'Delete'}

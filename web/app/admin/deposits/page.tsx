@@ -175,7 +175,7 @@ export default function AdminDepositsPage() {
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--text-muted)] font-mono">{d.reference}</td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <span
-                              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                              className={`px-2.5 py-1 rounded-[var(--radius-xs)] text-[11px] font-semibold ${
                                 d.status === 'completed'
                                   ? 'bg-[var(--success)]/15 text-[var(--success)]'
                                   : d.status === 'pending'

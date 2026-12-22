@@ -136,7 +136,7 @@ export default function AdminAdsCreatePage() {
             required
           />
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-              <label className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 text-sm w-full sm:w-auto">
+              <label className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 text-sm w-full sm:w-auto">
                 <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" onChange={handleImageUpload} disabled={uploading} />
                 {uploading ? 'Uploading...' : 'Or upload image'}
               </label>

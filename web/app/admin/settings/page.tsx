@@ -386,7 +386,7 @@ export default function AdminSettingsPage() {
             </p>
             <button type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-lg"
+              className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-sm"
             >
               Retry
             </button>
@@ -428,7 +428,7 @@ export default function AdminSettingsPage() {
                         External API integration for fixtures and match data
                       </p>
                       <div className="flex items-center gap-3">
-                        <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold ${
+                        <span className={`inline-flex items-center px-4 py-2 rounded-sm text-sm font-semibold ${
                           settings.apiSportsConfigured
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
                             : 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
@@ -617,7 +617,7 @@ export default function AdminSettingsPage() {
                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
                       Wallet top-ups are manual on Telegram while Paystack cannot activate this account. Keys below stay saved for if a registered business is approved later. Instant Ghana Mobile Money payouts (Transfers) stay off until then.
                     </p>
-                    <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold ${
+                    <span className={`inline-flex items-center px-4 py-2 rounded-sm text-sm font-semibold ${
                       paystackConfigured
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
                         : 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
@@ -794,7 +794,7 @@ export default function AdminSettingsPage() {
                   </div>
                 </div>
                 {migrationMessage && (
-                  <div className={`mb-4 px-4 py-2 rounded-lg text-sm ${migrationMessage.type === 'success' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200' : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-200'}`}>
+                  <div className={`mb-4 px-4 py-2 rounded-sm text-sm ${migrationMessage.type === 'success' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200' : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-200'}`}>
                     {migrationMessage.text}
                   </div>
                 )}
@@ -1136,7 +1136,7 @@ export default function AdminSettingsPage() {
                       }
                     }}
                     disabled={savingAiMaxCoupons}
-                    className="w-full px-4 py-2 bg-cyan-600 hover:bg-cyan-700 disabled:bg-gray-400 text-white font-semibold rounded-lg transition-colors"
+                    className="w-full px-4 py-2 bg-cyan-600 hover:bg-cyan-700 disabled:bg-gray-400 text-white font-semibold rounded-sm transition-colors"
                   >
                     {savingAiMaxCoupons ? 'Saving...' : 'Save AI daily limit'}
                   </button>
@@ -1376,7 +1376,7 @@ export default function AdminSettingsPage() {
                       }
                     }}
                     disabled={savingCommission}
-                    className="w-full px-4 py-2 bg-amber-500 hover:bg-amber-600 disabled:bg-gray-400 text-white font-semibold rounded-lg transition-colors"
+                    className="w-full px-4 py-2 bg-amber-500 hover:bg-amber-600 disabled:bg-gray-400 text-white font-semibold rounded-sm transition-colors"
                   >
                     {savingCommission ? 'Saving...' : 'Save Commission Rate'}
                   </button>

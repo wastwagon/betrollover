@@ -283,7 +283,7 @@ export default function TipstersPage({
                 type="button"
                 key={key}
                 onClick={() => setSportFilter(key)}
-                className={`inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                   sportFilter === key
                     ? 'bg-[var(--primary)] text-white'
                     : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -307,7 +307,7 @@ export default function TipstersPage({
                 type="button"
                 key={p}
                 onClick={() => setPeriod(p)}
-                className={`shrink-0 px-4 py-2 rounded-full font-medium text-sm transition-colors ${
+                className={`shrink-0 px-4 py-2 rounded-sm font-medium text-sm transition-colors ${
                   period === p
                     ? 'bg-[var(--primary)] text-white'
                     : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'

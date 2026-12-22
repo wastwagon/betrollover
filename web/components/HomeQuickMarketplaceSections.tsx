@@ -205,7 +205,7 @@ export function HomeQuickMarketplaceSections({
       <section className="py-12 md:py-16 border-t border-[var(--separator)] bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
         <div className="section-ux-gutter-wide w-full min-w-0">
           <div className="text-center mb-6 sm:mb-8 max-w-2xl mx-auto px-1">
-            <span className="inline-block px-3 py-1 rounded-full bg-[var(--primary-light)] text-[var(--primary)] text-[10px] sm:text-xs font-semibold uppercase tracking-wide mb-2">
+            <span className="inline-block px-3 py-1 rounded-[var(--radius-xs)] bg-[var(--primary-light)] text-[var(--primary)] text-[10px] sm:text-xs font-semibold uppercase tracking-wide mb-2">
               {t('home.marketplace_active_badge')}
             </span>
             <h2 className="text-lg font-bold text-[var(--text)] sm:text-xl md:text-2xl">{t('home.marketplace_active_title')}</h2>

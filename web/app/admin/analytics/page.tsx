@@ -638,7 +638,7 @@ export default function AdminAnalyticsPage() {
                     return (
                     <div key={i} className="flex items-center gap-4">
                       <div className="w-40 text-sm font-medium text-gray-700 dark:text-gray-300">{step.label}</div>
-                      <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-8 relative overflow-hidden">
+                      <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-sm h-8 relative overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full transition-all"
                           style={{ width: `${Math.min(100, rate)}%` }}
@@ -1045,7 +1045,7 @@ export default function AdminAnalyticsPage() {
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Device Breakdown</h3>
                         <div className="flex flex-wrap gap-3">
                           {visitorStats.deviceBreakdown.map((d) => (
-                            <span key={d.device} className="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm font-medium">
+                            <span key={d.device} className="px-3 py-1.5 rounded-sm bg-gray-100 dark:bg-gray-700 text-sm font-medium">
                               {d.device}: {d.count}
                             </span>
                           ))}

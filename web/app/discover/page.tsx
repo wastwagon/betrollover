@@ -193,7 +193,7 @@ function DiscoverContent() {
                 key={sfKey || 'all'}
                 type="button"
                 onClick={() => handleSportChange(sfKey)}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-sm font-medium border transition-all ${
                   activeSport === sfKey
                     ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
                     : 'bg-[var(--card)] text-[var(--text-muted)] border-[var(--separator)] hover:border-[var(--primary)] hover:text-[var(--text)]'
@@ -298,7 +298,7 @@ function NewsTab({ sport }: { sport: ContentSport }) {
             key={tab.key}
             type="button"
             onClick={() => setActiveCategory(tab.key)}
-            className={`flex-shrink-0 px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
+            className={`flex-shrink-0 px-4 py-2 rounded-sm font-medium text-sm transition-colors ${
               activeCategory === tab.key
                 ? 'bg-[var(--primary)] text-white'
                 : 'bg-[var(--card)] border border-[var(--separator)] text-[var(--text-muted)] hover:border-[var(--primary)]/50'
@@ -464,7 +464,7 @@ function GuidesTab({ sport }: { sport: ContentSport }) {
       {visibleCategories.map((cat) => (
         <div key={cat.id} className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] p-6 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-6 min-w-0">
-            <span className="px-3 py-1 rounded-lg text-sm font-medium bg-[var(--primary-light)] text-[var(--primary)] w-fit">
+            <span className="px-3 py-1 rounded-sm text-sm font-medium bg-[var(--primary-light)] text-[var(--primary)] w-fit">
               {getLevelLabel(t, cat.level)}
             </span>
             <h2 className="text-xl font-semibold text-[var(--text)] min-w-0">{cat.name}</h2>

@@ -54,7 +54,7 @@ export function MarketplaceSavedFiltersBar({
       {saved.map((f) => (
         <span
           key={f.id}
-          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] pl-2.5 pr-1 py-1 text-xs text-[var(--text)]"
+          className="inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border)] bg-[var(--card)] pl-2.5 pr-1 py-1 text-xs text-[var(--text)]"
         >
           <button
             type="button"
@@ -67,7 +67,7 @@ export function MarketplaceSavedFiltersBar({
           <button
             type="button"
             onClick={() => setSaved(deleteMarketplaceSavedFilter(f.id))}
-            className="touch-target rounded-full px-1.5 text-[var(--text-muted)] hover:text-red-600"
+            className="touch-target rounded-sm px-1.5 text-[var(--text-muted)] hover:text-red-600"
             aria-label={t('marketplace.saved_filters_delete')}
           >
             ×
@@ -97,12 +97,12 @@ export function MarketplaceSavedFiltersBar({
               placeholder={t('marketplace.saved_filters_prompt')}
               aria-label={t('marketplace.saved_filters_prompt')}
               maxLength={40}
-              className="h-8 w-40 rounded-full border border-[var(--primary)] bg-[var(--card)] px-3 text-xs text-[var(--text)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+              className="h-8 w-40 rounded-[var(--radius-xs)] border border-[var(--primary)] bg-[var(--card)] px-3 text-xs text-[var(--text)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
             />
             <button
               type="submit"
               disabled={!draftName.trim()}
-              className="h-8 rounded-full bg-[var(--primary)] px-3 text-xs font-semibold text-white disabled:opacity-40"
+              className="h-8 rounded-[var(--radius-xs)] bg-[var(--primary)] px-3 text-xs font-semibold text-white disabled:opacity-40"
             >
               {t('common.save')}
             </button>
@@ -112,7 +112,7 @@ export function MarketplaceSavedFiltersBar({
                 setNaming(false);
                 setDraftName('');
               }}
-              className="h-8 rounded-full px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
+              className="h-8 rounded-[var(--radius-xs)] px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
               aria-label={t('common.cancel')}
             >
               ×
@@ -122,7 +122,7 @@ export function MarketplaceSavedFiltersBar({
           <button
             type="button"
             onClick={() => setNaming(true)}
-            className="touch-target rounded-full border border-dashed border-[var(--primary)]/50 px-3 py-1 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/10"
+            className="touch-target rounded-[var(--radius-xs)] border border-dashed border-[var(--primary)]/50 px-3 py-1 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/10"
           >
             {t('marketplace.saved_filters_save')}
           </button>

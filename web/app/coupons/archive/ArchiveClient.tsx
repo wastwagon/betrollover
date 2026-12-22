@@ -347,7 +347,7 @@ export default function CouponsArchivePage({
                 key={chip.id}
                 type="button"
                 onClick={() => selectPreset(chip.id)}
-                className={`shrink-0 px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
+                className={`shrink-0 px-3 py-1.5 rounded-sm text-sm font-medium border transition-colors ${
                   periodPreset === chip.id
                     ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
                     : 'bg-[var(--card)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text)]'

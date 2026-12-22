@@ -243,7 +243,7 @@ export default function AdminUsersPage() {
                     <button type="button"
                       onClick={() => rejectTipster(r.userId)}
                       disabled={updating === r.userId}
-                      className="px-4 py-2 rounded-lg bg-[var(--accent)] text-white text-sm font-medium hover:brightness-95 disabled:opacity-50 transition-colors"
+                      className="px-4 py-2 rounded-sm bg-[var(--accent)] text-white text-sm font-medium hover:brightness-95 disabled:opacity-50 transition-colors"
                     >
                       Reject
                     </button>
@@ -376,7 +376,7 @@ export default function AdminUsersPage() {
                           value={u.role}
                           onChange={(e) => updateUser(u.id, { role: e.target.value })}
                           disabled={updating === u.id || u.role === 'admin'}
-                          className="text-sm rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent disabled:opacity-50"
+                          className="text-sm rounded-sm border border-gray-300 dark:border-gray-600 px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent disabled:opacity-50"
                         >
                           <option value="user">User</option>
                           <option value="tipster">Tipster</option>
@@ -384,7 +384,7 @@ export default function AdminUsersPage() {
                         </select>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${u.status === 'active'
+                        <span className={`inline-flex items-center px-3 py-1 rounded-[var(--radius-xs)] text-xs font-medium ${u.status === 'active'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
                           : 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                           }`}>
@@ -482,7 +482,7 @@ export default function AdminUsersPage() {
                 <button type="button"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page <= 1}
-                  className="w-full sm:w-auto order-2 sm:order-1 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+                  className="w-full sm:w-auto order-2 sm:order-1 px-4 py-2 rounded-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
                 >
                   Previous
                 </button>
@@ -492,7 +492,7 @@ export default function AdminUsersPage() {
                 <button type="button"
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page >= totalPages}
-                  className="w-full sm:w-auto order-3 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+                  className="w-full sm:w-auto order-3 px-4 py-2 rounded-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
                 >
                   Next
                 </button>

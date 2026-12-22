@@ -622,7 +622,7 @@ export default function TipsterProfileClient({
                 <span className="text-sm font-medium text-[var(--text-muted)] shrink-0">@{tipster.username}</span>
                 {tipster.leaderboard_rank != null && (
                   <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--accent-light)] text-[var(--accent)]"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[var(--radius-xs)] text-xs font-semibold bg-[var(--accent-light)] text-[var(--accent)]"
                     title={t('tipster.leaderboard_rank_title', { days: String(TIPSTER_ACTIVE_WITHIN_DAYS) })}
                   >
                     {t('tipster.rank_prefix')}{tipster.leaderboard_rank}
@@ -630,7 +630,7 @@ export default function TipsterProfileClient({
                 )}
                 {tipster.form_points != null && (
                   <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)]/10 text-[var(--primary)]"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[var(--radius-xs)] text-xs font-semibold bg-[var(--primary)]/10 text-[var(--primary)]"
                     title={t('leaderboard.form_hint', {
                       days: String(TIPSTER_ACTIVE_WITHIN_DAYS),
                       cap: String(TIPSTER_FORM_POST_CAP),
@@ -660,7 +660,7 @@ export default function TipsterProfileClient({
                     const meta = SPORT_META[s];
                     if (!meta) return null;
                     return (
-                      <span key={s} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] border border-[var(--separator)]">
+                      <span key={s} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[var(--radius-xs)] text-xs font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] border border-[var(--separator)]">
                         {meta.label}
                       </span>
                     );
@@ -882,7 +882,7 @@ export default function TipsterProfileClient({
               <button
                 type="button"
                 onClick={() => setSportFilter('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                className={`px-3 py-1.5 rounded-[var(--radius-xs)] text-xs font-semibold transition-colors ${
                   sportFilter === 'all'
                     ? 'bg-[var(--primary)] text-white'
                     : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -898,7 +898,7 @@ export default function TipsterProfileClient({
                     type="button"
                     key={s}
                     onClick={() => setSportFilter(s)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                    className={`px-3 py-1.5 rounded-[var(--radius-xs)] text-xs font-semibold transition-colors ${
                       sportFilter === s
                         ? 'bg-[var(--primary)] text-white'
                         : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'

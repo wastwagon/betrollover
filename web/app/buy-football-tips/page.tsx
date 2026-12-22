@@ -159,7 +159,7 @@ export default async function BuyFootballTipsPage() {
         <div className="space-y-3.5">
           {freeVipOn ? (
             <section className="rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 px-4 py-4 sm:px-5 sm:py-5">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-[11px] font-semibold">
+              <span className="inline-block px-2.5 py-0.5 rounded-[var(--radius-xs)] bg-[var(--primary)]/10 text-[var(--primary)] text-[11px] font-semibold">
                 {t('free_vip.badge')}
               </span>
               <h2 className="mt-2 text-[17px] font-semibold tracking-tight text-[var(--text)]">{t('free_vip.section_title')}</h2>
@@ -233,7 +233,7 @@ export default async function BuyFootballTipsPage() {
                             )}
                           </p>
                         </div>
-                        <span className="shrink-0 rounded-full bg-[var(--fill-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
+                        <span className="shrink-0 rounded-[var(--radius-xs)] bg-[var(--fill-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
                           {automated ? t('buy.vip_automated_note') : t('buy.vip_human_note')}
                         </span>
                       </div>

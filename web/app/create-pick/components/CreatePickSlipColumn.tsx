@@ -39,7 +39,7 @@ export function CreatePickSlipColumn({
               {t('create_pick.pick_slip')}
             </h2>
             {selections.length > 0 ? (
-              <span className="shrink-0 px-2.5 py-1 bg-[var(--primary)] text-white rounded-full text-xs font-semibold">
+              <span className="shrink-0 px-2.5 py-1 bg-[var(--primary)] text-white rounded-[var(--radius-xs)] text-xs font-semibold">
                 {selections.length}
               </span>
             ) : null}

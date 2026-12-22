@@ -306,7 +306,7 @@ export default function EarningsPage() {
             <button
               type="button"
               onClick={() => setTxFilter('commission')}
-              className="w-full sm:w-auto text-xs text-[var(--accent)] border border-[var(--accent)]/40 rounded-lg px-3 py-1 hover:bg-[var(--card)] transition-colors text-center"
+              className="w-full sm:w-auto text-xs text-[var(--accent)] border border-[var(--accent)]/40 rounded-[var(--radius-xs)] px-3 py-1 hover:bg-[var(--card)] transition-colors text-center"
             >
               {t('earnings.view_fee_breakdown')}
             </button>

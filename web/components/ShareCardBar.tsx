@@ -56,8 +56,8 @@ export function ShareCardBar({ path, shareText, source, compact = false }: Share
   };
 
   const btnCls = compact
-    ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--bg-warm)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer'
-    : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--bg-warm)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer';
+    ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-xs)] text-[11px] font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--bg-warm)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer'
+    : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--bg-warm)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer';
 
   return (
     <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={isFr ? 'Partager' : 'Share'}>

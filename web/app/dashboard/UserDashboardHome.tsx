@@ -114,13 +114,13 @@ export function UserDashboardHome({
               {surface === 'buy' && walletBalance != null ? (
                 <Link
                   href={localizeHref('/wallet', lang)}
-                  className="inline-flex min-h-[40px] items-center gap-2.5 rounded-full border border-[var(--separator)] bg-[var(--card)] pl-3.5 pr-1.5 py-1 text-sm shadow-card hover:border-[var(--primary)]/50 transition-colors"
+                  className="inline-flex min-h-[40px] items-center gap-2.5 rounded-sm border border-[var(--separator)] bg-[var(--card)] pl-3.5 pr-1.5 py-1 text-sm shadow-card hover:border-[var(--primary)]/50 transition-colors"
                 >
                   <span className="text-xs font-medium text-[var(--text-muted)]">{t('wallet.balance')}</span>
                   <span className="font-semibold tabular-nums text-[var(--text)]">
                     {formatPrimary(walletBalance)}
                   </span>
-                  <span className="rounded-full bg-[var(--primary)] px-2.5 py-1 text-xs font-semibold text-white">
+                  <span className="rounded-[var(--radius-xs)] bg-[var(--primary)] px-2.5 py-1 text-xs font-semibold text-white">
                     {t('wallet.tab_add')}
                   </span>
                 </Link>
@@ -188,7 +188,7 @@ export function UserDashboardHome({
                       {['Football', 'Basketball', 'Tennis'].map((label) => (
                         <span
                           key={label}
-                          className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--fill-secondary)] text-[var(--text-muted)]"
+                          className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] text-[11px] font-semibold bg-[var(--fill-secondary)] text-[var(--text-muted)]"
                         >
                           {label}
                         </span>
@@ -483,7 +483,7 @@ export function UserDashboardHome({
                         </div>
                         <div className="flex items-center justify-between gap-2 sm:gap-3 shrink-0 sm:justify-end w-full sm:w-auto min-w-0">
                           <span
-                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                            className={`px-2.5 py-1 rounded-[var(--radius-xs)] text-[11px] font-semibold ${
                               isActive
                                 ? resultChipClass('active')
                                 : resultChipClass(purchase.pick.result)

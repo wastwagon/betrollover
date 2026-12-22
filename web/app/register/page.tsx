@@ -225,7 +225,7 @@ function RegisterForm() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('telegram_cta_clicked', { source: 'register' })}
-            className="mt-2 inline-flex items-center justify-center rounded-lg bg-sky-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-800"
+            className="mt-2 inline-flex items-center justify-center rounded-sm bg-sky-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-800"
           >
             {t('auth.register_telegram_cta')}
           </a>

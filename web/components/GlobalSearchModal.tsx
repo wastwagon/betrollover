@@ -227,7 +227,7 @@ export function GlobalSearchModal({
                     key={item.href}
                     href={item.href}
                     onClick={onClose}
-                    className="inline-flex min-h-[36px] items-center rounded-full border border-[var(--separator)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)] hover:border-[var(--primary)]/50 transition-colors"
+                    className="inline-flex min-h-[36px] items-center rounded-[var(--radius-xs)] border border-[var(--separator)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)] hover:border-[var(--primary)]/50 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -296,7 +296,7 @@ export function GlobalSearchModal({
                           {pick.totalOdds ? (
                             <span className="text-[var(--primary)]">{pick.totalOdds.toFixed(2)}x</span>
                           ) : null}
-                          <span className="rounded-full bg-[var(--fill-secondary)] px-2 py-0.5 text-[var(--text)]">
+                          <span className="rounded-sm bg-[var(--fill-secondary)] px-2 py-0.5 text-[var(--text)]">
                             {!pick.price || pick.price <= 0 ? t('common.free') : format(pick.price).primary}
                           </span>
                         </div>

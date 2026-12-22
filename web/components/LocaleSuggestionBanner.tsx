@@ -86,7 +86,7 @@ export function LocaleSuggestionBanner({ geoSuggestFr = false }: { geoSuggestFr?
         <button
           type="button"
           onClick={handleSwitchToFrench}
-          className="px-3 py-1.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs font-semibold transition-colors cursor-pointer"
+          className="px-3 py-1.5 rounded-sm bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs font-semibold transition-colors cursor-pointer"
         >
           Français
         </button>

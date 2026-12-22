@@ -172,7 +172,7 @@ export default function MyPicksPage() {
                   key={sf.key}
                   type="button"
                   onClick={() => setSportFilter(sf.key)}
-                  className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                     sportFilter === sf.key
                       ? 'bg-[var(--primary)] text-white'
                       : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'

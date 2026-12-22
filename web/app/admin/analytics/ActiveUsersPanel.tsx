@@ -197,7 +197,7 @@ export function ActiveUsersPanel({ initialWindow = '5m' }: { initialWindow?: Act
                 setType(tab.value);
                 setPage(1);
               }}
-              className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition-colors ${
+              className={`px-3.5 py-1.5 rounded-sm text-sm font-semibold border transition-colors ${
                 type === tab.value
                   ? 'bg-emerald-600 border-emerald-600 text-white'
                   : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-emerald-500'

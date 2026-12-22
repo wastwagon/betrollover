@@ -194,7 +194,7 @@ export function LeagueInsightsPanel({
                 type="button"
                 onClick={() => setTab(tb)}
                 className={`rounded-xl font-semibold transition-colors touch-manipulation ${
-                  isFull ? 'min-h-[44px] px-4 text-sm' : 'px-2.5 py-1 rounded-lg text-xs'
+                  isFull ? 'min-h-[44px] px-4 text-sm' : 'px-2.5 py-1 rounded-[var(--radius-xs)] text-xs'
                 } ${
                   tab === tb
                     ? 'bg-[var(--primary)] text-white'

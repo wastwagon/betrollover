@@ -299,7 +299,7 @@ export default function AdminAiTipsterPackagesPage() {
           <div className="mb-6 flex flex-wrap items-center gap-2">
             <button type="button"
               onClick={() => setViewFilter('all')}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'all'
                   ? 'bg-red-600 text-white'
                   : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
@@ -309,7 +309,7 @@ export default function AdminAiTipsterPackagesPage() {
             </button>
             <button type="button"
               onClick={() => setViewFilter('on')}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'on'
                   ? 'bg-emerald-600 text-white'
                   : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
@@ -319,7 +319,7 @@ export default function AdminAiTipsterPackagesPage() {
             </button>
             <button type="button"
               onClick={() => setViewFilter('off')}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'off'
                   ? 'bg-gray-800 text-white'
                   : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
@@ -329,7 +329,7 @@ export default function AdminAiTipsterPackagesPage() {
             </button>
             <button type="button"
               onClick={() => setViewFilter('missing')}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-sm text-sm font-medium transition-colors ${
                 viewFilter === 'missing'
                   ? 'bg-amber-600 text-white'
                   : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'

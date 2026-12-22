@@ -91,7 +91,7 @@ const SPORT_META: Record<string, { label: string }> = {
 
 /** One quiet style for every meta chip, so the brand colour stays reserved for the CTA. */
 const META_CHIP =
-  'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--fill-secondary)] text-[var(--text)]';
+  'inline-flex items-center px-2 py-0.5 rounded-[var(--radius-xs)] text-[11px] font-semibold bg-[var(--fill-secondary)] text-[var(--text)]';
 
 /** Default states already implied by an upcoming kickoff. Showing them again reads as a second status. */
 function restingPickStatus(value: string | null | undefined): boolean {
@@ -407,7 +407,7 @@ export function PickCard({
               </div>
               {deskBoard ? (
                 <span
-                  className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[var(--separator)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text)]"
+                  className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-[var(--radius-xs)] border border-[var(--separator)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text)]"
                   title={
                     deskBoard === 'tomorrow'
                       ? t('pick_card.desk_tomorrow_title')
@@ -521,7 +521,7 @@ export function PickCard({
                 <span className={META_CHIP}>{SPORT_META[sportKey].label}</span>
               ) : null}
               {showCouponStatus && displayStatus ? (
-                <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium ${statusColor}`}>
+                <span className={`inline-flex px-2 py-0.5 rounded-[var(--radius-xs)] text-[11px] font-medium ${statusColor}`}>
                   {t(`status.${displayStatus}` as any) || displayStatus.replace(/_/g, ' ')}
                 </span>
               ) : null}
@@ -636,7 +636,7 @@ export function PickCard({
                         )}
                       </div>
                       <div className="flex flex-shrink-0 flex-col items-end gap-1">
-                        <span className="rounded-lg bg-[var(--fill-secondary)] px-2 py-1 text-[13px] font-bold leading-none tabular-nums text-[var(--text)]">
+                        <span className="rounded-sm bg-[var(--fill-secondary)] px-2 py-1 text-[13px] font-bold leading-none tabular-nums text-[var(--text)]">
                           {Number(p.odds || 0).toFixed(2)}
                         </span>
                         {showLegResult ? (
@@ -708,7 +708,7 @@ export function PickCard({
                       ) : null}
                     </div>
                     {p.odds != null ? (
-                      <span className="flex-shrink-0 rounded-lg bg-[var(--fill-secondary)] px-2 py-1 text-[13px] font-bold leading-none tabular-nums text-[var(--text)]">
+                      <span className="flex-shrink-0 rounded-sm bg-[var(--fill-secondary)] px-2 py-1 text-[13px] font-bold leading-none tabular-nums text-[var(--text)]">
                         {Number(p.odds || 0).toFixed(2)}
                       </span>
                     ) : null}

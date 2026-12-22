@@ -513,7 +513,7 @@ function WalletContent() {
                     <button
                       type="button"
                       onClick={() => setDepositCallbackState(null)}
-                      className="px-3 py-1.5 rounded-lg border border-current/30 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                      className="px-3 py-1.5 rounded-sm border border-current/30 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                     >
                       {t('wallet.deposit_retry')}
                     </button>
@@ -534,7 +534,7 @@ function WalletContent() {
                   )}
                   <Link
                     href="/support"
-                    className="px-3 py-1.5 rounded-lg border border-current/30 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                    className="px-3 py-1.5 rounded-sm border border-current/30 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                   >
                     {t('wallet.deposit_contact_support')}
                   </Link>
@@ -706,7 +706,7 @@ function WalletContent() {
                         }
                         setShowPayoutForm(true);
                       }}
-                      className="w-full sm:w-auto px-4 py-2 rounded-lg border border-[var(--separator)] text-[var(--text)] hover:bg-[var(--bg-muted)]"
+                      className="w-full sm:w-auto px-4 py-2 rounded-sm border border-[var(--separator)] text-[var(--text)] hover:bg-[var(--bg-muted)]"
                     >
                       {t('wallet.add_payout_method')}
                     </button>
@@ -780,7 +780,7 @@ function WalletContent() {
                             type="button"
                             disabled={!!pendingWithdrawal || overBalance}
                             onClick={() => setWithdrawAmount(String(amt))}
-                            className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold tabular-nums transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                            className={`min-h-[36px] rounded-[var(--radius-xs)] border px-3 text-xs font-semibold tabular-nums transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                               active
                                 ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
                                 : 'border-[var(--separator)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--primary)]/50'
@@ -798,7 +798,7 @@ function WalletContent() {
                             const capped = Math.min(5000, Math.floor(Number(balance.balance) * 100) / 100);
                             setWithdrawAmount(capped.toFixed(2));
                           }}
-                          className="min-h-[36px] rounded-full border border-[var(--separator)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--primary)] hover:border-[var(--primary)]/50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="min-h-[36px] rounded-[var(--radius-xs)] border border-[var(--separator)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--primary)] hover:border-[var(--primary)]/50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {t('wallet.max_chip')}
                         </button>
@@ -873,7 +873,7 @@ function WalletContent() {
                             )}
                           </div>
                           <span
-                            className={`inline-flex shrink-0 items-center rounded-lg border px-2 py-0.5 text-xs font-semibold ${walletWithdrawalStatusBadgeClass(w.status)}`}
+                            className={`inline-flex shrink-0 items-center rounded-[var(--radius-xs)] border px-2 py-0.5 text-xs font-semibold ${walletWithdrawalStatusBadgeClass(w.status)}`}
                           >
                             {statusLabel}
                           </span>

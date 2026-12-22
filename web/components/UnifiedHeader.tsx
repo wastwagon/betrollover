@@ -93,7 +93,7 @@ function MegaLink({
         <div className="flex items-center gap-2 flex-nowrap">
           <span className="text-sm font-semibold text-[var(--text)] group-hover:text-[var(--primary)] transition-colors whitespace-nowrap">{label}</span>
           {badge && (
-            <span className={`inline-flex items-center flex-shrink-0 px-1.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${badgeColor}`}>{badge}</span>
+            <span className={`inline-flex items-center flex-shrink-0 px-1.5 py-0.5 rounded-[var(--radius-xs)] text-[10px] font-bold whitespace-nowrap ${badgeColor}`}>{badge}</span>
           )}
         </div>
         {desc && <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">{desc}</p>}
@@ -126,7 +126,7 @@ function CompactNavLink({
     <Link
       href={localizeHref(href, pathname)}
       onClick={onClick}
-      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/50"
+      className="flex items-center gap-2.5 px-3 py-2 rounded-sm text-sm font-medium text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/50"
     >
       <span className="w-6 flex items-center justify-center flex-shrink-0 text-[var(--primary)]" aria-hidden>
         {icon}
@@ -835,7 +835,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     aria-expanded={mobileOpen}
                     aria-haspopup="true"
                     onClick={() => setMobileOpen(o => !o)}
-                    className="br-mobile-header-ctrl relative flex h-9 w-9 items-center justify-center rounded-full border border-[var(--separator)] bg-[var(--card)] text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors"
+                    className="br-mobile-header-ctrl relative flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors"
                   >
                     <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
@@ -879,7 +879,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                   href="/login"
                   aria-label={t('nav.sign_in_or_join')}
                   title={t('nav.sign_in_or_join')}
-                  className="br-mobile-header-cta flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] transition-colors"
+                  className="br-mobile-header-cta flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] transition-colors"
                 >
                   <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.85} viewBox="0 0 24 24" aria-hidden>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />

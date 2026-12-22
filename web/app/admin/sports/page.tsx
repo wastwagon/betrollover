@@ -353,7 +353,7 @@ export default function AdminSportsPage() {
               <select
                 value={days}
                 onChange={(e) => setDays(e.target.value)}
-                className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--text)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                className="px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--text)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               >
                 {['3', '7', '14'].map((d) => (
                   <option key={d} value={d}>{d} days</option>
@@ -363,7 +363,7 @@ export default function AdminSportsPage() {
             <button type="button"
               onClick={() => loadEvents(selectedSport)}
               disabled={loading}
-              className="px-4 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm font-medium hover:bg-[var(--primary-light)] hover:text-[var(--primary)] transition-colors disabled:opacity-50"
+              className="px-4 py-1.5 rounded-sm bg-[var(--card)] border border-[var(--border)] text-sm font-medium hover:bg-[var(--primary-light)] hover:text-[var(--primary)] transition-colors disabled:opacity-50"
             >
               {loading ? 'Loading…' : '↻ Refresh'}
             </button>
@@ -545,7 +545,7 @@ export default function AdminSportsPage() {
                   <button
                     type="button"
                     onClick={closeSettleModal}
-                    className="px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text)] hover:bg-[var(--bg)]"
+                    className="px-4 py-2 rounded-sm border border-[var(--border)] text-[var(--text)] hover:bg-[var(--bg)]"
                   >
                     Cancel
                   </button>

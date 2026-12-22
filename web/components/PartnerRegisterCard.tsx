@@ -65,10 +65,10 @@ export function PartnerRegisterCard({ placement, className = '' }: PartnerRegist
             height={35}
             className="h-8 w-auto rounded-md shadow-md ring-1 ring-white/20"
           />
-          <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-100">
+          <span className="rounded-[var(--radius-xs)] border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-100">
             {t('partner.sponsored')}
           </span>
-          <span className="rounded-full border border-amber-300/40 bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-amber-100">
+          <span className="rounded-[var(--radius-xs)] border border-amber-300/40 bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-amber-100">
             {t('partner.1xbet_bonus_badge')}
           </span>
         </div>
@@ -86,7 +86,7 @@ export function PartnerRegisterCard({ placement, className = '' }: PartnerRegist
           {steps.map((label, index) => (
             <li
               key={label}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-[2px]"
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border border-white/20 bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-[2px]"
             >
               <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#22c55e] text-[10px] font-bold text-[#052e16]">
                 {index + 1}

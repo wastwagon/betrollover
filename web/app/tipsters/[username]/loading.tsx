@@ -18,7 +18,7 @@ export default function TipsterProfileLoading() {
               {/* Sport badges */}
               <div className="flex gap-2">
                 {[52, 68, 60].map((w, i) => (
-                  <div key={i} className="h-6 rounded-full bg-[var(--border)] opacity-60" style={{ width: w }} />
+                  <div key={i} className="h-6 rounded-sm bg-[var(--border)] opacity-60" style={{ width: w }} />
                 ))}
               </div>
             </div>
@@ -39,7 +39,7 @@ export default function TipsterProfileLoading() {
           {[52, 72, 68, 60, 76].map((w, i) => (
             <div
               key={i}
-              className="flex-shrink-0 h-8 rounded-full bg-[var(--border)] animate-pulse"
+              className="flex-shrink-0 h-8 rounded-sm bg-[var(--border)] animate-pulse"
               style={{ width: w, animationDelay: `${i * 35}ms` }}
             />
           ))}

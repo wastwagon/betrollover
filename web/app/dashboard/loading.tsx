@@ -11,7 +11,7 @@ export default function DashboardLoading() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div className="h-10 w-56 rounded-xl bg-[var(--fill-secondary)] animate-pulse" />
-          <div className="h-10 w-44 rounded-full bg-[var(--card)] border border-[var(--separator)] animate-pulse" />
+          <div className="h-10 w-44 rounded-sm bg-[var(--card)] border border-[var(--separator)] animate-pulse" />
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">

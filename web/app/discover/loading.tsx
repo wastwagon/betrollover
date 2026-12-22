@@ -27,7 +27,7 @@ export default function DiscoverLoading() {
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="flex-shrink-0 h-8 w-24 rounded-full bg-[var(--border)] animate-pulse"
+              className="flex-shrink-0 h-8 w-24 rounded-sm bg-[var(--border)] animate-pulse"
               style={{ animationDelay: `${i * 35}ms` }}
             />
           ))}
@@ -42,8 +42,8 @@ export default function DiscoverLoading() {
               style={{ animationDelay: `${i * 55}ms` }}
             >
               <div className="flex gap-2 mb-3">
-                <div className="h-5 w-16 rounded-full bg-[var(--border)]" />
-                <div className="h-5 w-20 rounded-full bg-[var(--border)] opacity-60" />
+                <div className="h-5 w-16 rounded-sm bg-[var(--border)]" />
+                <div className="h-5 w-20 rounded-sm bg-[var(--border)] opacity-60" />
               </div>
               <div className="h-5 w-3/4 rounded bg-[var(--border)] mb-2" />
               <div className="h-4 w-full rounded bg-[var(--border)] opacity-60 mb-1" />

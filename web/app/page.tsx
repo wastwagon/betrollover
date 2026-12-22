@@ -197,7 +197,7 @@ async function HomeBelowFold() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="shrink-0 rounded-full bg-[var(--fill-secondary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--text)] no-underline hover:bg-[var(--separator)]"
+                  className="shrink-0 rounded-sm bg-[var(--fill-secondary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--text)] no-underline hover:bg-[var(--separator)]"
                 >
                   {item.label}
                 </Link>
@@ -275,13 +275,13 @@ async function HomeBelowFold() {
               <nav className="flex flex-wrap gap-2" aria-label={t('home.news_block_title')}>
                 <Link
                   href="/news"
-                  className="rounded-full bg-[var(--fill-secondary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--text)] no-underline"
+                  className="rounded-sm bg-[var(--fill-secondary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--text)] no-underline"
                 >
                   {t('nav.news')}
                 </Link>
                 <Link
                   href="/guides"
-                  className="rounded-full bg-[var(--fill-secondary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--text)] no-underline"
+                  className="rounded-sm bg-[var(--fill-secondary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--text)] no-underline"
                 >
                   {t('home.seo_link_guides')}
                 </Link>

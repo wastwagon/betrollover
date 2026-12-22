@@ -56,7 +56,7 @@ export function EducationRelatedLinks({ current }: { current: EducationFold }) {
           <Link
             key={link.id}
             href={link.href}
-            className="inline-flex items-center rounded-full bg-[var(--fill-secondary)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text)] no-underline hover:bg-[var(--separator)] transition-colors"
+            className="inline-flex items-center rounded-sm bg-[var(--fill-secondary)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text)] no-underline hover:bg-[var(--separator)] transition-colors"
           >
             {t(link.labelKey)}
           </Link>

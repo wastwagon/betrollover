@@ -117,7 +117,7 @@ export function HomeFreeTipOfTheDay({
     <div key={item.id} className="min-w-0">
       {item.rolloverDay ? (
         <div className="flex items-center justify-between gap-2 mb-2 text-xs">
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] font-semibold">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-sm bg-[var(--primary)]/10 text-[var(--primary)] font-semibold">
             {t('free_vip.rollover_day', {
               day: String(item.rolloverDay),
               total: String(item.rolloverPlanDays ?? 7),
@@ -171,7 +171,7 @@ export function HomeFreeTipOfTheDay({
       <div className="section-ux-gutter-wide w-full min-w-0">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
           <div className="min-w-0">
-            <span className="inline-block px-3 py-1 rounded-full bg-[var(--accent)]/20 text-[var(--text)] text-xs font-semibold mb-2">
+            <span className="inline-block px-3 py-1 rounded-[var(--radius-xs)] bg-[var(--accent)]/20 text-[var(--text)] text-xs font-semibold mb-2">
               {hasFreeVip ? t('free_vip.badge') : t('home.free_tip_badge_free')}
             </span>
             <h2 className="text-base font-semibold text-[var(--text)] sm:text-lg md:text-xl">

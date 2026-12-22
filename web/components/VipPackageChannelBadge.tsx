@@ -9,7 +9,7 @@ export function VipPackageChannelBadge({ channel }: { channel?: VipPackageChanne
   const isHouse = channel === 'house';
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+      className={`inline-flex items-center rounded-[var(--radius-xs)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
         isHouse
           ? 'bg-[var(--primary-light)] text-[var(--primary)]'
           : 'bg-[var(--bg-warm)] text-[var(--text-muted)] border border-[var(--border)]'

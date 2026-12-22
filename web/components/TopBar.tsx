@@ -102,7 +102,7 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
   };
 
   const iconBtnCls =
-    'flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--separator)] bg-[var(--card)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors';
+    'flex h-9 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors';
   const btnCls =
     tone === 'icon'
       ? `${iconBtnCls} w-9`

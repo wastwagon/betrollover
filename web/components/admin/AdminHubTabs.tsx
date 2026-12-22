@@ -93,7 +93,7 @@ export function AdminHubTabs({ hub, className = 'mb-6' }: { hub: AdminHubKey; cl
             <span>{tab.label}</span>
             {tab.badge ? (
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                className={`rounded-[var(--radius-xs)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                   active ? 'bg-white/20 text-white' : 'bg-[var(--primary-light)] text-[var(--primary)]'
                 }`}
               >

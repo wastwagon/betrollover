@@ -180,7 +180,7 @@ function PayoutDetailModal({ w, onClose }: { w: Withdrawal; onClose: () => void 
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-center"
+            className="w-full sm:w-auto shrink-0 rounded-sm px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-center"
           >
             Close
           </button>
@@ -496,7 +496,7 @@ export default function AdminWithdrawalsPage() {
                               </button>
                             </td>
                             <td className="px-5 py-4 whitespace-nowrap">
-                              <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${adminWithdrawalStatusBadgeClass(w.status)}`}>
+                              <span className={`px-2 py-1 rounded-[var(--radius-xs)] text-xs font-semibold ${adminWithdrawalStatusBadgeClass(w.status)}`}>
                                 {adminWithdrawalStatusLabel(w.status)}
                               </span>
                               <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-1">
@@ -546,14 +546,14 @@ export default function AdminWithdrawalsPage() {
                                   <button
                                     type="button"
                                     onClick={() => setAction(w.id, { type: 'confirming_approve', txHash: w.externalTxHash ?? '' })}
-                                    className="px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold transition-colors"
+                                    className="px-3 py-1.5 rounded-sm bg-green-600 hover:bg-green-700 text-white text-xs font-semibold transition-colors"
                                   >
                                     ✓ Approve
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setAction(w.id, { type: 'rejecting', reason: '' })}
-                                    className="px-3 py-1.5 rounded-lg bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-semibold transition-colors"
+                                    className="px-3 py-1.5 rounded-sm bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-semibold transition-colors"
                                   >
                                     ✗ Reject
                                   </button>
@@ -565,7 +565,7 @@ export default function AdminWithdrawalsPage() {
                                         void updateStatus(w.id, 'cancelled', 'Cancelled by admin');
                                       }
                                     }}
-                                    className="px-3 py-1.5 rounded-lg bg-gray-500 hover:bg-gray-600 text-white text-xs font-semibold transition-colors"
+                                    className="px-3 py-1.5 rounded-sm bg-gray-500 hover:bg-gray-600 text-white text-xs font-semibold transition-colors"
                                   >
                                     Cancel & refund
                                   </button>
@@ -594,14 +594,14 @@ export default function AdminWithdrawalsPage() {
                                     <button
                                       type="button"
                                       onClick={() => void updateStatus(w.id, 'completed', undefined, action.txHash || undefined)}
-                                      className="px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold"
+                                      className="px-3 py-1.5 rounded-sm bg-green-600 hover:bg-green-700 text-white text-xs font-semibold"
                                     >
                                       Yes, Approve
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => setAction(w.id, { type: 'none' })}
-                                      className="px-3 py-1.5 rounded-lg border border-gray-300 text-gray-700 dark:text-gray-300 text-xs hover:bg-[var(--fill-secondary)]/40"
+                                      className="px-3 py-1.5 rounded-sm border border-gray-300 text-gray-700 dark:text-gray-300 text-xs hover:bg-[var(--fill-secondary)]/40"
                                     >
                                       Back
                                     </button>
@@ -623,14 +623,14 @@ export default function AdminWithdrawalsPage() {
                                     <button
                                       type="button"
                                       onClick={() => void updateStatus(w.id, 'rejected', action.reason || undefined)}
-                                      className="px-3 py-1.5 rounded-lg bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-semibold"
+                                      className="px-3 py-1.5 rounded-sm bg-[var(--destructive)] hover:opacity-90 text-white text-xs font-semibold"
                                     >
                                       Confirm Reject
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => setAction(w.id, { type: 'none' })}
-                                      className="px-3 py-1.5 rounded-lg border border-gray-300 text-gray-700 dark:text-gray-300 text-xs hover:bg-[var(--fill-secondary)]/40"
+                                      className="px-3 py-1.5 rounded-sm border border-gray-300 text-gray-700 dark:text-gray-300 text-xs hover:bg-[var(--fill-secondary)]/40"
                                     >
                                       Back
                                     </button>
@@ -651,7 +651,7 @@ export default function AdminWithdrawalsPage() {
                       type="button"
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       disabled={page === 1}
-                      className="w-full sm:w-auto px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-2 sm:order-1"
+                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-2 sm:order-1"
                     >
                       Previous
                     </button>
@@ -660,7 +660,7 @@ export default function AdminWithdrawalsPage() {
                       type="button"
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                       disabled={page === totalPages}
-                      className="w-full sm:w-auto px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-3"
+                      className="w-full sm:w-auto px-4 py-2 rounded-sm bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors order-3"
                     >
                       Next
                     </button>

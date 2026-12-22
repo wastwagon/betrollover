@@ -97,7 +97,7 @@ export function AdminFreeVipSwitch() {
           aria-checked={state.enabled}
           onClick={flip}
           disabled={saving}
-          className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50"
+          className="rounded-sm border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50"
         >
           {saving ? 'Saving…' : state.enabled ? 'Switch to paid VIP' : 'Switch to Free VIP'}
         </button>

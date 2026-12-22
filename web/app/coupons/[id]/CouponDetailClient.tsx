@@ -122,7 +122,7 @@ const SPORT_META: Record<string, { labelKey: string }> = {
 };
 
 const QUIET_CHIP =
-  'inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] border border-[var(--separator)]';
+  'inline-flex items-center px-2.5 py-1 rounded-sm text-[12px] font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] border border-[var(--separator)]';
 
 function legResultLabel(
   result: string,
@@ -584,7 +584,7 @@ export default function CouponDetailPage({
                 {sportMeta && !(isFootballOnlyDiscovery() && (coupon.sport || '').toLowerCase() === 'football') ? (
                   <span className={QUIET_CHIP}>{t(sportMeta.labelKey)}</span>
                 ) : null}
-                <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold border capitalize ${resultStyle}`}>
+                <span className={`inline-flex items-center px-2.5 py-1 rounded-sm text-[12px] font-semibold border capitalize ${resultStyle}`}>
                   {coupon.result === 'pending'
                     ? t('pick_detail.result_pending')
                     : coupon.result === 'won'
@@ -618,7 +618,7 @@ export default function CouponDetailPage({
                 )}
                 {coupon.purchaseCount != null && coupon.purchaseCount > 0 && (
                   <span
-                    className="inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold bg-[var(--primary-light)] text-[var(--primary)] border border-[var(--primary)]/20"
+                    className="inline-flex items-center px-2.5 py-1 rounded-sm text-[12px] font-semibold bg-[var(--primary-light)] text-[var(--primary)] border border-[var(--primary)]/20"
                     title={
                       Number(coupon.price) <= 0
                         ? t('pick_card.badge_free_unlocks_hint')
@@ -862,7 +862,7 @@ export default function CouponDetailPage({
                             )}
 
                             <span
-                              className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border capitalize ${pickStyle}`}
+                              className={`inline-flex items-center px-2.5 py-1 rounded-[var(--radius-xs)] text-xs font-bold border capitalize ${pickStyle}`}
                             >
                               {legResultLabel(pickResult, t)}
                             </span>

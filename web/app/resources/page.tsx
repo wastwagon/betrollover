@@ -172,7 +172,7 @@ export default function ResourcesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {SKILL_OVERVIEW.map(card => (
             <div key={card.level} className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--separator)] hover:border-[var(--primary)]/30 transition-colors">
-              <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase mb-2 ${LEVEL_COLORS[card.level]}`}>
+              <span className={`inline-block px-2 py-0.5 rounded-[var(--radius-xs)] text-[10px] font-bold uppercase mb-2 ${LEVEL_COLORS[card.level]}`}>
                 {LEVEL_LABELS[card.level]}
               </span>
               <h3 className="font-semibold text-[var(--text)] mb-1">{card.title}</h3>
@@ -192,7 +192,7 @@ export default function ResourcesPage() {
                 key={sf.key}
                 type="button"
                 onClick={() => setActiveSport(sf.key)}
-                className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-sm font-medium border transition-all ${
                   activeSport === sf.key
                     ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
                     : 'bg-[var(--card)] text-[var(--text-muted)] border-[var(--separator)] hover:border-[var(--primary)] hover:text-[var(--text)]'
@@ -254,7 +254,7 @@ export default function ResourcesPage() {
                 {visibleCategories.map(cat => (
                   <section key={cat.id} className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] overflow-hidden">
                     <div className="px-4 sm:px-6 py-5 border-b border-[var(--separator)] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                      <span className={`inline-flex w-fit px-2.5 py-1 rounded-lg text-xs font-bold uppercase ${LEVEL_COLORS[cat.level] ?? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}>
+                      <span className={`inline-flex w-fit px-2.5 py-1 rounded-[var(--radius-xs)] text-xs font-bold uppercase ${LEVEL_COLORS[cat.level] ?? 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}>
                         {LEVEL_LABELS[cat.level] ?? cat.level}
                       </span>
                       <h2 className="text-lg font-bold text-[var(--text)] min-w-0">{cat.name}</h2>

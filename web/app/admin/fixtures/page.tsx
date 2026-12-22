@@ -927,14 +927,14 @@ export default function AdminFixturesPage() {
               <button
                 type="button"
                 onClick={loadStreamMetrics}
-                className="px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
               >
                 Refresh
               </button>
             </div>
             {streamHealth && streamHealth.alerts.length > 0 && (
               <div
-                className={`mb-3 rounded-lg border px-3 py-2 text-sm ${
+                className={`mb-3 rounded-sm border px-3 py-2 text-sm ${
                   streamHealth.critical
                     ? 'bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-200'
                     : 'bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-900/20 dark:border-amber-800 dark:text-amber-200'
@@ -1059,7 +1059,7 @@ export default function AdminFixturesPage() {
                     void saveStreamThresholdsToServer(DEFAULT_STREAM_THRESHOLDS);
                   }}
                   disabled={savingStreamThresholds}
-                  className="px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50"
                 >
                   Reset defaults
                 </button>
@@ -1075,7 +1075,7 @@ export default function AdminFixturesPage() {
                 setSelectedCountry(e.target.value);
                 setSelectedCompetition('');
               }}
-              className="w-full sm:w-auto sm:min-w-[160px] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-gray-900 dark:text-white text-sm"
+              className="w-full sm:w-auto sm:min-w-[160px] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-sm px-3 py-2 text-gray-900 dark:text-white text-sm"
             >
               <option value="">All countries</option>
               <option value="World">World</option>
@@ -1087,7 +1087,7 @@ export default function AdminFixturesPage() {
             <select
               value={selectedCompetition}
               onChange={(e) => setSelectedCompetition(e.target.value)}
-              className="w-full sm:w-auto sm:min-w-[200px] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-gray-900 dark:text-white text-sm"
+              className="w-full sm:w-auto sm:min-w-[200px] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-sm px-3 py-2 text-gray-900 dark:text-white text-sm"
             >
               <option value="">All competitions</option>
               {competitionOptions.map((t) => (
@@ -1367,7 +1367,7 @@ export default function AdminFixturesPage() {
                   type="button"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page <= 1}
-                  className="px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-50"
                 >
                   Prev
                 </button>
@@ -1375,7 +1375,7 @@ export default function AdminFixturesPage() {
                   type="button"
                   onClick={() => setPage((p) => p + 1)}
                   disabled={!hasNextPage || page >= totalPages}
-                  className="px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-sm text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-50"
                 >
                   Next
                 </button>
@@ -1406,7 +1406,7 @@ export default function AdminFixturesPage() {
                         {new Date(f.matchDate).toLocaleString()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                        <span className="inline-flex items-center px-3 py-1 rounded-[var(--radius-xs)] text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
                           {f.status}
                         </span>
                       </td>
@@ -1436,7 +1436,7 @@ export default function AdminFixturesPage() {
         )}
 
         {manualSettleMsg && (
-          <div className="fixed bottom-4 right-4 z-50 max-w-sm rounded-lg bg-emerald-600 px-4 py-3 text-sm text-white shadow-lg">
+          <div className="fixed bottom-4 right-4 z-50 max-w-sm rounded-sm bg-emerald-600 px-4 py-3 text-sm text-white shadow-lg">
             {manualSettleMsg}
           </div>
         )}
@@ -1477,7 +1477,7 @@ export default function AdminFixturesPage() {
                 <button
                   type="button"
                   onClick={() => setManualSettle(null)}
-                  className="px-3 py-1.5 rounded-lg text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200"
+                  className="px-3 py-1.5 rounded-sm text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200"
                   disabled={manualSettling}
                 >
                   Cancel
