@@ -35,7 +35,7 @@ export function Badge({
       title={title}
       aria-label={ariaLabel}
       className={[
-        'inline-flex items-center shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide',
+        'inline-flex items-center shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide',
         toneClass[tone],
         className,
       ]

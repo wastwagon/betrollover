@@ -635,7 +635,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                 aria-current={isActive(pathname, '/create-pick') ? 'page' : undefined}
                 className={buttonClassName({
                   size: 'sm',
-                  className: `h-9 rounded-full px-3.5 text-[13px] shadow-none whitespace-nowrap ${
+                  className: `h-9 px-3.5 text-[13px] shadow-none whitespace-nowrap ${
                     isActive(pathname, '/create-pick') ? 'bg-[var(--primary-hover)]' : ''
                   }`,
                 })}
@@ -655,7 +655,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                   className={buttonClassName({
                     size: 'sm',
                     variant: 'secondary',
-                    className: `h-9 rounded-full px-3.5 text-[13px] shadow-none whitespace-nowrap gap-1.5 ${
+                    className: `h-9 px-3.5 text-[13px] shadow-none whitespace-nowrap gap-1.5 ${
                       isActive(pathname, '/acca-generator')
                         ? 'border-[var(--primary)] text-[var(--primary)] bg-[var(--primary-light)]'
                         : ''
@@ -676,7 +676,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                 <Link href="/login" className="px-3 py-1.5 text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
                   {t('nav.login')}
                 </Link>
-                <Link href="/register" className={buttonClassName({ size: 'sm', className: 'h-9 rounded-full px-3.5 text-[13px] shadow-none' })}>
+                <Link href="/register" className={buttonClassName({ size: 'sm', className: 'h-9 px-3.5 text-[13px] shadow-none' })}>
                   {t('nav.register')}
                 </Link>
               </div>
@@ -687,7 +687,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                 {balance !== null && (
                   <Link
                     href="/wallet"
-                    className="relative flex items-center gap-1.5 h-9 px-2.5 rounded-full text-[13px] font-semibold text-[var(--primary)] bg-[var(--primary-light)] hover:bg-[var(--primary)]/20 transition-colors"
+                    className="relative flex items-center gap-1.5 h-9 px-2.5 rounded-[var(--radius-sm)] text-[13px] font-semibold text-[var(--primary)] bg-[var(--primary-light)] hover:bg-[var(--primary)]/20 transition-colors"
                     aria-label={`Wallet balance: ${format(balance).primary}${pendingWithdrawalCount > 0 ? `, ${pendingWithdrawalCount} withdrawal(s) in progress` : ''}`}
                   >
                     {pendingWithdrawalCount > 0 && (
@@ -718,7 +718,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     aria-haspopup="true"
                     aria-controls="main-nav-account-panel"
                     aria-label={t('ui.my_account')}
-                    className={`flex items-center gap-1 h-9 pl-1.5 pr-2 rounded-full text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 focus-visible:ring-offset-2 ${
+                    className={`flex items-center gap-1 h-9 pl-1.5 pr-2 rounded-[var(--radius-sm)] text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 focus-visible:ring-offset-2 ${
                       openMenu === 'account'
                         ? 'bg-[var(--fill-secondary)] text-[var(--text)]'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--fill-secondary)]'
