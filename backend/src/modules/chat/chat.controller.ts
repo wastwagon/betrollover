@@ -1,6 +1,6 @@
 import {
   Controller, Get, Post, Patch, Delete, Param, Body, Query,
-  UseGuards, Request, HttpCode, HttpStatus,
+  UseGuards, Request, HttpCode, HttpStatus, ForbiddenException,
 } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -180,7 +180,7 @@ export class ChatController {
 
   private assertAdmin(user: any) {
     if (user.role !== UserRole.ADMIN) {
-      throw new Error('Admin access required');
+      throw new ForbiddenException('Admin access required');
     }
   }
 }

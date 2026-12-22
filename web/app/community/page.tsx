@@ -14,8 +14,12 @@ import { Input } from '@/components/ui/Input';
 import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { filterDiscoveryChatRooms, isDiscoveryChatRoomAllowed } from '@/lib/football-only-discovery';
 import { IconChat } from '@/components/ios/icons';
+import { useAppFeedback } from '@/components/feedback/AppFeedback';
 const ALLOWED_REACTIONS = ['👍', '❤️', '😂', '🔥'];
-const POLL_INTERVAL = 3000; // 3 s normal, slows to 8 s if idle
+const POLL_INTERVAL = 3000;
+const POLL_IDLE_INTERVAL = 8000;
+const PAGE_SIZE = 100;
+const READ_ONLY_ROOMS = new Set(['announcements']);
 
 interface Room {
   id: number;
@@ -26,6 +30,7 @@ interface Room {
   todayMessages: number;
   activeInRoom?: number;
   pinnedMessageId?: number;
+  pinnedMessage?: { id: number; content: string; username: string } | null;
 }
 
 interface ChatUser {
@@ -87,6 +92,20 @@ function UserBadge({ role }: { role: string }) {
 
 function Avatar({ user, size = 32 }: { user: ChatUser; size?: number }) {
   const initials = (user.username || '?')[0].toUpperCase();
+  if (user.avatar) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={user.avatar}
+        alt=""
+        width={size}
+        height={size}
+        loading="lazy"
+        className="rounded-full object-cover shrink-0 bg-[var(--fill-secondary)]"
+        style={{ width: size, height: size }}
+      />
+    );
+  }
   return (
     <div
       className="rounded-full flex items-center justify-center text-white font-bold shrink-0"
@@ -118,14 +137,16 @@ function CommunityPageInner() {
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [pinnedMsg, setPinnedMsg] = useState<Message | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingOlder, setLoadingOlder] = useState(false);
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [reportingId, setReportingId] = useState<number | null>(null);
   const [pickerFor, setPickerFor] = useState<number | null>(null);
+  const { notify } = useAppFeedback();
 
   const lastIdRef = useRef(0);
   const idleCountRef = useRef(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const nearBottomRef = useRef(true);
   const [unseenCount, setUnseenCount] = useState(0);
@@ -201,11 +222,12 @@ function CommunityPageInner() {
     lastIdRef.current = 0;
     idleCountRef.current = 0;
 
-    fetch(`${getApiUrl()}/chat/rooms/${activeSlug}/messages?limit=100`)
+    fetch(`${getApiUrl()}/chat/rooms/${activeSlug}/messages?limit=${PAGE_SIZE}`)
       .then((r) => r.json())
       .then((data: unknown) => {
         const arr = Array.isArray(data) ? data : [];
         setMessages(arr);
+        setHasMore(arr.length >= PAGE_SIZE);
         if (arr.length > 0) lastIdRef.current = (arr[arr.length - 1] as Message).id;
         setLoading(false);
         setUnseenCount(0);
@@ -214,20 +236,32 @@ function CommunityPageInner() {
       .catch(() => setLoading(false));
   }, [activeSlug, scrollToBottom]);
 
-  // Fetch pinned message if room has one
-  useEffect(() => {
-    const room = rooms.find((r) => r.slug === activeSlug);
-    if (room?.pinnedMessageId) {
-      const pinned = messages.find((m) => m.id === room.pinnedMessageId);
-      setPinnedMsg(pinned || null);
-    } else {
-      setPinnedMsg(null);
+  const loadOlder = useCallback(async () => {
+    const first = messages[0];
+    const el = listRef.current;
+    if (!first || loadingOlder) return;
+    setLoadingOlder(true);
+    try {
+      const res = await fetch(`${getApiUrl()}/chat/rooms/${activeSlug}/messages?limit=${PAGE_SIZE}&before_id=${first.id}`);
+      const data: unknown = await res.json();
+      const older = Array.isArray(data) ? (data as Message[]) : [];
+      const prevHeight = el?.scrollHeight ?? 0;
+      setMessages((prev) => {
+        const existing = new Set(prev.map((m) => m.id));
+        return [...older.filter((m) => !existing.has(m.id)), ...prev];
+      });
+      setHasMore(older.length >= PAGE_SIZE);
+      requestAnimationFrame(() => {
+        if (el) el.scrollTop += el.scrollHeight - prevHeight;
+      });
+    } catch {
+      notify.error(t('community.network_error'));
+    } finally {
+      setLoadingOlder(false);
     }
-  }, [rooms, activeSlug, messages]);
+  }, [messages, loadingOlder, activeSlug, notify, t]);
 
-  // Adaptive polling
   const poll = useCallback(async () => {
-    if (document.hidden) return;
     if (!isDiscoveryChatRoomAllowed(activeSlug)) return;
     try {
       const res = await fetch(`${getApiUrl()}/chat/rooms/${activeSlug}/poll?after_id=${lastIdRef.current}`);
@@ -250,17 +284,35 @@ function CommunityPageInner() {
   }, [activeSlug, scrollToBottom]);
 
   useEffect(() => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-    const delay = idleCountRef.current >= 5 ? 8000 : POLL_INTERVAL;
-    intervalRef.current = setInterval(poll, delay);
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+    let cancelled = false;
+    const schedule = () => {
+      if (cancelled) return;
+      const delay = idleCountRef.current >= 5 ? POLL_IDLE_INTERVAL : POLL_INTERVAL;
+      pollTimerRef.current = setTimeout(async () => {
+        if (!document.hidden) await poll();
+        schedule();
+      }, delay);
+    };
+    const onVisible = () => {
+      if (document.hidden) return;
+      idleCountRef.current = 0;
+      if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
+      void poll().then(schedule);
+    };
+    schedule();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [poll]);
 
   // Send message
   const handleSend = async () => {
     if (!input.trim() || sending) return;
     const token = getToken();
-    if (!token) { setError('You must be logged in to chat'); return; }
+    if (!token) { setError(t('community.login_to_chat')); return; }
 
     setSending(true);
     setError('');
@@ -272,7 +324,7 @@ function CommunityPageInner() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(getApiErrorMessage(data, 'Failed to send message'));
+        setError(getApiErrorMessage(data, t('community.send_failed')));
       } else {
         setMessages((prev) => {
           const exists = prev.some((m) => m.id === data.id);
@@ -280,41 +332,58 @@ function CommunityPageInner() {
           return [...prev, data];
         });
         lastIdRef.current = Math.max(lastIdRef.current, data.id);
+        idleCountRef.current = 0;
         setInput('');
         scrollToBottom();
       }
     } catch {
-      setError('Network error. Please try again.');
+      setError(t('community.network_error'));
     }
     setSending(false);
   };
 
   const handleReact = async (messageId: number, emoji: string) => {
     const token = getToken();
-    if (!token) return;
-    const res = await fetch(`${getApiUrl()}/chat/messages/${messageId}/react`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ emoji }),
-    });
-    if (res.ok) {
-      const reactions = await res.json();
-      setMessages((prev) => prev.map((m) => m.id === messageId ? { ...m, reactions } : m));
+    if (!token) {
+      notify.info(t('community.sign_in_to_react'));
+      return;
+    }
+    try {
+      const res = await fetch(`${getApiUrl()}/chat/messages/${messageId}/react`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ emoji }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok) {
+        setMessages((prev) => prev.map((m) => m.id === messageId ? { ...m, reactions: data ?? {} } : m));
+      } else {
+        notify.error(getApiErrorMessage(data, t('community.send_failed')));
+      }
+    } catch {
+      notify.error(t('community.network_error'));
     }
   };
 
   const handleReport = async (messageId: number) => {
     const token = getToken();
-    if (!token) return;
-    await fetch(`${getApiUrl()}/chat/messages/${messageId}/report`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ reason: 'spam' }),
-    });
     setReportingId(null);
+    if (!token) return;
+    try {
+      const res = await fetch(`${getApiUrl()}/chat/messages/${messageId}/report`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ reason: 'spam' }),
+      });
+      if (res.ok) notify.success(t('community.report_sent'));
+      else notify.error(getApiErrorMessage(await res.json().catch(() => null), t('community.send_failed')));
+    } catch {
+      notify.error(t('community.network_error'));
+    }
   };
 
   const activeRoom = rooms.find((r) => r.slug === activeSlug);
+  const pinnedMsg = activeRoom?.pinnedMessage ?? null;
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] w-full min-w-0 max-w-full overflow-x-hidden">
@@ -433,10 +502,12 @@ function CommunityPageInner() {
 
           {/* Pinned message */}
           {pinnedMsg && (
-            <div className="px-4 py-2 bg-[var(--primary-light)] border-b border-[var(--primary)]/25 flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-2">
-              <span className="text-[var(--primary)] text-sm shrink-0"></span>
+            <div className="px-4 py-2 bg-[var(--primary-light)] border-b border-[var(--primary)]/25 flex items-start gap-2">
+              <svg className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-label={t('community.pinned')}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 4h6l-1 6 4 3v1H6v-1l4-3-1-6Zm3 10v6" />
+              </svg>
               <p className="text-sm text-[var(--text)] flex-1 min-w-0 break-words">{pinnedMsg.content}</p>
-              <span className="text-xs text-[var(--text-muted)] shrink-0 sm:ml-auto">{pinnedMsg.user.username}</span>
+              {pinnedMsg.username ? <span className="text-xs text-[var(--text-muted)] shrink-0">{pinnedMsg.username}</span> : null}
             </div>
           )}
 
@@ -447,6 +518,18 @@ function CommunityPageInner() {
             onScroll={handleListScroll}
             className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-4"
           >
+            {!loading && hasMore && messages.length > 0 && (
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={loadOlder}
+                  disabled={loadingOlder}
+                  className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] px-3 py-1.5 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)] hover:bg-[var(--fill-secondary)] disabled:opacity-50"
+                >
+                  {loadingOlder ? t('common.loading') : t('community.load_earlier')}
+                </button>
+              </div>
+            )}
             {loading ? (
               <div className="flex items-center justify-center h-full text-[var(--text-muted)]">
                 <div className="text-center">
@@ -579,7 +662,9 @@ function CommunityPageInner() {
             {error && (
               <p className="text-[var(--destructive)] text-xs mb-2 px-1">{error}</p>
             )}
-            {currentUser ? (
+            {currentUser && READ_ONLY_ROOMS.has(activeSlug) && currentUser.role !== 'admin' ? (
+              <p className="py-2 text-center text-sm text-[var(--text-muted)]">{t('community.read_only_room')}</p>
+            ) : currentUser ? (
               <div className="flex items-center gap-2">
                 <div className="flex-1 min-w-0">
                   <Input
@@ -587,7 +672,12 @@ function CommunityPageInner() {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                        e.preventDefault();
+                        void handleSend();
+                      }
+                    }}
                     placeholder={t('community.send_placeholder', { room: activeRoom?.name || '' })}
                     maxLength={500}
                   />
@@ -608,7 +698,7 @@ function CommunityPageInner() {
             ) : (
               <div className="text-center py-2">
                 <span className="text-[var(--text-muted)] text-sm">
-                  <Link href={loginRedirectUrl()} className="text-[var(--primary)] hover:underline font-medium">
+                  <Link href={loginRedirectUrl(`/community?room=${activeSlug}`)} className="text-[var(--primary)] hover:underline font-medium">
                     {t('auth.login')}
                   </Link>{' '}
                   {t('common.or')}{' '}

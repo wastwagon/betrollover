@@ -12,6 +12,9 @@ import { ChatBan } from './entities/chat-ban.entity';
 import { filterMessageContent, isAllowedReaction } from './chat-filter.util';
 import { isChatRoomPublic } from '../../config/sports.config';
 
+/** Rooms where only admins can post; everyone can read and react. */
+const READ_ONLY_ROOM_SLUGS = new Set(['announcements']);
+
 @Injectable()
 export class ChatService {
   constructor(
@@ -181,13 +184,17 @@ export class ChatService {
       throw new ForbiddenException('This chat room is currently closed. Please try again later.');
     }
 
+    if (READ_ONLY_ROOM_SLUGS.has(room.slug)) {
+      const [author] = await this.dataSource.query(`SELECT role FROM users WHERE id = $1`, [userId]);
+      if (author?.role !== 'admin') {
+        throw new ForbiddenException('Only the BetRollover team can post in this room.');
+      }
+    }
+
     // Check ban/mute
     await this.assertNotBanned(userId);
 
     // Rate limit: max 5 messages per 10 seconds
-    const recentCount = await this.msgRepo.count({
-      where: { userId, roomId: room.id },
-    });
     const tooFast = await this.dataSource.query(`
       SELECT COUNT(*) as c FROM chat_messages
       WHERE user_id = $1 AND created_at > NOW() - INTERVAL '10 seconds'
@@ -197,6 +204,9 @@ export class ChatService {
     }
 
     const check = filterMessageContent(content);
+    if (check.blocked && !check.strike) {
+      throw new BadRequestException(check.reason || 'Your message was blocked.');
+    }
     if (check.blocked) {
       // Track warning
       await this.dataSource.query(
@@ -233,6 +243,8 @@ export class ChatService {
     if (!isAllowedReaction(emoji)) {
       throw new BadRequestException('Only 👍 ❤️ 😂 🔥 reactions are allowed.');
     }
+    await this.assertVisibleMessage(messageId);
+    await this.assertNotBanned(userId);
 
     const existing = await this.reactionRepo.findOne({
       where: { messageId, userId, emoji },
@@ -255,13 +267,17 @@ export class ChatService {
   // ─── Reports ─────────────────────────────────────────────────────────────
 
   async reportMessage(userId: number, messageId: number, reason: string): Promise<void> {
-    const msg = await this.msgRepo.findOne({ where: { id: messageId } });
-    if (!msg) throw new NotFoundException('This message could not be found.');
+    const msg = await this.assertVisibleMessage(messageId);
+    if (msg.userId === userId) {
+      throw new BadRequestException('You cannot report your own message.');
+    }
 
+    const alreadyReported = await this.reportRepo.findOne({ where: { messageId, reporterId: userId } });
+    if (alreadyReported) return;
     try {
-      await this.reportRepo.save(this.reportRepo.create({ messageId, reporterId: userId, reason }));
+      await this.reportRepo.save(this.reportRepo.create({ messageId, reporterId: userId, reason: String(reason).slice(0, 100) }));
     } catch {
-      // Already reported by this user — ignore
+      return;
     }
 
     // Increment flagged_count; auto-flag at threshold 3
@@ -415,11 +431,33 @@ export class ChatService {
     const todayMap = Object.fromEntries(todayCounts.map((r: any) => [r.room_id, parseInt(r.count)]));
     const activeMap = Object.fromEntries(activePerRoom.map((r: any) => [r.room_id, parseInt(r.count)]));
 
+    const pinnedIds = rooms.map((r) => r.pinnedMessageId).filter((id): id is number => !!id);
+    const pinnedRows: { id: number; content: string; username: string }[] = pinnedIds.length
+      ? await this.dataSource.query(
+          `SELECT m.id, m.content, u.username FROM chat_messages m
+           LEFT JOIN users u ON u.id = m.user_id
+           WHERE m.id = ANY($1) AND m.is_deleted = FALSE`,
+          [pinnedIds],
+        )
+      : [];
+    const pinnedMap = Object.fromEntries(pinnedRows.map((p) => [p.id, p]));
+
     return rooms.map((r) => ({
       ...r,
       todayMessages: todayMap[r.id] || 0,
       activeInRoom: activeMap[r.id] || 0,
+      pinnedMessage: r.pinnedMessageId ? pinnedMap[r.pinnedMessageId] ?? null : null,
     }));
+  }
+
+  private async assertVisibleMessage(messageId: number): Promise<ChatMessage> {
+    const msg = Number.isFinite(messageId)
+      ? await this.msgRepo.findOne({ where: { id: messageId }, relations: ['room'] })
+      : null;
+    if (!msg || msg.isDeleted || (msg.room && !isChatRoomPublic(msg.room.slug))) {
+      throw new NotFoundException('This message could not be found.');
+    }
+    return msg;
   }
 
   private async assertNotBanned(userId: number): Promise<void> {
