@@ -50,7 +50,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
     tagline:
       'Follow GPL fixtures through tipster picks with public settled records — built for Ghana users who want predictions, not a bookmaker account on BetRollover.',
     intro: [
-      'The Ghana Premier League sits at the centre of local football conversation: weekend kickoffs, title races, relegation fights, and cup overlaps. Fans looking for GPL predictions often land on Telegram forwards with no settled history. BetRollover gives tipsters a place to publish Ghana Premier League tips alongside other leagues, with win rate and profit on GHS 100 calculated from official tip settlement — not screenshots.',
+      'The Ghana Premier League sits at the centre of local football conversation: weekend kickoffs, title races, relegation fights, and cup overlaps. Fans looking for GPL predictions often land on Telegram forwards with no settled history. BetRollover gives tipsters a place to publish Ghana Premier League tips alongside other leagues, with win rate and ROI calculated from official tip settlement — not screenshots.',
       'We are based in Ghana. Wallets support GHS and the deposit methods described in-product, including Mobile Money where enabled, so you can buy tips without converting everything through a foreign card processor. Buying a tip is not placing a bet. If you later use SportyBet or another bookmaker, that stake stays outside our purchase-protection wallet refund.',
       'This page is your GPL hub: how tipsters cover domestic matches, how to read standings snippets on match pages, and where today’s broader football predictions sit when the international calendar is louder than the local one.',
     ],
@@ -58,7 +58,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
       {
         heading: 'What a GPL prediction looks like here',
         paragraphs: [
-          'A tipster lists selections — match result, double chance (two of three results win), goals lines, both teams to score, or accumulators that include GPL legs. Free picks build a public trail. Paid picks show a price and purchase protection. After full time, the platform marks won, lost, or cancelled from results feeds. Picks waiting for a result do not inflate profit on GHS 100.',
+          'A tipster lists selections — match result, double chance (two of three results win), goals lines, both teams to score, or accumulators that include GPL legs. Free picks build a public trail. Paid picks show a price and purchase protection. After full time, the platform marks won, lost, or cancelled from results feeds. Picks waiting for a result do not inflate ROI.',
           'Match pages for GPL fixtures show teams, league name, kickoff, and standings snippets when we have table data. Related public predictions for that fixture appear below the scoreboard so you can compare tipsters on the same game.',
         ],
         links: [
@@ -81,7 +81,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
       {
         heading: 'How tipsters are checked',
         paragraphs: [
-          'Anyone can start with free picks. Charging for marketplace tips requires minimum settled profit on GHS 100 and win rate set by the platform. Leaderboard ranking mixes recent form with that profit figure — a high-profit tipster with thin form can sit below a steadier profile. Read the ranking guide before assuming position equals “best tip.”',
+          'Anyone can start with free picks. Charging for marketplace tips requires minimum settled ROI and win rate set by the platform. Leaderboard ranking mixes recent form with that profit figure — a high-profit tipster with thin form can sit below a steadier profile. Read the ranking guide before assuming position equals “best tip.”',
           'Verified badges mean account checks. Platform-run accounts are labelled AI tipster. Neither label means Ghana Premier League picks will win. Domestic leagues can be hard to predict — size any external stake carefully.',
         ],
         links: [
@@ -171,7 +171,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
       {
         heading: 'Reading a tip before kickoff',
         paragraphs: [
-          'Check total odds, number of legs, tipster profit on GHS 100 and win rate, and whether the pick is free or paid. For paid tips, know that a loss refunds the tip price to your wallet under purchase protection. For free tips, there is nothing to refund — but the result still hits the public record.',
+          'Check total odds, number of legs, tipster ROI and win rate, and whether the pick is free or paid. For paid tips, know that a loss refunds the tip price to your wallet under purchase protection. For free tips, there is nothing to refund — but the result still hits the public record.',
           'Match preview text uses teams, league, kickoff, and standings when available. We do not invent head-to-head stories without data. If standings are missing, rely on the tipster write-up and your own research.',
         ],
         links: [
@@ -203,7 +203,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
       {
         question: 'Do tips waiting for a result count on the leaderboard?',
         answer:
-          'No. Only settled won/lost results feed win rate and profit on GHS 100. Tips waiting for a result wait until the result is confirmed.',
+          'No. Only settled won/lost results feed win rate and ROI. Tips waiting for a result wait until the result is confirmed.',
       },
       {
         question: 'Can I see tips for tomorrow as well?',
@@ -243,7 +243,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
       'Find tipster picks that target both teams to score — with transparent tip settlement, not empty “sure tip” claims.',
     intro: [
       'Both teams to score is one of the most searched football tip markets. It looks simple: each side finds the net. In practice, tipsters disagree on open games, derbies, and high-press teams. BetRollover lets those tipsters publish both-teams-to-score selections inside singles or accumulators, then settles them from official scores so buyers can audit the record.',
-      'We do not brand these tips as locks or sure wins. Language like that is banned. What you get instead is a price (or a free listing) and public profit on GHS 100. Paid marketplace both-teams-to-score picks use the same purchase protection as other paid tips: lose the pick, get the tip price back in your wallet.',
+      'We do not brand these tips as locks or sure wins. Language like that is banned. What you get instead is a price (or a free listing) and public ROI. Paid marketplace both-teams-to-score picks use the same purchase protection as other paid tips: lose the pick, get the tip price back in your wallet.',
       'Use this page to understand how both teams to score appears in our product, how to combine it with match previews, and how it sits beside over 2.5 goals when tipsters stack goal markets. Ghana, Nigeria, Kenya, South Africa, and Francophone users all browse the same football marketplace with wallet options where enabled.',
     ],
     sections: [
@@ -275,7 +275,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
       {
         heading: 'Compare tipsters on goal markets',
         paragraphs: [
-          'Filter the tipster directory and leaderboard for accounts that publish often. Read win rate and profit on GHS 100 together with sample size. Thin samples swing wildly on both teams to score. Prefer tipsters who also post losses publicly — purchase protection and settled archives make hiding losses harder than on closed Telegram channels.',
+          'Filter the tipster directory and leaderboard for accounts that publish often. Read win rate and ROI together with sample size. Thin samples swing wildly on both teams to score. Prefer tipsters who also post losses publicly — purchase protection and settled archives make hiding losses harder than on closed Telegram channels.',
         ],
         links: [
           { href: '/tipsters', label: 'Tipsters' },
@@ -321,7 +321,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
     path: '/over-2-5-goals-predictions',
     metaTitle: 'Over 2.5 Goals Predictions & Tips | BetRollover',
     metaDescription:
-      'Over 2.5 goals football predictions from tipsters with public win rate and profit on GHS 100. Refund-protected picks, match previews. Not a bookmaker. 18+.',
+      'Over 2.5 goals football predictions from tipsters with public win rate and ROI. Refund-protected picks, match previews. Not a bookmaker. 18+.',
     keywords: [
       'over 2.5 goals predictions',
       'over 2.5 tips',
@@ -342,7 +342,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
         heading: 'Reading an over 2.5 tip',
         paragraphs: [
           'Confirm the exact market line on the pick. Some picks mix over 2.5 with team totals or first-half goals. Odds and leg count are shown on cards before purchase. After unlock, selections appear — not only inside images — so you can read them carefully.',
-          'Result checking uses official full-time totals for the selected market. Cancelled-leg rules follow the platform accumulator result-checking guide. Tips waiting for a result do not count toward profit on GHS 100 until they settle.',
+          'Result checking uses official full-time totals for the selected market. Cancelled-leg rules follow the platform accumulator result-checking guide. Tips waiting for a result do not count toward ROI until they settle.',
         ],
         links: [
           { href: '/marketplace?sport=football', label: 'Football marketplace' },
@@ -392,7 +392,7 @@ export const PHASE3_HUBS: Record<Phase3HubKey, Phase3HubContent> = {
       {
         question: 'Are over 2.5 tips sure wins?',
         answer:
-          'No tip is guaranteed on BetRollover. Review settled profit on GHS 100 and win rate before paying.',
+          'No tip is guaranteed on BetRollover. Review settled ROI and win rate before paying.',
       },
       {
         question: 'Does purchase protection cover over 2.5 accumulators?',

@@ -14,6 +14,7 @@ import { ErrorToast } from '@/components/ErrorToast';
 import { SuccessToast } from '@/components/SuccessToast';
 import { getApiUrl, getAvatarUrl, shouldUnoptimizeGoogleAvatar } from '@/lib/site-config';
 import { getApiErrorMessage } from '@/lib/api-error-message';
+import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 import { useT } from '@/context/LanguageContext';
 import { FollowersCountButton } from '@/components/TipsterFollowersModal';
 import { ShareCardBar } from '@/components/ShareCardBar';
@@ -552,8 +553,12 @@ export default function TipsterProfileClient({
 
   const { tipster, marketplace_coupons, archived_coupons = [], is_following } = profile;
 
-  const hasSettledPicks = (tipster.total_wins ?? 0) + (tipster.total_losses ?? 0) > 0;
-  const roiDisplay = hasSettledPicks ? t('tipster.roi_amount', { roi: Number(tipster.roi).toFixed(2) }) : '—';
+  const settledCount = (tipster.total_wins ?? 0) + (tipster.total_losses ?? 0);
+  const hasSettledPicks = settledCount > 0;
+  const roiDisplay = hasSettledPicks ? formatRoiPercent(tipster.roi) : '—';
+  const profitDisplay = hasSettledPicks
+    ? t('tipster.roi_amount', { units: formatProfitUnits(tipster.roi, settledCount) })
+    : null;
   const winRateDisplay = hasSettledPicks ? `${Number(tipster.win_rate).toFixed(1)}%` : '—';
   const roiColor = tipster.roi > 0 ? 'text-[var(--success)]' : tipster.roi < 0 ? 'text-[var(--destructive)]' : 'text-[var(--text)]';
   return (
@@ -757,9 +762,14 @@ export default function TipsterProfileClient({
                 ) : null}
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-px mb-4 min-w-0 rounded-[var(--radius)] overflow-hidden border border-[var(--separator)] bg-[var(--separator)]">
-                <div className="bg-[var(--card)] p-3">
+                <div className="bg-[var(--card)] p-3" title={t('tipster.roi_hint')}>
                   <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)]">{t('tipster.roi')}</span>
                   <p className={`font-display font-semibold text-base ${roiColor}`} title={!hasSettledPicks && tipster.total_predictions ? t('tipster.stats_update') : undefined}>{roiDisplay}</p>
+                  {profitDisplay ? (
+                    <p className="text-[11px] text-[var(--text-muted)] tabular-nums" title={t('tipster.profit_hint', { n: String(settledCount) })}>
+                      {profitDisplay}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="bg-[var(--card)] p-3">
                   <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)]">{t('tipster.win_rate')}</span>

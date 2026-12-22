@@ -7,6 +7,11 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { getApiUrl } from '@/lib/site-config';
 import { AUTH_STORAGE_SYNC } from '@/lib/auth-storage-sync';
+import {
+  OPEN_ACCOUNT_SHEET_EVENT,
+  publishUnreadCount,
+  setAccountSheetReady,
+} from '@/lib/account-sheet-events';
 import { dropAuthIfUnauthorized, getAuthToken, clearAuthToken } from '@/lib/auth-token-storage';
 import { useLanguage } from '@/context/LanguageContext';
 import { useCurrency } from '@/context/CurrencyContext';
@@ -295,6 +300,21 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
       window.removeEventListener(AUTH_STORAGE_SYNC, onSameTab);
     };
   }, [syncAuth]);
+
+  useEffect(() => {
+    if (!isSignedIn) return;
+    setAccountSheetReady(true);
+    const open = () => setMobileOpen(true);
+    window.addEventListener(OPEN_ACCOUNT_SHEET_EVENT, open);
+    return () => {
+      setAccountSheetReady(false);
+      window.removeEventListener(OPEN_ACCOUNT_SHEET_EVENT, open);
+    };
+  }, [isSignedIn]);
+
+  useEffect(() => {
+    publishUnreadCount(isSignedIn ? unreadCount : 0);
+  }, [isSignedIn, unreadCount]);
 
   useEffect(() => {
     const token = getAuthToken();
@@ -798,8 +818,8 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
             )}
 
             {/* Locale stays in the main header on small screens; desktop uses TopBar. */}
-            <div className="br-mobile-header-ctrl flex md:hidden items-center gap-1">
-              <LocaleSwitchers tone="quiet" />
+            <div className="br-mobile-header-ctrl flex md:hidden items-center gap-1.5">
+              <LocaleSwitchers tone="icon" />
             </div>
             {!isAuthPath ? (
             <div className="lg:hidden flex items-center justify-end gap-1.5 min-w-0">
@@ -811,11 +831,14 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                     aria-expanded={mobileOpen}
                     aria-haspopup="true"
                     onClick={() => setMobileOpen(o => !o)}
-                    className="br-mobile-header-ctrl flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors"
+                    className="br-mobile-header-ctrl relative flex h-9 w-9 items-center justify-center rounded-full border border-[var(--separator)] bg-[var(--card)] text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors"
                   >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
                     </svg>
+                    {unreadCount > 0 ? (
+                      <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[var(--destructive)] ring-2 ring-[var(--card)]" aria-hidden />
+                    ) : null}
                   </button>
                   {mounted && (
                     <MobileAccountSheet
@@ -831,6 +854,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                       unreadCount={unreadCount}
                       onSignOut={signOut}
                       labels={{
+                        createPick: t('nav.create_pick'),
                         dashboard: t('nav.dashboard'),
                         profile: t('profile.title'),
                         wallet: t('nav.wallet'),
@@ -845,25 +869,16 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
                   )}
                 </>
               ) : (
-                <div className="lg:hidden flex items-center gap-1.5">
-                  <Link
-                    href="/login"
-                    className="br-mobile-header-ctrl shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors rounded-md"
-                  >
-                    {t('nav.login')}
-                  </Link>
-                  <Link
-                    href="/register"
-                    className={buttonClassName({
-                      size: 'sm',
-                      className:
-                        'br-mobile-header-cta shrink-0 whitespace-nowrap h-8 rounded-full px-3.5 text-xs font-semibold shadow-none',
-                    })}
-                  >
-                    <span className="sm:hidden">{t('nav.register_short')}</span>
-                    <span className="hidden sm:inline">{t('nav.register')}</span>
-                  </Link>
-                </div>
+                <Link
+                  href="/login"
+                  aria-label={t('nav.sign_in_or_join')}
+                  title={t('nav.sign_in_or_join')}
+                  className="br-mobile-header-cta flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] transition-colors"
+                >
+                  <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.85} viewBox="0 0 24 24" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+                  </svg>
+                </Link>
               )}
             </div>
             ) : null}

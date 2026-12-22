@@ -40,7 +40,7 @@ export async function generateMetadata({
     return {
       title: 'Football Predictions Marketplace — Today’s Picks',
       description:
-        'Browse today’s free and paid football predictions from verified tipsters. Refund-protected paid picks refund to your wallet if they lose or are cancelled after full time. Compare win rate and profit on GHS 100.',
+        'Browse today’s free and paid football predictions from verified tipsters. Refund-protected paid picks refund to your wallet if they lose or are cancelled after full time. Compare win rate and ROI.',
       robots: { index: false, follow: true },
     };
   }

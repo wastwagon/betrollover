@@ -160,8 +160,8 @@ export default async function How1x2PredictionsWorkPage() {
               </h2>
               <p>
                 {isFr
-                  ? 'Ne vous fiez jamais aux captures d’écran. Consultez l’historique réglé public, le nombre de pronostics validés et le profit sur 100 GHS. Sur BetRollover, chaque pronostic payant perdant est remboursé automatiquement sur votre portefeuille.'
-                  : 'Never rely on cherry-picked screenshots. Check settled public history, sample size, and profit per 100 GHS. On BetRollover, every paid marketplace pick refunds automatically to your wallet if it loses.'}
+                  ? 'Ne vous fiez jamais aux captures d’écran. Consultez l’historique réglé public, le nombre de pronostics validés et le ROI. Sur BetRollover, chaque pronostic payant perdant est remboursé automatiquement sur votre portefeuille.'
+                  : 'Never rely on cherry-picked screenshots. Check settled public history, sample size, and ROI. On BetRollover, every paid marketplace pick refunds automatically to your wallet if it loses.'}
               </p>
               <div className="pt-2 flex flex-wrap gap-2.5">
                 <Link

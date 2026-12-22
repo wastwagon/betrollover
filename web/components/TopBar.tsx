@@ -72,7 +72,7 @@ function Dropdown({
   return createPortal(panel, document.body);
 }
 
-export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | 'onSurface' | 'quiet' }) {
+export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | 'onSurface' | 'quiet' | 'icon' }) {
   const pathname = usePathname();
   const router = useRouter();
   const { language, languages, setLang } = useLanguage();
@@ -92,8 +92,12 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
     else if (code === 'en' && isFrPath) router.push((pathname.slice(3) || '/') + qs);
   };
 
+  const iconBtnCls =
+    'flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--separator)] bg-[var(--card)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors';
   const btnCls =
-    tone === 'quiet'
+    tone === 'icon'
+      ? `${iconBtnCls} w-9`
+      : tone === 'quiet'
       ? 'flex items-center gap-0.5 px-1.5 py-1 rounded-md text-[11px] font-semibold tracking-wide text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors'
       : tone === 'onSurface'
       ? 'flex items-center gap-1 px-2 py-1 rounded-md text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors text-xs font-medium border border-[var(--border)] bg-[var(--card)]'
@@ -106,16 +110,25 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
           type="button"
           ref={currencyBtnRef}
           onClick={() => { setLanguageOpen(false); setCurrencyOpen((v) => !v); }}
-          className={btnCls}
+          className={tone === 'icon' ? `${iconBtnCls} px-2.5` : btnCls}
           aria-label={`Change currency (currently ${currency.code})`}
           aria-haspopup="listbox"
           aria-expanded={currencyOpen}
         >
-          {tone === 'onPrimary' ? <span>{currency.flag}</span> : null}
-          <span>{currency.code}</span>
-          <svg className={`w-3 h-3 transition-transform ${currencyOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
+          {tone === 'icon' ? (
+            <>
+              <span className="text-[15px] leading-none" aria-hidden>{currency.flag}</span>
+              <span className="text-[12px] font-semibold tracking-wide text-[var(--text)]">{currency.code}</span>
+            </>
+          ) : (
+            <>
+              {tone === 'onPrimary' ? <span>{currency.flag}</span> : null}
+              <span>{currency.code}</span>
+              <svg className={`w-3 h-3 transition-transform ${currencyOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </>
+          )}
         </button>
         <Dropdown open={currencyOpen} onClose={() => setCurrencyOpen(false)} triggerRef={currencyBtnRef}>
           {currencies.map((c) => (
@@ -152,15 +165,25 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
           ref={languageBtnRef}
           onClick={() => { setCurrencyOpen(false); setLanguageOpen((v) => !v); }}
           className={btnCls}
+          title={tone === 'icon' ? language.code.toUpperCase() : undefined}
           aria-label={`Change language (currently ${language.code.toUpperCase()})`}
           aria-haspopup="listbox"
           aria-expanded={languageOpen}
         >
-          {tone === 'onPrimary' ? <span>{language.flag}</span> : null}
-          <span>{language.code.toUpperCase()}</span>
-          <svg className={`w-3 h-3 transition-transform ${languageOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
+          {tone === 'icon' ? (
+            <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+            </svg>
+          ) : (
+            <>
+              {tone === 'onPrimary' ? <span>{language.flag}</span> : null}
+              <span>{language.code.toUpperCase()}</span>
+              <svg className={`w-3 h-3 transition-transform ${languageOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </>
+          )}
         </button>
         <Dropdown open={languageOpen} onClose={() => setLanguageOpen(false)} triggerRef={languageBtnRef}>
           {languages.map((l) => (

@@ -10,6 +10,7 @@ import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { EscrowTrustCallout } from '@/components/EscrowTrustCallout';
 import { EmptyState } from '@/components/EmptyState';
 import { getApiUrl, getAvatarUrl, shouldUnoptimizeGoogleAvatar } from '@/lib/site-config';
+import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 import { fetchSellingThresholds, type SellingThresholds, SELLING_THRESHOLDS_FALLBACK } from '@/lib/selling-thresholds';
 import { useT } from '@/context/LanguageContext';
 import { PullToRefresh } from '@/components/ios/PullToRefresh';
@@ -170,7 +171,9 @@ export default function SubscriptionMarketplacePage() {
               const tip = row.tipster;
               const perf = row.performance;
               const settled = (perf?.wonPicks ?? 0) + (perf?.lostPicks ?? 0);
-              const roiDisplay = settled > 0 && perf ? t('tipster.roi_amount', { roi: Number(perf.roi).toFixed(2) }) : '—';
+              const roiDisplay = settled > 0 && perf ? formatRoiPercent(perf.roi) : '—';
+              const profitDisplay =
+                settled > 0 && perf ? t('tipster.roi_amount', { units: formatProfitUnits(perf.roi, settled) }) : null;
               const wrDisplay = settled > 0 && perf ? `${Number(perf.winRate).toFixed(1)}%` : '—';
               const tipsterUid = pkg.tipsterUserId;
               const alreadySubscribed =
@@ -227,6 +230,9 @@ export default function SubscriptionMarketplacePage() {
                         <div>
                           <span className="text-[var(--text-muted)] text-xs block">{t('tipster.roi')}</span>
                           <span className="font-bold text-emerald-600 dark:text-emerald-400">{roiDisplay}</span>
+                          {profitDisplay ? (
+                            <span className="block text-xs text-[var(--text-muted)] tabular-nums">{profitDisplay}</span>
+                          ) : null}
                         </div>
                         <div>
                           <span className="text-[var(--text-muted)] text-xs block">{t('tipster.win_rate')}</span>

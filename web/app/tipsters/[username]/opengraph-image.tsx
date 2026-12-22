@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getLocale, serverT } from '@/lib/i18n';
 import { fetchTipsterProfileForSeo } from '@/lib/seo/public-content';
+import { formatRoiPercent } from '@/lib/tipster-profit';
 
 export const runtime = 'nodejs';
 export const alt = 'BetRollover Verified Tipster Record';
@@ -21,7 +22,7 @@ export default async function TipsterOpenGraphImage({
   const handle = `@${tip?.username || username}`;
   const winRate = tip ? `${Number(tip.win_rate || 0).toFixed(1)}%` : '—';
   const roiNum = tip ? Number(tip.roi || 0) : 0;
-  const profitText = tip ? `${roiNum >= 0 ? '+' : '-'}GHS ${Math.abs(roiNum).toFixed(1)}` : '—';
+  const roiText = tip ? formatRoiPercent(roiNum) : '—';
   const settledCount = tip ? String(tip.total_predictions ?? 0) : '—';
 
   return new ImageResponse(
@@ -108,7 +109,7 @@ export default async function TipsterOpenGraphImage({
                 {serverT('seo.og_tipster_profit', locale)}
               </span>
               <span style={{ fontSize: '36px', fontWeight: 800, color: roiNum >= 0 ? '#34d399' : '#f87171' }}>
-                {profitText}
+                {roiText}
               </span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>

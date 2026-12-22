@@ -16,6 +16,7 @@ import { FixtureLiveChip } from '@/components/FixtureLiveChip';
 import { useLanguage, useT, type SupportedLanguage } from '@/context/LanguageContext';
 import { formatDateTimeShort } from '@/lib/intl-locale';
 import { formatTipsterRankHash } from '@/lib/tipster-rank-ui';
+import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 import { KickoffUrgencyLine } from '@/components/KickoffUrgencyLine';
 import { EscrowTrustCallout } from '@/components/EscrowTrustCallout';
 import { EscrowPurchaseTimeline } from '@/components/EscrowPurchaseTimeline';
@@ -1105,11 +1106,21 @@ export default function CouponDetailPage({
                       </p>
                       <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wide">{t('pick_detail.tipster_grid_win_rate')}</p>
                     </div>
-                    <div className="text-center">
+                    <div className="text-center" title={t('tipster.roi_hint')}>
                       <p className="text-sm font-semibold text-[var(--text)]">
-                        {coupon.tipster.roi != null ? t('tipster.roi_amount', { roi: Number(coupon.tipster.roi).toFixed(2) }) : '—'}
+                        {coupon.tipster.roi != null ? formatRoiPercent(coupon.tipster.roi) : '—'}
                       </p>
                       <p className="text-[10px] text-[var(--text-muted)] tracking-wide">{t('pick_detail.tipster_grid_roi')}</p>
+                      {coupon.tipster.roi != null && coupon.tipster.wonPicks + coupon.tipster.lostPicks > 0 ? (
+                        <p className="text-[10px] text-[var(--text-muted)] tabular-nums">
+                          {t('tipster.roi_amount', {
+                            units: formatProfitUnits(
+                              coupon.tipster.roi,
+                              coupon.tipster.wonPicks + coupon.tipster.lostPicks,
+                            ),
+                          })}
+                        </p>
+                      ) : null}
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-semibold text-[var(--text)]">{coupon.tipster.totalPicks}</p>

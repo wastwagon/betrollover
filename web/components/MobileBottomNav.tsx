@@ -1,15 +1,32 @@
 'use client';
 
-import { useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { hapticLight } from '@/lib/haptic';
 import { localizeHref, stripLocalePrefix } from '@/lib/locale-path';
 import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
+import { AUTH_STORAGE_SYNC } from '@/lib/auth-storage-sync';
+import { getAuthToken } from '@/lib/auth-token-storage';
+import { lastUnreadCount, requestAccountSheet, UNREAD_COUNT_EVENT } from '@/lib/account-sheet-events';
 
 type NavItemId = 'home' | 'free_vip' | 'rollover' | 'marketplace' | 'tipsters' | 'create';
+
+/** Pages reached from the account sheet; the Me tab reads as active on them. */
+const ACCOUNT_PATHS = [
+  '/dashboard',
+  '/profile',
+  '/wallet',
+  '/earnings',
+  '/my-picks',
+  '/my-purchases',
+  '/invite',
+  '/subscriptions',
+  '/notifications',
+  '/create-pick',
+];
 
 interface NavItem {
   id: NavItemId;
@@ -71,7 +88,16 @@ function RolloverIcon({ active }: { active?: boolean }) {
   );
 }
 
-function buildNavItems(freeVipOn: boolean): NavItem[] {
+function MeIcon({ active }: { active?: boolean }) {
+  return (
+    <svg className="w-6 h-6 shrink-0" fill={active ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24" strokeWidth={active ? 0 : 1.8}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+    </svg>
+  );
+}
+
+/** Signed-in users get the Me tab in Create's slot; Create moves to the top of the account sheet. */
+function buildNavItems(freeVipOn: boolean, signedIn: boolean): NavItem[] {
   return [
     { id: 'home', href: '/', labelKey: 'header.home' },
     freeVipOn
@@ -79,7 +105,7 @@ function buildNavItems(freeVipOn: boolean): NavItem[] {
       : { id: 'rollover', href: '/rollover', labelKey: 'nav.rollover_short', primary: true },
     { id: 'marketplace', href: '/marketplace', labelKey: 'nav.bottom_picks' },
     { id: 'tipsters', href: '/tipsters', labelKey: 'nav.tipsters_short' },
-    { id: 'create', href: '/create-pick', labelKey: 'nav.pick_tab' },
+    ...(signedIn ? [] : [{ id: 'create' as const, href: '/create-pick', labelKey: 'nav.pick_tab' }]),
   ];
 }
 
@@ -108,16 +134,44 @@ function shouldHideNav(pathname: string): boolean {
 
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+  const [unread, setUnread] = useState(0);
+
+  const syncAuth = useCallback(() => setSignedIn(!!getAuthToken()), []);
 
   useLayoutEffect(() => {
     setMounted(true);
-  }, []);
+    syncAuth();
+    setUnread(lastUnreadCount());
+  }, [pathname, syncAuth]);
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === 'token' || e.key === null) syncAuth();
+    };
+    const onUnread = (e: Event) => setUnread((e as CustomEvent<number>).detail ?? 0);
+    window.addEventListener('storage', onStorage);
+    window.addEventListener(AUTH_STORAGE_SYNC, syncAuth);
+    window.addEventListener(UNREAD_COUNT_EVENT, onUnread);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener(AUTH_STORAGE_SYNC, syncAuth);
+      window.removeEventListener(UNREAD_COUNT_EVENT, onUnread);
+    };
+  }, [syncAuth]);
 
   if (!mounted || shouldHideNav(pathname)) return null;
 
-  const navItems = buildNavItems(isFreeVipEnabled());
+  const navItems = buildNavItems(isFreeVipEnabled(), signedIn);
+  const path = stripLocalePrefix(pathname);
+  const meActive = ACCOUNT_PATHS.some((p) => path === p || path.startsWith(p + '/'));
+  const openAccount = () => {
+    hapticLight();
+    if (!requestAccountSheet()) router.push(localizeHref('/dashboard', pathname));
+  };
 
   const nav = (
     <nav
@@ -169,6 +223,28 @@ export function MobileBottomNav() {
               </Link>
             );
         })}
+        {signedIn ? (
+          <button
+            type="button"
+            onClick={openAccount}
+            aria-label={unread > 0 ? `${t('nav.me_tab')} (${unread})` : t('nav.me_tab')}
+            aria-haspopup="dialog"
+            className={`flex flex-1 min-w-0 flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-[0.98] min-h-[52px] touch-manipulation relative ${meActive ? 'text-[var(--primary)] bg-[var(--primary)]/8' : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--border)]/30'}`}
+          >
+            {meActive && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-[var(--primary)]" aria-hidden />}
+            <span className="relative inline-flex">
+              <MeIcon active={meActive} />
+              {unread > 0 ? (
+                <span className="absolute -right-2 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--destructive)] px-1 text-[9px] font-bold text-white ring-2 ring-[var(--card)]">
+                  {unread > 9 ? '9+' : unread}
+                </span>
+              ) : null}
+            </span>
+            <span className={`text-[10px] sm:text-[11px] font-medium truncate w-full text-center leading-tight ${meActive ? 'font-semibold' : ''}`}>
+              {t('nav.me_tab')}
+            </span>
+          </button>
+        ) : null}
       </div>
     </nav>
   );

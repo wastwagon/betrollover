@@ -138,6 +138,21 @@
     --chrome-bg: rgba(23, 24, 28, 0.92);
 }
 
+/* Pick cards keep the brand emerald for actions; won/lost use their own green and a deeper red. */
+.pick-card-palette {
+  --success: #15803d;
+  --success-light: #dcfce7;
+  --destructive: #c8372d;
+  --destructive-light: #fdecea;
+}
+
+:root[data-theme='dark'] .pick-card-palette {
+  --success: #4ade80;
+  --success-light: rgba(74, 222, 128, 0.14);
+  --destructive: #f87171;
+  --destructive-light: rgba(248, 113, 113, 0.14);
+}
+
 
 * {
   -webkit-tap-highlight-color: transparent;

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useT } from '@/context/LanguageContext';
 import type { TipsterCardData } from '@/components/TipsterCard';
+import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 
 type TipsterCompareBarProps = {
   selected: TipsterCardData[];
@@ -47,10 +48,16 @@ export function TipsterCompareBar({ selected, onClear, onRemove }: TipsterCompar
                   <p className="text-[10px] text-[var(--text-muted)] truncate">@{tip.username}</p>
                 </Link>
                 <dl className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px]">
-                  <div>
+                  <div title={t('tipster.roi_hint')}>
                     <dt className="text-[var(--text-muted)]">{t('tipster.roi')}</dt>
                     <dd className="font-bold tabular-nums text-[var(--text)]">
-                      {settled > 0 ? t('tipster.roi_amount', { roi: Number(tip.roi).toFixed(2) }) : '—'}
+                      {settled > 0 ? formatRoiPercent(tip.roi) : '—'}
+                    </dd>
+                  </div>
+                  <div title={t('tipster.profit_hint', { n: String(settled) })}>
+                    <dt className="text-[var(--text-muted)]">{t('tipster.profit_label')}</dt>
+                    <dd className="font-bold tabular-nums text-[var(--text)]">
+                      {settled > 0 ? t('tipster.roi_amount', { units: formatProfitUnits(tip.roi, settled) }) : '—'}
                     </dd>
                   </div>
                   <div>

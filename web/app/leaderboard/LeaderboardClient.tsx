@@ -24,6 +24,7 @@ import {
 } from '@betrollover/shared-types';
 import { isFootballOnlyDiscovery } from '@/lib/football-only-discovery';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
+import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { SegmentedControl } from '@/components/ios/SegmentedControl';
 
@@ -509,11 +510,16 @@ export default function LeaderboardPage({
                     </span>
                     <span className="text-[11px] text-[var(--text-muted)]">{t('tipster.win_rate')}</span>
                   </div>
-                  <div className="hidden lg:flex flex-col items-center">
+                  <div
+                    className="hidden lg:flex flex-col items-center"
+                    title={t('tipster.profit_hint', { n: String(settledCount) })}
+                  >
                     <span className={`text-sm font-bold tabular-nums ${roi > 0 ? 'text-[var(--success)]' : roi < 0 ? 'text-[var(--destructive)]' : 'text-[var(--text)]'}`}>
-                      {roi > 0 ? '+' : roi < 0 ? '-' : ''}GHS {Math.abs(roi).toFixed(1)}
+                      {formatRoiPercent(roi)}
                     </span>
-                    <span className="text-[11px] text-[var(--text-muted)]">{t('tipster.roi')}</span>
+                    <span className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                      {t('tipster.roi_amount', { units: formatProfitUnits(roi, settledCount) })}
+                    </span>
                   </div>
                   <div className="hidden lg:flex flex-col items-center">
                     <span className="text-sm font-bold text-[var(--text)]">{entry.total_predictions}</span>
@@ -530,8 +536,11 @@ export default function LeaderboardPage({
                     <span className={`text-xs font-bold tabular-nums ${winRate >= 60 ? 'text-[var(--success)]' : 'text-[var(--text)]'}`}>
                       {winRate.toFixed(0)}% {t('tipster.win_rate_short')}
                     </span>
-                    <span className={`text-xs font-bold tabular-nums ${roi > 0 ? 'text-[var(--success)]' : 'text-[var(--destructive)]'}`}>
-                      {roi > 0 ? '+' : roi < 0 ? '-' : ''}GHS {Math.abs(roi).toFixed(1)} {t('tipster.roi')}
+                    <span className={`text-xs font-bold tabular-nums ${roi > 0 ? 'text-[var(--success)]' : roi < 0 ? 'text-[var(--destructive)]' : 'text-[var(--text)]'}`}>
+                      {formatRoiPercent(roi)} {t('tipster.roi')}
+                    </span>
+                    <span className="text-xs text-[var(--text-muted)] tabular-nums">
+                      {t('tipster.roi_amount', { units: formatProfitUnits(roi, settledCount) })}
                     </span>
                   </div>
 

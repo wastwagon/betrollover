@@ -8,6 +8,7 @@ import {
   truncateMetaDescription,
 } from '@/lib/seo/public-content';
 import { TIPSTER_SLUG_REDIRECTS } from '@/lib/seo/tipster-slug-redirects';
+import { formatRoiPercent } from '@/lib/tipster-profit';
 
 export async function generateMetadata({
   params,
@@ -37,8 +38,7 @@ export async function generateMetadata({
 
   const tip = result.data.tipster;
   const title = `${tip.display_name} (@${tip.username})`;
-  const roiNum = Number(tip.roi || 0);
-  const profitLabel = `${roiNum >= 0 ? '+' : '-'}GHS ${Math.abs(roiNum).toFixed(1)} ${serverT('tipster.roi', locale)}`;
+  const profitLabel = `${formatRoiPercent(tip.roi)} ${serverT('tipster.roi', locale)}`;
   const statsLine = `${Number(tip.win_rate).toFixed(1)}% ${serverT('tipster.win_rate', locale)} · ${profitLabel}`;
   const description = truncateMetaDescription(
     tip.bio?.trim() || `${statsLine} · ${tip.total_predictions} ${serverT('tipster.predictions', locale)}`,

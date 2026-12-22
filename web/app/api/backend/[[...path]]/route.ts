@@ -24,6 +24,8 @@ async function proxyRequest(request: NextRequest, path: string[]) {
     const contentType = request.headers.get('content-type');
     if (contentType) headers.set('Content-Type', contentType);
     init.body = request.body;
+    // Node's fetch requires duplex when streaming a request body (otherwise 502 "duplex option is required").
+    (init as RequestInit & { duplex: 'half' }).duplex = 'half';
   }
 
   try {

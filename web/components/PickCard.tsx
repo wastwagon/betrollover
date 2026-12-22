@@ -19,6 +19,7 @@ import {
   LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING,
 } from '@betrollover/shared-types';
 import { KickoffUrgencyLine } from '@/components/KickoffUrgencyLine';
+import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 import { FixtureLiveChip } from '@/components/FixtureLiveChip';
 import { BookingCodeCopyBlock } from '@/components/BookingCodeCopyBlock';
 import { BottomSheet } from '@/components/ios/BottomSheet';
@@ -88,8 +89,9 @@ const SPORT_META: Record<string, { label: string }> = {
   multi: { label: 'Multi-Sport' },
 };
 
-const SPORT_CHIP =
-  'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--fill-secondary)] text-[var(--text-muted)] border border-[var(--separator)]';
+/** One quiet style for every meta chip, so the brand colour stays reserved for the CTA. */
+const META_CHIP =
+  'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--fill-secondary)] text-[var(--text)]';
 
 /** Default states already implied by an upcoming kickoff. Showing them again reads as a second status. */
 function restingPickStatus(value: string | null | undefined): boolean {
@@ -103,6 +105,27 @@ function restingPickStatus(value: string | null | undefined): boolean {
     s === 'ns' ||
     s === 'not_started' ||
     s === 'scheduled'
+  );
+}
+
+/** Card rows are single-line; the bracketed explainer stays in the row title and the detail sheet. */
+function compactOutcomeLabel(prediction: string | null | undefined): string {
+  return formatFootballOutcomeLabel(prediction).replace(/\s*\([^)]*\)\s*$/, '');
+}
+
+/** Each side truncates on its own so a long home name never hides the away team. */
+function MatchName({ pick }: { pick: Pick }) {
+  const home = pick.homeTeamName?.trim();
+  const away = pick.awayTeamName?.trim();
+  if (!home || !away) {
+    return <span className="min-w-0 truncate">{pick.matchDescription}</span>;
+  }
+  return (
+    <span className="flex min-w-0 items-baseline gap-1">
+      <span className="min-w-0 truncate">{home}</span>
+      <span className="flex-shrink-0 text-[11px] font-medium text-[var(--text-muted)]">vs</span>
+      <span className="min-w-0 truncate">{away}</span>
+    </span>
   );
 }
 
@@ -268,24 +291,26 @@ export function PickCard({
     isAccaDeskTipsterType(tipsterType)
   );
 
+  const settledCount = tipster ? tipster.wonPicks + tipster.lostPicks : 0;
+  const earlySample = settledCount > 0 && settledCount < LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING;
+  const roiValue = Number(tipster?.roi ?? 0);
+  const roiTone =
+    settledCount === 0 || Math.abs(roiValue) < 1
+      ? 'text-[var(--text)]'
+      : roiValue > 0
+        ? 'text-[var(--success)]'
+        : 'text-[var(--destructive)]';
+
   const picksN = tipster?.totalPicks ?? totalPicks;
   const picksCountLabel =
     picksN === 1 ? t('pick_card.picks_abbrev_one') : t('pick_card.picks_abbrev', { n: String(picksN) });
 
   const legsOnCard = (showFullDetails || showLockedPreview) && picks.length > 0;
-  const visibleLegCount = !legsOnCard
-    ? 0
-    : showLockedPreview && !showFullDetails
-      ? Math.min(picks.length, 3)
-      : expandableLegs
-        ? legsExpanded
-          ? picks.length
-          : Math.min(picks.length, collapsedLegCount)
-        : Math.min(picks.length, 3);
-  const legsTruncated = legsOnCard && picks.length > visibleLegCount;
-  /** Legs already name every match. Repeat the count only when some rows are hidden. */
-  const showMatchSummary = !legsOnCard || totalPicks > 1 || legsTruncated;
-  const showCouponStatus = !!displayStatus && !restingPickStatus(displayStatus);
+  /** Settled legs already carry their own won/lost chips; repeating the slip result adds noise. */
+  const showCouponStatus =
+    !!displayStatus &&
+    !restingPickStatus(displayStatus) &&
+    !(showFullDetails && ['won', 'lost', 'void'].includes(displayStatus));
   const sportKey = sport?.toLowerCase() || '';
   /** Football is the marketplace default — keep the chip for other sports only. */
   const showSportChip = Boolean(sportKey && sportKey !== 'football' && SPORT_META[sportKey]);
@@ -319,159 +344,163 @@ export function PickCard({
   return (
     <>
       <article
-        className={`card-gradient rounded-[var(--radius-lg,1rem)] overflow-hidden hover:border-[var(--primary)]/25 transition-colors duration-200 flex flex-col relative border border-[var(--separator)] bg-[var(--card)] ${className}`}
+        className={`pick-card-palette group relative flex flex-col overflow-hidden rounded-[1.25rem] border border-[var(--separator)] bg-[var(--card)] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-18px_rgba(15,23,42,0.22)] transition-[box-shadow,border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--primary)]/30 hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_18px_36px_-18px_rgba(15,23,42,0.3)] ${className}`}
       >
-        {/* Top-right: Acca Desk Today / Tomorrow only (follow lives on tipster cards) */}
-        {deskBoard ? (
-          <div className="absolute top-2.5 right-2.5 z-10">
-            <span
-              className="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--primary)] text-white"
-              title={
-                deskBoard === 'tomorrow'
-                  ? t('pick_card.desk_tomorrow_title')
-                  : t('pick_card.desk_today_title')
-              }
-            >
-              {deskBoard === 'tomorrow' ? t('pick_card.desk_tomorrow') : t('pick_card.desk_today')}
-            </span>
-          </div>
-        ) : null}
-        <div className="p-3.5 sm:p-4 flex flex-col flex-1">
-          {/* Tipster Performance Header - compact */}
+        <div className="flex flex-1 flex-col gap-3.5 p-4 sm:p-5">
           {(tipster || title) && (
-            <div className={`mb-2.5 pb-2.5 border-b border-[var(--separator)] ${deskBoard ? 'pr-16' : ''}`}>
-              <div className="flex items-center gap-2.5">
-                {tipster?.avatarUrl && !avatarError ? (
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-[var(--fill-secondary)] relative">
-                    <Image
-                      src={getAvatarUrl(tipster.avatarUrl, 32)!}
-                      alt={tipster.displayName}
-                      width={32}
-                      height={32}
-                      className="w-full h-full object-cover"
-                      unoptimized={shouldUnoptimizeGoogleAvatar(getAvatarUrl(tipster.avatarUrl, 32))}
-                      onError={() => setAvatarError(true)}
-                    />
-                  </div>
-                ) : (
-                  <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold ${tipster ? tipsterRankBadgeClass(tipster.rank) : 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}>
-                    {tipster ? tipsterRankBadgeContent(tipster.rank) : '?'}
-                  </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <p className="font-semibold text-[13px] leading-tight text-[var(--text)] break-words min-w-0" title={tipster ? `${t('pick_card.tipster')}: ${tipster.displayName}` : t('pick_card.tipster')}>
-                      {tipster?.displayName || t('pick_card.tipster')}
-                    </p>
-                    {isAutomatedTipster ? <AiTipsterBadge className="shrink-0 scale-90 origin-left" tipsterType={tipsterType} /> : null}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 min-w-0">
-                    <span className="text-[11px] text-[var(--text-muted)] tabular-nums">
-                      {picksCountLabel}
-                    </span>
-                    <span
-                      className="text-[11px] font-semibold text-[var(--success)] tabular-nums"
-                      title={
-                        tipster?.winRate != null
-                          ? t('pick_card.win_rate', { rate: Number(tipster.winRate).toFixed(2) })
-                          : undefined
-                      }
-                    >
-                      {tipster?.winRate != null
-                        ? t('pick_card.win_rate', { rate: Number(tipster.winRate).toFixed(2) })
-                        : '—'}
-                    </span>
-                    {tipster?.roi != null && (
+            <header className="flex items-center gap-3 min-w-0">
+              {tipster?.avatarUrl && !avatarError ? (
+                <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-full bg-[var(--fill-secondary)] ring-1 ring-[var(--separator)]">
+                  <Image
+                    src={getAvatarUrl(tipster.avatarUrl, 40)!}
+                    alt={tipster.displayName}
+                    width={40}
+                    height={40}
+                    className="h-full w-full object-cover"
+                    unoptimized={shouldUnoptimizeGoogleAvatar(getAvatarUrl(tipster.avatarUrl, 40))}
+                    onError={() => setAvatarError(true)}
+                  />
+                </div>
+              ) : (
+                <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold ${tipster ? tipsterRankBadgeClass(tipster.rank) : 'bg-[var(--fill-secondary)] text-[var(--text-muted)]'}`}>
+                  {tipster ? tipsterRankBadgeContent(tipster.rank) : '?'}
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p
+                  className="truncate text-[15px] font-semibold leading-tight text-[var(--text)]"
+                  title={tipster ? `${t('pick_card.tipster')}: ${tipster.displayName}` : t('pick_card.tipster')}
+                >
+                  {tipster?.displayName || t('pick_card.tipster')}
+                </p>
+                <div className="mt-1 flex items-center gap-x-1.5 min-w-0 overflow-hidden whitespace-nowrap text-[12px] text-[var(--text-muted)] tabular-nums">
+                  {isAutomatedTipster ? <AiTipsterBadge className="shrink-0" tone="neutral" tipsterType={tipsterType} /> : null}
+                  <span>{picksCountLabel}</span>
+                  {earlySample ? (
+                    <>
+                      <span aria-hidden>·</span>
                       <span
-                        className={`text-[11px] font-semibold tabular-nums ${
-                          Number(tipster.roi) > 0
-                            ? 'text-[var(--success)]'
-                            : Number(tipster.roi) < 0
-                              ? 'text-[var(--destructive)]'
-                              : 'text-[var(--text-muted)]'
-                        }`}
-                        title={t('pick_card.roi_label', { roi: Number(tipster.roi).toFixed(1) })}
-                      >
-                        {t('pick_card.roi_short', { roi: Number(tipster.roi).toFixed(2) })}
-                      </span>
-                    )}
-                    {tipster &&
-                      tipster.wonPicks + tipster.lostPicks > 0 &&
-                      tipster.wonPicks + tipster.lostPicks < LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING && (
-                      <span
-                        className="text-[11px] font-medium text-[var(--text-muted)]"
                         title={t('tipster.early_sample_hint', {
                           n: String(LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING),
                         })}
                       >
                         {t('tipster.early_sample')}
                       </span>
-                    )}
-                  </div>
-                </div>
-                <div className="flex-shrink-0 flex items-center gap-1">
-                  {avgRating != null && avgRating > 0 && (
-                    <span className="flex items-center gap-0.5">
-                      <span className="text-[var(--accent)] text-[12px]" aria-hidden>
-                        ★
-                      </span>
-                      <span className="text-[11px] font-semibold text-[var(--accent)] tabular-nums">
+                    </>
+                  ) : null}
+                  {avgRating != null && avgRating > 0 ? (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span className="font-semibold text-[var(--accent)]">
+                        <span aria-hidden>★ </span>
                         {Number(avgRating).toFixed(1)}
+                        {reviewCount != null && reviewCount > 0 ? (
+                          <span className="font-normal text-[var(--text-muted)]"> ({reviewCount})</span>
+                        ) : null}
                       </span>
-                      {reviewCount != null && reviewCount > 0 && (
-                        <span className="text-[11px] text-[var(--text-muted)]">({reviewCount})</span>
-                      )}
-                    </span>
-                  )}
+                    </>
+                  ) : null}
                 </div>
               </div>
-            </div>
+              {deskBoard ? (
+                <span
+                  className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[var(--separator)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text)]"
+                  title={
+                    deskBoard === 'tomorrow'
+                      ? t('pick_card.desk_tomorrow_title')
+                      : t('pick_card.desk_today_title')
+                  }
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--primary)]" aria-hidden />
+                  {deskBoard === 'tomorrow' ? t('pick_card.desk_tomorrow') : t('pick_card.desk_today')}
+                </span>
+              ) : null}
+            </header>
           )}
 
-          {/* Coupon title & summary. Team names live on the legs when those rows are on the card. */}
-          <div className="mb-2.5">
-            {legsOnCard ? (
-              <>
-                {displayTitle ? <h3 className="sr-only">{displayTitle}</h3> : null}
-                {showMatchSummary ? (
-                  <p className="text-[13px] font-semibold tabular-nums text-[var(--text)]">
-                    {legsTruncated
-                      ? t('pick_card.picks_odds', {
-                          n: String(totalPicks),
-                          odds: Number(totalOdds).toFixed(2),
-                        })
-                      : t('pick_card.combined_odds', { odds: Number(totalOdds).toFixed(2) })}
-                  </p>
-                ) : null}
-              </>
-            ) : (
-              <div className="flex items-start justify-between gap-2 min-w-0">
-                {headingTitle ? (
-                  <h3
-                    className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-[var(--text)] line-clamp-2"
-                    title={headingTitle}
-                  >
-                    {headingTitle}
-                  </h3>
-                ) : (
-                  <span className="flex-1 min-w-0" aria-hidden />
-                )}
-                <span className="text-[12px] text-[var(--text-muted)] whitespace-nowrap flex-shrink-0 tabular-nums pt-0.5">
-                  {t('pick_card.picks_odds', { n: String(totalPicks), odds: Number(totalOdds).toFixed(2) })}
-                </span>
+          {tipster ? (
+            <dl className="grid grid-cols-3 divide-x divide-[var(--separator)] rounded-xl bg-[var(--fill-secondary)]/70 py-2">
+              <div className="min-w-0 px-2 text-center">
+                <dt className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                  {t('tipster.win_rate_short')}
+                </dt>
+                <dd className="mt-0.5 text-[15px] font-bold tabular-nums text-[var(--text)]">
+                  {settledCount > 0 && tipster.winRate != null ? `${Number(tipster.winRate).toFixed(1)}%` : '—'}
+                </dd>
               </div>
-            )}
-            <KickoffUrgencyLine picks={picks} compact className={legsOnCard && !showMatchSummary ? '' : 'mt-1.5'} />
-            {createdAt ? (
-              <span className="sr-only">
-                {t('pick_card.created')} {formatDateTimeShort(createdAt, lang)}
-              </span>
-            ) : null}
+              <div className="min-w-0 px-2 text-center" title={t('tipster.roi_hint')}>
+                <dt className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                  {t('tipster.roi')}
+                </dt>
+                <dd className={`mt-0.5 text-[15px] font-bold tabular-nums ${roiTone}`}>
+                  {settledCount > 0 && tipster.roi != null ? formatRoiPercent(tipster.roi) : '—'}
+                </dd>
+              </div>
+              <div
+                className="min-w-0 px-2 text-center"
+                title={t('tipster.profit_hint', { n: String(settledCount) })}
+              >
+                <dt className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                  {t('tipster.profit_label')}
+                </dt>
+                <dd className={`mt-0.5 truncate text-[15px] font-bold tabular-nums ${roiTone}`}>
+                  {settledCount > 0 && tipster.roi != null ? (
+                    <>
+                      {formatProfitUnits(tipster.roi, settledCount)}
+                      <span className="ml-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                        {t('tipster.units_short')}
+                      </span>
+                    </>
+                  ) : (
+                    '—'
+                  )}
+                </dd>
+              </div>
+            </dl>
+          ) : null}
+
+          {/* Team names live on the leg rows when they are on the card; the heading stays for SEO. */}
+          <div className="flex items-end justify-between gap-4 min-w-0">
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)] tabular-nums">
+                {totalPicks === 1
+                  ? t('pick_card.selections_one')
+                  : t('pick_card.selections_other', { n: String(totalPicks) })}
+              </p>
+              {legsOnCard ? (
+                displayTitle ? <h3 className="sr-only">{displayTitle}</h3> : null
+              ) : headingTitle ? (
+                <h3
+                  className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-[var(--text)]"
+                  title={headingTitle}
+                >
+                  {headingTitle}
+                </h3>
+              ) : null}
+              <KickoffUrgencyLine picks={picks} className="mt-1" />
+              {createdAt ? (
+                <span className="sr-only">
+                  {t('pick_card.created')} {formatDateTimeShort(createdAt, lang)}
+                </span>
+              ) : null}
+            </div>
+            <div className="flex-shrink-0 text-right">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                {t('pick_card.combined_odds_label')}
+              </p>
+              <p className="mt-0.5 font-display text-[1.25rem] font-bold leading-none tracking-tight tabular-nums text-[var(--text)]">
+                {Number(totalOdds).toFixed(2)}
+              </p>
+            </div>
+          </div>
+
+          {showMetaChips || (price > 0 && priceDisplay) ? (
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {showMetaChips ? (
-            <div className="flex flex-wrap items-center gap-1.5 mt-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {showFreeVip ? (
                 <span
-                  className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20"
+                  className={META_CHIP}
                   title={t('free_vip.badge_hint')}
                 >
                   {t('free_vip.badge')}
@@ -479,14 +508,14 @@ export function PickCard({
               ) : null}
               {purchaseActivityLabel && (
                 <span
-                  className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--primary-light)] text-[var(--primary)] border border-[var(--primary)]/20"
+                  className={META_CHIP}
                   title={isFree ? t('pick_card.badge_free_unlocks_hint') : t('pick_card.badge_purchases_hint')}
                 >
                   {purchaseActivityLabel}
                 </span>
               )}
               {showSportChip ? (
-                <span className={SPORT_CHIP}>{SPORT_META[sportKey].label}</span>
+                <span className={META_CHIP}>{SPORT_META[sportKey].label}</span>
               ) : null}
               {showCouponStatus && displayStatus ? (
                 <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium ${statusColor}`}>
@@ -494,23 +523,24 @@ export function PickCard({
                 </span>
               ) : null}
               {requiresSubscription ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
+                <span className={META_CHIP}>
                   {t('pick_card.vip_included')}
                 </span>
               ) : null}
             </div>
-            ) : null}
+            ) : <span aria-hidden />}
             {price > 0 && priceDisplay && (
-              <div className="mt-2">
-                <span className="text-[17px] font-semibold tracking-tight text-[var(--text)]">
+              <p className="ml-auto text-right">
+                <span className="text-[17px] font-bold tracking-tight tabular-nums text-[var(--text)]">
                   {priceDisplay.primary}
                 </span>
                 {priceDisplay.original && (
                   <span className="ml-1.5 text-[11px] text-[var(--text-muted)]">({priceDisplay.original})</span>
                 )}
-              </div>
+              </p>
             )}
           </div>
+          ) : null}
 
           {showFullDetails && bookmakerKey && bookingCode ? (
             <BookingCodeCopyBlock
@@ -524,8 +554,8 @@ export function PickCard({
 
           {/* Pick Details - Show for free or purchased picks */}
           {showFullDetails && picks.length > 0 && (
-            <div className="mb-2 flex-1">
-              <ul className="space-y-1">
+            <div className="flex-1">
+              <ul className="divide-y divide-[var(--separator)] overflow-hidden rounded-xl border border-[var(--separator)]">
                 {(expandableLegs && !legsExpanded ? picks.slice(0, collapsedLegCount) : picks.slice(0, expandableLegs ? picks.length : 3)).map((p, i) => {
                   const matchDate = p.matchDate ? new Date(p.matchDate) : null;
                   const pickSettled = ['won', 'lost'].includes(p.result || '');
@@ -536,28 +566,45 @@ export function PickCard({
                     !pickSettled &&
                     ['1H', '2H', 'HT', 'ET', 'P', 'BT', 'LIVE'].includes(p.fixtureStatus || '');
                   const isFinished = pickSettled || ['FT', 'AET', 'PEN'].includes(p.fixtureStatus || '');
+                  const legResult = p.result || p.status;
+                  const showLegResult = !!legResult && !restingPickStatus(legResult);
                   return (
-                    <li key={i} className="flex flex-col gap-0 text-[11px]">
-                      <div className="flex flex-col gap-0.5 min-w-0">
-                        <span className={`text-[var(--text)] font-medium flex items-start gap-1 min-w-0 ${isStarted ? 'line-through opacity-60' : ''}`}>
+                    <li key={i} className="flex items-center gap-3 px-3 py-2.5">
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className="flex items-center gap-1.5 min-w-0 text-[13px] font-semibold leading-snug text-[var(--text)]"
+                          title={p.matchDescription}
+                        >
                           {(p.homeTeamLogo || p.awayTeamLogo || p.homeCountryCode || p.awayCountryCode) && (
-                            <span className="flex items-center gap-0.5 flex-shrink-0 pt-0.5">
-                              <TeamBadge logo={p.homeTeamLogo} countryCode={p.homeCountryCode} name={p.homeTeamName || undefined} size={14} />
-                              <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={14} />
+                            <span className="flex flex-shrink-0 items-center gap-0.5">
+                              <TeamBadge logo={p.homeTeamLogo} countryCode={p.homeCountryCode} name={p.homeTeamName || undefined} size={16} />
+                              <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={16} />
                             </span>
                           )}
-                          <span className="min-w-0 break-words leading-snug">{p.matchDescription}</span>
-                        </span>
-                        <span className="text-[var(--text-muted)] text-[11px] tabular-nums leading-snug">
-                          {formatFootballOutcomeLabel(p.prediction)} @ {Number(p.odds || 0).toFixed(2)}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5 flex-wrap">
+                          <MatchName pick={p} />
+                        </p>
+                        <p
+                          className="mt-1 flex items-baseline gap-1.5 min-w-0 whitespace-nowrap text-[12px] leading-snug"
+                          title={formatFootballOutcomeLabel(p.prediction)}
+                        >
+                          <span className="flex-shrink-0 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                            {t('pick_card.leg_tip_label')}
+                          </span>
+                          <span className="min-w-0 truncate font-medium text-[var(--text)]">
+                            {compactOutcomeLabel(p.prediction)}
+                          </span>
+                        </p>
                         {(matchDate || hasLiveScore) && (
-                          isFinished ? (
-                            <span className="text-[11px] font-semibold text-[var(--success)] tabular-nums">
-                              {hasLiveScore ? `FT ${p.homeScore}-${p.awayScore}` : 'FT'}
-                            </span>
+                          <div className="mt-1 flex items-center gap-1.5 min-w-0 overflow-hidden whitespace-nowrap text-[11px] tabular-nums">
+                          {isFinished ? (
+                            <>
+                              <span className="flex-shrink-0 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                                {t('pick_card.leg_result_label')}
+                              </span>
+                              <span className="flex-shrink-0 font-semibold text-[var(--text)]">
+                                {hasLiveScore ? `FT ${p.homeScore}-${p.awayScore}` : 'FT'}
+                              </span>
+                            </>
                           ) : isLive ? (
                             <FixtureLiveChip
                               label={
@@ -565,38 +612,41 @@ export function PickCard({
                                   ? `${formatLiveFixturePeriod(p.fixtureStatus, p.fixtureStatusElapsed)} ${p.homeScore}-${p.awayScore}`
                                   : formatLiveFixturePeriod(p.fixtureStatus, p.fixtureStatusElapsed)
                               }
-                              className="text-[11px] px-1.5 py-px"
+                              className="flex-shrink-0 text-[11px] px-1.5 py-px"
                             />
                           ) : isStarted ? (
-                            <span className="text-[11px] font-medium text-[var(--primary)]">
+                            <span className="flex-shrink-0 font-medium text-[var(--primary)]">
                               {t('kickoff.started_short')}
                             </span>
-                          ) : matchDate ? (
-                            <span className="text-xs text-[var(--text-muted)] tabular-nums">
-                              {formatDateTimeShort(matchDate, lang)}
-                            </span>
-                          ) : null
-                        )}
-                        {(hasLiveScore || ((p.result || p.status) && !restingPickStatus(p.result || p.status))) && (
-                          <div className="flex items-center gap-1">
-                            {hasLiveScore && !isFinished && (
-                              <span className="text-[11px] font-bold text-[var(--primary)] bg-[var(--primary)]/10 px-1.5 py-0.5 rounded">
-                                {p.homeScore} - {p.awayScore}
+                          ) : null}
+                          {matchDate ? (
+                            <>
+                              {isFinished || isLive || isStarted ? (
+                                <span className="flex-shrink-0 text-[var(--text-muted)]" aria-hidden>·</span>
+                              ) : null}
+                              <span className="min-w-0 truncate text-[var(--text-muted)]">
+                                {formatDateTimeShort(matchDate, lang)}
                               </span>
-                            )}
-                            {(p.result || p.status) && !restingPickStatus(p.result || p.status) && (
-                              <span className={`text-[11px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-md ${resultChipClass(p.result || p.status)}`}>
-                                {p.result || p.status}
-                              </span>
-                            )}
+                            </>
+                          ) : null}
                           </div>
                         )}
+                      </div>
+                      <div className="flex flex-shrink-0 flex-col items-end gap-1">
+                        <span className="rounded-lg bg-[var(--fill-secondary)] px-2 py-1 text-[13px] font-bold leading-none tabular-nums text-[var(--text)]">
+                          {Number(p.odds || 0).toFixed(2)}
+                        </span>
+                        {showLegResult ? (
+                          <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${resultChipClass(legResult)}`}>
+                            {legResult}
+                          </span>
+                        ) : null}
                       </div>
                     </li>
                   );
                 })}
                 {expandableLegs && picks.length > collapsedLegCount ? (
-                  <li>
+                  <li className="px-3 py-1.5">
                     <button
                       type="button"
                       onClick={() => setLegsExpanded((v) => !v)}
@@ -608,7 +658,7 @@ export function PickCard({
                     </button>
                   </li>
                 ) : !expandableLegs && picks.length > 3 ? (
-                  <li className="text-xs text-[var(--text-muted)] italic">
+                  <li className="px-3 py-2 text-xs text-[var(--text-muted)]">
                     {t('pick_card.more_picks', { n: String(picks.length - 3) })}
                   </li>
                 ) : null}
@@ -618,33 +668,51 @@ export function PickCard({
 
           {/* Public preview for gated paid picks — teams / kickoff / market / odds stay visible */}
           {showLockedPreview && (
-            <div className="mb-2 flex-1">
-              <ul className="space-y-1">
+            <div className="flex-1">
+              <ul className="divide-y divide-[var(--separator)] overflow-hidden rounded-xl border border-[var(--separator)]">
                 {picks.slice(0, 3).map((p, i) => (
-                  <li key={i} className="flex flex-col gap-0 text-[11px]">
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <span className="text-[var(--text)] font-medium flex items-start gap-1 min-w-0">
+                  <li key={i} className="flex items-center gap-3 px-3 py-2.5">
+                    <div className="min-w-0 flex-1">
+                      <p
+                        className="flex items-center gap-1.5 min-w-0 text-[13px] font-semibold leading-snug text-[var(--text)]"
+                        title={p.matchDescription}
+                      >
                         {(p.homeTeamLogo || p.awayTeamLogo || p.homeCountryCode || p.awayCountryCode) && (
-                          <span className="flex items-center gap-0.5 flex-shrink-0 pt-0.5">
-                            <TeamBadge logo={p.homeTeamLogo} countryCode={p.homeCountryCode} name={p.homeTeamName || undefined} size={14} />
-                            <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={14} />
+                          <span className="flex flex-shrink-0 items-center gap-0.5">
+                            <TeamBadge logo={p.homeTeamLogo} countryCode={p.homeCountryCode} name={p.homeTeamName || undefined} size={16} />
+                            <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={16} />
                           </span>
                         )}
-                        <span className="min-w-0 break-words leading-snug">{p.matchDescription}</span>
-                      </span>
-                      <span className="text-[var(--text-muted)] text-[11px] tabular-nums leading-snug">
-                        {formatFootballOutcomeLabel(p.prediction)}
-                        {p.odds != null ? ` @ ${Number(p.odds || 0).toFixed(2)}` : ''}
-                      </span>
+                        <MatchName pick={p} />
+                      </p>
+                      <p
+                        className="mt-1 flex items-baseline gap-1.5 min-w-0 whitespace-nowrap text-[12px] leading-snug"
+                        title={formatFootballOutcomeLabel(p.prediction)}
+                      >
+                        <span className="flex-shrink-0 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                          {t('pick_card.leg_tip_label')}
+                        </span>
+                        <span className="min-w-0 truncate font-medium text-[var(--text)]">
+                          {compactOutcomeLabel(p.prediction)}
+                        </span>
+                      </p>
+                      {p.leagueLabel || p.matchDate ? (
+                        <p className="mt-1 flex items-center gap-1.5 min-w-0 whitespace-nowrap text-[11px] text-[var(--text-muted)] tabular-nums">
+                          {p.matchDate ? <span className="flex-shrink-0">{formatDateTimeShort(p.matchDate, lang)}</span> : null}
+                          {p.leagueLabel && p.matchDate ? <span className="flex-shrink-0" aria-hidden>·</span> : null}
+                          {p.leagueLabel ? <span className="min-w-0 truncate">{p.leagueLabel}</span> : null}
+                        </p>
+                      ) : null}
                     </div>
-                    <span className="text-[11px] text-[var(--text-muted)] tabular-nums flex flex-wrap gap-x-1.5">
-                      {p.leagueLabel ? <span>{p.leagueLabel}</span> : null}
-                      {p.matchDate ? <span>{formatDateTimeShort(p.matchDate, lang)}</span> : null}
-                    </span>
+                    {p.odds != null ? (
+                      <span className="flex-shrink-0 rounded-lg bg-[var(--fill-secondary)] px-2 py-1 text-[13px] font-bold leading-none tabular-nums text-[var(--text)]">
+                        {Number(p.odds || 0).toFixed(2)}
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
-              <p className="mt-1.5 text-[11px] text-[var(--text-muted)] text-center pick-reasoning-gate">
+              <p className="mt-2 text-[11px] text-[var(--text-muted)] text-center pick-reasoning-gate">
                 {requiresSubscription
                   ? t('pick_card.subscribe_to_view')
                   : viewOnly || isFree
@@ -656,7 +724,7 @@ export function PickCard({
 
           {/* Locked Message when no public leg preview is available */}
           {!showFullDetails && !showLockedPreview && (
-            <div className="mb-2 flex-1 flex items-center justify-center bg-[var(--fill-secondary)] rounded-md py-2 px-2">
+            <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-[var(--separator)] bg-[var(--fill-secondary)]/60 px-3 py-4">
               <div className="text-center">
                 <svg
                   className="mx-auto mb-0.5 h-4 w-4 text-[var(--text-muted)]"
@@ -682,21 +750,22 @@ export function PickCard({
             </div>
           )}
 
-          {socialEnabled && (
-            <PickSocialBar
-              pickId={id}
-              reactionCount={reactionCount}
-              hasReacted={hasReacted}
-              commentCount={commentCount}
-              socialCountsFromServer={socialCountsFromServer}
-              enabled
-              loginRedirectPath={loginRedirectPath}
-              onCountsChange={onSocialCountsChange}
-            />
-          )}
-
-          {/* Action Button - purchased, viewOnly, or free: View; else purchase */}
-          <div className="mt-auto pt-3 border-t border-[var(--separator)]">
+          <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[var(--separator)] pt-3">
+            {socialEnabled && (
+              <div className="flex-shrink-0">
+                <PickSocialBar
+                  pickId={id}
+                  reactionCount={reactionCount}
+                  hasReacted={hasReacted}
+                  commentCount={commentCount}
+                  socialCountsFromServer={socialCountsFromServer}
+                  enabled
+                  loginRedirectPath={loginRedirectPath}
+                  onCountsChange={onSocialCountsChange}
+                />
+              </div>
+            )}
+            <div className="min-w-[9rem] flex-1">
             {showAccessCTA ? (
               <Link
                 href={detailsHref ?? `/coupons/${id}`}
@@ -738,6 +807,7 @@ export function PickCard({
                 {t('pick_card.top_up_wallet')}
               </Link>
             )}
+            </div>
           </div>
         </div>
       </article>

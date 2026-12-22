@@ -12,6 +12,7 @@ import { TipsterTrustStrip } from '@/components/TipsterTrustStrip';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { TIPSTER_ACTIVE_WITHIN_DAYS, TIPSTER_FORM_POST_CAP } from '@betrollover/shared-types';
 import { Button } from '@/components/ui/Button';
+import { formatProfitUnits, formatRoiPercent } from '@/lib/tipster-profit';
 
 export interface TipsterCardData {
   id: number;
@@ -70,10 +71,11 @@ export function TipsterCard({
   const showAvatar = tipster.avatar_url && !avatarError;
   const settledCount = (tipster.total_wins ?? 0) + (tipster.total_losses ?? 0);
   const hasSettledPicks = settledCount > 0;
-  /** Label already says “Profit on GHS 100”; keep the value short so it does not wrap. */
-  const roiAmountDisplay = hasSettledPicks
-    ? t('tipster.roi_amount', { roi: Number(tipster.roi).toFixed(2) })
-    : '—';
+  const roiDisplay = hasSettledPicks ? formatRoiPercent(tipster.roi) : '—';
+  const profitDisplay = hasSettledPicks
+    ? t('tipster.roi_amount', { units: formatProfitUnits(tipster.roi, settledCount) })
+    : null;
+  const profitHint = t('tipster.profit_hint', { n: String(settledCount) });
   const winRateDisplay = hasSettledPicks ? `${Number(tipster.win_rate).toFixed(2)}%` : '—';
   const roiPositive = tipster.roi > 0;
   const roiNegative = tipster.roi < 0;
@@ -159,7 +161,7 @@ export function TipsterCard({
         {/* Metric grid — 2×2 on premium so ROI/Form stay readable on compact cards. */}
         {premium ? (
           <div className="mb-2 grid grid-cols-2 gap-x-3 gap-y-3 rounded-lg border border-[var(--primary)]/20 bg-[var(--primary)]/5 px-2.5 py-2.5 min-w-0">
-            <div className="min-w-0 overflow-hidden">
+            <div className="min-w-0 overflow-hidden" title={t('tipster.roi_hint')}>
               <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)] truncate">
                 {t('tipster.roi')}
               </p>
@@ -172,8 +174,13 @@ export function TipsterCard({
                       : 'text-[var(--text)]'
                 }`}
               >
-                {roiAmountDisplay}
+                {roiDisplay}
               </p>
+              {profitDisplay ? (
+                <p className="text-[11px] text-[var(--text-muted)] tabular-nums truncate" title={profitHint}>
+                  {profitDisplay}
+                </p>
+              ) : null}
             </div>
             <div
               className="min-w-0 overflow-hidden"
@@ -205,7 +212,7 @@ export function TipsterCard({
           </div>
         ) : (
           <>
-            <div className="border-t border-[var(--separator)] pt-3 mb-3 text-center">
+            <div className="border-t border-[var(--separator)] pt-3 mb-3 text-center" title={t('tipster.roi_hint')}>
               <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)] mb-0.5">
                 {t('tipster.roi')}
               </p>
@@ -218,8 +225,13 @@ export function TipsterCard({
                       : 'text-[var(--text)]'
                 }`}
               >
-                {roiAmountDisplay}
+                {roiDisplay}
               </p>
+              {profitDisplay ? (
+                <p className="mt-1 text-xs text-[var(--text-muted)] tabular-nums" title={profitHint}>
+                  {t('tipster.profit_label')}: {profitDisplay}
+                </p>
+              ) : null}
             </div>
             <dl className="grid grid-cols-3 gap-px rounded-lg overflow-hidden border border-[var(--separator)] bg-[var(--separator)] mb-3">
               <div className="bg-[var(--card)] px-1.5 sm:px-2 py-2.5 text-center min-w-0 overflow-hidden">
