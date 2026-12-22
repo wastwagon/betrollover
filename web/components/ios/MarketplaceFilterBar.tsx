@@ -106,7 +106,9 @@ export function MarketplaceFilterBar({
           options={[
             { value: 'all' as const, label: labels.all, count: dayCounts?.all },
             { value: 'today' as const, label: labels.dayToday, count: dayCounts?.today },
-            { value: 'tomorrow' as const, label: labels.dayTomorrow, count: dayCounts?.tomorrow },
+            ...((dayCounts?.tomorrow ?? 0) > 0 || dayFilter === 'tomorrow'
+              ? [{ value: 'tomorrow' as const, label: labels.dayTomorrow, count: dayCounts?.tomorrow }]
+              : []),
           ]}
           value={dayFilter}
           onChange={onDayFilterChange}

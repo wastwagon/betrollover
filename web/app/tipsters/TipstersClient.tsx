@@ -230,15 +230,15 @@ export default function TipstersPage({
         >
         <PageHeader
           label={t('nav.tipsters')}
-          title={t('seo.tipsters_title').split(' | ')[0]}
-          tagline={t('seo.tipsters_desc')}
+          title={t('tipster.directory_title')}
+          tagline={t('tipster.directory_tagline')}
         />
         {/* Full-width ad */}
         <div className="mb-6 w-full">
           <AdSlot zoneSlug="tipsters-full" fullWidth className="w-full max-w-3xl mx-auto" />
         </div>
         {/* Contextual smart buttons — no hamburger needed */}
-        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-6 min-w-0 max-w-full">
+        <div className="hidden sm:flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-6 min-w-0 max-w-full">
           <Link
             href="/leaderboard"
             className={buttonClassName({ variant: 'secondary', size: 'sm', className: 'w-full sm:w-auto' })}

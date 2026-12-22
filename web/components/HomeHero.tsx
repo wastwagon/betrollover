@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { getApiUrl } from '@/lib/site-config';
 import { useLanguage, useT } from '@/context/LanguageContext';
 import { formatInteger } from '@/lib/intl-locale';
-import { useCurrency } from '@/context/CurrencyContext';
 import type { HomePublicStats } from '@/lib/home-public-data';
 import { HomeNativeMatchRail } from '@/components/HomeNativeMatchRail';
 import type { TodayMatchRow } from '@/lib/home-today-matches';
@@ -20,18 +19,18 @@ const defaultStats: HomePublicStats = {
   totalPaidOut: 0,
 };
 
-type StatKey = 'verified' | 'marketplacePurchases' | 'paidOut';
+type StatKey = 'verified' | 'settledPicks' | 'marketplacePurchases';
 
 const STAT_HINT_KEYS: Record<StatKey, string> = {
   verified: 'home.stats_hint_tipsters',
+  settledPicks: 'home.stats_hint_settled_picks',
   marketplacePurchases: 'home.stats_hint_marketplace_purchases',
-  paidOut: 'home.stats_hint_paid_out',
 };
 
 const STAT_LABEL_KEYS: Record<StatKey, string> = {
   verified: 'home.stats_tipsters',
+  settledPicks: 'home.stats_picks',
   marketplacePurchases: 'home.stats_marketplace_purchases',
-  paidOut: 'home.stats_paid_out',
 };
 
 export interface HomeHeroProps {
@@ -48,7 +47,6 @@ export function HomeHero({
 }: HomeHeroProps) {
   const t = useT();
   const { lang } = useLanguage();
-  const { format } = useCurrency();
   const [stats, setStats] = useState<HomePublicStats | null>(initialStats);
 
   useEffect(() => {
@@ -75,12 +73,11 @@ export function HomeHero({
   }, [initialStats]);
 
   const s = stats || initialStats || defaultStats;
-  const paidOutFormatted = format(s.totalPaidOut).primary;
 
   const statItems: { key: StatKey; value: string }[] = [
     { key: 'verified', value: formatInteger(s.verifiedTipsters, lang) },
+    { key: 'settledPicks', value: formatInteger(s.totalPicks, lang) },
     { key: 'marketplacePurchases', value: formatInteger(s.successfulPurchases, lang) },
-    ...(s.totalPaidOut > 0 ? [{ key: 'paidOut' as const, value: paidOutFormatted }] : []),
   ];
 
   return (

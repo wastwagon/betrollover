@@ -11,6 +11,7 @@ describe('telegram-slip clarity helpers', () => {
       isMatchListPickTitle('2-match pick: Van vs Ararat-Armenia + El Bayadh vs Taghit, 20 Nov 2026'),
     ).toBe(true);
     expect(isMatchListPickTitle('Arsenal vs Chelsea, 10 Nov 2026')).toBe(true);
+    expect(isMatchListPickTitle('Van vs Ararat-Armenia + El Bayadh vs Taghit, 20 Nov 2026')).toBe(true);
     expect(isMatchListPickTitle('AccaSure1X2 · Home or Draw')).toBe(false);
     expect(isMatchListPickTitle('Sure Mix')).toBe(false);
   });

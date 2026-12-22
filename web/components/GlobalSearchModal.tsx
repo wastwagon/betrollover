@@ -7,6 +7,7 @@ import { getApiUrl } from '@/lib/site-config';
 import { FREE_VIP_HREF, isFreeVipEnabled } from '@/lib/free-vip';
 import { localizeHref } from '@/lib/locale-path';
 import { useT } from '@/context/LanguageContext';
+import { displayPickHeading } from '@betrollover/shared-types';
 
 interface SearchTipster {
   username: string;
@@ -70,7 +71,16 @@ async function loadSearchIndex(): Promise<SearchCache> {
     const list = Array.isArray(raw?.items) ? raw.items : Array.isArray(raw) ? raw : [];
     for (const item of list) {
       if (typeof item?.id !== 'number') continue;
-      const title = typeof item.title === 'string' && item.title.trim() ? item.title.trim() : `Pick #${item.id}`;
+      const storedTitle = typeof item.title === 'string' && item.title.trim() ? item.title.trim() : '';
+      const titleLegs = Array.isArray(item.picks)
+        ? item.picks.map((p: { matchDescription?: string; homeTeamName?: string; awayTeamName?: string; matchDate?: string }) => ({
+            homeTeam: p.homeTeamName,
+            awayTeam: p.awayTeamName,
+            matchDescription: p.matchDescription,
+            matchDate: p.matchDate,
+          }))
+        : [];
+      const title = displayPickHeading(storedTitle, titleLegs, `Pick #${item.id}`);
       const tipsterName =
         typeof item.tipster?.displayName === 'string'
           ? item.tipster.displayName
@@ -90,7 +100,7 @@ async function loadSearchIndex(): Promise<SearchCache> {
         totalOdds: item.totalOdds != null ? Number(item.totalOdds) : undefined,
         price: item.price != null ? Number(item.price) : undefined,
         tipsterName,
-        searchBlob: `${title} ${tipsterName || ''} ${legsText}`.toLowerCase(),
+        searchBlob: `${title} ${storedTitle} ${tipsterName || ''} ${legsText}`.toLowerCase(),
       });
     }
   }

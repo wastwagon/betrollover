@@ -43,7 +43,7 @@ const fr: Record<string, string> = {
   'nav.subscription_marketplace': 'Abonnements VIP',
   'nav.league_tables': 'Classements',
   /** Libellés courts — barre d’onglets mobile */
-  'nav.bottom_picks': 'Marché',
+  'nav.bottom_picks': 'Pronos',
   'nav.bottom_purchases': 'Achats',
   'nav.bottom_account': 'Compte',
   'nav.bottom_subscribe': 'S’abonner',
@@ -166,11 +166,11 @@ const fr: Record<string, string> = {
   'home.hero_title': 'Pronostics football vérifiés avec remboursement garanti.',
   'home.seo_body_h2': 'Ce qu\'est BetRollover',
   'home.seo_body_p1':
-    'BetRollover est une marketplace de pronostics football basée au Ghana. Un tipster est une personne ou un compte IA qui publie des tips. Beaucoup de tipsters du classement public sont des comptes IA gérés par la plateforme ; les tipsters humains sont des personnes qui vendent leurs propres tips. Les cotes sont le prix qu\'un bookmaker affiche pour une sélection — nous les montrons pour comparer ; nous ne prenons pas l\'argent que vous misez. Les tipsters publient. Vous achetez un tip si vous le souhaitez. Vous ne placez pas de paris sur BetRollover. Nous ne sommes pas un bookmaker. Si vous pariez ensuite, c\'est ailleurs, chez un bookmaker.',
+    'BetRollover est une marketplace de pronostics football basée au Ghana. Les tipsters — personnes et comptes IA de la plateforme — publient des tips. Vous achetez un tip si vous le souhaitez. Vous ne placez pas de paris sur BetRollover. Nous ne sommes pas un bookmaker. Les portefeuilles utilisent le cedi ghanéen (GHS).',
   'home.seo_body_p2':
     'Le public principal est le Ghana, puis le Nigeria, le Kenya, l\'Afrique du Sud et l\'Afrique francophone. Les portefeuilles utilisent le cedi ghanéen (GHS). Rechargez et retirez avec les méthodes affichées dans votre compte lorsqu\'elles sont actives. Créez un compte, ajoutez de l\'argent, puis achetez un pick ou ouvrez un tip gratuit.',
   'home.seo_body_p3':
-    'Les pronostics marketplace payants ont une protection d\'achat. Quand vous achetez un pick payant, le tipster n\'est pas payé tant que chaque sélection n\'a pas un résultat confirmé. Si le pick perd, le prix est remboursé automatiquement sur votre portefeuille. Les tips gratuits ne coûtent rien. Les plans tipster sont des abonnements séparés. Les picks VIP perdants ne sont pas remboursés comme les picks marketplace. Les frais VIP ne sont rendus que si zéro pick VIP est publié pendant votre période.',
+    'Les picks marketplace payants ont une protection d\'achat : si le pick perd ou est annulé après confirmation du résultat, le prix revient sur votre portefeuille. Les plans tipster sont des abonnements séparés avec leur propre règle de remboursement.',
   'home.seo_body_p4':
     'Avant d\'acheter, lisez le record à résultat confirmé de chaque tipster : taux de victoire, profit pour 100 GHS misés et forme récente. Utilisez le marketplace pour les tips du jour, le guide Ghana, la page d\'achat pour les plans tipster, et Comment ça marche pour les remboursements. Les guides courts couvrent la protection d\'achat, les stats et le classement. « Vérifié » signifie que le compte a passé les contrôles plateforme — ce n\'est pas une promesse de profit.',
   'home.seo_body_p5':
@@ -279,7 +279,7 @@ const fr: Record<string, string> = {
   'home.marketplace_active_title': 'Activité des meilleurs tipsters',
   'home.marketplace_active_sub':
     'Pronostics en direct des pronostiqueurs du classement général ayant un historique suffisant et un profit positif sur 100 GHS.',
-  'home.marketplace_active_cta': 'Voir tous les tipsters',
+  'home.marketplace_active_cta': 'Voir tous les pronostics',
   'home.marketplace_login_to_browse': 'Connectez-vous pour voir les pronostics du marché en direct.',
   'home.how_it_works': 'Comment Ça Marche',
   'home.for_buyers': 'Pour les acheteurs',
@@ -1343,6 +1343,7 @@ const fr: Record<string, string> = {
   'tipster.win_rate': 'Taux de Victoire',
   'tipster.total_picks': 'Total des Pronostics',
   'tipster.roi': 'Profit / 100 GHS',
+  'tipster.roi_amount': 'GHS {roi}',
   'tipster.followers': 'Abonnés',
   'tipster.follow': 'Suivre',
   'tipster.unfollow': 'Se désabonner',
@@ -1359,6 +1360,8 @@ const fr: Record<string, string> = {
   'tipster.total_picks_short': 'Pronos',
   'tipster.settled_short': 'Réglés',
   'tipster.rating_histogram': 'Répartition des notes',
+  'tipster.directory_title': 'Tipsters football',
+  'tipster.directory_tagline': 'Comparez le taux de victoire, le profit pour 100 GHS et la forme récente.',
   'tipster.period_alltime': 'Tout le temps',
   'tipster.period_monthly': 'Ce mois-ci',
   'tipster.period_weekly': 'Cette semaine',
@@ -2051,7 +2054,7 @@ const fr: Record<string, string> = {
   'seo.marketplace_desc':
     'Parcourez les pronostics football gratuits et payants de pronostiqueurs vérifiés. Les pronostics payants sont remboursés sur votre portefeuille s’ils perdent. Comparez taux de victoire et rendement. Pas un bookmaker. 18+.',
   'marketplace.seo_intro':
-    'Le marketplace recense les pronostics football publiés par les tipsters. Chaque carte indique le tipster, le taux de réussite, le marché, la cote et l’heure du coup d’envoi. Les pronostics gratuits affichent la sélection ; les pronostics payants se débloquent après achat et sont remboursés au portefeuille s’ils perdent ou sont annulés après confirmation du résultat. BetRollover n’est pas un bookmaker. 18+.',
+    'Les pronostics football du jour, avec équipes, cotes et coup d’envoi sur chaque carte. Les picks payants se débloquent après achat et sont remboursés s’ils perdent ou sont annulés. BetRollover n’est pas un bookmaker. 18+.',
   'seo.marketplace_title_multisport': 'Marketplace pronostics sportifs — du jour',
   'seo.marketplace_desc_multisport':
     'Parcourez les pronostics de tipsters vérifiés — football et plus. Comparez taux de victoire et ROI. Pronostics gratuits et payants ; protection d’achat si un pick payant perd.',
@@ -2110,6 +2113,8 @@ const fr: Record<string, string> = {
     'Exemple chiffré de capitalisation avec la mise d’exemple de la campagne (100 GHS par défaut) et le multiplicateur cible sur les sept jours. Le jour 7 montre l’exemple de récolte si tous les coupons passent, puis le cycle repart. Ce ne sont pas des paiements.',
   'seo.subscriptions_account_desc':
     'Vos abonnements VIP actifs et coupons inclus. Connexion requise — page compte, pas une landing publique.',
+  'leaderboard.page_title': 'Classement des tipsters',
+  'leaderboard.page_tagline': 'Tipsters actifs classés par forme récente et profit pour 100 GHS.',
   'leaderboard.empty_logged_sub':
     'Aucun tipster ne correspond à ce filtre pour le moment. Essayez une autre période ou un autre sport, ou parcourez tous les profils.',
   'leaderboard.empty_logged_cta': 'Voir tous les tipsters',
@@ -2183,7 +2188,7 @@ const fr: Record<string, string> = {
   'picks.archive.custom_to': 'Au',
   'picks.archive.apply_range': 'Appliquer',
   'picks.archive.range_hint':
-    'Les stats et la liste utilisent les pronostics marketplace réglés (mis à jour) sur des jours civils UTC dans cette plage.',
+    'Résultats confirmés dans cette plage de dates.',
   'picks.archive.total_settled': 'Total réglés',
   'picks.archive.won': 'Gagnés',
   'picks.archive.lost': 'Perdus',

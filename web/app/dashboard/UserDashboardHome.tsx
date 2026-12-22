@@ -25,6 +25,7 @@ import type { PickSocialCounts } from '@/components/pick-social/PickSocialBar';
 import { SegmentedControl } from '@/components/ios/SegmentedControl';
 import { useRouter } from 'next/navigation';
 import { resultChipClass } from '@/lib/result-chip';
+import { displayPickHeading } from '@betrollover/shared-types';
 import { EmptyState } from '@/components/EmptyState';
 import { DashboardActionGroups } from './DashboardActionGroups';
 import { StatCard } from './StatCard';
@@ -472,7 +473,7 @@ export function UserDashboardHome({
                         <div className="flex-1 min-w-0">
                           {purchase.pick.title ? (
                             <p className="text-sm font-semibold text-[var(--text)] truncate">
-                              {purchase.pick.title}
+                              {displayPickHeading(purchase.pick.title, [], t('seo.pick_fallback_title'))}
                             </p>
                           ) : null}
                           <p className="text-[13px] text-[var(--text-muted)]">

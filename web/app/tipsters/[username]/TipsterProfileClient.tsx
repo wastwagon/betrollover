@@ -103,7 +103,7 @@ interface SubscriptionPackage {
 
 type TipsterPerformancePeriod = 'all' | 'week' | 'month' | 'd60' | 'd90';
 
-const TIPSTER_PERFORMANCE_OPTIONS: TipsterPerformancePeriod[] = ['all', 'week', 'month', 'd60', 'd90'];
+const TIPSTER_PERFORMANCE_OPTIONS: TipsterPerformancePeriod[] = ['all', 'week', 'month', 'd90'];
 
 const TIPSTER_PERFORMANCE_LABELS: Record<TipsterPerformancePeriod, string> = {
   all: 'tipster.period_alltime',
@@ -553,7 +553,7 @@ export default function TipsterProfileClient({
   const { tipster, marketplace_coupons, archived_coupons = [], is_following } = profile;
 
   const hasSettledPicks = (tipster.total_wins ?? 0) + (tipster.total_losses ?? 0) > 0;
-  const roiDisplay = hasSettledPicks ? `${Number(tipster.roi).toFixed(2)}%` : '—';
+  const roiDisplay = hasSettledPicks ? t('tipster.roi_amount', { roi: Number(tipster.roi).toFixed(2) }) : '—';
   const winRateDisplay = hasSettledPicks ? `${Number(tipster.win_rate).toFixed(1)}%` : '—';
   const roiColor = tipster.roi > 0 ? 'text-[var(--success)]' : tipster.roi < 0 ? 'text-[var(--destructive)]' : 'text-[var(--text)]';
   return (

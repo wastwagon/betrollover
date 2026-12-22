@@ -1,14 +1,20 @@
 /**
- * Public-facing pick titles for SEO, H1, list link text and share copy.
+ * Public-facing pick titles for SEO, list link text and share copy.
  *
- * Multi-match: "2-match pick: [Home1] vs [Away1] + [Home2] vs [Away2], [D Mon YYYY]"
- * Single: "[Home] vs [Away], [D Mon YYYY]"
+ * Multi-match SEO: "[Home1] vs [Away1] + [Home2] vs [Away2], [D Mon YYYY]"
+ * Single SEO: "[Home] vs [Away], [D Mon YYYY]"
  *
- * Publishers may append a machine stamp " · YYYY-MM-DD" (desk day) and/or " · #id".
- * Strip those for display with stripPickTitleMachineStamp / displayPickTitle.
+ * Visible headings use match names only. Publishers may append a machine stamp
+ * " · YYYY-MM-DD" (desk day) and/or " · #id". Strip those with
+ * stripPickTitleMachineStamp / displayPickTitle.
+ *
+ * Older stored titles used a "2-match pick:" prefix. Display helpers still
+ * recognise and rewrite that form.
  */
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+const GENERATED_MATCH_PICK_PREFIX = /^\d+-match pick:\s*/i;
+const TRAILING_PICK_DATE = /,\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{4}\s*$/i;
 
 export function formatPickKickoffDate(date: Date | string | null | undefined): string | null {
   if (!date) return null;
@@ -44,6 +50,21 @@ function teamsFromLeg(leg: PickSeoTitleLeg): { home: string; away: string } | nu
   return parseTeamsFromMatchDescription(leg.matchDescription);
 }
 
+function uniqueMatchPairs(legs: PickSeoTitleLeg[]): { home: string; away: string }[] {
+  const list = Array.isArray(legs) ? legs.filter(Boolean) : [];
+  const pairs: { home: string; away: string }[] = [];
+  const seen = new Set<string>();
+  for (const leg of list) {
+    const teams = teamsFromLeg(leg);
+    if (!teams) continue;
+    const key = `${teams.home.toLowerCase()} vs ${teams.away.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    pairs.push(teams);
+  }
+  return pairs;
+}
+
 /** Remove desk-day ISO stamp and prediction-id suffix for public display. */
 export function stripPickTitleMachineStamp(title: string | null | undefined): string {
   let t = (title || '').trim();
@@ -51,6 +72,22 @@ export function stripPickTitleMachineStamp(title: string | null | undefined): st
   t = t.replace(/\s·\s#\d+\s*$/u, '').trim();
   t = t.replace(/\s·\s\d{4}-\d{2}-\d{2}\s*$/u, '').trim();
   return t;
+}
+
+/** Drop the old "2-match pick:" prefix from stored titles. */
+export function stripGeneratedPickTitlePrefix(title: string | null | undefined): string {
+  return (title || '').replace(GENERATED_MATCH_PICK_PREFIX, '').trim();
+}
+
+function stripTrailingPickDate(title: string): string {
+  return title.replace(TRAILING_PICK_DATE, '').trim();
+}
+
+/**
+ * Unique "Home vs Away" lines from legs, in fixture order.
+ */
+export function pickMatchHeadings(legs: PickSeoTitleLeg[]): string[] {
+  return uniqueMatchPairs(legs).map((p) => `${p.home} vs ${p.away}`);
 }
 
 /**
@@ -61,31 +98,36 @@ export function buildPickSeoTitle(legs: PickSeoTitleLeg[]): string | null {
   const list = Array.isArray(legs) ? legs.filter(Boolean) : [];
   if (list.length === 0) return null;
 
-  const pairs: { home: string; away: string }[] = [];
-  for (const leg of list) {
-    const teams = teamsFromLeg(leg);
-    if (!teams) continue;
-    pairs.push(teams);
-  }
+  const pairs = uniqueMatchPairs(list);
   if (pairs.length === 0) return null;
 
   const dateStr =
     list.map((l) => formatPickKickoffDate(l.matchDate)).find(Boolean) || null;
 
-  if (pairs.length === 1) {
-    const base = `${pairs[0].home} vs ${pairs[0].away}`;
-    return dateStr ? `${base}, ${dateStr}` : base;
-  }
-
   const matchList = pairs.map((p) => `${p.home} vs ${p.away}`).join(' + ');
-  const n = pairs.length;
-  const base = `${n}-match pick: ${matchList}`;
-  return dateStr ? `${base}, ${dateStr}` : base;
+  return dateStr ? `${matchList}, ${dateStr}` : matchList;
+}
+
+/** True for auto-built match-list titles, including the old "2-match pick:" form. */
+export function isGeneratedPickTitle(
+  title: string | null | undefined,
+  legs: PickSeoTitleLeg[] = [],
+): boolean {
+  const stored = stripGeneratedPickTitlePrefix(stripPickTitleMachineStamp(title));
+  if (!stored) return true;
+  if (isLegacyGenericPickTitle(title) || isLegacyGenericPickTitle(stored)) return true;
+  if (GENERATED_MATCH_PICK_PREFIX.test((title || '').trim())) return true;
+  const seo = buildPickSeoTitle(legs);
+  if (seo && (stored === seo || stored === stripTrailingPickDate(seo))) return true;
+  const heading = pickMatchHeadings(legs).join(' + ');
+  if (heading && stored === heading) return true;
+  if (TRAILING_PICK_DATE.test(stored) && /\bvs\.?\b/i.test(stored)) return true;
+  return false;
 }
 
 /**
  * Prefer SEO title from legs; otherwise strip machine stamps from stored title.
- * Replaces legacy desk / generic titles when legs are available.
+ * Replaces legacy desk / generated match-list titles when legs are available.
  */
 export function displayPickTitle(
   storedTitle: string | null | undefined,
@@ -93,12 +135,29 @@ export function displayPickTitle(
   fallback = 'Football pick',
 ): string {
   const seo = buildPickSeoTitle(legs);
-  const stored = stripPickTitleMachineStamp(storedTitle);
-  if (seo && (!stored || isLegacyGenericPickTitle(storedTitle) || isLegacyGenericPickTitle(stored))) {
-    return seo;
-  }
-  if (seo && stored.includes('· #')) return seo;
+  const storedRaw = stripPickTitleMachineStamp(storedTitle);
+  const stored = stripGeneratedPickTitlePrefix(storedRaw);
+  if (seo && isGeneratedPickTitle(storedTitle, legs)) return seo;
   return stored || seo || fallback;
+}
+
+/**
+ * Short visible heading: match names, or a tipster's own title.
+ * Dates stay in metadata and kickoff lines.
+ */
+export function displayPickHeading(
+  storedTitle: string | null | undefined,
+  legs: PickSeoTitleLeg[],
+  fallback = 'Football pick',
+): string {
+  const storedRaw = stripPickTitleMachineStamp(storedTitle);
+  const stored = stripTrailingPickDate(stripGeneratedPickTitlePrefix(storedRaw));
+  if (stored && !isGeneratedPickTitle(storedTitle, legs) && !isGeneratedPickTitle(stored, legs)) {
+    return stored;
+  }
+  const headings = pickMatchHeadings(legs);
+  if (headings.length > 0) return headings.join(' + ');
+  return stored || fallback;
 }
 
 /** True for legacy AI / Acca Desk titles that should not be shown publicly. */

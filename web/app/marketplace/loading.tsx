@@ -1,3 +1,5 @@
+import { PICK_CARDS_GRID } from '@/lib/pick-card-layout';
+
 export default function MarketplaceLoading() {
   return (
     <div className="min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
@@ -19,7 +21,7 @@ export default function MarketplaceLoading() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className={PICK_CARDS_GRID}>
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}

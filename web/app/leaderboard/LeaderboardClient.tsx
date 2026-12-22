@@ -266,11 +266,11 @@ export default function LeaderboardPage({
         >
         <PageHeader
           label={t('nav.leaderboard')}
-          title={t('seo.leaderboard_title').split(' | ')[0]}
-          tagline={t('seo.leaderboard_desc')}
+          title={t('leaderboard.page_title')}
+          tagline={t('leaderboard.page_tagline')}
         />
 
-        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-6 min-w-0 max-w-full">
+        <div className="hidden sm:flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-6 min-w-0 max-w-full">
           <Link
             href="/tipsters"
             className={buttonClassName({ variant: 'secondary', size: 'sm', className: 'w-full sm:w-auto' })}

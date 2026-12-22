@@ -301,17 +301,12 @@ export default function CouponsArchivePage({
   const totalSettled = summary?.total ?? coupons.length;
   const winRate = totalSettled > 0 ? Math.round((wonCount / totalSettled) * 100) : 0;
   const combinedRoi = summary?.combinedRoi ?? 0;
-  const netUnits = summary?.netProfitUnits ?? 0;
-  const avgOdds = summary?.avgCouponOdds ?? 0;
   const roiPositive = combinedRoi > 0;
-  const unitsPositive = netUnits > 0;
 
   const periodChips: { id: PeriodPreset; labelKey: string }[] = [
     { id: 'all', labelKey: 'picks.archive.period_all' },
     { id: '7d', labelKey: 'picks.archive.period_7d' },
     { id: '30d', labelKey: 'picks.archive.period_30d' },
-    { id: '90d', labelKey: 'picks.archive.period_90d' },
-    { id: 'month', labelKey: 'picks.archive.period_month' },
     { id: 'custom', labelKey: 'picks.archive.period_custom' },
   ];
 
@@ -398,7 +393,8 @@ export default function CouponsArchivePage({
 
         {/* Summary stats — API totals for selected period */}
         {!loading && totalSettled > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 min-w-0">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 min-w-0">
+            {/* ROI waits for the archive summary so a missing payload does not flash 0%. */}
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center min-w-0">
               <p className="text-lg font-semibold text-[var(--text)]">{totalSettled}</p>
               <p className="text-xs text-[var(--text-muted)] mt-1">{t('picks.archive.total_settled')}</p>
@@ -415,6 +411,7 @@ export default function CouponsArchivePage({
               <p className="text-lg font-semibold text-[var(--text)]">{winRate}%</p>
               <p className="text-xs text-[var(--text-muted)] mt-1">{t('picks.archive.win_rate_card')}</p>
             </div>
+            {summary ? (
             <div
               className={`p-4 rounded-xl border text-center min-w-0 ${
                 roiPositive ? OUTCOME_CARD.positive : combinedRoi < 0 ? OUTCOME_CARD.negative : OUTCOME_CARD.neutral
@@ -433,28 +430,7 @@ export default function CouponsArchivePage({
                 {t('picks.archive.combined_roi')}
               </p>
             </div>
-            <div
-              className={`p-4 rounded-xl border text-center min-w-0 ${
-                unitsPositive ? OUTCOME_CARD.positive : netUnits < 0 ? OUTCOME_CARD.negative : OUTCOME_CARD.neutral
-              }`}
-              title={t('picks.archive.net_units_hint')}
-            >
-              <p
-                className={`text-lg font-semibold ${
-                  unitsPositive ? OUTCOME_TEXT.positive : netUnits < 0 ? OUTCOME_TEXT.negative : 'text-[var(--text)]'
-                }`}
-              >
-                {netUnits > 0 ? '+' : ''}
-                {netUnits}
-              </p>
-              <p className={`text-xs mt-1 ${unitsPositive ? OUTCOME_TEXT.positive : netUnits < 0 ? OUTCOME_TEXT.negative : 'text-[var(--text-muted)]'}`}>
-                {t('picks.archive.net_units')}
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center min-w-0" title={t('picks.archive.avg_odds_hint')}>
-              <p className="text-lg font-semibold text-[var(--text)]">{avgOdds}</p>
-              <p className="text-xs text-[var(--text-muted)] mt-1">{t('picks.archive.avg_odds')}</p>
-            </div>
+            ) : null}
           </div>
         )}
 

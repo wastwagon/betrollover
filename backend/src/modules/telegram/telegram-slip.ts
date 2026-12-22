@@ -22,13 +22,15 @@ export function telegramKickoffLabel(raw?: string | Date | null): string {
 }
 
 /**
- * SEO / card titles that list every fixture ("2-match pick: A vs B + C vs D, 20 Nov 2026").
+ * SEO / card titles that list every fixture ("A vs B + C vs D, 20 Nov 2026").
  * When legs are printed below, that title only repeats the same names.
  */
 export function isMatchListPickTitle(title: string | null | undefined): boolean {
   const t = (title || '').trim();
   if (!t) return false;
   if (/^\d+-match pick:/i.test(t)) return true;
+  // Multi-match SEO: "Home vs Away + Home vs Away"
+  if (/\bvs\.?\b.+\s\+\s.+\bvs\.?\b/i.test(t)) return true;
   // Single-match SEO: "Home vs Away, 10 Nov 2026"
   if (/\bvs\.?\b/i.test(t) && /,\s*\d{1,2}\s+[A-Za-z]{3}(?:\s+\d{4})?\s*$/i.test(t)) {
     return true;

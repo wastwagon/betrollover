@@ -170,7 +170,7 @@ export default function SubscriptionMarketplacePage() {
               const tip = row.tipster;
               const perf = row.performance;
               const settled = (perf?.wonPicks ?? 0) + (perf?.lostPicks ?? 0);
-              const roiDisplay = settled > 0 && perf ? `${Number(perf.roi).toFixed(1)}%` : '—';
+              const roiDisplay = settled > 0 && perf ? t('tipster.roi_amount', { roi: Number(perf.roi).toFixed(2) }) : '—';
               const wrDisplay = settled > 0 && perf ? `${Number(perf.winRate).toFixed(1)}%` : '—';
               const tipsterUid = pkg.tipsterUserId;
               const alreadySubscribed =

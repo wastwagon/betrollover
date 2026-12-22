@@ -20,7 +20,7 @@ import { KickoffUrgencyLine } from '@/components/KickoffUrgencyLine';
 import { EscrowTrustCallout } from '@/components/EscrowTrustCallout';
 import { EscrowPurchaseTimeline } from '@/components/EscrowPurchaseTimeline';
 import { EscrowRefundReceipt } from '@/components/EscrowRefundReceipt';
-import { displayPickTitle, formatFootballOutcomeLabel } from '@betrollover/shared-types';
+import { displayPickHeading, isGeneratedPickTitle, pickMatchHeadings, formatFootballOutcomeLabel } from '@betrollover/shared-types';
 import { BookingCodeCopyBlock } from '@/components/BookingCodeCopyBlock';
 import { PickShareButtons } from '@/components/PickShareButtons';
 import { IconPicks, IconShield, IconLock } from '@/components/ios/icons';
@@ -30,6 +30,7 @@ import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import type { PickSocialCounts } from '@/components/pick-social/PickSocialBar';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
 import { isFreeVipEnabled } from '@/lib/free-vip';
+import { isFootballOnlyDiscovery } from '@/lib/football-only-discovery';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { resultChipClass, resultSurfaceClass } from '@/lib/result-chip';
 import { Textarea } from '@/components/ui/Input';
@@ -526,6 +527,16 @@ export default function CouponDetailPage({
     ? `/tipsters/${encodeURIComponent(coupon.tipster.username)}#subscription-packages`
     : '/subscriptions/marketplace';
   const isOpenFree = Number(coupon.price) === 0 && coupon.requiresSubscription !== true;
+  const titleLegs = coupon.picks.map((p) => ({
+    homeTeam: p.homeTeamName,
+    awayTeam: p.awayTeamName,
+    matchDescription: p.matchDescription,
+    prediction: p.redacted ? undefined : p.prediction,
+    matchDate: p.matchDate,
+  }));
+  const matchHeadings = pickMatchHeadings(titleLegs);
+  const generatedTitle = isGeneratedPickTitle(coupon.title, titleLegs);
+  const shareTitle = displayPickHeading(coupon.title, titleLegs, t('seo.pick_fallback_title'));
 
   return (
     <div className="min-h-screen bg-[var(--bg)] w-full min-w-0 max-w-full overflow-x-hidden">
@@ -538,17 +549,15 @@ export default function CouponDetailPage({
         >
           ← {t('nav.marketplace')}
         </Link>
-        <h1 className="text-[1.65rem] sm:text-[2rem] font-semibold text-[var(--text)] mb-5 tracking-tight leading-snug min-w-0 break-words">
-          {displayPickTitle(
-            coupon.title,
-            coupon.picks.map((p) => ({
-              homeTeam: p.homeTeamName,
-              awayTeam: p.awayTeamName,
-              matchDescription: p.matchDescription,
-              prediction: p.redacted ? undefined : p.prediction,
-              matchDate: p.matchDate,
-            })),
-            t('seo.pick_fallback_title'),
+        <h1 className="text-[1.2rem] sm:text-[1.45rem] font-semibold text-[var(--text)] mb-4 tracking-tight leading-snug min-w-0 break-words">
+          {generatedTitle && matchHeadings.length > 0 ? (
+            matchHeadings.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))
+          ) : (
+            shareTitle
           )}
         </h1>
 
@@ -569,7 +578,9 @@ export default function CouponDetailPage({
             {/* Header — tags + stats */}
             <div className="mb-6">
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                {sportMeta && <span className={QUIET_CHIP}>{t(sportMeta.labelKey)}</span>}
+                {sportMeta && !(isFootballOnlyDiscovery() && (coupon.sport || '').toLowerCase() === 'football') ? (
+                  <span className={QUIET_CHIP}>{t(sportMeta.labelKey)}</span>
+                ) : null}
                 <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold border capitalize ${resultStyle}`}>
                   {coupon.result === 'pending'
                     ? t('pick_detail.result_pending')
@@ -793,7 +804,7 @@ export default function CouponDetailPage({
                         <div className="flex items-start justify-between gap-3 min-w-0">
                           <div className="flex-1 min-w-0">
                             {(pick.homeTeamName || pick.matchDescription) && (
-                              <div className="flex items-center gap-2 mb-2">
+                              <div className="flex items-start gap-2 mb-2 min-w-0">
                                 {(pick.homeTeamLogo || pick.homeCountryCode) && (
                                   <TeamBadge
                                     logo={pick.homeTeamLogo}
@@ -802,7 +813,7 @@ export default function CouponDetailPage({
                                     size={22}
                                   />
                                 )}
-                                <span className="text-sm font-semibold text-[var(--text)] truncate">
+                                <span className="text-sm font-semibold text-[var(--text)] break-words min-w-0">
                                   {pick.homeTeamName && pick.awayTeamName
                                     ? `${pick.homeTeamName} vs ${pick.awayTeamName}`
                                     : pick.matchDescription}
@@ -857,30 +868,6 @@ export default function CouponDetailPage({
                       </div>
                     );
                   })}
-                </div>
-
-                <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] p-5 mb-6">
-                  <h3 className="text-sm font-semibold text-[var(--text)] mb-3">{t('pick_detail.odds_breakdown_title')}</h3>
-                  <div className="space-y-2">
-                    {coupon.picks.map((p, idx) => (
-                      <div key={idx} className="flex items-center justify-between gap-2 text-sm min-w-0">
-                        <span className="text-[var(--text-muted)] min-w-0 flex-1 truncate">
-                          {p.homeTeamName && p.awayTeamName
-                            ? t('pick_detail.match_vs', { home: p.homeTeamName, away: p.awayTeamName })
-                            : p.matchDescription}
-                        </span>
-                        <span className="font-semibold text-[var(--text)] tabular-nums shrink-0">
-                          {Number(p.odds).toFixed(2)}
-                        </span>
-                      </div>
-                    ))}
-                    <div className="pt-2 border-t border-[var(--separator)] flex items-center justify-between gap-2 min-w-0">
-                      <span className="text-sm font-semibold text-[var(--text)] shrink-0">{t('pick_detail.total_odds_balance')}</span>
-                      <span className="text-base font-semibold text-[var(--primary)] tabular-nums shrink-0">
-                        {Number(coupon.totalOdds).toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
                 </div>
               </>
             )}
@@ -1105,7 +1092,7 @@ export default function CouponDetailPage({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[var(--text)] truncate min-w-0">
+                      <p className="text-sm font-semibold text-[var(--text)] break-words min-w-0">
                         {coupon.tipster.displayName}
                       </p>
                       <p className="text-xs text-[var(--text-muted)]">@{coupon.tipster.username}</p>
@@ -1120,7 +1107,7 @@ export default function CouponDetailPage({
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-semibold text-[var(--text)]">
-                        {coupon.tipster.roi != null ? `${Number(coupon.tipster.roi).toFixed(1)}%` : '—'}
+                        {coupon.tipster.roi != null ? t('tipster.roi_amount', { roi: Number(coupon.tipster.roi).toFixed(2) }) : '—'}
                       </p>
                       <p className="text-[10px] text-[var(--text-muted)] tracking-wide">{t('pick_detail.tipster_grid_roi')}</p>
                     </div>
@@ -1148,17 +1135,7 @@ export default function CouponDetailPage({
               <div className="rounded-2xl bg-[var(--card)] border border-[var(--separator)] p-4">
                 <PickShareButtons
                   couponId={coupon.id}
-                  title={displayPickTitle(
-                    coupon.title,
-                    coupon.picks.map((p) => ({
-                      homeTeam: p.homeTeamName,
-                      awayTeam: p.awayTeamName,
-                      matchDescription: p.matchDescription,
-                      prediction: p.redacted ? undefined : p.prediction,
-                      matchDate: p.matchDate,
-                    })),
-                    t('seo.pick_fallback_title'),
-                  )}
+                  title={shareTitle}
                   tipsterName={coupon.tipster?.displayName}
                   totalOdds={Number(coupon.totalOdds)}
                   isFree={isOpenFree}

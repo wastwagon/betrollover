@@ -1,4 +1,4 @@
-import { couponDisplayTitle, type PublicCouponMeta } from '@/lib/seo/public-content';
+import { couponDisplayHeading, type PublicCouponMeta } from '@/lib/seo/public-content';
 import { backendFetch, getServerBackendOrigin } from '@/lib/seo/server-backend';
 
 export type Phase3LiveItem = {
@@ -24,7 +24,7 @@ function toLiveItems(items: PublicCouponMeta[], limit: number): Phase3LiveItem[]
     const result = (item.result || '').toString().toLowerCase();
     out.push({
       href: `/coupons/${id}`,
-      title: couponDisplayTitle(item),
+      title: couponDisplayHeading(item),
       meta: [result || null, tipster || null].filter(Boolean).join(' · ') || undefined,
     });
     if (out.length >= limit) break;

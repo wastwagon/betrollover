@@ -135,10 +135,7 @@ async function HomeBelowFold() {
             </h2>
             <div className="space-y-3 text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed max-w-3xl">
               <p>{t('home.seo_body_p1')}</p>
-              <p>{t('home.seo_body_p2')}</p>
               <p>{t('home.seo_body_p3')}</p>
-              <p>{t('home.seo_body_p4')}</p>
-              <p>{t('home.seo_body_p5')}</p>
             </div>
             <p className="mt-4 text-sm font-semibold text-[var(--text)]">{t('home.seo_body_links')}</p>
             <nav className="mt-2 flex flex-wrap gap-x-4 gap-y-2" aria-label={t('home.seo_body_links')}>

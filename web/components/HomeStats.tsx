@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 
 import { getApiUrl } from '@/lib/site-config';
-import { useCurrency } from '@/context/CurrencyContext';
 import { useT } from '@/context/LanguageContext';
 
 interface PublicStats {
@@ -35,7 +34,6 @@ function formatNumber(n: number): string {
 }
 
 export function HomeStats() {
-  const { format } = useCurrency();
   const t = useT();
   const [stats, setStats] = useState<PublicStats | null>(null);
 
@@ -51,9 +49,9 @@ export function HomeStats() {
   const items: { value: string; label: string; hint: string }[] = [
     { value: formatNumber(s.verifiedTipsters), label: t('home.stats_tipsters'), hint: t('home.stats_hint_tipsters') },
     { value: formatNumber(s.totalPicks), label: t('home.stats_picks'), hint: t('home.stats_hint_settled_picks') },
+    { value: formatNumber(s.activePicks), label: t('home.stats_marketplace'), hint: t('home.stats_hint_marketplace') },
     { value: formatNumber(s.successfulPurchases), label: t('home.stats_marketplace_purchases'), hint: t('home.stats_hint_marketplace_purchases') },
     { value: `${s.winRate}%`, label: t('home.stats_marketplace_win_rate'), hint: t('home.stats_hint_win_rate') },
-    { value: format(s.totalPaidOut).primary, label: t('home.stats_paid_out'), hint: t('home.stats_hint_paid_out') },
   ];
 
   return (

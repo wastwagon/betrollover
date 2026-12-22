@@ -13,6 +13,7 @@ import { loginRedirectUrl } from '@/lib/login-redirect-path';
 import { formatLiveFixturePeriod } from '@/lib/live-fixture-display';
 import { tipsterRankBadgeClass, tipsterRankBadgeContent } from '@/lib/tipster-rank-ui';
 import {
+  displayPickHeading,
   displayPickTitle,
   formatFootballOutcomeLabel,
   LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING,
@@ -20,7 +21,6 @@ import {
 import { KickoffUrgencyLine } from '@/components/KickoffUrgencyLine';
 import { FixtureLiveChip } from '@/components/FixtureLiveChip';
 import { BookingCodeCopyBlock } from '@/components/BookingCodeCopyBlock';
-import { PickShareButtons } from '@/components/PickShareButtons';
 import { BottomSheet } from '@/components/ios/BottomSheet';
 import { PickSocialBar, type PickSocialCounts } from '@/components/pick-social/PickSocialBar';
 import { Button, buttonClassName } from '@/components/ui/Button';
@@ -249,17 +249,15 @@ export function PickCard({
   const displayStatus = result && ['won', 'lost', 'void'].includes(result) ? result : status;
   const statusColor = displayStatus ? resultChipClass(displayStatus) : '';
   const deskBoard = accaDeskBoardBadge(title, tipster?.tipsterType ?? tipster?.tipster_type, picks);
-  const displayTitle = displayPickTitle(
-    title,
-    picks.map((p) => ({
-      homeTeam: p.homeTeamName,
-      awayTeam: p.awayTeamName,
-      matchDescription: p.matchDescription,
-      prediction: p.prediction,
-      matchDate: p.matchDate,
-    })),
-    t('seo.pick_fallback_title'),
-  );
+  const titleLegs = picks.map((p) => ({
+    homeTeam: p.homeTeamName,
+    awayTeam: p.awayTeamName,
+    matchDescription: p.matchDescription,
+    prediction: p.prediction,
+    matchDate: p.matchDate,
+  }));
+  const displayTitle = displayPickTitle(title, titleLegs, t('seo.pick_fallback_title'));
+  const headingTitle = displayPickHeading(title, titleLegs, t('seo.pick_fallback_title'));
 
   const tipsterType = tipster?.tipsterType ?? tipster?.tipster_type;
   const showFreeVip =
@@ -362,13 +360,13 @@ export function PickCard({
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <p className="font-semibold text-[13px] leading-tight text-[var(--text)] truncate min-w-0" title={tipster ? `${t('pick_card.tipster')}: ${tipster.displayName}` : t('pick_card.tipster')}>
+                    <p className="font-semibold text-[13px] leading-tight text-[var(--text)] break-words min-w-0" title={tipster ? `${t('pick_card.tipster')}: ${tipster.displayName}` : t('pick_card.tipster')}>
                       {tipster?.displayName || t('pick_card.tipster')}
                     </p>
                     {isAutomatedTipster ? <AiTipsterBadge className="shrink-0 scale-90 origin-left" tipsterType={tipsterType} /> : null}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 min-w-0">
-                    <span className="hidden sm:inline text-[11px] text-[var(--text-muted)] tabular-nums">
+                    <span className="text-[11px] text-[var(--text-muted)] tabular-nums">
                       {picksCountLabel}
                     </span>
                     <span
@@ -401,7 +399,7 @@ export function PickCard({
                       tipster.wonPicks + tipster.lostPicks > 0 &&
                       tipster.wonPicks + tipster.lostPicks < LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING && (
                       <span
-                        className="hidden sm:inline text-[11px] font-medium text-[var(--text-muted)]"
+                        className="text-[11px] font-medium text-[var(--text-muted)]"
                         title={t('tipster.early_sample_hint', {
                           n: String(LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING),
                         })}
@@ -448,12 +446,12 @@ export function PickCard({
               </>
             ) : (
               <div className="flex items-start justify-between gap-2 min-w-0">
-                {displayTitle ? (
+                {headingTitle ? (
                   <h3
                     className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-[var(--text)] line-clamp-2"
-                    title={displayTitle}
+                    title={headingTitle}
                   >
-                    {displayTitle}
+                    {headingTitle}
                   </h3>
                 ) : (
                   <span className="flex-1 min-w-0" aria-hidden />
@@ -540,17 +538,17 @@ export function PickCard({
                   const isFinished = pickSettled || ['FT', 'AET', 'PEN'].includes(p.fixtureStatus || '');
                   return (
                     <li key={i} className="flex flex-col gap-0 text-[11px]">
-                      <div className="flex justify-between items-start gap-1.5 min-w-0">
-                        <span className={`text-[var(--text)] font-medium truncate flex-1 flex items-center gap-1 min-w-0 ${isStarted ? 'line-through opacity-60' : ''}`}>
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <span className={`text-[var(--text)] font-medium flex items-start gap-1 min-w-0 ${isStarted ? 'line-through opacity-60' : ''}`}>
                           {(p.homeTeamLogo || p.awayTeamLogo || p.homeCountryCode || p.awayCountryCode) && (
-                            <span className="flex items-center gap-0.5 flex-shrink-0">
+                            <span className="flex items-center gap-0.5 flex-shrink-0 pt-0.5">
                               <TeamBadge logo={p.homeTeamLogo} countryCode={p.homeCountryCode} name={p.homeTeamName || undefined} size={14} />
                               <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={14} />
                             </span>
                           )}
-                          <span className="truncate">{p.matchDescription}</span>
+                          <span className="min-w-0 break-words leading-snug">{p.matchDescription}</span>
                         </span>
-                        <span className="text-[var(--text-muted)] flex-shrink-0 text-[11px] tabular-nums">
+                        <span className="text-[var(--text-muted)] text-[11px] tabular-nums leading-snug">
                           {formatFootballOutcomeLabel(p.prediction)} @ {Number(p.odds || 0).toFixed(2)}
                         </span>
                       </div>
@@ -624,17 +622,17 @@ export function PickCard({
               <ul className="space-y-1">
                 {picks.slice(0, 3).map((p, i) => (
                   <li key={i} className="flex flex-col gap-0 text-[11px]">
-                    <div className="flex justify-between items-start gap-1.5 min-w-0">
-                      <span className="text-[var(--text)] font-medium truncate flex-1 flex items-center gap-1 min-w-0">
+                    <div className="flex flex-col gap-0.5 min-w-0">
+                      <span className="text-[var(--text)] font-medium flex items-start gap-1 min-w-0">
                         {(p.homeTeamLogo || p.awayTeamLogo || p.homeCountryCode || p.awayCountryCode) && (
-                          <span className="flex items-center gap-0.5 flex-shrink-0">
+                          <span className="flex items-center gap-0.5 flex-shrink-0 pt-0.5">
                             <TeamBadge logo={p.homeTeamLogo} countryCode={p.homeCountryCode} name={p.homeTeamName || undefined} size={14} />
                             <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={14} />
                           </span>
                         )}
-                        <span className="truncate">{p.matchDescription}</span>
+                        <span className="min-w-0 break-words leading-snug">{p.matchDescription}</span>
                       </span>
-                      <span className="text-[var(--text-muted)] flex-shrink-0 text-[11px] tabular-nums">
+                      <span className="text-[var(--text-muted)] text-[11px] tabular-nums leading-snug">
                         {formatFootballOutcomeLabel(p.prediction)}
                         {p.odds != null ? ` @ ${Number(p.odds || 0).toFixed(2)}` : ''}
                       </span>
@@ -683,21 +681,6 @@ export function PickCard({
               </div>
             </div>
           )}
-
-          {isFree && showFullDetails ? (
-            <div className="mb-2">
-              <PickShareButtons
-                couponId={id}
-                title={displayTitle}
-                tipsterName={tipster?.displayName}
-                totalOdds={totalOdds}
-                isFree
-                bookmakerKey={bookmakerKey}
-                bookingCode={bookingCode}
-                dense
-              />
-            </div>
-          ) : null}
 
           {socialEnabled && (
             <PickSocialBar
@@ -898,7 +881,7 @@ export function PickCard({
                                 <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={20} />
                               </span>
                             )}
-                            <span className="min-w-0 truncate">{p.matchDescription}</span>
+                            <span className="min-w-0 break-words leading-snug">{p.matchDescription}</span>
                           </span>
                           {(hasScore || pickResult) && (
                             <div className="flex items-center gap-2 mt-1 flex-wrap">
@@ -1048,7 +1031,7 @@ export function PickCard({
                                   <TeamBadge logo={p.awayTeamLogo} countryCode={p.awayCountryCode} name={p.awayTeamName || undefined} size={18} />
                                 </span>
                               )}
-                              <span className="min-w-0 truncate">{p.matchDescription}</span>
+                              <span className="min-w-0 break-words leading-snug">{p.matchDescription}</span>
                             </span>
                             {(hasScore || pickResult) && (
                               <div className="flex items-center gap-2 mt-0.5 flex-wrap">

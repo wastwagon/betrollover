@@ -9,7 +9,7 @@ import { buttonClassName } from '@/components/ui/button-styles';
 import { localizedUrl, seoAlternates } from '@/lib/site-config';
 import { getLocale, buildT } from '@/lib/i18n';
 import { metaKeywordsFromTranslation } from '@/lib/seo/meta-keywords';
-import { couponDisplayTitle, type PublicCouponMeta } from '@/lib/seo/public-content';
+import { couponDisplayHeading, type PublicCouponMeta } from '@/lib/seo/public-content';
 import { backendFetch, getServerBackendOrigin } from '@/lib/seo/server-backend';
 import { fetchLiveScoresHub } from '@/lib/seo/hub-public-data';
 
@@ -279,7 +279,7 @@ export default async function FootballTipsGhanaPage() {
               {settled.map((item) => {
                 const id = Number(item.id);
                 if (!Number.isFinite(id)) return null;
-                const title = couponDisplayTitle(item);
+                const title = couponDisplayHeading(item);
                 const result = (item.result || 'pending').toLowerCase();
                 return (
                   <li key={id} className="text-sm leading-snug">

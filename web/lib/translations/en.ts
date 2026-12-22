@@ -45,7 +45,7 @@ const en = {
   'nav.subscription_marketplace': 'VIP subscriptions',
   'nav.league_tables': 'League tables',
   /** Bottom nav — short labels (mobile tab bar; avoids truncation) */
-  'nav.bottom_picks': 'Market',
+  'nav.bottom_picks': 'Picks',
   /** Dashboard mobile tab bar — short label */
   'nav.bottom_purchases': 'Purchases',
   'nav.bottom_account': 'Account',
@@ -177,11 +177,11 @@ const en = {
   'home.hero_image_alt': 'Football stadium lights at night — BetRollover football predictions marketplace',
   'home.seo_body_h2': 'What BetRollover is',
   'home.seo_body_p1':
-    'BetRollover is a football predictions marketplace based in Ghana. A tipster is a person or an AI account that publishes football tips. Many tipsters on the public leaderboard are AI accounts run by the platform; human tipsters are people who sell their own tips. Odds are the price a bookmaker quotes for a selection — we show them so you can compare tips; we do not take the money you bet. Tipsters publish tips. You buy a tip if you want it. You do not place bets on BetRollover. We are not a bookmaker. If you later place a bet, you do that yourself with a bookmaker outside this site.',
+    'BetRollover is a football predictions marketplace based in Ghana. Tipsters — people and platform AI accounts — publish football tips. You buy a tip if you want it. You do not place bets on BetRollover. We are not a bookmaker. Wallets use Ghana cedis (GHS).',
   'home.seo_body_p2':
     'The main audience is Ghana, then Nigeria, Kenya, South Africa, and Francophone Africa. Wallets use Ghana cedis (GHS). Payment methods for top-up and withdrawal are listed in your wallet when they are live. Create an account, add money to your wallet, then buy a pick or open a free tip.',
   'home.seo_body_p3':
-    'Paid marketplace predictions use purchase protection. When you buy a paid pick, the tipster is not paid until every selection has a result confirmed. If the pick loses, the purchase price is refunded to your BetRollover wallet automatically. Free tips cost nothing because you did not pay a tip fee. Tipster plans are separate subscriptions. Losing VIP picks are not refunded the same way as paid marketplace picks. A VIP plan fee is returned only if zero VIP picks are published in your plan period.',
+    'Paid marketplace picks use purchase protection: if the pick loses or is cancelled after the result is confirmed, the purchase price returns to your wallet. Tipster plans are separate subscriptions with their own refund rule.',
   'home.seo_body_p4':
     'Before you buy, read each tipster’s record of finished picks: win rate, profit on GHS 100, and recent form. Use the marketplace for today’s tips, the Ghana guide for local context, the buy page for tipster plans, and How it works for refund steps. Short guides cover purchase protection, tipster stats, and leaderboard ranking. Verified means the account passed platform checks — it is not a promise of profit.',
   'home.seo_body_p5':
@@ -281,7 +281,7 @@ const en = {
   'home.marketplace_active_title': 'Latest from top tipsters',
   'home.marketplace_active_sub':
     'Live picks from tipsters on the all-time leaderboard with enough finished picks and positive profit on GHS 100.',
-  'home.marketplace_active_cta': 'Browse all tipsters',
+  'home.marketplace_active_cta': 'Browse all picks',
   'home.marketplace_login_to_browse': 'Log in to see live marketplace picks.',
   'home.how_it_works': 'How It Works',
   'home.for_buyers': 'For buyers',
@@ -477,7 +477,7 @@ const en = {
   'home.stats_paid_out': 'Total paid to tipsters',
   'home.stats_marketplace_win_rate': 'Marketplace Win Rate',
   'home.stats_hint_tipsters': 'Active tipsters posting picks on BetRollover (people and automated desks).',
-  'home.stats_hint_settled_picks': 'Marketplace picks with a final result (won + lost), same as the archive “Total result confirmed” (all time).',
+  'home.stats_hint_settled_picks': 'Marketplace picks with a final result (won + lost), same as the archive “Settled picks” count (all time).',
   'home.stats_hint_marketplace_purchases': 'Purchases linked to a marketplace listing (same scope as public “marketplace purchases”).',
   'home.stats_hint_win_rate': 'Marketplace picks only: won ÷ (won + lost).',
   'home.stats_hint_leading_roi': 'Profit on GHS 100 of the top active tipster on the public leaderboard (posted in the last {days} days, min 10 settled picks).',
@@ -1349,6 +1349,7 @@ const en = {
   'tipster.win_rate': 'Win Rate',
   'tipster.total_picks': 'Total Picks',
   'tipster.roi': 'Profit on GHS 100',
+  'tipster.roi_amount': 'GHS {roi}',
   'tipster.followers': 'Followers',
   'tipster.follow': 'Follow',
   'tipster.unfollow': 'Unfollow',
@@ -1365,6 +1366,8 @@ const en = {
   'tipster.total_picks_short': 'Picks',
   'tipster.settled_short': 'Result confirmed',
   'tipster.rating_histogram': 'Rating distribution',
+  'tipster.directory_title': 'Football tipsters',
+  'tipster.directory_tagline': 'Compare win rate, profit on GHS 100, and recent form.',
   'tipster.period_alltime': 'All Time',
   'tipster.period_monthly': 'This Month',
   'tipster.period_weekly': 'This Week',
@@ -2058,7 +2061,7 @@ const en = {
   'seo.marketplace_desc':
     'Browse today’s free and paid football predictions from verified tipsters. Paid picks are refunded to your wallet automatically if they lose or are cancelled after the result is confirmed. Compare win rate and profit on GHS 100. Not a bookmaker. 18+.',
   'marketplace.seo_intro':
-    'The marketplace lists football predictions from tipsters. Each card shows tipster name, win rate, market, odds, and kickoff when available. Free tips show the selection. Paid tips show a public preview; the exact selection unlocks after purchase. If a paid pick loses or is cancelled after the result is confirmed, the purchase price returns to your wallet. You do not place bets here — BetRollover is not a bookmaker. Use filters to narrow by free or paid, day, or tipster. Filtered views without unique copy point back to this main marketplace page for search. 18+ only. Use tips responsibly.',
+    'Today’s football predictions from tipsters, with teams, odds, and kickoff on each card. Paid picks unlock after purchase and are refunded to your wallet if they lose or are cancelled. BetRollover is not a bookmaker. 18+.',
   'seo.marketplace_title_multisport': 'Sports Predictions Marketplace — Today’s Picks',
   'seo.marketplace_desc_multisport':
     'Browse verified tipster picks across football and more. Compare win rate and profit on GHS 100. Free and paid marketplace picks; paid marketplace picks refund if they lose or are cancelled after the result is confirmed. Tipster plans use a separate refund rule.',
@@ -2117,6 +2120,8 @@ const en = {
     'They are a worked example of how the campaign’s example stake (default GHS 100) compounds at the board’s target odds across the seven plan days. Day 7 shows the harvest example if every pick wins, then the cycle restarts. They are not payouts.',
   'seo.subscriptions_account_desc':
     'Your active VIP subscription plans and included picks. Sign in required — not a public landing page.',
+  'leaderboard.page_title': 'Tipster leaderboard',
+  'leaderboard.page_tagline': 'Active tipsters ranked by recent form and profit on GHS 100.',
   'leaderboard.empty_logged_sub':
     'No tipsters match this filter right now. Try another period or sport, or browse all profiles.',
   'leaderboard.empty_logged_cta': 'Browse all tipsters',
@@ -2190,8 +2195,8 @@ const en = {
   'picks.archive.custom_to': 'To',
   'picks.archive.apply_range': 'Apply',
   'picks.archive.range_hint':
-    'Stats and the list use marketplace picks have a result confirmedd (updated) on UTC calendar days in this range.',
-  'picks.archive.total_settled': 'Total result confirmed',
+    'Results confirmed in this date range.',
+  'picks.archive.total_settled': 'Settled picks',
   'picks.archive.won': 'Won',
   'picks.archive.lost': 'Lost',
   'picks.archive.lost_winrate': 'Lost ({rate}% win rate)',

@@ -48,9 +48,9 @@ export function TipsterCompareBar({ selected, onClear, onRemove }: TipsterCompar
                 </Link>
                 <dl className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px]">
                   <div>
-                    <dt className="text-[var(--text-muted)]">ROI</dt>
+                    <dt className="text-[var(--text-muted)]">{t('tipster.roi')}</dt>
                     <dd className="font-bold tabular-nums text-[var(--text)]">
-                      {settled > 0 ? `${Number(tip.roi).toFixed(1)}%` : '—'}
+                      {settled > 0 ? t('tipster.roi_amount', { roi: Number(tip.roi).toFixed(2) }) : '—'}
                     </dd>
                   </div>
                   <div>

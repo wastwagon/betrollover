@@ -1,7 +1,7 @@
 import { serverT, type SupportedLanguage } from '@/lib/i18n';
 import { SITE_URL, getAvatarUrl } from '@/lib/site-config';
 import { getServerBackendOrigin, shouldSkipBuildBackendFetch } from '@/lib/seo/server-backend';
-import { displayPickTitle } from '@betrollover/shared-types';
+import { displayPickHeading, displayPickTitle } from '@betrollover/shared-types';
 
 const API = () => `${getServerBackendOrigin()}/api/v1`;
 
@@ -312,17 +312,29 @@ export async function fetchPublicCouponMeta(
   }
 }
 
+function couponTitleLegs(coupon: PublicCouponMeta) {
+  return (coupon.picks || []).map((p) => ({
+    homeTeam: p.homeTeamName,
+    awayTeam: p.awayTeamName,
+    matchDescription: p.matchDescription,
+    prediction: p.prediction,
+    outcomeKey: p.outcomeKey,
+    matchDate: p.matchDate,
+  }));
+}
+
 export function couponDisplayTitle(coupon: PublicCouponMeta, locale: SupportedLanguage = 'en'): string {
   return displayPickTitle(
     coupon.title,
-    (coupon.picks || []).map((p) => ({
-      homeTeam: p.homeTeamName,
-      awayTeam: p.awayTeamName,
-      matchDescription: p.matchDescription,
-      prediction: p.prediction,
-      outcomeKey: p.outcomeKey,
-      matchDate: p.matchDate,
-    })),
+    couponTitleLegs(coupon),
+    serverT('seo.pick_fallback_title', locale),
+  );
+}
+
+export function couponDisplayHeading(coupon: PublicCouponMeta, locale: SupportedLanguage = 'en'): string {
+  return displayPickHeading(
+    coupon.title,
+    couponTitleLegs(coupon),
     serverT('seo.pick_fallback_title', locale),
   );
 }

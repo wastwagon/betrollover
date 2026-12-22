@@ -95,7 +95,7 @@ export default async function MarketplacePage({
           initialHasMore={data.hasMore}
           initialSettledFallback={data.showingSettledFallback === true}
           introText={t('marketplace.seo_intro')}
-          pageHeading={t('seo.marketplace_title')}
+          pageHeading={t('marketplace.title')}
           latestPickIso={latestPickIso}
         />
       </Suspense>

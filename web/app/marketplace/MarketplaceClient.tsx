@@ -35,8 +35,6 @@ import {
   isFootballOnlyDiscovery,
 } from '@/lib/football-only-discovery';
 import { isSubscriptionsEnabled } from '@/lib/subscriptions-enabled';
-import { MarketplaceSavedFiltersBar } from '@/components/MarketplaceSavedFiltersBar';
-import type { MarketplaceSavedFilter } from '@/lib/marketplace-saved-filters';
 
 const API_URL = getApiUrl();
 
@@ -198,7 +196,9 @@ export default function MarketplacePage({
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const p = new URLSearchParams();
-    if (sportFilter) p.set('sport', sportFilter);
+    if (sportFilter && !(footballOnly && sportFilter === FOOTBALL_SPORT_KEY)) {
+      p.set('sport', sportFilter);
+    }
     if (debouncedTipster) p.set('tipster', debouncedTipster);
     if (priceFilter !== 'all') p.set('priceFilter', priceFilter);
     if (dayFilter !== 'all') p.set('day', dayFilter);
@@ -208,7 +208,7 @@ export default function MarketplacePage({
     const next = qs ? `/marketplace?${qs}` : '/marketplace';
     const cur = `${window.location.pathname}${window.location.search}`;
     if (cur !== next) router.replace(next, { scroll: false });
-  }, [sportFilter, debouncedTipster, priceFilter, dayFilter, sortBy, router]);
+  }, [sportFilter, debouncedTipster, priceFilter, dayFilter, sortBy, router, footballOnly]);
 
   const filteredAndSortedPicks = useMemo(() => {
     let list = [...picks]; // API already filters by sport when sportFilter is set
@@ -760,31 +760,6 @@ export default function MarketplacePage({
 
             {!loading && (
               <>
-              <MarketplaceSavedFiltersBar
-                hasActiveFilters={
-                  priceFilter !== 'all' ||
-                  dayFilter !== 'all' ||
-                  sortBy !== 'newest' ||
-                  !!debouncedTipster ||
-                  (!footballOnly && !!sportFilter)
-                }
-                current={{
-                  desk: 'all',
-                  dayFilter,
-                  priceFilter,
-                  sortBy,
-                  tipsterSearch: debouncedTipster,
-                  sport: footballOnly ? FOOTBALL_SPORT_KEY : sportFilter,
-                }}
-                onApply={(f: MarketplaceSavedFilter) => {
-                  setPriceFilter(f.priceFilter === 'sold' ? 'paid' : f.priceFilter);
-                  setDayFilter(f.dayFilter ?? 'all');
-                  setSortBy(f.sortBy);
-                  setTipsterSearch(f.tipsterSearch);
-                  setDebouncedTipster(f.tipsterSearch);
-                  if (!footballOnly) setSportFilter(f.sport);
-                }}
-              />
               <MarketplaceFilterBar
                 priceFilter={priceFilter}
                 onPriceFilterChange={setPriceFilter}
@@ -828,7 +803,7 @@ export default function MarketplacePage({
                   tipsterSearch: t('marketplace.tipster_search_label'),
                   tipsterPlaceholder: t('marketplace.tipster_search_placeholder'),
                   tipsterSearching: t('marketplace.tipster_search_loading'),
-                  moreFilters: t('marketplace.sort_by'),
+                  moreFilters: t('common.filter'),
                   clearFilters: t('marketplace.clear_filters'),
                   done: t('common.close'),
                 }}

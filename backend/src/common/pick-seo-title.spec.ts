@@ -1,7 +1,9 @@
 import {
   buildPickSeoTitle,
+  displayPickHeading,
   displayPickTitle,
   isLegacyGenericPickTitle,
+  pickMatchHeadings,
   stripPickTitleMachineStamp,
 } from '@betrollover/shared-types';
 
@@ -33,7 +35,7 @@ describe('buildPickSeoTitle', () => {
           matchDate: '2026-11-10T17:30:00.000Z',
         },
       ]),
-    ).toBe('2-match pick: Arsenal vs Chelsea + Liverpool vs Everton, 10 Nov 2026');
+    ).toBe('Arsenal vs Chelsea + Liverpool vs Everton, 10 Nov 2026');
   });
 });
 
@@ -51,7 +53,7 @@ describe('isLegacyGenericPickTitle', () => {
   it('keeps plain SEO titles', () => {
     expect(isLegacyGenericPickTitle('Arsenal vs Chelsea, 10 Nov 2026')).toBe(false);
     expect(
-      isLegacyGenericPickTitle('2-match pick: Arsenal vs Chelsea + Liverpool vs Everton, 10 Nov 2026'),
+      isLegacyGenericPickTitle('Arsenal vs Chelsea + Liverpool vs Everton, 10 Nov 2026'),
     ).toBe(false);
   });
 });
@@ -69,6 +71,40 @@ describe('stripPickTitleMachineStamp / displayPickTitle', () => {
         { homeTeam: 'A', awayTeam: 'B', matchDate: '2026-11-10T12:00:00.000Z' },
         { homeTeam: 'C', awayTeam: 'D', matchDate: '2026-11-10T15:00:00.000Z' },
       ]),
-    ).toBe('2-match pick: A vs B + C vs D, 10 Nov 2026');
+    ).toBe('A vs B + C vs D, 10 Nov 2026');
+  });
+
+  it('rewrites stored 2-match pick titles from legs', () => {
+    expect(
+      displayPickTitle('2-match pick: A vs B + C vs D, 10 Nov 2026', [
+        { homeTeam: 'A', awayTeam: 'B', matchDate: '2026-11-10T12:00:00.000Z' },
+        { homeTeam: 'C', awayTeam: 'D', matchDate: '2026-11-10T15:00:00.000Z' },
+      ]),
+    ).toBe('A vs B + C vs D, 10 Nov 2026');
+  });
+
+  it('keeps a tipster-written title', () => {
+    expect(
+      displayPickTitle('Weekend banker', [
+        { homeTeam: 'A', awayTeam: 'B', matchDate: '2026-11-10T12:00:00.000Z' },
+      ]),
+    ).toBe('Weekend banker');
+  });
+});
+
+describe('displayPickHeading', () => {
+  it('uses match names without the SEO prefix or date', () => {
+    expect(
+      displayPickHeading('2-match pick: A vs B + C vs D, 10 Nov 2026', [
+        { homeTeam: 'A', awayTeam: 'B', matchDate: '2026-11-10T12:00:00.000Z' },
+        { homeTeam: 'C', awayTeam: 'D', matchDate: '2026-11-10T15:00:00.000Z' },
+      ]),
+    ).toBe('A vs B + C vs D');
+    expect(
+      pickMatchHeadings([
+        { homeTeam: 'A', awayTeam: 'B' },
+        { homeTeam: 'C', awayTeam: 'D' },
+      ]),
+    ).toEqual(['A vs B', 'C vs D']);
   });
 });
