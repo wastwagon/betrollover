@@ -12,6 +12,7 @@ import { Tipster } from '../predictions/entities/tipster.entity';
 import { PasswordResetOtp } from '../otp/entities/password-reset-otp.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { User, UserRole } from '../users/entities/user.entity';
+import { TwoFactorService } from '../security/two-factor.service';
 
 describe('AuthService', () => {
   let service: AuthService;
@@ -21,6 +22,7 @@ describe('AuthService', () => {
   let walletService: jest.Mocked<Partial<WalletService>>;
   let emailService: jest.Mocked<Partial<EmailService>>;
   let referralsService: { registerSignup: jest.Mock };
+  let twoFactorService: { isEnabled: jest.Mock; verifyUserCode: jest.Mock };
 
   const mockUser: Partial<User> = {
     id: 1,
@@ -57,6 +59,7 @@ describe('AuthService', () => {
     };
 
     referralsService = { registerSignup: jest.fn().mockResolvedValue(undefined) };
+    twoFactorService = { isEnabled: jest.fn().mockResolvedValue(false), verifyUserCode: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -66,6 +69,7 @@ describe('AuthService', () => {
         { provide: WalletService, useValue: walletService },
         { provide: EmailService, useValue: emailService },
         { provide: ReferralsService, useValue: referralsService },
+        { provide: TwoFactorService, useValue: twoFactorService },
         { provide: ConfigService, useValue: { get: jest.fn().mockReturnValue('http://localhost:6002') } },
         { provide: getRepositoryToken(Tipster), useValue: { findOne: jest.fn(), create: jest.fn(), save: jest.fn() } },
         { provide: getRepositoryToken(PasswordResetOtp), useValue: { findOne: jest.fn(), save: jest.fn(), delete: jest.fn() } },
@@ -136,6 +140,44 @@ describe('AuthService', () => {
         displayName: 'Test User',
         role: UserRole.USER,
       });
+    });
+  });
+
+  describe('two-factor sign-in', () => {
+    it('returns tokens directly when 2FA is off', async () => {
+      twoFactorService.isEnabled.mockResolvedValue(false);
+      (usersService.findById as jest.Mock).mockResolvedValue(mockUser);
+      const result = await service.startSession(mockUser as User);
+      expect(result).toHaveProperty('access_token', 'mock-jwt-token');
+    });
+
+    it('returns a short-lived challenge instead of tokens when 2FA is on', async () => {
+      twoFactorService.isEnabled.mockResolvedValue(true);
+      const result = await service.startSession(mockUser as User);
+      expect(result).toEqual({ two_factor_required: true, challenge_token: 'mock-jwt-token' });
+      expect(jwtService.sign).toHaveBeenCalledWith(
+        { sub: 1, email: 'test@example.com', purpose: '2fa' },
+        { expiresIn: '5m' },
+      );
+    });
+
+    it('rejects a wrong code and accepts a valid one', async () => {
+      (jwtService as { verify?: jest.Mock }).verify = jest.fn().mockReturnValue({ sub: 1, email: 'test@example.com', purpose: '2fa' });
+      (usersService.findById as jest.Mock).mockResolvedValue(mockUser);
+      (usersService as { updateLastLogin?: jest.Mock }).updateLastLogin = jest.fn();
+
+      twoFactorService.verifyUserCode.mockResolvedValue(false);
+      await expect(service.completeTwoFactorLogin('challenge', '000000')).rejects.toThrow(UnauthorizedException);
+
+      twoFactorService.verifyUserCode.mockResolvedValue(true);
+      const result = await service.completeTwoFactorLogin('challenge', '123456');
+      expect(result).toHaveProperty('access_token', 'mock-jwt-token');
+    });
+
+    it('rejects ordinary access tokens used as a challenge', async () => {
+      (jwtService as { verify?: jest.Mock }).verify = jest.fn().mockReturnValue({ sub: 1, email: 'test@example.com' });
+      await expect(service.completeTwoFactorLogin('access-token', '123456')).rejects.toThrow(UnauthorizedException);
+      expect(twoFactorService.verifyUserCode).not.toHaveBeenCalled();
     });
   });
 

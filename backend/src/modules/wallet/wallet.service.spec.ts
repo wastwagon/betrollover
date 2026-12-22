@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
+import { TwoFactorService } from '../security/two-factor.service';
 import { ForbiddenException } from '@nestjs/common';
 import { WalletService } from './wallet.service';
 import { PaystackService } from './paystack.service';
@@ -72,6 +73,7 @@ describe('WalletService', () => {
         { provide: NotificationsService, useValue: { create: jest.fn().mockResolvedValue({}) } },
         { provide: EmailService, useValue: { sendAdminNotification: jest.fn().mockResolvedValue({}) } },
         { provide: ConfigService, useValue: { get: jest.fn() } },
+        { provide: TwoFactorService, useValue: { confirmAction: jest.fn().mockResolvedValue(undefined) } },
       ],
     }).compile();
 

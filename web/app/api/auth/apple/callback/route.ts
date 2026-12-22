@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { OAUTH_TOKEN_COOKIE, verifyGoogleOAuthState } from '@/lib/google-auth-exchange';
 import { buildOAuthCompleteLoginUrl } from '@/lib/oauth-complete-url';
+import { twoFactorChallengeRedirect } from '@/lib/two-factor-redirect';
 
 const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:6001';
 const APPLE_STATE_COOKIE = 'apple_oauth_state';
@@ -81,6 +82,13 @@ export async function POST(request: NextRequest) {
         getApiErrorMessage(data, `Sign-in failed (${res.status})`),
       );
       return NextResponse.redirect(loginUrl, 302);
+    }
+
+    const challengeRedirect = twoFactorChallengeRedirect(data, base);
+    if (challengeRedirect) {
+      challengeRedirect.cookies.delete(APPLE_STATE_COOKIE);
+      challengeRedirect.cookies.delete(APPLE_NONCE_COOKIE);
+      return challengeRedirect;
     }
 
     const token = (data as { access_token?: string }).access_token;

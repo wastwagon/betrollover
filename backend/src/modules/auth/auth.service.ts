@@ -19,6 +19,7 @@ import { User } from '../users/entities/user.entity';
 import { Tipster } from '../predictions/entities/tipster.entity';
 import { PasswordResetOtp } from '../otp/entities/password-reset-otp.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
+import { TwoFactorService } from '../security/two-factor.service';
 
 const REFRESH_TOKEN_EXPIRY_DAYS = 30;
 const PASSWORD_RESET_COOLDOWN_MS = 60_000;
@@ -28,7 +29,19 @@ const PASSWORD_RESET_LOCKOUT_MS = 10 * 60_000;
 export interface JwtPayload {
   sub: number;
   email: string;
+  /** Set only on short-lived challenge tokens; such tokens are never accepted as access tokens. */
+  purpose?: '2fa';
 }
+
+const TWO_FACTOR_CHALLENGE_TTL = '5m';
+
+export interface TwoFactorChallenge {
+  two_factor_required: true;
+  challenge_token: string;
+}
+
+export type LoginResult = Awaited<ReturnType<AuthService['login']>>;
+export type SessionResult = LoginResult | TwoFactorChallenge;
 
 @Injectable()
 export class AuthService {
@@ -49,6 +62,7 @@ export class AuthService {
     private passwordResetOtpRepo: Repository<PasswordResetOtp>,
     @InjectRepository(RefreshToken)
     private refreshTokenRepo: Repository<RefreshToken>,
+    private twoFactorService: TwoFactorService,
   ) { }
 
   /**
@@ -110,7 +124,7 @@ export class AuthService {
   }
 
   /** Verify Google ID token and find or create user; return same shape as login(). */
-  async googleLogin(idToken: string): Promise<ReturnType<AuthService['login']> extends Promise<infer R> ? R : never> {
+  async googleLogin(idToken: string): Promise<SessionResult> {
     const clientId = this.config.get<string>('GOOGLE_CLIENT_ID');
     if (!clientId?.trim()) {
       throw new UnauthorizedException('Google sign-in is not configured.');
@@ -129,7 +143,7 @@ export class AuthService {
     const user: User | null = await this.usersService.findByProviderGoogleId(sub);
     if (user) {
       await this.usersService.updateLastLogin(user.id);
-      return this.login(user);
+      return this.startSession(user);
     }
 
     const email = payload.email?.trim().toLowerCase();
@@ -140,7 +154,7 @@ export class AuthService {
         const updated = await this.usersService.findByProviderGoogleId(sub);
         if (updated) {
           await this.usersService.updateLastLogin(updated.id);
-          return this.login(updated);
+          return this.startSession(updated);
         }
       }
     }
@@ -165,7 +179,7 @@ export class AuthService {
     idToken: string,
     clientFirstNames?: { email?: string; name?: { firstName?: string; lastName?: string } },
     nonceExpected?: string,
-  ): Promise<ReturnType<AuthService['login']> extends Promise<infer R> ? R : never> {
+  ): Promise<SessionResult> {
     const clientId = this.config.get<string>('APPLE_CLIENT_ID');
     if (!clientId?.trim()) {
       throw new UnauthorizedException('Apple sign-in is not configured.');
@@ -206,7 +220,7 @@ export class AuthService {
     const user: User | null = await this.usersService.findByProviderAppleId(sub);
     if (user) {
       await this.usersService.updateLastLogin(user.id);
-      return this.login(user);
+      return this.startSession(user);
     }
 
     const emailFromToken = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
@@ -219,7 +233,7 @@ export class AuthService {
         const updated = await this.usersService.findByProviderAppleId(sub);
         if (updated) {
           await this.usersService.updateLastLogin(updated.id);
-          return this.login(updated);
+          return this.startSession(updated);
         }
       }
     }
@@ -238,6 +252,35 @@ export class AuthService {
     await this.walletService.getOrCreateWallet(newUser.id);
     await this.ensureTipsterForUser(newUser);
     return this.login(newUser);
+  }
+
+  /** Issue tokens, or a 2FA challenge when the account has an authenticator app enabled. */
+  async startSession(user: User): Promise<SessionResult> {
+    if (await this.twoFactorService.isEnabled(user.id)) {
+      const payload: JwtPayload = { sub: user.id, email: user.email ?? '', purpose: '2fa' };
+      return {
+        two_factor_required: true,
+        challenge_token: this.jwtService.sign(payload, { expiresIn: TWO_FACTOR_CHALLENGE_TTL }),
+      };
+    }
+    return this.login(user);
+  }
+
+  async completeTwoFactorLogin(challengeToken: string, code: string): Promise<LoginResult> {
+    let payload: JwtPayload;
+    try {
+      payload = this.jwtService.verify<JwtPayload>(String(challengeToken || '').trim());
+    } catch {
+      throw new UnauthorizedException('Your sign-in session expired. Please sign in again.');
+    }
+    if (payload.purpose !== '2fa') throw new UnauthorizedException('Invalid sign-in session.');
+    const user = await this.usersService.findById(payload.sub);
+    if (!user) throw new UnauthorizedException('Account not found.');
+    if (!(await this.twoFactorService.verifyUserCode(user.id, code))) {
+      throw new UnauthorizedException('That code is not valid. Try again or use a backup code.');
+    }
+    await this.usersService.updateLastLogin(user.id);
+    return this.login(user);
   }
 
   async login(user: User) {

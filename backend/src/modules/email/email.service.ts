@@ -554,6 +554,21 @@ ${this.bodyCell(`
     });
   }
 
+  async sendSecurityActionCode(to: string, code: string, action: string) {
+    const expiryMinutes = 10;
+    const inner = `${this.brandHeader('Security', `Confirm your ${this.escapeEmailText(action)}`, 'Enter this code in BetRollover to continue. If this wasn’t you, change your password now.')}
+${this.bodyCell(`
+  <p style="font-size:32px;font-weight:800;letter-spacing:0.28em;color:${BR.ink};margin:4px 0 22px;text-align:center;">${this.escapeEmailText(code)}</p>
+  <p style="font-size:13px;color:${BR.muted};margin:0;text-align:center;">Valid for ${expiryMinutes} minutes. Never share this code with anyone.</p>
+`)}`;
+    return this.send({
+      to,
+      subject: `Your BetRollover ${action} code`,
+      text: `Your ${action} confirmation code is: ${code}\n\nValid for ${expiryMinutes} minutes. If this wasn't you, change your password now.\n\n— BetRollover`,
+      html: this.premiumDocument(inner),
+    });
+  }
+
   async sendVerificationEmail(to: string, verifyUrl: string, displayName?: string) {
     const name = this.escapeEmailText(displayName || 'there');
     const inner = `${this.brandHeader('Account', 'Confirm your email', `Hi ${name} — one tap to finish setup.`)}

@@ -15,6 +15,7 @@ import { Tipster } from '../predictions/entities/tipster.entity';
 import { PasswordResetOtp } from '../otp/entities/password-reset-otp.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { VisitorSession } from '../admin/entities/visitor-session.entity';
+import { SecurityModule } from '../security/security.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { VisitorSession } from '../admin/entities/visitor-session.entity';
     WalletModule,
     EmailModule,
     ReferralsModule,
+    SecurityModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy, LocalStrategy],

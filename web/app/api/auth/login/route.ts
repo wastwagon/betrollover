@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiErrorMessage } from '@/lib/api-error-message';
+import { twoFactorChallengeRedirect } from '@/lib/two-factor-redirect';
 
 // Server-side: prefer BACKEND_URL (Docker internal) over NEXT_PUBLIC_API_URL (browser-facing)
 const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:6001';
@@ -68,6 +69,9 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.redirect(errorUrl, 302);
     }
+    const challengeRedirect = twoFactorChallengeRedirect(data, base);
+    if (challengeRedirect) return challengeRedirect;
+
     const token = data.access_token;
     if (!token) {
       const errorUrl = new URL('/login', base);

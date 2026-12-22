@@ -69,6 +69,8 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [challenge, setChallenge] = useState<string | null>(null);
+  const [code, setCode] = useState('');
 
   // Read error from URL only after mount to avoid React hydration mismatch (#418) with useSearchParams
   useEffect(() => {
@@ -76,7 +78,49 @@ function LoginForm() {
     const params = new URLSearchParams(window.location.search);
     const urlError = params.get('error');
     if (urlError) setError(decodeURIComponent(urlError));
+    const twofa = params.get('twofa');
+    if (twofa) setChallenge(twofa);
   }, []);
+
+  const handleVerifyCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!challenge) return;
+    setError('');
+    setLoading(true);
+    try {
+      const res = await fetch(`${getApiUrl()}/auth/2fa/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challenge_token: challenge, code: code.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || typeof data?.access_token !== 'string') {
+        setError(getApiErrorMessage(data, t('auth.twofa_invalid')));
+        return;
+      }
+      if (!setAuthToken(data.access_token.trim())) {
+        setError(t('auth.storage_unavailable'));
+        return;
+      }
+      router.push(nextPath);
+      router.refresh();
+    } catch {
+      setError(t('auth.server_error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const backToSignIn = () => {
+    setChallenge(null);
+    setCode('');
+    setError('');
+    if (typeof window !== 'undefined' && window.location.search.includes('twofa=')) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('twofa');
+      window.history.replaceState(null, '', url.toString());
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -112,6 +156,11 @@ function LoginForm() {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json().catch(() => ({ message: 'Login failed' }));
+      if (res.ok && data?.two_factor_required && typeof data.challenge_token === 'string') {
+        setChallenge(data.challenge_token);
+        setPassword('');
+        return;
+      }
       if (!res.ok || typeof data?.access_token !== 'string' || !data.access_token.trim()) {
         setError(getApiErrorMessage(data, t('auth.invalid_credentials')));
         return;
@@ -138,6 +187,36 @@ function LoginForm() {
               <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text)] mb-2 sm:sr-only">{t('auth.login')}</h1>
               <p className="text-sm text-[var(--text-muted)] leading-relaxed">{t('auth.sign_in_desc')}</p>
             </div>
+            {challenge ? (
+              <form onSubmit={handleVerifyCode} className="space-y-5 min-w-0">
+                <div>
+                  <h2 className="text-lg font-semibold text-[var(--text)] mb-1">{t('auth.twofa_title')}</h2>
+                  <p className="text-sm text-[var(--text-muted)]">{t('auth.twofa_prompt')}</p>
+                </div>
+                <Input
+                  id="twofa-code"
+                  name="code"
+                  label={t('auth.twofa_code')}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  required
+                  autoFocus
+                  autoComplete="one-time-code"
+                  inputMode="text"
+                  maxLength={16}
+                  disabled={loading}
+                  className="min-h-[48px] px-4 py-3 text-base tracking-[0.3em] text-center"
+                  placeholder="123456"
+                />
+                {error && <ApiErrorBanner message={error} onRetry={() => setError('')} className="mb-2" />}
+                <Button type="submit" fullWidth size="lg" disabled={loading || code.trim().length < 6}>
+                  {loading ? t('auth.twofa_verifying') : t('auth.twofa_verify')}
+                </Button>
+                <button type="button" onClick={backToSignIn} className="w-full text-sm text-[var(--primary)] font-medium hover:underline">
+                  {t('auth.twofa_back')}
+                </button>
+              </form>
+            ) : (
             <form onSubmit={handleSubmit} className="space-y-5 min-w-0">
               <Input
                 id="email"
@@ -208,6 +287,7 @@ function LoginForm() {
                 {loading ? t('auth.signing_in') : t('auth.login')}
               </Button>
             </form>
+            )}
             <p className="text-center text-sm text-[var(--text-muted)] mt-6">
               {t('auth.no_account')}{' '}
               <Link href="/register" className="text-[var(--primary)] font-medium hover:underline">

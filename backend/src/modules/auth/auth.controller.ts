@@ -9,13 +9,17 @@ import { LocalAuthGuard } from './guards/local-auth.guard';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { CurrentUser } from './decorators/current-user.decorator';
 import { User } from '../users/entities/user.entity';
+import { TwoFactorService } from '../security/two-factor.service';
 
 @Controller('auth')
 @UseGuards(ThrottlerGuard)
 export class AuthController {
   private readonly logger = new Logger(AuthController.name);
 
-  constructor(private readonly authService: AuthService) { }
+  constructor(
+    private readonly authService: AuthService,
+    private readonly twoFactorService: TwoFactorService,
+  ) { }
 
   @Post('register')
   @Throttle({ default: { limit: 8, ttl: 3600000 } }) // 8 per hour per IP
@@ -51,11 +55,44 @@ export class AuthController {
   @UseGuards(LocalAuthGuard)
   async login(@Body() _dto: LoginDto, @CurrentUser() user: User) {
     try {
-      return await this.authService.login(user);
+      return await this.authService.startSession(user);
     } catch (err: any) {
       this.logger.error(`[Login] 500 for user ${user?.id ?? '?'}: ${err?.message ?? err}`, err?.stack);
       throw err;
     }
+  }
+
+  @Post('2fa/login')
+  @Throttle({ default: { limit: 5, ttl: 300000 } })
+  async twoFactorLogin(@Body() body: { challenge_token: string; code: string }) {
+    return this.authService.completeTwoFactorLogin(body.challenge_token, body.code);
+  }
+
+  @Get('2fa/status')
+  @UseGuards(JwtAuthGuard)
+  async twoFactorStatus(@CurrentUser() user: User) {
+    return this.twoFactorService.status(user.id);
+  }
+
+  @Post('2fa/setup')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({ default: { limit: 5, ttl: 300000 } })
+  async twoFactorSetup(@CurrentUser() user: User) {
+    return this.twoFactorService.setup(user.id);
+  }
+
+  @Post('2fa/enable')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({ default: { limit: 5, ttl: 300000 } })
+  async twoFactorEnable(@CurrentUser() user: User, @Body() body: { code: string }) {
+    return this.twoFactorService.enable(user.id, body.code);
+  }
+
+  @Post('2fa/disable')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({ default: { limit: 5, ttl: 300000 } })
+  async twoFactorDisable(@CurrentUser() user: User, @Body() body: { code: string }) {
+    return this.twoFactorService.disable(user.id, body.code);
   }
 
   @Get('verify-email')

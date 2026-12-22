@@ -12,12 +12,14 @@ import { WalletController } from './wallet.controller';
 import { UsersModule } from '../users/users.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { EmailModule } from '../email/email.module';
+import { SecurityModule } from '../security/security.module';
 
 @Module({
   imports: [
     forwardRef(() => UsersModule),
     NotificationsModule,
     forwardRef(() => EmailModule),
+    SecurityModule,
     TypeOrmModule.forFeature([
       UserWallet,
       WalletTransaction,

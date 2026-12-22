@@ -13,6 +13,7 @@ import { PaystackService } from './paystack.service';
 import { UsersService } from '../users/users.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { EmailService } from '../email/email.service';
+import { TwoFactorService } from '../security/two-factor.service';
 import {
   isPaystackRecipientCode,
   isPaystackTransfersUnavailableMessage,
@@ -48,6 +49,8 @@ export class WalletService {
     @Inject(forwardRef(() => EmailService))
     private readonly emailService: EmailService,
     private readonly config: ConfigService,
+    @Inject(forwardRef(() => TwoFactorService))
+    private readonly twoFactorService: TwoFactorService,
   ) { }
 
   private async getWalletForUpdate(userId: number, manager: EntityManager): Promise<UserWallet> {
@@ -698,7 +701,7 @@ export class WalletService {
     throw new BadRequestException('Invalid payout type');
   }
 
-  async requestWithdrawal(user: User, amount: number): Promise<{ withdrawal: WithdrawalRequest; message: string }> {
+  async requestWithdrawal(user: User, amount: number, code?: string): Promise<{ withdrawal: WithdrawalRequest; message: string }> {
     const { emailVerifiedAt } = await this.usersService.getEmailVerificationStatus(user.id);
     if (!emailVerifiedAt) {
       throw new ForbiddenException('Please verify your email before requesting a withdrawal.');
@@ -720,6 +723,8 @@ export class WalletService {
     if (!payout) {
       throw new BadRequestException('Add a payout method first (Settings or Wallet)');
     }
+
+    await this.twoFactorService.confirmAction(user.id, 'withdrawal', code);
 
     const reference = this.paystackService.generateTransferReference();
     const currency = payout.currency || 'GHS';

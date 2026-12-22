@@ -108,6 +108,15 @@ export class User {
   @Column({ type: 'varchar', length: 64, nullable: true })
   telegramUsername: string | null = null;
 
+  @Column({ type: 'varchar', length: 255, nullable: true, select: false })
+  twoFactorSecret: string | null = null;
+
+  @Column({ type: 'timestamp', nullable: true })
+  twoFactorEnabledAt: Date | null = null;
+
+  @Column({ type: 'text', nullable: true, select: false })
+  twoFactorBackupCodes: string | null = null;
+
   @CreateDateColumn()
   createdAt: Date;
 

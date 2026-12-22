@@ -17,6 +17,7 @@ import { NotificationPreferencesSection } from '@/components/notifications/Notif
 import { ThemeToggle } from '@/components/theme/ThemeControls';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { TwoFactorSection } from '@/components/security/TwoFactorSection';
 
 interface Profile {
   id: number;
@@ -420,6 +421,8 @@ export default function ProfilePage() {
               </Button>
             </div>
           </form>
+
+          <TwoFactorSection />
 
           <div className="ios-grouped-section p-5 min-w-0">
             <h2 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">{t('profile.logout_all_devices')}</h2>

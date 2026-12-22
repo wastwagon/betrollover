@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiErrorMessage } from '@/lib/api-error-message';
 import { buildOAuthCompleteLoginUrl } from '@/lib/oauth-complete-url';
+import { twoFactorChallengeRedirect } from '@/lib/two-factor-redirect';
 
 const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:6001';
 export const GOOGLE_OAUTH_STATE_COOKIE = 'google_oauth_state';
@@ -115,6 +116,9 @@ export async function completeGoogleSignInFromIdToken(
       );
       return NextResponse.redirect(loginUrl, 302);
     }
+
+    const challengeRedirect = twoFactorChallengeRedirect(data, base, redirectPath);
+    if (challengeRedirect) return challengeRedirect;
 
     const token = (data as { access_token?: string }).access_token;
 
