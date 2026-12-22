@@ -47,7 +47,7 @@ function TeamLogo({ src, alt }: { src: string | null; alt: string }) {
   if (!src) {
     return (
       <span
-        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--fill-secondary)] text-[10px] font-semibold text-[var(--text-muted)]"
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--fill-secondary)] text-[10px] font-semibold text-[var(--text-muted)]"
         aria-hidden
       >
         {(alt || '?').slice(0, 1)}
@@ -61,7 +61,7 @@ function TeamLogo({ src, alt }: { src: string | null; alt: string }) {
       alt={label}
       width={24}
       height={24}
-      className="h-6 w-6 shrink-0 rounded-md bg-[var(--fill-secondary)] object-contain p-0.5"
+      className="h-6 w-6 shrink-0 rounded-[var(--radius-xs)] bg-[var(--fill-secondary)] object-contain p-0.5"
       sizes="24px"
       unoptimized={shouldUnoptimizeRemoteImage(src)}
     />

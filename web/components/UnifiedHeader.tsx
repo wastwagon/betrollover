@@ -402,7 +402,7 @@ export function UnifiedHeader({ slipCount }: UnifiedHeaderProps) {
     const isOpen = menuKey ? openMenu === menuKey : false;
     const triggerId = menuKey ? `main-nav-${menuKey}-trigger` : undefined;
     const panelId = menuKey ? `main-nav-${menuKey}-panel` : undefined;
-    const cls = `relative flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[13px] font-medium tracking-tight whitespace-nowrap transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 focus-visible:ring-offset-2 ${
+    const cls = `relative flex items-center gap-1 px-2.5 py-1.5 rounded-[var(--radius-xs)] text-[13px] font-medium tracking-tight whitespace-nowrap transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 focus-visible:ring-offset-2 ${
       active
         ? 'text-[var(--primary)] after:absolute after:inset-x-2.5 after:bottom-0 after:h-[1.5px] after:rounded-full after:bg-[var(--primary)]'
         : isOpen

@@ -144,7 +144,7 @@ export function BookingCodeCopyBlock({
         </div>
       </div>
       <p
-        className={`font-mono break-all text-[var(--text)] bg-[var(--card)] border border-[var(--border)] rounded-md px-2 py-1 ${
+        className={`font-mono break-all text-[var(--text)] bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius-xs)] px-2 py-1 ${
           dense ? 'text-[10px]' : 'text-xs'
         }`}
       >

@@ -54,11 +54,7 @@ export function AdSlot({ zoneSlug, className = '', fullWidth = false }: AdSlotPr
 
   if (loading) {
     return (
-      <div
-        className={`${shell} rounded-xl border-2 border-dashed border-[var(--separator)] bg-[var(--bg)] flex items-center justify-center ${placeholderMinH}`}
-      >
-        <span className="text-sm text-[var(--text-muted)]">Loading...</span>
-      </div>
+      <div className={`${shell} skeleton rounded-[var(--radius)] ${placeholderMinH}`} aria-hidden />
     );
   }
 
@@ -68,7 +64,7 @@ export function AdSlot({ zoneSlug, className = '', fullWidth = false }: AdSlotPr
 
     return (
       <div
-        className={`${shell} flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--separator)] bg-[var(--bg)] p-4 text-center ${placeholderMinH}`}
+        className={`${shell} flex flex-col items-center justify-center gap-2 rounded-[var(--radius)] border border-[var(--separator)] bg-[var(--card)] p-4 text-center ${placeholderMinH}`}
       >
         <a
           href={TELEGRAM_ADS_URL}

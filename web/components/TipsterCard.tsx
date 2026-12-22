@@ -290,7 +290,7 @@ export function TipsterCard({
                 onCompareToggle();
               }}
               disabled={compareDisabled && !compareSelected}
-              className={`touch-target w-full px-3 py-2 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${
+              className={`touch-target w-full px-3 py-2 rounded-[var(--radius)] text-xs font-semibold border transition-colors disabled:opacity-50 ${
                 compareSelected
                   ? 'border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]'
                   : 'border-[var(--separator)] text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)]'

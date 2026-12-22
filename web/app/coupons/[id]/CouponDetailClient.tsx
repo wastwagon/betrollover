@@ -1240,7 +1240,7 @@ export default function CouponDetailPage({
             ) : (
               <Link
                 href="/wallet"
-                className="shrink-0 px-4 py-2.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-light)] text-[var(--accent)] text-sm font-bold"
+                className="shrink-0 px-4 py-2.5 rounded-[var(--radius-sm)] border border-[var(--accent)]/40 bg-[var(--accent-light)] text-[var(--accent)] text-sm font-bold"
               >
                 {t('pick_detail.sticky_top_up')}
               </Link>

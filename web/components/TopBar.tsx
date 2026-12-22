@@ -107,10 +107,10 @@ export function LocaleSwitchers({ tone = 'onPrimary' }: { tone?: 'onPrimary' | '
     tone === 'icon'
       ? `${iconBtnCls} w-9`
       : tone === 'quiet'
-      ? 'flex items-center gap-0.5 px-1.5 py-1 rounded-md text-[11px] font-semibold tracking-wide text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors'
+      ? 'flex items-center gap-0.5 px-1.5 py-1 rounded-[var(--radius-xs)] text-[11px] font-semibold tracking-wide text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--fill-secondary)] transition-colors'
       : tone === 'onSurface'
-      ? 'flex items-center gap-1 px-2 py-1 rounded-md text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors text-xs font-medium border border-[var(--border)] bg-[var(--card)]'
-      : 'flex items-center gap-1 px-2 py-1 rounded-md text-white hover:bg-white/15 transition-colors text-xs font-medium';
+      ? 'flex items-center gap-1 px-2 py-1 rounded-[var(--radius-xs)] text-[var(--text-muted)] hover:bg-[var(--fill-secondary)] hover:text-[var(--text)] transition-colors text-xs font-medium border border-[var(--border)] bg-[var(--card)]'
+      : 'flex items-center gap-1 px-2 py-1 rounded-[var(--radius-xs)] text-white hover:bg-white/15 transition-colors text-xs font-medium';
 
   return (
     <>

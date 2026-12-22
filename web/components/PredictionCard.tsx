@@ -186,7 +186,7 @@ export function PredictionCard({ prediction, onCopyBet, className = '', linkToDe
           <button
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); onCopyBet(); }}
-            className="px-4 py-2 rounded-xl font-semibold text-sm bg-[var(--accent)] hover:opacity-90 text-white transition-colors w-full sm:w-auto shrink-0 text-center"
+            className="px-4 py-2 rounded-[var(--radius-sm)] font-semibold text-sm bg-[var(--accent)] hover:opacity-90 text-white transition-colors w-full sm:w-auto shrink-0 text-center"
           >
             {t('pick_detail.copy_bet')}
           </button>

@@ -327,7 +327,7 @@ export default function CouponsArchivePage({
           action={
             <Link
               href="/marketplace"
-              className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto self-stretch sm:self-auto shrink-0"
+              className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto self-stretch sm:self-auto shrink-0"
             >
               {t('picks.archive.back_marketplace')}
             </Link>

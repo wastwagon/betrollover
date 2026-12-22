@@ -342,7 +342,7 @@ function MarketMultiSelect({
                     }`}
                   >
                     <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--radius-xs)] border transition ${
                         on
                           ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
                           : 'border-[var(--separator)] bg-[var(--card)]'

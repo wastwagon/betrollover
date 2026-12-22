@@ -166,19 +166,19 @@ export default async function How1x2PredictionsWorkPage() {
               <div className="pt-2 flex flex-wrap gap-2.5">
                 <Link
                   href={localizeHref('/marketplace', locale)}
-                  className="inline-flex items-center px-4 py-2 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold transition-colors"
+                  className="inline-flex items-center px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold transition-colors"
                 >
                   {isFr ? 'Voir les pronostics du jour' : 'Browse today’s picks'}
                 </Link>
                 <Link
                   href={localizeHref('/rollover', locale)}
-                  className="inline-flex items-center px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--bg-warm)] text-[var(--text)] text-sm font-semibold transition-colors"
+                  className="inline-flex items-center px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--bg-warm)] text-[var(--text)] text-sm font-semibold transition-colors"
                 >
                   {isFr ? 'Voir la Relance 7 jours' : 'Open 7-Day Rollover'}
                 </Link>
                 <Link
                   href={localizeHref('/track-record', locale)}
-                  className="inline-flex items-center px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--bg-warm)] text-[var(--text)] text-sm font-semibold transition-colors"
+                  className="inline-flex items-center px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--bg-warm)] text-[var(--text)] text-sm font-semibold transition-colors"
                 >
                   {isFr ? 'Historique public' : 'Public Track Record'}
                 </Link>

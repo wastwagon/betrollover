@@ -326,7 +326,7 @@ export default function AdminSportsPage() {
               <button type="button"
                 key={s.key}
                 onClick={() => setSelectedSport(s.key)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] text-sm font-semibold border transition-all ${
                   selectedSport === s.key
                     ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-md'
                     : 'bg-[var(--card)] text-[var(--text-muted)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)]'

@@ -65,17 +65,17 @@ export function TipsterTrustStrip({
     <div className={`min-w-0 ${className}`}>
       <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 ${compact ? 'text-[11px]' : 'text-xs'}`}>
         {settledCount > 0 ? (
-          <span className="inline-flex items-center rounded-md bg-[var(--fill-secondary)] px-2 py-1 font-semibold text-[var(--text)] tabular-nums">
+          <span className="inline-flex items-center rounded-[var(--radius-xs)] bg-[var(--fill-secondary)] px-2 py-1 font-semibold text-[var(--text)] tabular-nums">
             {t('tipster.settled', { n: String(settledCount) })}
           </span>
         ) : (
-          <span className="inline-flex items-center rounded-md bg-[var(--fill-secondary)] px-2 py-1 font-medium text-[var(--text-muted)]">
+          <span className="inline-flex items-center rounded-[var(--radius-xs)] bg-[var(--fill-secondary)] px-2 py-1 font-medium text-[var(--text-muted)]">
             {t('tipster.stats_update')}
           </span>
         )}
         {earlySample ? (
           <span
-            className="inline-flex items-center rounded-md bg-[var(--accent-light)] px-2 py-1 font-semibold text-[var(--accent)]"
+            className="inline-flex items-center rounded-[var(--radius-xs)] bg-[var(--accent-light)] px-2 py-1 font-semibold text-[var(--accent)]"
             title={t('tipster.early_sample_hint', {
               n: String(LEADERBOARD_MIN_SETTLED_FOR_PRIMARY_RANKING),
             })}

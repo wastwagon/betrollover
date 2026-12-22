@@ -640,7 +640,7 @@ export function PickCard({
                           {Number(p.odds || 0).toFixed(2)}
                         </span>
                         {showLegResult ? (
-                          <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${resultChipClass(legResult)}`}>
+                          <span className={`rounded-[var(--radius-xs)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${resultChipClass(legResult)}`}>
                             {legResult}
                           </span>
                         ) : null}

@@ -1136,7 +1136,7 @@ export default function AdminSettingsPage() {
                       }
                     }}
                     disabled={savingAiMaxCoupons}
-                    className="w-full px-4 py-2 bg-cyan-600 hover:bg-cyan-700 disabled:bg-gray-400 text-white font-semibold rounded-sm transition-colors"
+                    className="w-full px-4 py-2 bg-cyan-600 hover:bg-cyan-700 disabled:opacity-50 text-white font-semibold rounded-sm transition-colors"
                   >
                     {savingAiMaxCoupons ? 'Saving...' : 'Save AI daily limit'}
                   </button>
@@ -1376,7 +1376,7 @@ export default function AdminSettingsPage() {
                       }
                     }}
                     disabled={savingCommission}
-                    className="w-full px-4 py-2 bg-amber-500 hover:bg-amber-600 disabled:bg-gray-400 text-white font-semibold rounded-sm transition-colors"
+                    className="w-full px-4 py-2 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-sm transition-colors"
                   >
                     {savingCommission ? 'Saving...' : 'Save Commission Rate'}
                   </button>

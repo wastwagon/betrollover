@@ -84,7 +84,7 @@ export function AdminHubTabs({ hub, className = 'mb-6' }: { hub: AdminHubKey; cl
             key={tab.href}
             href={tab.href}
             aria-current={active ? 'page' : undefined}
-            className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold border transition-colors ${
+            className={`shrink-0 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3.5 py-2 text-xs font-semibold border transition-colors ${
               active
                 ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-xs'
                 : 'bg-[var(--card)] text-[var(--text-muted)] border-[var(--separator)] hover:border-[var(--primary)]/50 hover:text-[var(--text)]'

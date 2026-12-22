@@ -63,7 +63,7 @@ export function PartnerRegisterCard({ placement, className = '' }: PartnerRegist
             alt="1xBet"
             width={120}
             height={35}
-            className="h-8 w-auto rounded-md shadow-md ring-1 ring-white/20"
+            className="h-8 w-auto rounded-[var(--radius-xs)] shadow-md ring-1 ring-white/20"
           />
           <span className="rounded-[var(--radius-xs)] border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-100">
             {t('partner.sponsored')}

@@ -121,7 +121,7 @@ export default function AdminWalletPage() {
         <div className="flex flex-wrap gap-2 mb-6">
           <button type="button"
             onClick={() => setTab('wallets')}
-            className={`flex-1 min-w-[140px] sm:flex-none px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+            className={`flex-1 min-w-[140px] sm:flex-none px-5 py-2.5 rounded-[var(--radius-sm)] text-sm font-semibold transition-colors ${
               tab === 'wallets'
                 ? 'bg-[var(--primary)] text-white'
                 : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -131,7 +131,7 @@ export default function AdminWalletPage() {
           </button>
           <button type="button"
             onClick={() => setTab('transactions')}
-            className={`flex-1 min-w-[140px] sm:flex-none px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+            className={`flex-1 min-w-[140px] sm:flex-none px-5 py-2.5 rounded-[var(--radius-sm)] text-sm font-semibold transition-colors ${
               tab === 'transactions'
                 ? 'bg-[var(--primary)] text-white'
                 : 'bg-[var(--fill-secondary)] text-[var(--text-muted)] hover:text-[var(--text)]'

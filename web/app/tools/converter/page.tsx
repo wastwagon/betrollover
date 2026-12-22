@@ -45,13 +45,13 @@ export default function ConverterPage() {
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-6">
           <Link
             href={localizeHref('/', lang)}
-            className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl border border-[var(--separator)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
+            className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
           >
             {t('nav.home')}
           </Link>
           <Link
             href={localizeHref('/wallet', lang)}
-            className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl border border-[var(--separator)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
+            className="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--card)] text-sm font-medium text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors w-full sm:w-auto"
           >
             {t('nav.wallet')}
           </Link>
