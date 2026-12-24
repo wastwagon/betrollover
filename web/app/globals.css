@@ -347,7 +347,7 @@ body {
 
   /** Community chat split layout */
   .section-ux-community-shell {
-    @apply relative flex-1 flex max-w-7xl mx-auto w-full px-4 py-6 gap-4;
+    @apply relative flex min-h-0 flex-1 max-w-7xl mx-auto w-full px-3 py-3 sm:px-4 sm:py-4 gap-3 sm:gap-4;
   }
 
   /** Login / register / forgot / verify card column */

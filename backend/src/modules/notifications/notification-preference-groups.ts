@@ -45,7 +45,7 @@ const ACCOUNT_TYPES = new Set([
 
 export function resolveNotificationPreferenceGroup(type: string): NotificationPreferenceGroup {
   const lower = (type || '').toLowerCase();
-  if (lower.startsWith('pick_comment') || lower === 'pick_comment_mention') return 'social';
+  if (lower.startsWith('pick_comment') || lower === 'pick_comment_mention' || lower === 'chat_mention' || lower === 'chat_dm') return 'social';
   if (MARKETPLACE_TYPES.has(lower)) return 'marketplace';
   if (WALLET_TYPES.has(lower) || lower.includes('withdrawal') || lower.includes('deposit')) return 'wallet';
   if (SOCIAL_TYPES.has(lower) || lower.includes('follow')) return 'social';

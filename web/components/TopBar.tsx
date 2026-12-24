@@ -361,12 +361,15 @@ function CommunityPresenceTeaser({ pathname }: { pathname: string }) {
 
   const tipsters = presence?.tipstersOnline ?? 0;
   const members = presence?.membersOnline ?? 0;
+  const names = (presence?.preview ?? []).map((person) => person.displayName).filter(Boolean);
   const teaser =
-    tipsters > 0
-      ? t(tipsters === 1 ? 'community.tipster_online' : 'community.tipsters_online', { count: String(tipsters) })
-      : members > 0
-        ? t('community.members_online', { count: String(members) })
-        : null;
+    names.length > 0
+      ? names.join(', ') + (members > names.length ? ` +${members - names.length}` : '')
+      : tipsters > 0
+        ? t(tipsters === 1 ? 'community.tipster_online' : 'community.tipsters_online', { count: String(tipsters) })
+        : members > 0
+          ? t('community.members_online', { count: String(members) })
+          : null;
   const active = isActivePath(pathname, '/community');
 
   return (

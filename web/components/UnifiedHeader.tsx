@@ -913,11 +913,14 @@ function MobileCommunityButton({ pathname }: { pathname: string }) {
   const live = tipsters > 0 || members > 0;
   const badge = tipsters > 0 ? tipsters : members;
   const active = stripLocalePrefix(pathname).startsWith('/community');
-  const label = tipsters > 0
-    ? `${t('nav.community')} · ${t(tipsters === 1 ? 'community.tipster_online' : 'community.tipsters_online', { count: String(tipsters) })}`
-    : members > 0
-      ? `${t('nav.community')} · ${t('community.members_online', { count: String(members) })}`
-      : t('nav.community');
+  const names = (presence?.preview ?? []).map((person) => person.displayName).filter(Boolean);
+  const label = names.length > 0
+    ? `${t('nav.community')} · ${names.join(', ')}`
+    : tipsters > 0
+      ? `${t('nav.community')} · ${t(tipsters === 1 ? 'community.tipster_online' : 'community.tipsters_online', { count: String(tipsters) })}`
+      : members > 0
+        ? `${t('nav.community')} · ${t('community.members_online', { count: String(members) })}`
+        : t('nav.community');
 
   return (
     <Link

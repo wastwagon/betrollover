@@ -21,6 +21,8 @@ interface AdSlotProps {
   className?: string;
   /** Wide banner zone — still fluid on mobile (no fixed 728px min-width). */
   fullWidth?: boolean;
+  /** Skip the Telegram fallback when the zone has no paid campaign. */
+  hideFallback?: boolean;
 }
 
 const TELEGRAM_ICON = (
@@ -29,7 +31,7 @@ const TELEGRAM_ICON = (
   </svg>
 );
 
-export function AdSlot({ zoneSlug, className = '', fullWidth = false }: AdSlotProps) {
+export function AdSlot({ zoneSlug, className = '', fullWidth = false, hideFallback = false }: AdSlotProps) {
   const t = useT();
   const [ad, setAd] = useState<AdCampaign | null>(null);
   const [loading, setLoading] = useState(true);
@@ -53,12 +55,14 @@ export function AdSlot({ zoneSlug, className = '', fullWidth = false }: AdSlotPr
   const placeholderMinH = fullWidth ? 'min-h-[72px] sm:min-h-[90px]' : 'min-h-[200px] sm:min-h-[250px]';
 
   if (loading) {
+    if (hideFallback) return null;
     return (
       <div className={`${shell} skeleton rounded-[var(--radius)] ${placeholderMinH}`} aria-hidden />
     );
   }
 
   if (!ad) {
+    if (hideFallback) return null;
     const token = () =>
       typeof window !== 'undefined' ? localStorage.getItem('token') || undefined : undefined;
 

@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:6001';
 
 async function proxyRequest(request: NextRequest, path: string[]) {
@@ -31,6 +34,19 @@ async function proxyRequest(request: NextRequest, path: string[]) {
   try {
     const res = await fetch(url.toString(), init);
     const contentType = res.headers.get('Content-Type') || 'application/json';
+    if (contentType.includes('text/event-stream') && res.body) {
+      const streamHeaders = new Headers({
+        'Content-Type': contentType,
+        'Cache-Control': 'no-cache, no-transform',
+        Connection: 'keep-alive',
+      });
+      const buffering = res.headers.get('X-Accel-Buffering');
+      if (buffering) streamHeaders.set('X-Accel-Buffering', buffering);
+      return new NextResponse(res.body, {
+        status: res.status,
+        headers: streamHeaders,
+      });
+    }
     const isBinary = contentType.startsWith('image/') || contentType.includes('octet-stream');
     const data = isBinary ? await res.arrayBuffer() : await res.text();
     return new NextResponse(data, {

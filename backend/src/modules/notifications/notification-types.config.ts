@@ -208,6 +208,20 @@ export const NOTIFICATION_TYPES = {
     ctaText: 'View thread',
     category: 'social',
   },
+  chat_mention: {
+    icon: 'comment',
+    defaultSubject: 'You were mentioned in Community',
+    emailSubject: () => 'You were mentioned in Community',
+    ctaText: 'Open chat',
+    category: 'social',
+  },
+  chat_dm: {
+    icon: 'comment',
+    defaultSubject: 'New private message',
+    emailSubject: () => 'New private message on BetRollover',
+    ctaText: 'Open message',
+    category: 'social',
+  },
 } as const;
 
 export type NotificationTypeKey = keyof typeof NOTIFICATION_TYPES;

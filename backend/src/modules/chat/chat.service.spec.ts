@@ -13,6 +13,8 @@ function makeService() {
     {} as any,
     dataSource as any,
     {} as any,
+    { create: jest.fn() } as any,
+    { publishRoom: jest.fn(), publishAllRooms: jest.fn(), clearTyping: jest.fn() } as any,
   );
   return { service, roomRepo, msgRepo, dataSource };
 }
@@ -92,6 +94,42 @@ describe('ChatService admin moderation', () => {
       jest.spyOn(service, 'getRoom').mockResolvedValue({ id: 1, slug: 'general' } as any);
       msgRepo.findOne.mockResolvedValue({ id: 5, roomId: 2, isDeleted: false });
       await expect(service.pinMessageChecked('general', 5)).rejects.toBeInstanceOf(BadRequestException);
+    });
+  });
+
+  describe('getPresenceRoster', () => {
+    it('maps public identity and skips inactive sorting fields', async () => {
+      const { service, roomRepo, dataSource } = makeService();
+      roomRepo.findOne.mockResolvedValue({ id: 1, slug: 'general', isActive: true });
+      dataSource.query
+        .mockResolvedValueOnce([{ show_online_status: true }])
+        .mockResolvedValueOnce([{ '?column?': 1 }])
+        .mockResolvedValueOnce([
+          {
+            id: 4,
+            username: 'ama',
+            displayName: 'Ama Mensah',
+            role: 'tipster',
+            avatar: null,
+            countryCode: 'GHA',
+            flagEmoji: '🇬🇭',
+            inRoom: true,
+            lastSeen: '2026-12-24T19:00:00.000Z',
+          },
+        ])
+        .mockResolvedValueOnce([{ total: 1, inRoom: 1 }]);
+      const roster = await service.getPresenceRoster('general');
+      expect(roster.users).toEqual([
+        expect.objectContaining({ username: 'ama', displayName: 'Ama Mensah', inRoom: true, role: 'tipster' }),
+      ]);
+      expect(roster.inRoom).toBe(1);
+      const rosterSql = String(dataSource.query.mock.calls[2][0]);
+      expect(rosterSql).toContain('u.status = \'active\'');
+      expect(rosterSql).toContain('show_online_status');
+      expect(rosterSql).toContain('FROM chat_messages');
+      expect(rosterSql).toContain('LIMIT $4 OFFSET $5');
+      expect(rosterSql).not.toContain('room_id');
+      expect(rosterSql).not.toContain('email');
     });
   });
 

@@ -6,9 +6,10 @@ import { getApiUrl } from '@/lib/site-config';
 export interface CommunityPresence {
   membersOnline: number;
   tipstersOnline: number;
+  preview: Array<{ username: string; displayName: string }>;
 }
 
-const POLL_MS = 45_000;
+const POLL_MS = 20_000;
 
 /** One shared poll for every subscriber (desktop teaser + mobile header icon are mounted together). */
 let current: CommunityPresence | null = null;
@@ -27,6 +28,15 @@ function load(force = false) {
       current = {
         membersOnline: Number(d.membersOnline ?? d.totalOnline ?? 0),
         tipstersOnline: Number(d.tipstersOnline ?? 0),
+        preview: Array.isArray(d.preview)
+          ? d.preview
+              .filter((person: { displayName?: string; username?: string }) => person?.displayName || person?.username)
+              .slice(0, 3)
+              .map((person: { displayName?: string; username?: string }) => ({
+                username: String(person.username || ''),
+                displayName: String(person.displayName || person.username || ''),
+              }))
+          : [],
       };
       listeners.forEach((fn) => fn(current));
     })

@@ -23,6 +23,14 @@ const PICK_SOCIAL_I18N: Record<string, { title: string; message: string }> = {
     title: 'notifications.pick_comment.mention_title',
     message: 'notifications.pick_comment.mention_message',
   },
+  chat_mention: {
+    title: 'notifications.chat_mention.title',
+    message: 'notifications.chat_mention.message',
+  },
+  chat_dm: {
+    title: 'notifications.chat_dm.title',
+    message: 'notifications.chat_dm.message',
+  },
 };
 
 function metaString(metadata: NotificationListItem['metadata'], key: string): string {
@@ -39,8 +47,9 @@ export function localizeNotification(
   const keys = PICK_SOCIAL_I18N[n.type];
   const actor = metaString(n.metadata, 'actorName');
   const pick = metaString(n.metadata, 'pickLabel') || metaString(n.metadata, 'pickTitle');
+  const room = metaString(n.metadata, 'room');
   if (keys && actor) {
-    const params = { actor, pick };
+    const params = { actor, pick, room };
     return { title: t(keys.title, params), message: t(keys.message, params) };
   }
   return { title: n.title, message: n.message };
